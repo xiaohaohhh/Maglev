@@ -1,12 +1,14 @@
 {
   "files": [
     "README.md",
+    "app/settings/updates.tsx",
     "components/assistant/provider/ModelPicker.tsx",
     "components/browser/streamChoice.ts",
     "constants/aboutCopy.ts",
     "constants/filterListsCopy.ts",
     "constants/releaseNotes.generated.ts",
     "context/EngineContext.tsx",
+    "modules/maglev-engine/android/src/main/java/com/maglev/engine/MaglevEngineModule.kt",
     "utils/addErrorNotice.ts",
     "utils/assistant/systemPrompt.ts",
     "utils/feedErrorCopy.ts",
@@ -17,7 +19,9 @@
     "modules/maglev-engine/android/src/androidTest/",
     "modules/maglev-engine/android/src/test/",
     "release-notes/",
-    "scripts/fixtures/"
+    "scripts/fixtures/",
+    "utils/update/",
+    "modules/maglev-engine/android/src/main/java/com/maglev/engine/update/"
   ],
   "patterns": [
     "^scripts/test-[^/]+\\.js$"
