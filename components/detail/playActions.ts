@@ -1,12 +1,13 @@
 import { maglevEngine, type DetailFile } from 'maglev-engine';
 import { playCopy, notices } from '../../constants/copy';
 import { openFailureText } from '../../utils/downloadCopy';
+import { engineErrorBody } from '../../utils/addErrorNotice';
 import { fileName } from './torrentLabels';
 import { pickPlayFile, playPlan } from './play';
 
 export interface PlayResult {
   ok: boolean;
-  /** Plain-English reason when `ok` is false. */
+  /** Chinese reason when `ok` is false. */
   message?: string;
   /** The torrent was paused by the user and Play resumed it. */
   resumed?: boolean;
@@ -31,9 +32,9 @@ export async function playFile(
     if (plan.kind === 'blocked') return { ok: false, message: plan.reason === 'storageFull' ? playCopy.storageFull : playCopy.needsResume };
     if (plan.resumeFirst && !(await resume())) return { ok: false, message: notices.inline.resumeFailed };
     const url = await maglevEngine.streamUrl(id, file.index);
-    if (!url.ok) return { ok: false, message: url.debugMessage || notices.inline.streamFailed };
+    if (!url.ok) return { ok: false, message: engineErrorBody(url.code, url.debugMessage, notices.inline.streamFailed) };
     const res = await maglevEngine.openStream(url.url, url.mime, fileName(file.path));
-    if (!res.ok) return { ok: false, message: res.debugMessage || notices.inline.noPlayer };
+    if (!res.ok) return { ok: false, message: engineErrorBody(res.code, res.debugMessage, notices.inline.noPlayer) };
     return { ok: true, resumed: plan.resumeFirst };
   } catch {
     return { ok: false, message: playCopy.failed };

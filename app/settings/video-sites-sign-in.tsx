@@ -109,7 +109,7 @@ export default function VideoSitesSignIn() {
             key={site.site}
             onPress={() => setOpen(site.site)}
             accessibilityRole="button"
-            accessibilityLabel={`${site.site}, ${signInStatusLabel(site.status)}`}
+            accessibilityLabel={`${site.site}，${signInStatusLabel(site.status)}`}
             style={(pressed) => [s.siteRow, pressed && s.pressed]}
           >
             <View style={s.siteText}>
@@ -134,7 +134,7 @@ export default function VideoSitesSignIn() {
               <PixelIcon name="chevron-down" size={16} color={colors.textFaint} />
             </View>
           }
-          accessibilityHint={expanded ? 'Collapse' : 'Expand'}
+          accessibilityHint={expanded ? "收起" : "展开"}
         />
         {expanded ? (
           <View style={s.other}>

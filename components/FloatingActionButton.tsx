@@ -11,7 +11,7 @@ export interface FloatingActionButtonProps {
   buttonRef?: React.Ref<any>;
 }
 
-export function FloatingActionButton({ onPress, accessibilityLabel = 'Add a link or torrent', buttonRef }: FloatingActionButtonProps) {
+export function FloatingActionButton({ onPress, accessibilityLabel = '添加链接或种子', buttonRef }: FloatingActionButtonProps) {
   const { colors } = useTheme();
   const styles = useMemo(() => makeStyles(colors), [colors]);
   return (

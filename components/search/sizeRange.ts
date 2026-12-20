@@ -18,14 +18,14 @@ const UNIT_BYTES: Record<SizeUnit, number> = { KB, MB, GB, TB };
 /** The largest size a field takes: 1024 TB. */
 export const MAX_FIELD_BYTES = 1024 * TB;
 
-/** Slider stops in binary bytes. Index 0 is "no minimum", the last index is "no maximum". */
+/** Slider stops in binary bytes. Index 0 is "不限下限", the last index is "不限上限". */
 export const SIZE_STOPS: number[] = [0, 50 * MB, 100 * MB, 250 * MB, 500 * MB, GB, 2 * GB, 4 * GB, 8 * GB, 16 * GB, 32 * GB, 64 * GB, Infinity];
 
 const LAST = SIZE_STOPS.length - 1;
 
-/** "Any" at both ends, otherwise "50 MB", "1 GB", "64 GB". */
+/** "不限" at both ends, otherwise "50 MB", "1 GB", "64 GB". */
 export function stopLabel(idx: number): string {
-  if (idx <= 0 || idx >= LAST) return 'Any';
+  if (idx <= 0 || idx >= LAST) return '不限';
   const b = SIZE_STOPS[idx];
   return b >= GB ? `${b / GB} GB` : `${b / MB} MB`;
 }
@@ -83,14 +83,14 @@ function amount(bytes: number, unit: SizeUnit): string {
   return s === '0' ? trimmed(n, 4) : s;
 }
 
-/** "Any size", "Over 700 MB", "Under 2 GB", "1.5–4 GB" or "700 MB–1.5 TB". */
+/** "任意大小", "大于 700 MB", "小于 2 GB", "1.5–4 GB" or "700 MB–1.5 TB". */
 export function sizeLabel(f: SizeFilter): string {
   const min = f.minBytes && f.minBytes > 0 ? f.minBytes : undefined;
   const max = f.maxBytes;
   const part = (b: number) => `${amount(b, unitFor(b))} ${unitFor(b)}`;
-  if (min === undefined && max === undefined) return 'Any size';
-  if (max === undefined) return `Over ${part(min as number)}`;
-  if (min === undefined) return `Under ${part(max)}`;
+  if (min === undefined && max === undefined) return '任意大小';
+  if (max === undefined) return `大于 ${part(min as number)}`;
+  if (min === undefined) return `小于 ${part(max)}`;
   const u = unitFor(min);
   if (u === unitFor(max)) return `${amount(min, u)}–${amount(max, u)} ${u}`;
   return `${part(min)}–${part(max)}`;

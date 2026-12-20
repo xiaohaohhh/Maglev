@@ -15,9 +15,9 @@ export interface TextFieldProps extends TextInputProps {
   error?: string;
   /** Pixel icon at the start of the field, such as `search`. */
   leadingIcon?: PixelIconName;
-  /** Show a "Clear" button while there is text. */
+  /** Show the clear button while there is text. */
   clearable?: boolean;
-  /** Accessibility label of the clear button. Default "Clear". Say what it clears when a screen has two fields. */
+  /** Accessibility label of the clear button. Default "清除". Say what it clears when a screen has two fields. */
   clearLabel?: string;
   /** Filenames, URLs, paths and numbers: `type.mono`, and no autocorrect or autocapitalize. */
   mono?: boolean;
@@ -59,7 +59,7 @@ export const TextField = forwardRef<TextFieldRef, TextFieldProps>(function TextF
     error,
     leadingIcon,
     clearable = false,
-    clearLabel = 'Clear',
+    clearLabel = '清除',
     onSurface = false,
     mono = false,
     size = 'md',
@@ -154,7 +154,7 @@ export const TextField = forwardRef<TextFieldRef, TextFieldProps>(function TextF
     );
   }
 
-  const hint = invalid ? `Error: ${error}` : help ? help : undefined;
+  const hint = invalid ? `错误：${error}` : help ? help : undefined;
   const a11yLabel = accessibilityLabel ?? label ?? placeholder;
 
   return (

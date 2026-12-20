@@ -35,10 +35,10 @@ object SubtitleStaging {
     private const val FILES = "files"
 
     /** Shown on the finished notice when the video was saved but its subtitles were not. */
-    const val TROUBLE_NOTE = "Saved the video. Couldn't get the subtitles."
+    const val TROUBLE_NOTE = "视频已保存，但未能获取字幕。"
 
     /** Shown when only some of the asked-for languages came. */
-    const val PARTIAL_NOTE = "Saved the video. Couldn't get all the subtitles."
+    const val PARTIAL_NOTE = "视频已保存，但部分字幕未能获取。"
 
     /** An unclaimed folder (its download is gone from the list) older than this is swept. */
     private const val SWEEP_AFTER_MS = 7L * 24 * 60 * 60 * 1000

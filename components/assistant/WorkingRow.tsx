@@ -21,7 +21,7 @@ export const WorkingRow = memo(function WorkingRow({ label }: { label: string })
     return () => clearInterval(id);
   }, [reduce]);
   return (
-    <View style={styles.row} accessible accessibilityLiveRegion="polite" accessibilityLabel="Assistant is working">
+    <View style={styles.row} accessible accessibilityLiveRegion="polite" accessibilityLabel="助手工作中">
       <View style={styles.squares} importantForAccessibility="no-hide-descendants">
         {Array.from({ length: SQUARES }, (_, i) => (
           <View key={i} style={[styles.square, { opacity: reduce || i === lit ? 1 : 0.25 }]} />

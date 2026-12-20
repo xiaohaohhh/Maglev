@@ -96,26 +96,26 @@ export function openSubtitlesStatus(
   if (!prefs.hasKey || prefs.keyState === 'none') {
     return {
       configured: false,
-      title: 'Add OpenSubtitles',
-      line: 'Needs a free API key',
+      title: '添加 OpenSubtitles',
+      line: '需要免费的 API 密钥',
       tone: 'normal',
     };
   }
   if (prefs.keyState === 'checking') {
-    return { configured: true, title: 'OpenSubtitles', line: 'Checking API key…', tone: 'normal' };
+    return { configured: true, title: 'OpenSubtitles', line: '正在检查 API 密钥…', tone: 'normal' };
   }
   if (prefs.keyState === 'rejected') {
-    return { configured: true, title: 'OpenSubtitles', line: 'Key rejected · Tap to fix', tone: 'danger' };
+    return { configured: true, title: 'OpenSubtitles', line: '密钥无效 · 点按修复', tone: 'danger' };
   }
   if (!sourceEnabled) {
-    return { configured: true, title: 'OpenSubtitles', line: 'Turned off', tone: 'normal' };
+    return { configured: true, title: 'OpenSubtitles', line: '已关闭', tone: 'normal' };
   }
   const q = effectiveAllowance(prefs, now);
   if (q.state === 'exhausted') {
     return {
       configured: true,
       title: 'OpenSubtitles',
-      line: `Out of downloads until ${formatResetClock(q.resetAt)}`,
+      line: `下载次数已用完，${formatResetClock(q.resetAt)} 后重置`,
       tone: 'warning',
     };
   }
@@ -123,11 +123,11 @@ export function openSubtitlesStatus(
     return {
       configured: true,
       title: 'OpenSubtitles',
-      line: `Connected · ${q.remaining} of ${q.limit} left today`,
+      line: `已连接 · 今日剩余 ${q.remaining}/${q.limit} 次下载`,
       tone: 'normal',
     };
   }
-  return { configured: true, title: 'OpenSubtitles', line: 'Connected', tone: 'normal' };
+  return { configured: true, title: 'OpenSubtitles', line: '已连接', tone: 'normal' };
 }
 
 export function createOpenSubtitlesPrefsStore(kv: KeyValueStore, secrets: SecretStore) {

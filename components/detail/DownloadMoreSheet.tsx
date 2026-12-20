@@ -25,12 +25,12 @@ interface Props {
 export function DownloadMoreSheet({ visible, onClose, title, onCopyLink, onDelete, onChangeLink, limitText, onSpeedLimit, follow, returnFocusRef }: Props) {
   const actions: IconAction[] = [];
   actions.push({ key: 'copy', icon: 'link', label: RELINK.copyLink, onPress: onCopyLink });
-  actions.push({ key: 'delete', icon: 'trash', label: 'Delete', destructive: true, onPress: onDelete });
+  actions.push({ key: 'delete', icon: 'trash', label: '删除', destructive: true, onPress: onDelete });
   return (
     <Sheet visible={visible} onClose={onClose} title={title} returnFocusRef={returnFocusRef}>
       <IconActionRow actions={actions} />
-      {onChangeLink ? <ListRow title="Change link…" icon="link" onPress={onChangeLink} /> : null}
-      <ListRow title="Speed limit" value={limitText} icon="speed-limit" onPress={onSpeedLimit} accessibilityLabel={`Speed limit, ${limitText}. Opens the speed limit options.`} />
+      {onChangeLink ? <ListRow title="更换链接…" icon="link" onPress={onChangeLink} /> : null}
+      <ListRow title="速度限制" value={limitText} icon="speed-limit" onPress={onSpeedLimit} accessibilityLabel={`速度限制：${limitText}。打开限速选项。`} />
       {follow ? (
         <ListRow
           title={notificationsCopy.followTitle}

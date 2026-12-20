@@ -47,11 +47,11 @@ export function DownloadStats({ download: d }: { download: DownloadStatsInput })
       <StatGrid
         columns={2}
         stats={[
-          { label: 'Speed', value: running ? formatSpeed(d.downBps) : '—', tint: colors.download },
+          { label: '速度', value: running ? formatSpeed(d.downBps) : '—', tint: colors.download },
           // Finished: "Done" here; the average speed is already on the timing row below, so Speed stays "—".
-          { label: 'Time left', value: d.state === 'finished' ? 'Done' : running && d.eta >= 0 ? formatEta(d.eta) : '—' },
-          { label: 'Downloaded', value: d.size ? `${formatBytes(d.downloaded)} of ${formatBytes(d.size)}` : formatBytes(d.downloaded) },
-          { label: 'Connections', value: connections, note: running && mobile > 0 ? networkCopy.boost.connectionsOnMobile(mobile) : undefined },
+          { label: '剩余时间', value: d.state === 'finished' ? "完成" : running && d.eta >= 0 ? formatEta(d.eta) : '—' },
+          { label: '已下载', value: d.size ? `${formatBytes(d.downloaded)} of ${formatBytes(d.size)}` : formatBytes(d.downloaded) },
+          { label: '连接数', value: connections, note: running && mobile > 0 ? networkCopy.boost.connectionsOnMobile(mobile) : undefined },
         ]}
       />
       <OneConnectionNote boostOff={d.boostOff} />

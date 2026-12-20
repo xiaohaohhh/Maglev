@@ -111,10 +111,10 @@ object StorageHealth {
     fun countPaused(torrents: List<HealthTorrent>, tag: String): Int =
         torrents.count { it.health == tag && it.pausedBy != "user" }
 
-    private fun plural(n: Int) = if (n == 1) "1 download paused" else "$n downloads paused"
+    private fun plural(n: Int) = "$n 个下载已暂停"
 
-    fun fullTitle(n: Int) = "Storage full · ${plural(n)}"
-    fun removedTitle(n: Int) = "SD card removed · ${plural(n)}"
+    fun fullTitle(n: Int) = "存储空间已满 · ${plural(n)}"
+    fun removedTitle(n: Int) = "SD 卡已移除 · ${plural(n)}"
 }
 
 /** Background notice for a torrent that fails while the app is closed. */
@@ -125,12 +125,12 @@ object ErrorNotice {
 
     /** Plain-English message for an error code. */
     fun message(code: String?): String = when (code) {
-        "DISK_FULL" -> "Storage full."
-        "PERMISSION" -> "Maglev can't write to this folder."
-        "FILES_MISSING" -> "Some files are missing."
-        "NETWORK" -> "Can't reach anyone right now."
-        else -> "Something went wrong."
+        "DISK_FULL" -> "存储空间已满。"
+        "PERMISSION" -> "Maglev 无法写入此文件夹。"
+        "FILES_MISSING" -> "部分文件缺失。"
+        "NETWORK" -> "暂时无法连接任何节点。"
+        else -> "出了点问题。"
     }
 
-    fun title(name: String, code: String?): String = "$name stopped: ${message(code)}"
+    fun title(name: String, code: String?): String = "$name 已停止：${message(code)}"
 }

@@ -22,9 +22,9 @@ export interface ModelEntry {
 }
 
 /** The router that picks any free model. Always the first option. */
-export const AUTO_MODEL: ModelEntry & { name: 'Auto (any free model)' } = {
+export const AUTO_MODEL: ModelEntry & { name: '自动（任意免费模型）' } = {
   id: 'openrouter/free',
-  name: 'Auto (any free model)',
+  name: '自动（任意免费模型）',
   contextLength: null,
 };
 

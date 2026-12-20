@@ -22,7 +22,7 @@ function UpRowBase({ parentName, onPress }: Props) {
       onPress={onPress}
       scaleTo={0.99}
       accessibilityRole="button"
-      accessibilityLabel={copy.upLabel(parentName || 'all files')}
+      accessibilityLabel={copy.upLabel(parentName || '全部文件')}
       style={styles.row}
     >
       <PixelIcon name="back" size={20} color={colors.textMuted} />

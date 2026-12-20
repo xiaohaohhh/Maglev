@@ -33,14 +33,14 @@ function PiecesMatrixBase({ cells, totalPieces }: PiecesMatrixProps) {
   return (
     <View style={styles.card}>
       <View style={styles.headerRow}>
-        <Text style={styles.title}>Pieces</Text>
-        <Text style={styles.meta}>{cells === null ? 'Loading…' : totalPieces > 0 ? `${totalPieces} total` : '—'}</Text>
+        <Text style={styles.title}>分片</Text>
+        <Text style={styles.meta}>{cells === null ? '正在加载…' : totalPieces > 0 ? `共 ${totalPieces} 块` : '—'}</Text>
       </View>
 
       <View
         style={styles.grid}
         accessible
-        accessibilityLabel={`Pieces: ${counts.have} complete, ${counts.partial} partial, ${counts.missing} missing, shown as a 16 by 16 grid`}
+        accessibilityLabel={`分片：${counts.have} 个完整，${counts.partial} 个部分完成，${counts.missing} 个缺失，以 16 行 16 列网格显示`}
       >
         {ROWS.map((r) => (
           <View key={r} style={styles.row}>
@@ -52,9 +52,9 @@ function PiecesMatrixBase({ cells, totalPieces }: PiecesMatrixProps) {
       </View>
 
       <View style={styles.legend}>
-        <LegendItem fill={colors.accent} label={`Have ${counts.have}`} styles={styles} />
-        <LegendItem fill={alpha(colors.accent, 0.5)} label={`Partial ${counts.partial}`} styles={styles} />
-        <LegendItem fill={colors.surfaceRaised} label={`Missing ${counts.missing}`} styles={styles} />
+        <LegendItem fill={colors.accent} label={`完整 ${counts.have}`} styles={styles} />
+        <LegendItem fill={alpha(colors.accent, 0.5)} label={`部分完成 ${counts.partial}`} styles={styles} />
+        <LegendItem fill={colors.surfaceRaised} label={`缺失 ${counts.missing}`} styles={styles} />
       </View>
     </View>
   );

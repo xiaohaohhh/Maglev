@@ -33,7 +33,7 @@ export const JargonText = memo(function JargonText({ text, spans, style, onTerm 
     [colors],
   );
   // TalkBack cannot reliably focus a span inside a paragraph. So the whole message is one focus stop and each
-  // distinct term is a custom action ("WEB-DL, what is this?") in TalkBack's Actions menu. Sighted taps still hit the span.
+  // distinct term is a custom action in TalkBack's Actions menu. Sighted taps still hit the span.
   const terms = useMemo(() => {
     const seen = new Set<string>();
     const out: { key: TokenKey; label: string }[] = [];
@@ -45,7 +45,7 @@ export const JargonText = memo(function JargonText({ text, spans, style, onTerm 
     }
     return out;
   }, [segments]);
-  const actions = useMemo(() => terms.map((t) => ({ name: t.key as string, label: `${t.label}, what is this?` })), [terms]);
+  const actions = useMemo(() => terms.map((t) => ({ name: t.key as string, label: `${t.label}，这是什么？` })), [terms]);
   const onAction = (e: AccessibilityActionEvent) => {
     const hit = terms.find((t) => t.key === e.nativeEvent.actionName);
     if (hit) onTerm(hit.key);
@@ -65,7 +65,7 @@ export const JargonText = memo(function JargonText({ text, spans, style, onTerm 
             style={s.bold ? [term, bold] : term}
             onPress={() => onTerm(s.key as TokenKey)}
             accessibilityRole="button"
-            accessibilityLabel={`${s.text}, what is this?`}
+            accessibilityLabel={`${s.text}，这是什么？`}
           >
             {s.text}
           </Text>

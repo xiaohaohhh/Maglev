@@ -253,10 +253,10 @@ export default function OpenSubtitlesSettings() {
               onSurface
               mono
               clearable
-              clearLabel="Clear API key"
+              clearLabel="清除 API 密钥"
               secureTextEntry
               editable={!checking}
-              placeholder="Paste your key"
+              placeholder="粘贴你的密钥"
               help={copy.keyHelp}
               testID="opensubtitles-key"
             />
@@ -306,8 +306,8 @@ export default function OpenSubtitlesSettings() {
               <Caption>{copy.anonNote}</Caption>
             ) : tokenStatus === 'valid' && osPrefs.username ? (
               <View style={s.signedBox}>
-                <Text style={s.mono}>{`Signed in as ${osPrefs.username}${osPrefs.userLevel ? ` · ${osPrefs.userLevel}` : ''}`}</Text>
-                <Text style={s.meta}>{`Token renews at ${formatResetClock(osPrefs.tokenExpiresAt)}`}</Text>
+                <Text style={s.mono}>{`已登录为 ${osPrefs.username}${osPrefs.userLevel ? ` · ${osPrefs.userLevel}` : ''}`}</Text>
+                <Text style={s.meta}>{`令牌将于 ${formatResetClock(osPrefs.tokenExpiresAt)} 更新`}</Text>
                 <View style={s.actionsRight}>
                   <Button label={copy.signOut} variant="secondary" onPress={() => void handleSignOut()} testID="opensubtitles-sign-out" />
                 </View>
@@ -315,7 +315,7 @@ export default function OpenSubtitlesSettings() {
             ) : (
               <View style={s.formGap}>
                 <TextField
-                  label="Username"
+                  label="用户名"
                   value={usernameDraft}
                   onChangeText={setUsernameDraft}
                   onSurface
@@ -323,18 +323,18 @@ export default function OpenSubtitlesSettings() {
                   autoCapitalize="none"
                   autoCorrect={false}
                   editable={!signingIn}
-                  placeholder="OpenSubtitles username"
+                  placeholder="OpenSubtitles 用户名"
                   testID="opensubtitles-username"
                 />
                 <TextField
-                  label="Password"
+                  label="密码"
                   value={passwordDraft}
                   onChangeText={setPasswordDraft}
                   onSurface
                   mono
                   secureTextEntry
                   editable={!signingIn}
-                  placeholder="Used once for a 24 h token"
+                  placeholder="仅用于获取登录凭证"
                   help={copy.passwordNote}
                   testID="opensubtitles-password"
                 />
@@ -361,10 +361,10 @@ export default function OpenSubtitlesSettings() {
               <View style={s.quotaHeader}>
                 <Text style={s.quotaCount}>
                   {allowance.remaining !== null || allowance.state === 'exhausted'
-                    ? `${quotaLeft} of ${quotaLimit} downloads left`
-                    : `${quotaLimit} downloads a day`}
+                    ? `剩余 ${quotaLeft} 次下载，共 ${quotaLimit} 次`
+                    : `每天可下载 ${quotaLimit} 次`}
                 </Text>
-                {allowance.resetAt ? <Text style={s.meta}>{`Resets ${formatResetClock(allowance.resetAt)}`}</Text> : null}
+                {allowance.resetAt ? <Text style={s.meta}>{`${formatResetClock(allowance.resetAt)} 重置`}</Text> : null}
               </View>
               <ProgressBar
                 progress={quotaProgress}

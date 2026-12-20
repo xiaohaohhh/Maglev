@@ -31,19 +31,19 @@ const CUSTOM_PREFIX = 'custom:';
 const SAMPLE_QUERY = 'test';
 
 export const engineErrors = {
-  nameEmpty: 'Give the search engine a name.',
-  nameLong: `Use ${MAX_ENGINE_NAME} letters or fewer.`,
-  addressEmpty: 'Enter the search address.',
-  noPlaceholder: 'Add %s where the search words go, like https://example.com/search?q=%s',
-  notHttps: 'The address must start with https://',
-  invalid: 'That is not a web address that works. Check it and try again.',
-  tooLong: 'That address is too long.',
+  nameEmpty: '请输入搜索引擎名称。',
+  nameLong: `名称不能超过 ${MAX_ENGINE_NAME} 个字符。`,
+  addressEmpty: '请输入搜索地址。',
+  noPlaceholder: '请在搜索词的位置添加 %s，例如 https://example.com/search?q=%s',
+  notHttps: '搜索地址必须以 https:// 开头。',
+  invalid: '搜索地址无效，请检查后重试。',
+  tooLong: '搜索地址太长。',
 } as const;
 
 /**
  * Checks a search address. It must be https and hold `%s`, and with a sample query filled in it must be a
  * web address with a real host. The host itself can't hold `%s`, or the words would pick the site.
- * Returns the trimmed address, or a plain-English reason.
+ * Returns the trimmed address, or a Chinese reason.
  * Plain pattern checks, not `new URL`: Hermes' URL is not complete.
  */
 export function validateSearchTemplate(text: string): { ok: true; template: string } | { ok: false; error: string } {

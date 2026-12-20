@@ -34,38 +34,38 @@ export function PrioritySheet({ visible, onClose, title, subtitle, current, onSe
   const hasSize = typeof skipBytes === 'number' && Number.isFinite(skipBytes) && skipBytes > 0;
   const hasFree = typeof freeBytes === 'number' && Number.isFinite(freeBytes) && freeBytes >= 0;
   const skipDesc = !hasSize
-    ? 'Not downloaded.'
+    ? "不下载。"
     : hasFree
-      ? `Not downloaded. Saves ${formatBytes(skipBytes as number)}, leaves ${formatBytes(freeBytes as number)} free.`
-      : `Not downloaded. Saves ${formatBytes(skipBytes as number)}.`;
+      ? `不下载，可节省 ${formatBytes(skipBytes as number)}，并保留 ${formatBytes(freeBytes as number)} 可用空间。`
+      : `不下载，可节省 ${formatBytes(skipBytes as number)}。`;
 
   return (
     <Sheet visible={visible} onClose={onClose} title={title} subtitle={subtitle}>
       {error ? <Banner tone="warning" title={error} /> : null}
       <View style={styles.cards} accessibilityRole="radiogroup">
         <RadioCard
-          title="Download first"
-          description="Fetched before the other files. Same speed, earlier turn."
+          title="先下载"
+          description="先于其他文件取回。同样速度，更早轮到。"
           icon="priority-first"
           iconColor={colors.accentText}
           titleAccessory={
             <View style={styles.chip}>
               <PixelIcon name="priority-first" size={16} color={colors.firstFg} />
-              <Text style={styles.chipText}>First</Text>
+              <Text style={styles.chipText}>首次</Text>
             </View>
           }
           selected={current === 'first'}
           onPress={() => onSelect('first')}
         />
         <RadioCard
-          title="Normal"
-          description="In torrent order with the rest."
+          title="正常"
+          description="与其余文件一起按种子顺序。"
           icon="file"
           selected={current === 'normal'}
           onPress={() => onSelect('normal')}
         />
         <RadioCard
-          title="Skip"
+          title="跳过"
           description={skipDesc}
           icon="file"
           iconColor={colors.textFaint}
@@ -76,10 +76,10 @@ export function PrioritySheet({ visible, onClose, title, subtitle, current, onSe
       </View>
       {onRemove ? (
         <View style={styles.remove}>
-          <Button label="Remove file" icon="trash" variant="danger" fullWidth onPress={onRemove} />
+          <Button label="移除文件" icon="trash" variant="danger" fullWidth onPress={onRemove} />
         </View>
       ) : null}
-      <Text style={styles.foot}>Changes apply at once. You can change it again any time.</Text>
+      <Text style={styles.foot}>更改立即生效。随时可以再次更改。</Text>
     </Sheet>
   );
 }

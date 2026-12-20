@@ -31,18 +31,18 @@ function FeedItemRowImpl({ title, feedName, sizeBytes, publishedAt, hasSource, a
         <Text style={styles.title} numberOfLines={2}>
           {title}
         </Text>
-        {isNew ? <Text style={styles.newTag}>New</Text> : null}
+        {isNew ? <Text style={styles.newTag}>新</Text> : null}
         <Text style={styles.meta} numberOfLines={1}>
-          {hasSource ? meta : `${meta} · No torrent link`}
+          {hasSource ? meta : `${meta} · 没有种子链接`}
         </Text>
       </View>
       {added ? (
-        <IconButton icon="check" color={colors.success} accessibilityLabel={`${title}, added`} disabled />
+        <IconButton icon="check" color={colors.success} accessibilityLabel={`已添加：${title}`} disabled />
       ) : (
         <IconButton
           icon="download"
           color={colors.accentText}
-          accessibilityLabel={hasSource ? `Add ${title}` : `${title}, no torrent link`}
+          accessibilityLabel={hasSource ? `添加 ${title}` : `${title}，没有种子链接`}
           onPress={onAdd}
           disabled={!hasSource || busy}
         />

@@ -42,5 +42,5 @@ export function burstLayout(count: number, sizes: readonly number[], waves: numb
 
 /** The badge's two segments for a highlight key: the lime word and the version cut into the card. */
 export function badgeParts(version: string): { label: string; version: string } {
-  return { label: 'NEW', version };
+  return { label: '新', version };
 }

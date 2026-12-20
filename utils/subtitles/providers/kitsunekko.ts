@@ -185,7 +185,7 @@ export function toPayload(bytes: Uint8Array, hint?: { language?: string; format?
   if (bytes.length === 0) throw new ProviderError('parse', 'Empty subtitle');
   const kind = archiveKind(bytes);
   if (kind === 'zip') return { kind: 'zip', bytes };
-  if (kind) throw new ProviderError('parse', "This subtitle's file type isn't supported");
+  if (kind) throw new ProviderError('parse', '不支持此字幕文件的格式');
   const head = String.fromCharCode(...bytes.subarray(0, 64)).trimStart().toLowerCase();
   if (head.startsWith('<!doctype') || head.startsWith('<html')) throw new ProviderError('parse', 'Unexpected response');
   const decoded = decodeSubtitleText(bytes, hint?.language);

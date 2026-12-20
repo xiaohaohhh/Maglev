@@ -23,8 +23,8 @@ export function shortfallBytes(out: AdmissionOutcome): number {
  * the one in Android's Settings. With other downloads pending, it says they hold the rest.
  */
 export function freeUpLine(out: AdmissionOutcome, pendingNeed: number): string {
-  const line = `Free up ${formatBytes(shortfallBytes(out))} to download this.`;
-  return pendingNeed > 0 ? `${line} Your other downloads are using the rest.` : line;
+  const line = `请先腾出 ${formatBytes(shortfallBytes(out))} 空间，再下载此内容。`;
+  return pendingNeed > 0 ? `${line}其他下载仍占用剩余空间。` : line;
 }
 
 /**
@@ -37,8 +37,8 @@ export function admissionCaption(out: AdmissionOutcome, pendingNeed: number, res
   if (out.result === 'DoesntFit') return freeUpLine(out, pendingNeed);
   if (out.result === 'Tight') {
     return others
-      ? `Leaves ${formatBytes(out.leftAfter)} free after your other downloads finish (${formatBytes(pendingNeed)} still to come, ${spare} kept spare)`
-      : `Leaves ${formatBytes(out.leftAfter)} free (${spare} kept spare)`;
+      ? `其他下载完成后，可用空间将剩余 ${formatBytes(out.leftAfter)}（尚有 ${formatBytes(pendingNeed)} 待下载，为系统预留 ${spare}）。`
+      : `下载后剩余 ${formatBytes(out.leftAfter)} 可用空间（为系统预留 ${spare}）。`;
   }
   return null;
 }
@@ -51,7 +51,7 @@ export function admissionCaption(out: AdmissionOutcome, pendingNeed: number, res
  */
 export function noSpaceBody(out: AdmissionOutcome, pendingNeed: number, holder?: PendingHolder | null): string {
   if (!holder || pendingNeed <= 0) return freeUpLine(out, pendingNeed);
-  const line = `Free up ${formatBytes(shortfallBytes(out))} to download this.`;
+  const line = `请先腾出 ${formatBytes(shortfallBytes(out))} 空间，再下载此内容。`;
   const others = Math.max(0, holder.count - 1);
   const chars = Array.from(holder.name);
   const name = chars.length > HOLDER_NAME_MAX ? `${chars.slice(0, HOLDER_NAME_MAX - 1).join('').trimEnd()}…` : holder.name;

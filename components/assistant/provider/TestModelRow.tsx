@@ -7,7 +7,7 @@ import { Button } from '../../ui';
 export function TestModelRow({ testing, onTest }: { testing: boolean; onTest: () => void }) {
   return (
     <View style={styles.row}>
-      <Button label={testing ? 'Testing' : 'Test model'} onPress={onTest} loading={testing} fullWidth testID="assistant-test-model" />
+      <Button label={testing ? "正在测试" : "测试模型"} onPress={onTest} loading={testing} fullWidth testID="assistant-test-model" />
     </View>
   );
 }

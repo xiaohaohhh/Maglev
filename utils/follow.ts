@@ -92,7 +92,7 @@ export function followFeedFor(target: FollowTarget): FollowFeed {
       url: `https://nyaa.si/?page=rss&c=1_0&f=0&q=${encodeURIComponent(titleWords(target.title).join(' '))}`,
     };
   }
-  return { name: 'EZTV latest releases', url: 'https://eztvx.to/ezrss.xml' };
+  return { name: 'EZTV 最新发布', url: 'https://eztvx.to/ezrss.xml' };
 }
 
 export interface FollowState {

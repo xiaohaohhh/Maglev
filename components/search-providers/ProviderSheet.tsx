@@ -103,8 +103,8 @@ export function ProviderSheet({
 
         <View style={styles.headRow}>
           <Monogram abbr={provider.abbr} tint={enabled} />
-          <Text style={styles.headText}>{enabled ? 'Used when you search' : 'Not used for search'}</Text>
-          <Toggle value={enabled} onValueChange={onToggle} disabled={!!provider.turnedOff} accessibilityLabel={`Use ${provider.name} for search`} />
+          <Text style={styles.headText}>{enabled ? '已用于搜索' : '未用于搜索'}</Text>
+          <Toggle value={enabled} onValueChange={onToggle} disabled={!!provider.turnedOff} accessibilityLabel={`将 ${provider.name} 用于搜索`} />
         </View>
 
         <View style={styles.testRow} accessibilityLiveRegion="polite">
@@ -115,38 +115,38 @@ export function ProviderSheet({
           )}
           <Text style={styles.testText}>
             {testing
-              ? 'Checking…'
+              ? "正在检查…"
               : test
                 ? test.ok
-                  ? `Answered in ${formatSeconds(test.ms)}`
-                  : test.message || "Didn't answer"
-                : 'Not checked yet'}
+                  ? `${formatSeconds(test.ms)} 内已响应`
+                  : test.message || '无响应'
+                : '尚未检查'}
           </Text>
-          <Button label="Test now" variant="secondary" onPress={onTest} loading={testing} />
+          <Button label="立即测试" variant="secondary" onPress={onTest} loading={testing} />
         </View>
 
         <View style={styles.group}>
           <TextField
             onSurface
-            label="Address"
+            label="地址"
             value={address}
             onChangeText={setAddress}
             onBlur={commitAddress}
             mono
             keyboardType="url"
-            accessibilityLabel={`${provider.name} address`}
+            accessibilityLabel={`${provider.name} 地址`}
           />
           <View style={styles.hintRow}>
-            <Text style={styles.hint}>Use a mirror if this address is blocked on your network.</Text>
+            <Text style={styles.hint}>此地址在你的网络被拦时用镜像。</Text>
             {modified ? (
-              <Button label="Reset" variant="ghost" onPress={() => onAddress('')} accessibilityLabel="Reset address to default" />
+              <Button label="重置" variant="ghost" onPress={() => onAddress('')} accessibilityLabel="地址恢复默认" />
             ) : null}
           </View>
         </View>
 
         {cats.length > 1 ? (
           <View style={styles.group}>
-            <Text style={styles.label}>Use for</Text>
+            <Text style={styles.label}>用于</Text>
             <View style={styles.wrap}>
               {cats.map((c) => (
                 <Chip key={c} label={CATEGORY_LABEL[c]} selected={chosen.includes(c)} onPress={() => toggleCat(c)} />
@@ -157,19 +157,19 @@ export function ProviderSheet({
 
         {enabled && position >= 0 ? (
           <View style={styles.group}>
-            <Text style={styles.label}>Priority</Text>
+            <Text style={styles.label}>优先级</Text>
             <Text style={styles.hint}>
-              Number {position + 1} of {onCount}. When two sources return the same torrent, the higher one wins.
+              第 {position + 1} / {onCount} 位。多个来源返回相同种子时，优先级较高的来源会胜出。
             </Text>
             <View style={styles.wrap}>
-              <Button label="Move up" variant="secondary" onPress={() => onMove(-1)} disabled={position === 0} />
-              <Button label="Move down" variant="secondary" onPress={() => onMove(1)} disabled={position === onCount - 1} />
+              <Button label="上移" variant="secondary" onPress={() => onMove(-1)} disabled={position === 0} />
+              <Button label="下移" variant="secondary" onPress={() => onMove(1)} disabled={position === onCount - 1} />
             </View>
           </View>
         ) : null}
 
-        {onRemove ? <Button label="Remove indexer" variant="danger" onPress={onRemove} /> : null}
-        <Button label="Done" onPress={done} fullWidth />
+        {onRemove ? <Button label="移除搜索站" variant="danger" onPress={onRemove} /> : null}
+        <Button label="完成" onPress={done} fullWidth />
       </ScrollView>
     </Sheet>
   );

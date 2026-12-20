@@ -240,7 +240,7 @@ function checkFiles(input: SafetyInput, files: readonly Normalised[], category: 
   if (unchecked) {
     findings.push({
       code: 'programs_unchecked', level: 'amber', name_untrusted: basename(unchecked.p),
-      detail: uncheckedCount > 1 ? `${uncheckedCount} programs or scripts` : undefined,
+      detail: uncheckedCount > 1 ? `${uncheckedCount} 个程序或脚本` : undefined,
     });
   }
 
@@ -277,7 +277,7 @@ function checkFiles(input: SafetyInput, files: readonly Normalised[], category: 
     if (diff / Math.max(input.claimedSizeBytes, total) > SIZE_MISMATCH_FRACTION) {
       findings.push({
         code: 'size_mismatch', level: 'amber',
-        detail: `${formatBytes(input.claimedSizeBytes)} listed, ${formatBytes(total)} in the files`,
+        detail: `来源标注 ${formatBytes(input.claimedSizeBytes)}，文件合计 ${formatBytes(total)}`,
       });
     }
   }
@@ -296,7 +296,7 @@ function checkFiles(input: SafetyInput, files: readonly Normalised[], category: 
     }
     const yearIn = /\b(19|20)\d{2}\b/.exec(stemOf(v.p));
     if (yearIn && input.queryYear !== undefined && Math.abs(Number(yearIn[0]) - input.queryYear) > 1) {
-      findings.push({ code: 'year_mismatch', level: 'amber', detail: `${yearIn[0]} and ${input.queryYear}` });
+      findings.push({ code: 'year_mismatch', level: 'amber', detail: `${yearIn[0]} 与 ${input.queryYear}` });
     }
   }
 
@@ -307,7 +307,7 @@ function checkFiles(input: SafetyInput, files: readonly Normalised[], category: 
       if (v.sizeBytes >= SAMPLE_FRACTION * total && v.sizeBytes <= DIFFERENT_SIZE_FRACTION * largestVideo.sizeBytes) {
         findings.push({
           code: 'different_video_sizes', level: 'amber', name_untrusted: basename(v.p),
-          detail: `${formatBytes(v.sizeBytes)} and ${formatBytes(largestVideo.sizeBytes)}`,
+          detail: `${formatBytes(v.sizeBytes)} 与 ${formatBytes(largestVideo.sizeBytes)}`,
         });
         break;
       }
@@ -326,7 +326,7 @@ function checkFiles(input: SafetyInput, files: readonly Normalised[], category: 
     if (band && runtime > 0) {
       const expectedLow = band.low * GB * (runtime / 60);
       const label = `${res}p ${cls === 'remux' ? 'REMUX' : cls === 'avc' ? 'H.264' : 'H.265'}`;
-      const detail = `${formatBytes(largestVideo.sizeBytes)}; ${label} is usually at least ${formatBytes(expectedLow)}`;
+      const detail = `${formatBytes(largestVideo.sizeBytes)}；${label} 通常至少需要 ${formatBytes(expectedLow)}`;
       if (largestVideo.sizeBytes < TOO_SMALL_FRACTION * expectedLow) {
         findings.push({ code: 'video_too_small', level: 'red', name_untrusted: basename(largestVideo.p), detail });
       } else if (largestVideo.sizeBytes < SMALL_FRACTION * expectedLow) {
@@ -399,10 +399,10 @@ export function safetyForShortlist(
 }
 
 /** Fixed green wording. Never "safe", never first person. */
-export const GREEN_TEXT = "No warning signs in the file list. That isn't a guarantee.";
+export const GREEN_TEXT = '文件列表中未发现警示信息，但这不代表内容一定安全。';
 
 /**
- * Plain English for one finding. The only place that turns a finding into a sentence, so the UI and the
+ * Plain language for one finding. The only place that turns a finding into a sentence, so the UI and the
  * model read the same words. Names are left out unless `includeNames` is set (UI only); when set they are
  * sanitised and quoted. Never first person.
  */
@@ -411,35 +411,35 @@ export function describeFinding(f: SafetyFinding, opts: { includeNames?: boolean
   const d = f.detail ?? '';
   switch (f.code) {
     case 'no_warning_signs': return GREEN_TEXT;
-    case 'empty_file_list': return 'The file list is empty, so nothing could be checked.';
+    case 'empty_file_list': return '文件列表为空，无法进行检查。';
     case 'hidden_program':
-      return `${n ?? 'A file'} hides a program behind a media file name. Double extensions like this are how fake files trick people.`;
+      return `${n ?? '此文件'}把程序伪装成媒体文件。伪造文件常用这种双重扩展名来欺骗人。`;
     case 'program_in_media':
-      return `${n ? `Contains ${n}, a` : 'Contains a'} program or script. Video and music torrents never need one.`;
+      return `${n ? `包含 ${n}，这是一个` : '包含一个'}程序或脚本。视频和音乐种子不需要这些内容。`;
     case 'android_app_in_media':
-      return `${n ? `Contains ${n}, an` : 'Contains an'} Android app. Video and music torrents never need one.`;
+      return `${n ? `包含 ${n}，这是一个` : '包含一个'} Android 应用。视频和音乐种子不需要这些内容。`;
     case 'programs_unchecked':
-      return `Programs can't be checked. ${d ? `This torrent has ${d}` : n ? `This torrent has ${n}` : 'This torrent has a program'}, and nothing here can confirm what it does.`;
+      return `无法检查程序内容。${d ? `此种子包含 ${d}` : n ? `此种子包含 ${n}` : '此种子包含程序'}，无法确认它的用途。`;
     case 'install_note':
-      return `${n ?? 'A note'} tells you to install something (a codec, player or downloader). Real films don't need one.`;
-    case 'no_video': return 'No video file in this torrent. There is nothing here to watch.';
+      return `${n ?? '此说明文件'}要求安装某些内容（编解码器、播放器或下载器）。正常的电影不需要安装这些内容。`;
+    case 'no_video': return '此种子中没有视频文件。';
     case 'archive_main':
-      return `The main file is an archive${n ? ` (${n})` : ''}. Its contents can't be checked before you download it.`;
+      return `主要文件是压缩包${n ? `（${n}）` : ''}，下载前无法检查其中的内容。`;
     case 'password_note_with_link':
-      return `Has a RAR archive and a note${n ? ` named ${n}` : ''} about passwords, plus a link or download-site name. This is a common lure.`;
+      return `包含 RAR 压缩包${n ? `，以及名为 ${n} 的密码说明` : '和密码说明'}，还带有链接或下载站名称。这是常见的诱导方式。`;
     case 'password_note':
-      return `Has a RAR archive and a note${n ? ` named ${n}` : ''} about passwords. Password-protected archives are a common lure.`;
-    case 'cam_source': return 'The name suggests a camera recording made inside a cinema. Picture and sound are poor.';
-    case 'size_mismatch': return `The search listed a different size than the files add up to (${d}).`;
+      return `包含 RAR 压缩包${n ? `和名为 ${n} 的` : '及'}密码说明。带密码的压缩包是常见的诱导方式。`;
+    case 'cam_source': return '名称显示这是影院摄像录制版，画面和声音质量较差。';
+    case 'size_mismatch': return `搜索来源标注的大小与文件合计大小不一致（${d}）。`;
     case 'title_mismatch':
-      return `The only video${n ? ` is named ${n}, which` : ''} doesn't match the title you searched for.`;
-    case 'year_mismatch': return `The only video is from a different year than the title you searched for (${d}).`;
+      return `唯一的视频文件${n ? `（${n}）` : ''}与搜索的标题不匹配。`;
+    case 'year_mismatch': return `唯一的视频年份与搜索的标题不匹配（${d}）。`;
     case 'different_video_sizes':
-      return `This film torrent has two very different video sizes${d ? ` (${d})` : ''}${n ? `, including ${n}` : ''}. That is unusual.`;
+      return `此电影种子中有两个大小差异很大的视频文件${d ? `（${d}）` : ''}${n ? `，其中包括 ${n}` : ''}，这不太寻常。`;
     case 'video_too_small':
-      return `${n ?? 'The video'} is far smaller than a real copy should be${d ? ` (${d})` : ''}. It is probably not what the name says.`;
+      return `${n ? `视频文件 ${n}` : '视频文件'}远小于正常版本${d ? `（${d}）` : ''}，内容可能与名称不符。`;
     case 'video_small':
-      return `${n ?? 'The video'} is smaller than usual${d ? ` (${d})` : ''}, so expect lower quality.`;
-    default: return 'Something about this file list looks off.';
+      return `${n ? `视频文件 ${n}` : '视频文件'}比通常情况小${d ? `（${d}）` : ''}，画质可能较低。`;
+    default: return '文件列表看起来有些异常。';
   }
 }

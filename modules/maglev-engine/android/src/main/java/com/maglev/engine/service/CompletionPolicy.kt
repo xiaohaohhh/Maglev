@@ -13,11 +13,11 @@ object CompletionPolicy {
     fun shouldNotify(prevFinished: Boolean?, finished: Boolean, sawDownloading: Boolean, quiet: Boolean = false): Boolean =
         prevFinished == false && finished && sawDownloading && !quiet
 
-    /** "Downloaded · 1.4 GB". Without a known size, just "Downloaded". */
+    /** "已下载 · 1.4 GB". Without a known size, just "已下载". */
     fun body(sizeBytes: Long): String =
-        if (sizeBytes > 0) "Downloaded · ${size(sizeBytes)}" else "Downloaded"
+        if (sizeBytes > 0) "已下载 · ${size(sizeBytes)}" else "已下载"
 
-    fun summaryTitle(count: Int): String = if (count == 1) "1 download finished" else "$count downloads finished"
+    fun summaryTitle(count: Int): String = "$count 个下载已完成"
 
     /** Binary units, same style as [Notifications.speed]. */
     fun size(bytes: Long): String {

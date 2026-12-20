@@ -21,8 +21,8 @@ import {
 } from './format.ts';
 
 const MESSAGES = {
-  notBackup: "That isn't a Maglev backup.",
-  tooNew: 'This backup is from a newer Maglev. Update the app and try again.',
+  notBackup: '这不是 Maglev 备份文件。',
+  tooNew: '此备份由更新版本的 Maglev 创建，请先更新应用后重试。',
 } as const;
 
 export type ParseResult = { ok: true; backup: Backup } | { ok: false; reason: 'not_backup' | 'too_new'; message: string };

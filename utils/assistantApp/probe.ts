@@ -36,7 +36,7 @@ const PING_TOOL = {
     description: 'Reports that the tool call worked.',
     parameters: {
       type: 'object',
-      properties: { ok: { type: 'boolean', description: 'Always true.' } },
+      properties: { ok: { type: 'boolean', description: '始终成立。' } },
       required: ['ok'],
     },
   },

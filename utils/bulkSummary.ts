@@ -2,7 +2,7 @@ import { notices } from '../constants/copy.ts';
 
 export type BulkVerb = 'Paused' | 'Resumed' | 'Deleted';
 
-const INFINITIVE: Record<BulkVerb, string> = { Paused: 'pause', Resumed: 'resume', Deleted: 'delete' };
+const ACTION_LABEL: Record<BulkVerb, string> = { Paused: '暂停', Resumed: '继续', Deleted: '删除' };
 
 /**
  * One line after a multi-select action, for example `Paused 4. Couldn't finish 1.`.
@@ -12,7 +12,7 @@ export function bulkSummary(verb: BulkVerb, results: readonly boolean[]): string
   const failed = results.filter((ok) => !ok).length;
   if (failed === 0) return null;
   const done = results.length - failed;
-  return done > 0 ? notices.bulk.someFailed(done, failed, verb) : notices.bulk.allFailed(failed, INFINITIVE[verb]);
+  return done > 0 ? notices.bulk.someFailed(done, failed, ACTION_LABEL[verb]) : notices.bulk.allFailed(failed, ACTION_LABEL[verb]);
 }
 
 export type SelectionKind = 't' | 'd' | 'b';

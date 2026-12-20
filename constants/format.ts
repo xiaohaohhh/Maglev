@@ -14,6 +14,10 @@ export function formatBytes(bytes: number): string {
   return `${val.toFixed(i === 0 || val >= 99.95 ? 0 : 1)} ${BYTE_UNITS[i]}`;
 }
 
+export function formatBytesProgress(downloaded: number, total: number, approximateTotal = false): string {
+  return `${formatBytes(downloaded)} / ${approximateTotal ? '~' : ''}${formatBytes(total)}`;
+}
+
 const DECIMAL_UNITS = ['B', 'KB', 'MB', 'GB', 'TB'];
 
 /**

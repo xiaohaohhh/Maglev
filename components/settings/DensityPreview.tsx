@@ -97,19 +97,19 @@ export function DensityPreview({ kind, density }: { kind: PreviewKind; density: 
           </View>
           <View style={s.body}>
             {link ? (
-              <ProgressCard badge={<ProgressBadge label="Downloading" tint={colors.download} />} percent={`${Math.round(LINK_PROGRESS * 100)}%`} progress={LINK_PROGRESS} tone="download" barLabel="Download progress">
+              <ProgressCard badge={<ProgressBadge label="下载中" tint={colors.download} />} percent={`${Math.round(LINK_PROGRESS * 100)}%`} progress={LINK_PROGRESS} tone="download" barLabel="下载进度">
                 {compact ? <CompactLine down={LINK_SAMPLE.downBps} etaSecs={LINK_SAMPLE.eta} /> : null}
               </ProgressCard>
             ) : (
-              <ProgressCard badge={<StateBadge state="DOWNLOADING" />} percent={formatProgressPercent(TORRENT_PROGRESS)} progress={TORRENT_PROGRESS} tone="download" barLabel="Download progress">
+              <ProgressCard badge={<StateBadge state="DOWNLOADING" />} percent={formatProgressPercent(TORRENT_PROGRESS)} progress={TORRENT_PROGRESS} tone="download" barLabel="下载进度">
                 {compact ? <CompactLine down={TORRENT_SAMPLE.downBps} up={TORRENT_SAMPLE.upBps} etaSecs={TORRENT_SAMPLE.etaSecs} /> : null}
               </ProgressCard>
             )}
             <View style={s.block}>
-              <Button label="Open folder" icon="folder" variant="secondary" fullWidth onPress={noop} />
+              <Button label="打开文件夹" icon="folder" variant="secondary" fullWidth onPress={noop} />
             </View>
             {!compact ? <View style={s.block}>{link ? <DownloadStats download={LINK_SAMPLE} /> : <TorrentStats {...TORRENT_SAMPLE} />}</View> : null}
-            <ListRow title="Saved to" value={link ? 'Download/Maglev' : 'Download/Maglev/Sintel'} icon="folder" />
+            <ListRow title="已保存到" value={link ? 'Download/Maglev' : 'Download/Maglev/Sintel'} icon="folder" />
           </View>
         </View>
       ) : null}

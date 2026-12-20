@@ -149,10 +149,6 @@ function toView(c: DiskCandidate): View {
   };
 }
 
-function plural(n: number, one: string, many: string): string {
-  return n === 1 ? one : many;
-}
-
 function pctSmaller(from: number, to: number): number {
   return Math.round(((from - to) / from) * 100);
 }
@@ -206,13 +202,13 @@ export function diskAdvice(candidates: readonly DiskCandidate[], input: DiskAdvi
     push(0, {
       rule: 'U1',
       text: freeUnknown
-        ? "I don't know how much space is free, so I can't check the fit."
-        : "I don't know what your other downloads still need, so I can't check the fit.",
+        ? '无法读取剩余空间，因此无法判断是否放得下。'
+        : '无法确定其他下载还需要多少空间，因此无法判断是否放得下。',
     });
   }
   for (const v of views) {
     if (v.size === undefined) {
-      push(0, { rule: 'U2', text: `The size of ${v.title} is unknown, so I can't check it against your space.` });
+      push(0, { rule: 'U2', text: `${v.title}的大小未知，无法根据剩余空间判断是否放得下。` });
     }
   }
 
@@ -224,7 +220,7 @@ export function diskAdvice(candidates: readonly DiskCandidate[], input: DiskAdvi
       // R1: state the verdict. Never offer "add anyway".
       push(1, {
         rule: 'R1',
-        text: `${v.title} needs ${f(outcome.need)}, but only ${f(Math.max(0, outcome.budget))} is free for it after other downloads and ${f(ADMISSION_RESERVE_BYTES)} kept for the system. It doesn't fit.`,
+        text: `${v.title}需要 ${f(outcome.need)}，扣除其他下载需求和系统预留的 ${f(ADMISSION_RESERVE_BYTES)} 后，仅剩 ${f(Math.max(0, outcome.budget))}，空间不足。`,
       });
 
       // R2: a pack where some episodes fit now.
@@ -232,8 +228,8 @@ export function diskAdvice(candidates: readonly DiskCandidate[], input: DiskAdvi
         const k = largestFittingCount(v, v.episodes - 1, space, staging);
         if (k >= 1 && v.perEpisode !== undefined) {
           const text = k === 1
-            ? `This 1 episode fits (${f(v.perEpisode)}). The rest can come later.`
-            : `These ${k} episodes fit (${f(k * v.perEpisode)}). The rest can come later.`;
+            ? `现在可以下载这 1 集（${f(v.perEpisode)}），其余内容可以稍后下载。`
+            : `现在可以下载这 ${k} 集（${f(k * v.perEpisode)}），其余内容可以稍后下载。`;
           push(2, { rule: 'R2', text, action: { kind: 'select_episodes', candidateId: v.id, count: k, sequential: false } });
         }
       }
@@ -249,7 +245,7 @@ export function diskAdvice(candidates: readonly DiskCandidate[], input: DiskAdvi
           const label = alt.encoder === 'x265' ? 'x265' : 'AV1';
           push(3, {
             rule: 'R3',
-            text: `The ${label} copy of ${v.title} is ${f(alt.size)} (${pctSmaller(v.size, alt.size)}% smaller) and it fits.`,
+            text: `${v.title} 的 ${label} 版本大小为 ${f(alt.size)}，小 ${pctSmaller(v.size, alt.size)}%，可以放下。`,
             action: { kind: 'choose_candidate', candidateId: alt.id },
           });
         }
@@ -264,7 +260,7 @@ export function diskAdvice(candidates: readonly DiskCandidate[], input: DiskAdvi
           if (alt && alt.size !== undefined) {
             push(4, {
               rule: 'R4',
-              text: `The ${lower}p copy of ${v.title} is ${f(alt.size)} (${pctSmaller(v.size, alt.size)}% smaller) and it fits.`,
+              text: `${v.title} 的 ${lower}p 版本大小为 ${f(alt.size)}，小 ${pctSmaller(v.size, alt.size)}%，可以放下。`,
               action: { kind: 'choose_candidate', candidateId: alt.id },
             });
           }
@@ -286,13 +282,13 @@ export function diskAdvice(candidates: readonly DiskCandidate[], input: DiskAdvi
           coversShortfall: outcome.result === 'DoesntFit' && validSize(x.sizeBytes) !== undefined && x.sizeBytes! >= shortfall,
         }));
         const describe = (x: (typeof items)[number]) =>
-          `${x.name} (${x.sizeBytes !== undefined ? f(x.sizeBytes) : 'size unknown'}, ${x.ageDays !== undefined ? `${x.ageDays} days old` : 'age unknown'})`;
-        const top = items.slice(0, 3).map(describe).join('; ');
-        const more = items.length > 3 ? `, and ${items.length - 3} more` : '';
+          `${x.name}（${x.sizeBytes !== undefined ? f(x.sizeBytes) : '大小未知'}，${x.ageDays !== undefined ? `${x.ageDays} 天前` : '时间未知'}）`;
+        const top = items.slice(0, 3).map(describe).join('；');
+        const more = items.length > 3 ? `，另外还有 ${items.length - 3} 个` : '';
         const lead = outcome.result === 'DoesntFit'
-          ? `To fit, free up ${f(shortfall)}. Finished downloads you could remove: `
-          : 'You could remove a finished download to leave more room. Finished downloads: ';
-        push(5, { rule: 'R5', text: `${lead}${top}${more}.`, action: { kind: 'ask_which_to_remove', items } });
+          ? `要放下此下载，需要腾出 ${f(shortfall)} 空间。可移除的已完成下载：`
+          : '你可以移除已完成的下载以腾出更多空间。已完成的下载：';
+        push(5, { rule: 'R5', text: `${lead}${top}${more}。`, action: { kind: 'ask_which_to_remove', items } });
       }
     }
 
@@ -301,8 +297,8 @@ export function diskAdvice(candidates: readonly DiskCandidate[], input: DiskAdvi
       push(6, {
         rule: 'R6',
         text: input.storage?.onSdCard
-          ? 'Your folder is on an SD card. Use Move to change where downloads are stored.'
-          : 'Another storage location has more room. Use Move to change where downloads are stored.',
+          ? '当前文件夹位于 SD 卡。可以使用“移动”更改下载位置。'
+          : '其他存储位置空间更多。可以使用“移动”更改下载位置。',
         action: { kind: 'move_storage' },
       });
     }
@@ -314,7 +310,7 @@ export function diskAdvice(candidates: readonly DiskCandidate[], input: DiskAdvi
         .sort((a, b) => b.size! - a.size!)[0];
       push(7, {
         rule: 'R7',
-        text: `This leaves under 1 GB free (${f(outcome.leftAfter)} left). Your phone may slow down.`,
+        text: `完成后可用空间不足 1 GB（剩余 ${f(outcome.leftAfter)}），手机可能会变慢。`,
         action: smaller ? { kind: 'choose_candidate', candidateId: smaller.id } : undefined,
       });
     }
@@ -329,7 +325,7 @@ export function diskAdvice(candidates: readonly DiskCandidate[], input: DiskAdvi
       if (RANK[doubled.result] > RANK[plain.result]) {
         push(8, {
           rule: 'R8',
-          text: `Your folder needs double space while downloading because it copies files in when done. Using the default folder (Download/Maglev) halves that. ${v.title} needs ${f(doubled.need)} here and ${f(plain.need)} in the default folder.`,
+          text: `下载时文件会先暂存，当前文件夹需要双倍空间。改用默认文件夹（Download/Maglev）可减少一半需求。${v.title} 在此需要 ${f(doubled.need)}，在默认文件夹需要 ${f(plain.need)}。`,
           action: { kind: 'change_folder', to: 'default' },
         });
         break;
@@ -341,9 +337,9 @@ export function diskAdvice(candidates: readonly DiskCandidate[], input: DiskAdvi
   if (space !== undefined && space.pendingNeed > 0 && views.some((v) => v.size !== undefined && admitAt(v.size).result !== 'Fits')) {
     const n = input.unfinishedCount;
     const who = n === undefined
-      ? 'Your other downloads still need'
-      : n === 1 ? 'Your other download still needs' : `Your other ${n} downloads still need`;
-    push(9, { rule: 'R9', text: `${who} ${f(space.pendingNeed)}.` });
+      ? '其他下载还需要'
+      : n === 1 ? '另一个下载还需要' : `其他 ${n} 个下载还需要`;
+    push(9, { rule: 'R9', text: `${who} ${f(space.pendingNeed)}。` });
   }
 
   // R10: many seasons wanted. Start with the episodes that fit now.
@@ -356,7 +352,7 @@ export function diskAdvice(candidates: readonly DiskCandidate[], input: DiskAdvi
       if (k >= 1) {
         push(10, {
           rule: 'R10',
-          text: `You asked for ${input.wantedSeasons} seasons. Start with the first ${k} ${plural(k, 'episode', 'episodes')}, which ${plural(k, 'fits', 'fit')} now (${f(k * pack.perEpisode)}).`,
+          text: `你要下载 ${input.wantedSeasons} 季。可以先下载现在放得下的前 ${k} 集（${f(k * pack.perEpisode)}）。`,
           action: {
             kind: 'select_episodes',
             candidateId: pack.id,
@@ -375,7 +371,7 @@ export function diskAdvice(candidates: readonly DiskCandidate[], input: DiskAdvi
     if (alt && alt.size !== undefined) {
       push(11, {
         rule: 'R11',
-        text: `On a phone screen 1080p looks much like 4K, and it is far smaller: ${alt.title} 1080p is ${f(alt.size)}, against ${f(best.size)} for 4K.`,
+        text: `手机屏幕上 1080p 和 4K 看起来差别不大，但文件小得多：${alt.title} 的 1080p 版本为 ${f(alt.size)}，4K 版本为 ${f(best.size)}。`,
         action: { kind: 'choose_candidate', candidateId: alt.id },
       });
     }
@@ -389,8 +385,8 @@ export function diskAdvice(candidates: readonly DiskCandidate[], input: DiskAdvi
       push(12, {
         rule: 'R12',
         text: alt && alt.size !== undefined
-          ? `The only audio on this copy is lossless. A phone can't use that extra audio, and it adds gigabytes. A copy with AAC or Dolby Digital Plus is ${f(alt.size)}.`
-          : "The only audio on this copy is lossless. A phone can't use that extra audio, and it adds gigabytes. Look for a copy with AAC or Dolby Digital Plus.",
+          ? `此版本只有无损音轨，手机无法利用其额外音质，文件却会大几 GB。带 AAC 或 Dolby Digital Plus 音轨的版本大小为 ${f(alt.size)}。`
+          : '此版本只有无损音轨，手机无法利用其额外音质，文件却会大几 GB。可以寻找带 AAC 或 Dolby Digital Plus 音轨的版本。',
         action: alt ? { kind: 'choose_candidate', candidateId: alt.id } : undefined,
       });
     }

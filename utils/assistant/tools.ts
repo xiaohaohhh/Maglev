@@ -260,7 +260,7 @@ const PROPOSE_DELETE: JsonSchema = {
   type: 'object',
   properties: {
     transfer_id: TRANSFER_ID,
-    delete_files: { type: 'boolean', default: false, description: 'Also delete the files from the phone.' },
+    delete_files: { type: 'boolean', default: false, description: '同时删除手机上的文件。' },
     reason: REASON,
   },
   required: ['transfer_id', 'reason'],
@@ -312,7 +312,7 @@ const PROPOSE_PLAN: JsonSchema = {
 const LIST_TRANSFERS_V2: JsonSchema = {
   type: 'object',
   properties: {
-    filter: { type: 'string', enum: ['all', 'active', 'paused', 'error', 'finished'], default: 'all', description: 'Which downloads to list.' },
+    filter: { type: 'string', enum: ['all', 'active', 'paused', 'error', 'finished'], default: 'all', description: '列出哪些下载。' },
     transfer_id: { ...TRANSFER_ID, description: 'One download, such as t1. Gives its files, status and the fix for a problem.' },
   },
   required: [],
@@ -339,7 +339,7 @@ const PROPOSE_CHANGE: JsonSchema = {
 const WATCH_TITLE: JsonSchema = {
   type: 'object',
   properties: {
-    query: { type: 'string', minLength: 2, maxLength: QUERY_MAX, description: 'Just the title.' },
+    query: { type: 'string', minLength: 2, maxLength: QUERY_MAX, description: '只要标题。' },
     category: {
       type: 'string',
       enum: ['all', 'movies', 'tv', 'anime', 'music', 'apps', 'games', 'books', 'other'],
@@ -356,7 +356,7 @@ const WATCH_TITLE: JsonSchema = {
 const ASK_USER: JsonSchema = {
   type: 'object',
   properties: {
-    question: { type: 'string', minLength: 3, maxLength: 160, description: 'One short question.' },
+    question: { type: 'string', minLength: 3, maxLength: 160, description: '一个简短的问题。' },
     options: {
       type: 'array',
       items: { type: 'string', minLength: 1, maxLength: 40 },
@@ -374,7 +374,7 @@ const OPEN_SCREEN: JsonSchema = {
   type: 'object',
   properties: {
     screen: { type: 'string', enum: ['transfers', 'transfer', 'search', 'add_download', 'settings'] },
-    filter: { type: 'string', enum: ['all', 'downloading', 'paused', 'done', 'errors'], description: 'transfers only.' },
+    filter: { type: 'string', enum: ['all', 'downloading', 'paused', 'done', 'errors'], description: '仅限传输。' },
     transfer_id: { ...TRANSFER_ID, description: 'transfer only: the download to open, such as t1.' },
     query: { type: 'string', minLength: 1, maxLength: QUERY_MAX, description: 'search only: what to search for.' },
     section: {
@@ -551,7 +551,7 @@ export function toolsOverview(): string {
 export function validateArgs(name: string, rawArgs: unknown, registry: HandleRegistry, internal = false): ValidateResult {
   const known = internal ? isToolName(name) : isExposedToolName(name);
   if (!known) {
-    return { ok: false, error: { code: 'unknown_tool', message: 'There is no tool with that name.' } };
+    return { ok: false, error: { code: 'unknown_tool', message: '找不到此操作。' } };
   }
   let input: unknown = rawArgs;
   if (typeof input === 'string') {
@@ -596,8 +596,8 @@ function withNotes(r: ValidateResult, notes: string[] | undefined): ValidateResu
 }
 
 function ignoredNote(keys: string[]): string {
-  const shown = [...new Set(keys)].slice(0, 3).join(', ');
-  return `Ignored unknown field${new Set(keys).size === 1 ? '' : 's'} ${shown}.`;
+  const shown = [...new Set(keys)].slice(0, 3).join('、');
+  return `已忽略未知字段：${shown}。`;
 }
 
 // ---- Lenient input: small free models send slightly wrong shapes. Fix what is unambiguous, reject the rest. ----
@@ -810,7 +810,7 @@ function crossFieldError(name: ToolName, args: Record<string, unknown>): string 
     case 'propose_select_files': {
       const include = (args.include as number[] | undefined) ?? [];
       const skip = (args.skip as number[] | undefined) ?? [];
-      if (include.length === 0 && skip.length === 0) return 'Give at least one file to include or skip.';
+      if (include.length === 0 && skip.length === 0) return '请至少选择一个要保留或跳过的文件。';
       if (include.some((i) => skip.includes(i))) return 'A file cannot be both included and skipped.';
       return null;
     }
@@ -820,8 +820,8 @@ function crossFieldError(name: ToolName, args: Record<string, unknown>): string 
 }
 
 function unknownHandleMessage(field: string, kind: HandleKind): string {
-  if (kind === 'result') return `${field} is not a search result from this chat. Search again.`;
-  return `${field} is not a download in this chat. Check list_transfers.`;
+  if (kind === 'result') return `${field} 不是本次对话中的搜索结果，请重新搜索。`;
+  return `${field} 不是本次对话中的下载任务，请刷新传输列表。`;
 }
 
 /**
@@ -830,19 +830,19 @@ function unknownHandleMessage(field: string, kind: HandleKind): string {
  */
 function checkNode(schema: JsonSchema, value: unknown, name: string): string | null {
   if (schema.enum && !schema.enum.some((e) => e === value)) {
-    return `${name} must be one of: ${schema.enum.map((e) => String(e)).join(', ')}.`;
+    return `${name} 必须是以下值之一：${schema.enum.map((e) => String(e)).join('、')}。`;
   }
   switch (schema.type) {
     case undefined:
       return null;
     case 'object': {
-      if (!isPlainObject(value)) return `${name} must be an object.`;
+      if (!isPlainObject(value)) return `${name} 必须是对象。`;
       const props = schema.properties ?? {};
       for (const key of Object.keys(value)) {
-        if (!hasOwn(props, key)) return `Unknown field "${sanitizeText(key, 40)}".`;
+        if (!hasOwn(props, key)) return `未知字段“${sanitizeText(key, 40)}”。`;
       }
       for (const req of schema.required ?? []) {
-        if (!hasOwn(value, req)) return `Missing field "${req}".`;
+        if (!hasOwn(value, req)) return `缺少必填字段“${req}”。`;
       }
       for (const key of Object.keys(props)) {
         if (!hasOwn(value, key)) continue;
@@ -852,15 +852,15 @@ function checkNode(schema: JsonSchema, value: unknown, name: string): string | n
       return null;
     }
     case 'array': {
-      if (!Array.isArray(value)) return `${name} must be a list.`;
+      if (!Array.isArray(value)) return `${name} 必须是列表。`;
       if (schema.minItems !== undefined && value.length < schema.minItems) {
-        return `${name} needs at least ${schema.minItems} item(s).`;
+        return `${name} 至少需要 ${schema.minItems} 项。`;
       }
       if (schema.maxItems !== undefined && value.length > schema.maxItems) {
-        return `${name} allows at most ${schema.maxItems} item(s).`;
+        return `${name} 最多允许 ${schema.maxItems} 项。`;
       }
       if (schema.uniqueItems && new Set(value).size !== value.length) {
-        return `${name} lists the same value twice.`;
+        return `${name} 中有重复项。`;
       }
       if (schema.items) {
         for (const item of value) {
@@ -871,36 +871,36 @@ function checkNode(schema: JsonSchema, value: unknown, name: string): string | n
       return null;
     }
     case 'string': {
-      if (typeof value !== 'string') return `${name} must be text.`;
+      if (typeof value !== 'string') return `${name} 必须是文本。`;
       const length = Array.from(value).length;
-      if (schema.minLength !== undefined && length < schema.minLength) return `${name} is too short.`;
+      if (schema.minLength !== undefined && length < schema.minLength) return `${name} 太短。`;
       if (schema.maxLength !== undefined && length > schema.maxLength) {
-        return `${name} is too long (max ${schema.maxLength} characters).`;
+        return `${name} 太长，最多 ${schema.maxLength} 个字符。`;
       }
       if (schema.pattern !== undefined && !new RegExp(schema.pattern).test(value)) {
         if (hasOwn(HANDLE_FIELD_KIND, name)) {
-          return `${name} must be an id from this chat, such as ${name === 'result_id' ? 'r1' : 't1'}.`;
+          return `${name} 必须是本次对话中的标识，例如 ${name === 'result_id' ? 'r1' : 't1'}。`;
         }
-        return `${name} has the wrong format.`;
+        return `${name} 格式不正确。`;
       }
       return null;
     }
     case 'integer': {
-      if (typeof value !== 'number' || !Number.isInteger(value)) return `${name} must be a whole number.`;
+      if (typeof value !== 'number' || !Number.isInteger(value)) return `${name} 必须是整数。`;
       return rangeError(schema, value, name);
     }
     case 'number': {
-      if (typeof value !== 'number' || !Number.isFinite(value)) return `${name} must be a number.`;
+      if (typeof value !== 'number' || !Number.isFinite(value)) return `${name} 必须是数字。`;
       return rangeError(schema, value, name);
     }
     case 'boolean':
-      return typeof value === 'boolean' ? null : `${name} must be true or false.`;
+      return typeof value === 'boolean' ? null : `${name} 必须是 true 或 false。`;
   }
 }
 
 function rangeError(schema: JsonSchema, value: number, name: string): string | null {
-  if (schema.minimum !== undefined && value < schema.minimum) return `${name} is below ${schema.minimum}.`;
-  if (schema.maximum !== undefined && value > schema.maximum) return `${name} is above ${schema.maximum}.`;
+  if (schema.minimum !== undefined && value < schema.minimum) return `${name} 不能小于 ${schema.minimum}。`;
+  if (schema.maximum !== undefined && value > schema.maximum) return `${name} 不能大于 ${schema.maximum}。`;
   return null;
 }
 

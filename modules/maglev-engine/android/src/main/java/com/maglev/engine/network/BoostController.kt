@@ -157,18 +157,18 @@ internal object BoostPolicy {
         if (!downloading) return null
         return when (state) {
             BOOSTING -> {
-                val span = if (period == "month") "this month" else "today"
-                if (limitBytes > 0L) "Boost mode · ${size(usedBytes)} of ${size(limitBytes)} $span" else "Boost mode · ${size(usedBytes)} $span"
+                val span = if (period == "month") "本月" else "今日"
+                if (limitBytes > 0L) "加速模式 · ${span}已用 ${size(usedBytes)} / ${size(limitBytes)}" else "加速模式 · ${span}已用 ${size(usedBytes)}"
             }
-            WAITING, UNAVAILABLE -> "Boost mode · waiting for mobile data"
-            MOBILE_FAILING -> "Boost mode · mobile data isn't reaching the server"
-            LIMIT -> "Boost mode paused · limit reached"
-            VPN -> "Boost mode off · VPN on"
-            ROAMING -> "Boost mode off · roaming"
-            BATTERY_SAVER -> "Boost mode paused · battery saver"
-            HOT -> "Boost mode paused · phone is warm"
-            DATA_SAVER -> "Boost mode off · Data Saver on"
-            CHARGING -> "Boost mode paused · not charging"
+            WAITING, UNAVAILABLE -> "加速模式 · 等待移动数据"
+            MOBILE_FAILING -> "加速模式 · 移动数据无法连接服务器"
+            LIMIT -> "加速模式已暂停 · 流量限额已用完"
+            VPN -> "加速模式已关闭 · VPN 已开启"
+            ROAMING -> "加速模式已关闭 · 正在漫游"
+            BATTERY_SAVER -> "加速模式已暂停 · 省电模式已开启"
+            HOT -> "加速模式已暂停 · 手机温度较高"
+            DATA_SAVER -> "加速模式已关闭 · 流量节省已开启"
+            CHARGING -> "加速模式已暂停 · 手机未在充电"
             else -> null
         }
     }

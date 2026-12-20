@@ -61,17 +61,17 @@ export const ALREADY_HAS_FOLDER = 'This torrent already has a folder.';
 export function resolveErrorCopy(code: string, message: string): string {
   switch (code) {
     case 'FILES_MISSING':
-      return message || "Those files aren't in that folder.";
+      return '这些文件不在该文件夹中。';
     case 'PERMISSION':
-      return message || "Maglev can't write to that folder. Pick another one.";
+      return 'Maglev 无法写入该文件夹，请选择其他文件夹。';
     case 'INVALID_STATE':
       // A second Pick a folder answer after the first one went through: say so, rather than "wait".
-      if (message === ALREADY_HAS_FOLDER) return message;
-      return 'Wait until the move or check finishes.';
+      if (message === ALREADY_HAS_FOLDER) return '此种子已有文件夹。';
+      return '请等移动或检查完成后再试。';
     case 'NOT_FOUND':
-      return 'This torrent is gone.';
+      return '此种子已不存在。';
     default:
-      return message || "Couldn't do that. Try again.";
+      return '操作失败，请重试。';
   }
 }
 
@@ -169,7 +169,7 @@ export function fileHealthStep(state: FileHealthState, event: FileHealthEvent): 
       if (event.type === 'FOLDER_CANCELLED') return { state: { kind: back, indices: state.indices }, effects: [] };
       if (event.type === 'PICK_FAILED') {
         return {
-          state: { kind: back, indices: state.indices, error: "Couldn't open the folder picker. Try again." },
+          state: { kind: back, indices: state.indices, error: '无法打开文件夹选择器，请重试。' },
           effects: [{ type: 'haptic', style: 'warning' }],
         };
       }
@@ -223,12 +223,12 @@ export interface HealthBanner {
  * The Needs your choice buttons for an earlier install's files: Pick a folder only. Android refuses this install's
  * writes to those files even with the folder granted, so Use same folder would only lead back here.
  */
-const FOREIGN_BUTTONS: BannerButton[] = [{ id: 'folder', label: 'Pick a folder', variant: 'primary' }];
+const FOREIGN_BUTTONS: BannerButton[] = [{ id: 'folder', label: '选择文件夹', variant: 'primary' }];
 
-const FOREIGN_TITLE = 'Files from an earlier install are in this folder.';
+const FOREIGN_TITLE = '此文件夹中有旧版 Maglev 的文件。';
 /** The one-line reason under the title, in plain words. */
-export const FOREIGN_REASON = "Android doesn't let this install of Maglev change files an earlier install made.";
-const MISSING_TITLE = 'Some files were deleted outside Maglev.';
+export const FOREIGN_REASON = 'Android 不允许当前安装版本的 Maglev 修改旧版本创建的文件。';
+const MISSING_TITLE = '部分文件已在 Maglev 之外被删除。';
 
 /** Why a `files_foreign` hold waits, from the snapshot: `longer` is a bigger file of the same name in the folder. */
 export type HoldReason = 'longer' | null | undefined;
@@ -253,21 +253,21 @@ export function fileHealthBanner(state: FileHealthState, holdReason?: HoldReason
     const n = state.indices.length;
     return {
       tone: 'warning',
-      title: n === 1 ? '1 file was deleted outside Maglev.' : `${n} files were deleted outside Maglev.`,
+      title: `有 ${n} 个文件已在 Maglev 之外被删除。`,
       buttons: [
-        { id: 'stop', label: 'Stop downloading them', variant: 'secondary' },
-        { id: 'again', label: 'Use same folder', variant: 'primary' },
-        { id: 'folder', label: 'Pick a folder', variant: 'secondary' },
+        { id: 'stop', label: '停止下载它们', variant: 'secondary' },
+        { id: 'again', label: '使用相同文件夹', variant: 'primary' },
+        { id: 'folder', label: '选择文件夹', variant: 'secondary' },
       ],
     };
   }
   if (state.kind === 'changed' || (state.kind === 'working' && state.back === 'changed')) {
     return {
       tone: 'warning',
-      title: 'Files were changed after downloading. Recheck before sharing them?',
+      title: '下载后文件有改动。分享前重新检查？',
       buttons: [
-        { id: 'recheck', label: 'Recheck', variant: 'primary' },
-        { id: 'stopSharing', label: 'Stop sharing', variant: 'secondary' },
+        { id: 'recheck', label: '重新检查', variant: 'primary' },
+        { id: 'stopSharing', label: '停止做种', variant: 'secondary' },
       ],
     };
   }
@@ -294,17 +294,17 @@ export function folderChoiceDialog(state: FileHealthState, holdReason?: HoldReas
   if (state.kind === 'foreign') {
     return {
       title: FOREIGN_TITLE,
-      body: `${FOREIGN_REASON} Pick a different folder, not the one that holds the old files. The old files stay where they are.`,
+      body: `${FOREIGN_REASON}请改选其他文件夹，不要选择存放旧文件的文件夹。旧文件会保留在原处。`,
       buttons: FOREIGN_BUTTONS,
     };
   }
   if (state.kind === 'missing') {
     return {
       title: MISSING_TITLE,
-      body: 'Use same folder downloads the missing parts again here. Files that are still there keep their progress.',
+      body: '使用相同文件夹在此重下缺失分卷。仍在的文件保留进度。',
       buttons: [
-        { id: 'again', label: 'Use same folder', variant: 'primary' },
-        { id: 'folder', label: 'Pick a folder', variant: 'secondary' },
+        { id: 'again', label: '使用相同文件夹', variant: 'primary' },
+        { id: 'folder', label: '选择文件夹', variant: 'secondary' },
       ],
     };
   }
@@ -317,25 +317,25 @@ export function healthBannerFor(tag: string | null | undefined): HealthBanner | 
     case 'storage_full':
       return {
         tone: 'warning',
-        title: 'Storage full.',
+        title: '存储空间已满。',
         buttons: [
-          { id: 'freeSpace', label: 'Free up space', variant: 'primary' },
-          { id: 'move', label: 'Move', variant: 'secondary' },
+          { id: 'freeSpace', label: '腾出空间', variant: 'primary' },
+          { id: 'move', label: '移动', variant: 'secondary' },
         ],
       };
     case 'storage_unavailable':
       return {
         tone: 'warning',
-        title: "The SD card isn't there.",
-        buttons: [{ id: 'move', label: 'Move', variant: 'secondary' }],
+        title: 'SD 卡未连接。',
+        buttons: [{ id: 'move', label: '移动', variant: 'secondary' }],
       };
     case 'no_peers':
       return {
         tone: 'info',
-        title: 'No one is sharing this yet',
+        title: '还没有人在分享它',
         buttons: [
-          { id: 'keepTrying', label: 'Keep trying', variant: 'primary' },
-          { id: 'remove', label: 'Remove', variant: 'secondary' },
+          { id: 'keepTrying', label: '继续尝试', variant: 'primary' },
+          { id: 'remove', label: '移除', variant: 'secondary' },
         ],
       };
     default:
@@ -349,36 +349,36 @@ export function healthLabel(tag: string | null | undefined): string | undefined 
     case 'files_missing':
     case 'files_foreign':
     case 'files_mismatch':
-      return 'Needs your choice';
+      return '需要你选择';
     case 'files_changed':
-      return 'Files changed';
+      return '文件发生变化';
     case 'storage_full':
-      return 'Storage full';
+      return '存储空间已满';
     case 'storage_unavailable':
-      return 'SD card removed';
+      return 'SD 卡已移除';
     case 'no_peers':
-      return 'No one sharing';
+      return '暂无分享者';
     default:
       return undefined;
   }
 }
 
-/** "45s", "3m 05s", "1h 02m". */
+/** "45秒", "3分05秒", "1小时02分". */
 export function formatElapsed(secs: number): string {
   const s = Math.max(0, Math.floor(secs));
-  if (s < 60) return `${s}s`;
-  if (s < 3600) return `${Math.floor(s / 60)}m ${String(s % 60).padStart(2, '0')}s`;
-  return `${Math.floor(s / 3600)}h ${String(Math.floor((s % 3600) / 60)).padStart(2, '0')}m`;
+  if (s < 60) return `${s}秒`;
+  if (s < 3600) return `${Math.floor(s / 60)}分${String(s % 60).padStart(2, '0')}秒`;
+  return `${Math.floor(s / 3600)}小时${String(Math.floor((s % 3600) / 60)).padStart(2, '0')}分`;
 }
 
 /** The line while a magnet looks for its metadata. */
 export function resolvingLine(peersSeen: number | null, secs: number): string {
   // These are addresses the network handed back, not peers known to have the torrent: a hash nobody shares
   // can still return a few hundred. So they are called addresses, and no count shows until there is one.
-  const found = peersSeen ? ` · trying ${peersSeen} ${peersSeen === 1 ? 'address' : 'addresses'}` : '';
+  const found = peersSeen ? ` · 已尝试联系 ${peersSeen.toLocaleString('zh-CN')} 个地址` : '';
   // After this long the usual wait is over: say so plainly instead of promising peers.
-  if (secs >= STUCK_MAGNET_SECS) return `No one has sent the file list${found} · ${formatElapsed(secs)}`;
-  return `Looking for people sharing it${found} · ${formatElapsed(secs)}`;
+  if (secs >= STUCK_MAGNET_SECS) return `尚未收到文件列表${found} · ${formatElapsed(secs)}`;
+  return `正在查找分享者${found} · ${formatElapsed(secs)}`;
 }
 
 /** A magnet with no file list after this many seconds is called stuck. */

@@ -97,11 +97,11 @@ export function checkOutcome(service: DebridService, res: { ok: boolean } & Part
 /** The name in a magnet's `dn=`, or a plain word when it has none. */
 export function magnetName(magnet: string): string {
   const m = /[?&]dn=([^&]+)/i.exec(magnet);
-  if (!m) return 'Magnet link';
+  if (!m) return '磁力链接';
   try {
-    return decodeURIComponent(m[1].replace(/\+/g, ' ')) || 'Magnet link';
+    return decodeURIComponent(m[1].replace(/\+/g, ' ')) || '磁力链接';
   } catch {
-    return 'Magnet link';
+    return '磁力链接';
   }
 }
 

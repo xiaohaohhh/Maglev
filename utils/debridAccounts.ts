@@ -42,7 +42,7 @@ export function planText(a: Pick<DebridAccount, 'plan' | 'premiumUntil' | 'isTri
 
 /** A service's line in the picker sheet: "Connected · Free plan". */
 export function sheetSubtitle(a: DebridAccount): string {
-  return ['Connected', planText(a)].filter(Boolean).join(' · ');
+  return copy.connectedAs(null, planText(a));
 }
 
 /** The subtitle of a service's row. */

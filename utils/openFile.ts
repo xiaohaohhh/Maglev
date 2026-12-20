@@ -47,7 +47,7 @@ export async function openWithHelp(call: () => Promise<EngineResult>, opts: Open
 
   const code = (res.code ?? '').toUpperCase();
   if (code === 'NO_APP' && showFolder) {
-    withButton(NO_APP_HELP_TEXT, 'Show folder', () => void showFolder().catch(() => {}));
+    withButton(NO_APP_HELP_TEXT, '显示文件夹', () => void showFolder().catch(() => {}));
     return false;
   }
   if (code === 'PERMISSION') {
@@ -55,7 +55,7 @@ export async function openWithHelp(call: () => Promise<EngineResult>, opts: Open
     // one that lost its grant.
     const status = retried ? null : await maglevEngine.getStorageStatus().catch(() => null);
     if (status?.safLost) {
-      withButton(openFailureText(code), 'Pick folder again', () => {
+      withButton(openFailureText(code), '重新选择文件夹', () => {
         void maglevEngine
           .pickDownloadFolder()
           .then((picked) => {
@@ -64,7 +64,7 @@ export async function openWithHelp(call: () => Promise<EngineResult>, opts: Open
           .catch(() => {});
       });
     } else if (showFolder) {
-      withButton(FOLDER_ACCESS_LOST_TEXT, 'Show folder', () => void showFolder().catch(() => {}));
+      withButton(FOLDER_ACCESS_LOST_TEXT, '显示文件夹', () => void showFolder().catch(() => {}));
     } else {
       showNotice({ message: FOLDER_ACCESS_LOST_TEXT });
     }

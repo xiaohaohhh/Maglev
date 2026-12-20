@@ -6,9 +6,11 @@
 
 export interface LanguageInfo {
   code: string;
-  /** English name, for search and for messages ("No German subtitles found."). */
+  /** Localized display name. */
   name: string;
-  /** The language's own name, shown next to the English one in the picker. */
+  /** Original English name, kept searchable. */
+  englishName: string;
+  /** The language's own name, shown next to the localized one in the picker. */
   native: string;
 }
 
@@ -95,13 +97,37 @@ const ROWS: [string, string, string, ...string[]][] = [
   ['be', 'Belarusian', 'Беларуская', 'bel'],
 ];
 
-export const LANGUAGES: readonly LanguageInfo[] = ROWS.map(([code, name, native]) => ({ code, name, native }));
+const CHINESE_NAMES: Readonly<Record<string, string>> = {
+  en: '英语', es: '西班牙语', 'es-419': '西班牙语（拉丁美洲）',
+  pt: '葡萄牙语', 'pt-BR': '葡萄牙语（巴西）', fr: '法语', de: '德语',
+  it: '意大利语', nl: '荷兰语', ru: '俄语', uk: '乌克兰语', pl: '波兰语',
+  cs: '捷克语', sk: '斯洛伐克语', sl: '斯洛文尼亚语', hr: '克罗地亚语',
+  sr: '塞尔维亚语', bs: '波斯尼亚语', bg: '保加利亚语', mk: '马其顿语',
+  ro: '罗马尼亚语', hu: '匈牙利语', el: '希腊语', tr: '土耳其语',
+  ar: '阿拉伯语', fa: '波斯语', he: '希伯来语', hi: '印地语', bn: '孟加拉语',
+  ta: '泰米尔语', te: '泰卢固语', ml: '马拉雅拉姆语', kn: '卡纳达语',
+  mr: '马拉地语', gu: '古吉拉特语', pa: '旁遮普语', ur: '乌尔都语',
+  ne: '尼泊尔语', si: '僧伽罗语', ja: '日语', ko: '韩语', zh: '中文',
+  'zh-CN': '简体中文', 'zh-TW': '繁体中文', th: '泰语', vi: '越南语',
+  id: '印度尼西亚语', ms: '马来语', fil: '菲律宾语', sv: '瑞典语',
+  no: '挪威语', da: '丹麦语', fi: '芬兰语', is: '冰岛语', et: '爱沙尼亚语',
+  lv: '拉脱维亚语', lt: '立陶宛语', sq: '阿尔巴尼亚语', hy: '亚美尼亚语',
+  ka: '格鲁吉亚语', az: '阿塞拜疆语', kk: '哈萨克语', uz: '乌兹别克语',
+  ca: '加泰罗尼亚语', eu: '巴斯克语', gl: '加利西亚语', ga: '爱尔兰语',
+  cy: '威尔士语', af: '南非荷兰语', sw: '斯瓦希里语', am: '阿姆哈拉语',
+  mn: '蒙古语', km: '高棉语', my: '缅甸语', lo: '老挝语', la: '拉丁语',
+  eo: '世界语', mt: '马耳他语', be: '白俄罗斯语',
+};
+
+export const LANGUAGES: readonly LanguageInfo[] = ROWS.map(([code, name, native]) => ({
+  code, name: CHINESE_NAMES[code] ?? name, englishName: name, native,
+}));
 
 const clean = (s: string) => s.trim().toLowerCase().replace(/_/g, '-').replace(/\s+/g, ' ');
 
 const ALIASES = new Map<string, string>();
 for (const [code, name, native, ...aliases] of ROWS) {
-  for (const key of [code, name, native, ...aliases]) {
+  for (const key of [code, name, native, CHINESE_NAMES[code], ...aliases]) {
     const k = clean(key);
     // The first row to claim a key keeps it, so a short code never moves to a regional row.
     if (!ALIASES.has(k)) ALIASES.set(k, code);

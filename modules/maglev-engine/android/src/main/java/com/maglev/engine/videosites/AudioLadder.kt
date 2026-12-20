@@ -158,18 +158,18 @@ object AudioLadder {
         return Est(if (durationSec != null && durationSec > 0) Math.round(kbps * 1000 * durationSec / 8) else null, false)
     }
 
-    /** "160 kbps · Best · ~4.1 MB", "Lossless (FLAC) · 31 MB", "Audio · 3 MB" with no bitrate, "—" for an unknown size. */
+    /** Chinese display label for one bitrate rung. */
     fun rungLabel(rung: Rung, format: String, mp3: String, durationSec: Double?): String {
         val head = when {
-            rung.lossless -> "Lossless (${if (rung.sources.firstOrNull()?.codec == "wav") "WAV" else "FLAC"})"
+            rung.lossless -> "无损（${if (rung.sources.firstOrNull()?.codec == "wav") "WAV" else "FLAC"}）"
             rung.kbps != null -> "${rung.kbps} kbps"
-            else -> "Audio"
+            else -> "音频"
         }
         val est = estimate(rung, format, mp3, durationSec)
         val parts = ArrayList<String>()
         parts += head
-        if (rung.best) parts += "Best"
-        if (rung.smallest) parts += "Smallest"
+        if (rung.best) parts += "最佳音质"
+        if (rung.smallest) parts += "文件最小"
         parts += est.bytes?.let { VideoSiteInfo.sizeLabel(it, est.exact) } ?: "—"
         return parts.joinToString(" · ")
     }
@@ -203,14 +203,14 @@ object AudioLadder {
         val name = VideoSiteInfo.fileName(info, optionOf(source, save))
         val est = estimate(rung, format, mp3Pref, info.durationSec)
         val head = when (resolvedFormat(source, format)) {
-            "mp3" -> "MP3 audio"
-            "opus" -> "Opus audio"
-            "m4a" -> "M4A audio"
-            else -> "Original audio (${extLabel(save.ext)})"
+            "mp3" -> "MP3 音频"
+            "opus" -> "Opus 音频"
+            "m4a" -> "M4A 音频"
+            else -> "原始音频（${extLabel(save.ext)}）"
         }
         val rate = when {
-            format == "mp3" -> if (mp3Kbps(mp3Pref) > 0) "${mp3Kbps(mp3Pref)} kbps" else "Variable"
-            rung.lossless -> "Lossless"
+            format == "mp3" -> if (mp3Kbps(mp3Pref) > 0) "${mp3Kbps(mp3Pref)} kbps" else "可变码率"
+            rung.lossless -> "无损"
             rung.kbps != null -> "${rung.kbps} kbps"
             else -> null
         }

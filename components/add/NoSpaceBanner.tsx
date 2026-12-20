@@ -58,7 +58,7 @@ export function NoSpaceBanner({ admission, leave, stay = false }: Props) {
             <Button
               label={spaceCheckCopy.openHolder}
               variant="ghost"
-              accessibilityLabel={`Open ${holder.name}`}
+              accessibilityLabel={`打开 ${holder.name}`}
               onPress={() =>
                 go(() =>
                   holder.kind === 'torrent'

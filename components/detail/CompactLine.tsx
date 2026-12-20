@@ -34,12 +34,12 @@ export function CompactLine({ down, up, etaSecs, bolt = false }: CompactLineProp
   const parts: { key: string; text: string; color: string }[] = [];
   if (down != null) parts.push({ key: 'down', text: `↓ ${formatSpeed(down)}`, color: colors.download });
   if (up != null) parts.push({ key: 'up', text: `↑ ${formatSpeed(up)}`, color: colors.upload });
-  if (eta !== '—') parts.push({ key: 'eta', text: `${eta} left`, color: colors.textMuted });
+  if (eta !== '—') parts.push({ key: 'eta', text: `剩余 ${eta}`, color: colors.textMuted });
   if (!parts.length) return null;
 
   const spoken = parts
-    .map((p) => (p.key === 'down' ? `Download ${formatSpeed(down!)}` : p.key === 'up' ? `Upload ${formatSpeed(up!)}` : p.text))
-    .join(', ');
+    .map((p) => (p.key === 'down' ? `下载 ${formatSpeed(down!)}` : p.key === 'up' ? `上传 ${formatSpeed(up!)}` : p.text))
+    .join('，');
   const text = (
     <Text style={styles.line} accessibilityLabel={bolt ? undefined : spoken}>
       {parts.map((p, i) => (
