@@ -300,11 +300,11 @@ export default function FeedsScreen() {
   const sheet = (
     <>
       <NewFeedSheet visible={sheetOpen} onClose={() => setSheetOpen(false)} onSubmit={addFeed} />
-      <Sheet visible={!!removing} onClose={() => setRemoving(null)} title={`Remove ${removing?.name ?? 'feed'}?`} subtitle="已添加的种子会保留在传输列表中。">
+      <Sheet visible={!!removing} onClose={() => setRemoving(null)} title={`移除 ${removing?.name ?? 'feed'}？`} subtitle="已添加的种子会保留在传输列表中。">
         <View style={styles.stack}>
           <ButtonPair>
             <Button label="移除订阅源" variant="danger" fullWidth onPress={() => removing && removeFeed(removing)} />
-            <Button label="Cancel" variant="ghost" fullWidth onPress={() => setRemoving(null)} />
+            <Button label="取消" variant="ghost" fullWidth onPress={() => setRemoving(null)} />
           </ButtonPair>
         </View>
       </Sheet>
@@ -373,7 +373,7 @@ export default function FeedsScreen() {
         ) : null}
         <Button label="自动下载规则" icon="rule" variant="ghost" onPress={() => router.push('/settings/feeds' as never)} />
       </View>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.chipScroll} contentContainerStyle={styles.chips} accessibilityRole="radiogroup" accessibilityLabel="Feed">
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.chipScroll} contentContainerStyle={styles.chips} accessibilityRole="radiogroup" accessibilityLabel="订阅源">
         <Chip label="全部" role="radio" selected={selected === ALL} onPress={() => setSelected(ALL)} />
         {feeds.map((f) => (
           <Chip key={f.id} label={f.name} role="radio" selected={selected === f.id} onPress={() => setSelected(f.id)} />

@@ -55,7 +55,7 @@ export const browserSettingsCopy = {
   /** One line under each pop-up choice. */
   popupLines: {
     ask: '弹窗打开前卡片会询问。',
-    block: 'Pop-ups never open.',
+    block: '不打开任何弹出窗口。',
     allow: '弹窗在新标签页打开。',
   },
   textPreview: '轻松浏览网页，快速下载视频与文件。',
@@ -63,11 +63,11 @@ export const browserSettingsCopy = {
     blockCookies: '拦截其他站点的 Cookie',
     blockCookiesSubtitle: '阻止其他站点跨页面跟踪你。',
     gpc: '要求站点不卖不共享我的数据',
-    gpcSubtitle: 'Tells every site you visit. Some only see it on pages you open yourself.',
+    gpcSubtitle: '向你访问的每个网站发送此信号。有些网站只会在你亲自打开页面时收到。',
   },
   advanced: {
-    httpsFirst: 'Use https when possible',
-    httpsFirstSubtitle: 'Opens the secure version of a site first, and falls back to http if it fails.',
+    httpsFirst: '尽可能使用 HTTPS',
+    httpsFirstSubtitle: '优先通过 HTTPS 打开网站，失败后改用 HTTP。',
   },
   general: {
     desktopSite: '默认桌面版网站',
@@ -75,7 +75,7 @@ export const browserSettingsCopy = {
     engineCaption: '你输入文字而非地址时使用。',
     openLinks: '打开其他应用的链接',
     openLinksSubtitle: '你点按「打开方式」时显示 Maglev。',
-    openLinksCaption: "Web pages open in Maglev's browser. File and video links open a download card.",
+    openLinksCaption: "网页会在 Maglev 浏览器中打开。文件和视频链接会打开下载卡片。",
     openLinksDefaultNote: 'Maglev is your default browser.',
     openLinksOffNotice: 'Maglev 已不是你的默认浏览器。',
     openLinksFailed: "无法更改此选项，请重试。",
@@ -111,10 +111,10 @@ export const browserSettingsCopy = {
     listsSummary: (n: number, when: string | null) => `${n} ${n === 1 ? 'list' : 'lists'} on${when ? `, updated ${when}` : ''}`,
     offSummary: '广告拦截关闭时亦关闭',
     adSites: '允许站点',
-    adSitesCaption: 'Sites with blocking off. Remove one to block it again.',
+    adSitesCaption: '这些网站已关闭拦截。从列表中移除某个网站即可重新拦截。',
     sitesCount: (n: number) => (n === 0 ? '无' : n === 1 ? '1 site' : `${n} sites`),
     hint: "可在网页的 ⋮ 菜单中为当前网站关闭拦截。",
-    offHint: 'Pages load with ads and trackers.',
+    offHint: '打开网页时会加载广告和跟踪器。',
     siteRules: '有独立设置的站点',
   },
   siteRules: {
@@ -147,11 +147,11 @@ export const browserSettingsCopy = {
   },
   media: {
     hideSmall: '在找视频中隐藏小文件',
-    hideSmallSubtitle: 'Video and audio under 1 MB, images under 50 KB.',
-    namePage: 'Name found files after the page',
-    namePageSubtitle: "When a file's own name means nothing.",
-    filesButton: 'Show Files button',
-    filesButtonSubtitle: "Floats over web pages. Hold and drag to move it. Files is always in the page's ⋮ menu too.",
+    hideSmallSubtitle: '视频和音频小于 1 MB，图片小于 50 KB。',
+    namePage: '用网页标题命名找到的文件',
+    namePageSubtitle: "适用于文件原名无法说明内容的情况。",
+    filesButton: '显示「文件」按钮',
+    filesButtonSubtitle: "悬浮在网页上。长按拖动可移动。页面的 ⋮ 菜单中也始终可以打开「文件」。",
   },
   sites: {
     search: '搜索站点',

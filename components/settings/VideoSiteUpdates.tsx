@@ -77,17 +77,17 @@ export function VideoSiteUpdates() {
     : ' ';
   return (
     <>
-      <SectionHeader title="Video support" />
+      <SectionHeader title="视频支持" />
       <Caption>{VIDEO_SITES_CAPTION}</Caption>
       <Card>
         <ListRow
-          title="Update automatically"
-          subtitle={prefs.videoSitesMobile ? 'Once a day.' : 'Once a day on Wi-Fi.'}
+          title="自动更新"
+          subtitle={prefs.videoSitesMobile ? '每天一次。' : '连接 Wi-Fi 时每天检查一次。'}
           accessory={
             <Toggle
               value={prefs.videoSitesAuto}
               onValueChange={(videoSitesAuto) => setPrefs({ videoSitesAuto })}
-              accessibilityLabel="Update the video reader automatically"
+              accessibilityLabel="自动更新视频读取组件"
             />
           }
         />
@@ -102,7 +102,7 @@ export function VideoSiteUpdates() {
           }
         />
         <ListRow
-          title="Video reader"
+          title="视频读取组件"
           subtitle={subtitle}
           accessory={
             <Button

@@ -119,9 +119,9 @@ function DownloadCardImpl({ download: d, onPress, onAction: onActionProp, select
         accessibilityRole="button"
         accessibilityLabel={`${d.name}, ${status.text}, ${downloadProgressLabel(d)}${selectionMode && selected ? ', selected' : ''}`}
         accessibilityActions={[
-          { name: 'activate', label: selectionMode ? (selected ? '取消选择' : '选择') : 'Open' },
+          { name: 'activate', label: selectionMode ? (selected ? '取消选择' : '选择') : '打开' },
           ...(action && !selectionMode ? [{ name: action.kind, label: action.label }] : []),
-          ...(onRemove && !selectionMode ? [{ name: 'remove', label: 'Remove' }] : []),
+          ...(onRemove && !selectionMode ? [{ name: 'remove', label: '移除' }] : []),
         ]}
         accessibilityState={{ selected: selectionMode ? selected : undefined }}
         onAccessibilityAction={(e) => {

@@ -1544,10 +1544,10 @@ function BrowserScreen({ inTab = false }: { inTab?: boolean }) {
               autoCapitalize="none"
               autoCorrect={false}
               spellCheck={false}
-              placeholder="Search or type an address"
+              placeholder="搜索或输入网址"
               style={styles.input}
               numberOfLines={1}
-              accessibilityLabel="Address"
+              accessibilityLabel="地址"
             />
           </View>
           {draft !== '' ? (
@@ -1659,14 +1659,14 @@ function BrowserScreen({ inTab = false }: { inTab?: boolean }) {
               numberOfLines={1}
               accessible
               accessibilityRole="button"
-              accessibilityLabel={idleText ? `Address, ${idleText}` : 'Address, search or type an address'}
+              accessibilityLabel={idleText ? `地址栏，${idleText}` : '地址栏，搜索或输入网址'}
               accessibilityHint="双击输入地址"
               accessibilityActions={[{ name: 'activate' }]}
               onAccessibilityAction={(e) => {
                 if (e.nativeEvent.actionName === 'activate' && ready) startEditing();
               }}
             >
-              {idleText || 'Search or type an address'}
+              {idleText || '搜索或输入网址'}
             </Text>
           </View>
         </View>
@@ -1684,7 +1684,7 @@ function BrowserScreen({ inTab = false }: { inTab?: boolean }) {
             tone="info"
             title={RELINK.waitingTitle}
             body={RELINK.waitingBody(relink.target.download.name)}
-            actionLabel="Cancel"
+            actionLabel="取消"
             onAction={() => relink.end(false)}
             actionBeside
             testID="relink-banner"
@@ -1806,8 +1806,8 @@ function BrowserScreen({ inTab = false }: { inTab?: boolean }) {
         {hasPage ? (
           <View style={styles.overlay} pointerEvents="box-none">
             <FilesButton
-              label={`Files · ${foundCount}`}
-              accessibilityLabel={`Files, ${foundCount} found`}
+              label={`文件 · ${foundCount}`}
+              accessibilityLabel={`文件，找到 ${foundCount} 个`}
               showButton={prefs.showFilesButton}
               spot={prefs.filesButtonSpot}
               onMove={(filesButtonSpot) => updateBrowserPrefs({ filesButtonSpot })}

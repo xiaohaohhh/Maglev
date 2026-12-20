@@ -351,17 +351,17 @@ export function FoundDownloadSheet({
           )}
           <ButtonPair>
             {phase === 'error' ? (
-              <Button label="Try again" fullWidth onPress={() => setTries((n) => n + 1)} />
+              <Button label="重试" fullWidth onPress={() => setTries((n) => n + 1)} />
             ) : (
               <Button
-                label="Start"
+                label="开始"
                 fullWidth
                 loading={adding && !queuedAdd}
                 disabled={(phase !== 'ready' && !(adding && !queuedAdd)) || doesntFit || save.blocked || relinking}
                 onPress={() => void start()}
               />
             )}
-            <Button label="Cancel" variant="ghost" fullWidth onPress={dismiss} disabled={adding || relinking} />
+            <Button label="取消" variant="ghost" fullWidth onPress={dismiss} disabled={adding || relinking} />
           </ButtonPair>
         </View>
       </View>

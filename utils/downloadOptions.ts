@@ -174,7 +174,7 @@ export const OPTIONS_COPY = {
   video: '视频',
   audio: '音频',
   /** Under a quality row whose picture this phone has no decoder for. */
-  wontPlay: "This phone's player can't play this format.",
+  wontPlay: "这部手机的播放器不支持此格式。",
   youllGet: "下载内容",
   saves: '保存为',
   sound: '音轨',

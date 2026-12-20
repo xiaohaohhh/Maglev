@@ -8,11 +8,15 @@ export interface SettingEntry {
   id: string;
   /** Visible label of the row or control. */
   title: string;
+  /** Previous display label, retained at title rank for English searches. */
+  originalTitle?: string;
   /** Route segment under app/settings, for example 'network' for app/settings/network.tsx. */
   page: string;
   /** Title of that page. */
   pageTitle: string;
+  originalPageTitle?: string;
   section?: string;
+  originalSection?: string;
   /** Extra words people might type for this setting. */
   keywords: string[];
   /**
@@ -24,6 +28,319 @@ export interface SettingEntry {
   route?: string;
 }
 
+// Keep the original English labels searchable while using the displayed Chinese labels for focus.
+const localizedTitles: Readonly<Record<string, string>> = {
+  'speed-stop-when-done': '完成后停止',
+  'subtitles-privacy': "字幕隐私",
+  'appearance-transfer-details': "下载页样式",
+  'backup-part-settings': "设置",
+  'backup-part-torrents': "种子",
+  'backup-part-downloads': "下载",
+  'browser-list-regions': "地区",
+  'network-advanced': "高级",
+  'notifications-downloads': "下载通知样式",
+  'appearance-vibration': "振动",
+  'video-sites-lyrics': "歌词",
+  'video-sites-embed': "将附加内容保存到视频中",
+  'video-sites-playlist-folders': "为播放列表创建独立文件夹",
+  'video-sites-playlist-numbering': "按播放列表顺序为文件编号",
+  'stats-share-card': "分享年度卡片",
+  'stats-keep': "记录统计",
+  'browser-site-popup-control': '弹窗',
+  'about-report-bug': "报告问题",
+  'about-built-by': "由 Kaos 构建",
+  'assistant-tokens': "文本用量",
+  'updates-lists-auto': "自动更新列表",
+  'updates-ad-list': "过滤列表",
+  'updates-sources': '搜索来源与追踪器',
+  'subtitles-languages': "语言",
+  'subtitles-hearing': "听障字幕",
+  'subtitles-sources': "字幕来源",
+  'opensubtitles-enabled': "使用 OpenSubtitles",
+  'opensubtitles-auto': "用于自动字幕",
+  'subtitle-languages-yours': "你的语言",
+  'subtitle-languages-all': "所有语言",
+  'subtitle-sources-list': "字幕来源",
+  'appearance-mode': "模式",
+  'appearance-accent': "主题色",
+  'appearance-font': "字体",
+  'appearance-file-name-lines': "文件名行数",
+  'appearance-reorder-tabs': "调整标签页顺序",
+  'appearance-transfer-name-lines': "传输名称行数",
+  'appearance-speed-totals': "速度合计",
+  'appearance-tabs': "标签页",
+  'appearance-app-icon': "应用图标",
+  'assistant-provider-address': "地址",
+  'assistant-provider-paste-key': "换提供商或粘贴密钥",
+  'backup-export': "导出备份",
+  'backup-restore': "从备份恢复",
+  'backup-part-search': "搜索来源",
+  'backup-part-feeds': "订阅源、规则与追更标题",
+  'backup-part-schedule': "计划",
+  'backup-part-assistant': "助手",
+  'browser-text-size': "文字大小",
+  'browser-popups-ask': "询问",
+  'browser-popups-block': "始终拦截",
+  'browser-popups-allow': "始终允许",
+  'feeds-auto': "自动下载新条目",
+  'feeds-interval': "检查间隔",
+  'feeds-add-rule': "添加规则",
+  'feeds-check-now': "立即检查",
+  'feeds-open': "打开订阅源",
+  'speed-boost': "加速模式",
+  'speed-boost-limit': "移动数据限制",
+  'speed-boost-period': "统计流量",
+  'speed-boost-month-start': "每月计量的开始日",
+  'speed-boost-charging': "仅在充电时",
+  'notifications-big-own': "大下载的专属通知",
+  'power-charging-only': "仅充电时",
+  'power-pause-below': "低于时暂停",
+  'scheduling-add-rule': "添加规则",
+  'scheduling-night': "仅在夜间下载",
+  'speed-download-limit': "下载限制",
+  'speed-upload-limit': "上传限制",
+  'speed-connections': "每个种子的连接数",
+  'speed-active-downloads': "进行中的下载",
+  'speed-peer-timeout': "Torrent 停滞多久后停止",
+  'speed-sharing-at-once': "同时做种数量",
+  'speed-upload-until-shared': "上传到文件大小的指定倍数后停止",
+  'speed-share-for': "做种时长上限",
+  'storage-folder': "下载文件夹",
+  'storage-change': "更换文件夹",
+  'storage-default': "使用默认文件夹",
+  'storage-type-folders': "按类型分文件夹",
+  'storage-saved-folders': "已保存的文件夹",
+  'saved-folders-clear': "全部清空",
+  'downloads-add-without-asking': "立即下载分享的链接",
+  'watch-list': "追更",
+  'downloads-parts': "每个下载的分卷数",
+  'downloads-stream-chunks': "同时下载的视频片段数",
+  'downloads-retry': "重试失败的下载",
+  'downloads-keep-trying': "无限重试",
+  'about-source-code': "GitHub 上的源代码",
+  'appearance-swipe-actions': "滑动暂停或移除",
+  'appearance-file-icons': "在传输中显示文件类型图标",
+  'video-sites-share-action': "你分享链接时",
+  'video-sites-type': "另存为",
+  'video-sites-audio-format': "音频格式",
+  'video-sites-mp3-bitrate': "MP3 比特率",
+  'video-sites-sign-in': "使用你账号的站点",
+  'video-sites-sign-in-add': "添加站点",
+  'video-sites-sign-in-other': "使用 Cookie 文件",
+  'browser-hub-general': "常规",
+  'backup-include-stats': "包含统计数据",
+  'backup-part-stats': "统计",
+  'stats-open': "统计",
+  'stats-forget': "清除历史",
+  'stats-year-ticket': "年度回顾",
+  'settings-stop-maglev': "停止 Maglev",
+  'video-sites-page': "视频网站",
+  'tips-open': '使用技巧',
+  'debrid-services': '离线下载服务',
+  'debrid-use': '使用离线下载服务',
+  'debrid-default': '新种子的默认方式',
+  'debrid-not-cached': '服务中没有缓存时',
+  'debrid-remove-done': '下载后从服务端移除',
+  'about-clear-slow-start-notes': '清除启动缓慢记录',
+  'about-copy-slow-start-report': '复制启动缓慢报告',
+  'browser-private-browsing': '无痕浏览',
+  'browser-keep-private-site-choices': '保留无痕标签页的弹窗和广告设置',
+  'browser-save-history': '保存历史记录',
+  'browser-suggest-history': '根据历史记录提供建议',
+  'browser-clear-on-close': '关闭 Maglev 时清除历史记录',
+  'browser-open-history': '历史记录',
+  'browser-clear-history': '清除历史记录',
+  'assistant-enable': '助手',
+  'browser-ad-sites-search': '搜索站点',
+  'browser-blocked-popups-search': '搜索站点',
+  'browser-ad-blocking': '广告拦截',
+  'browser-block-lists': '过滤列表',
+  'browser-allowed-ads': '允许站点',
+  'browser-popups-blocked': '被拦截的弹窗',
+  'browser-site-list': '有独立设置的站点',
+  'browser-add-search-engine': '添加搜索引擎',
+  'browser-open-links': '打开其他应用的链接',
+  'browser-desktop-site': '默认桌面版网站',
+  'browser-hide-small': '在找视频中隐藏小文件',
+  'browser-name-after-page': '用网页标题命名找到的文件',
+  'browser-files-button': '显示「文件」按钮',
+  'browser-https-first': '尽可能使用 HTTPS',
+  'browser-block-cookies': '拦截其他站点的 Cookie',
+  'browser-gpc': '要求站点不卖不共享我的数据',
+  'browser-clear-data': '清除浏览数据',
+  'browser-redirect-toggle': '拦截自动跳转',
+  'browser-site-redirect-destination': '添加目标',
+  'browser-redirect-add-site': '添加站点',
+  'browser-site-rules-search': '搜索站点',
+  'browser-start-frequent': '显示常访问站点',
+  'browser-start-bookmarks': '显示书签栏',
+  'browser-hub-start': '起始页',
+  'browser-hub-privacy': '隐私与站点数据',
+  'browser-hub-blocking': '广告与弹窗',
+  'browser-hub-more': '找到的文件与安全',
+  'browser-import-bookmarks': '导入书签',
+  'browser-export-bookmarks': '导出书签',
+  'downloads-close-when-done': '完成后关闭',
+  'downloads-resume-restart': '重启后继续',
+  'feeds-rule-skip-episodes': '跳过我已有的剧集',
+  'feeds-rule-start-paused': '以暂停开始',
+  'feeds-rule-enabled': '规则已开启',
+  'network-port': '入站端口',
+  'network-lsd': '本地节点发现',
+  'network-proxy-enable': 'SOCKS5 代理',
+  'network-proxy-host': '主机',
+  'network-proxy-port': '端口',
+  'network-proxy-user': '用户名',
+  'network-proxy-pass': '密码',
+  'network-encryption': '加密节点连接',
+  'network-ip-blocklist': '拦截不良地址',
+  'network-wifi-only': '仅 Wi-Fi',
+  'network-share-mobile': '移动数据下做种',
+  'network-vpn-only': '仅通过 VPN 下载',
+  'notifications-finished': '下载完成提醒',
+  'notifications-progress': '状态栏实时进度',
+  'scheduling-use': '使用计划',
+  'search-clear-checks': '清除机器人验证记录',
+  'search-wait-slow': '等待慢速来源',
+  'search-results-per-source': '每个来源的结果数',
+  'search-trusted-uploaders': '仅可信上传者',
+  'search-hide-dead': '隐藏无效种子',
+  'search-category': '显示来源',
+  'search-name-lines': '结果名称行数',
+  'search-jackett': '连接 Jackett 或 Prowlarr',
+  'storage-sort-by-type': '按类型排序',
+  'storage-hide-gallery': '从图库隐藏',
+  'subtitles-enabled': '字幕',
+  'subtitles-auto-new-videos': '为新视频找字幕',
+  'updates-highlights': '更新后显示新功能',
+  'video-sites-quality': '视频画质',
+  'video-sites-keep-working': '自动更新',
+  'video-sites-update-mobile': '移动数据下更新',
+  'video-sites-helper': '视频读取组件',
+  'video-sites-audio-quality': '音频质量',
+  'video-sites-sound-language': '声音语言',
+};
+
+const localizedSections: Readonly<Record<string, string>> = {
+  Services: '服务',
+  'Adding torrents': '添加种子',
+  'Adding downloads': '添加下载',
+  'Ads': '广告',
+  'All languages': '所有语言',
+  'Annoyances': '干扰内容',
+  'App': '应用',
+  'Boost': '加速模式',
+  'Boost mode': '加速模式',
+  'Browsing': '浏览',
+  'Built in': '内置列表',
+  'Connection': '连接',
+  'Cookies and site data': 'Cookie 与网站数据',
+  'Encryption': '加密',
+  'Found files': '找到的文件',
+  'How search behaves': '搜索行为',
+  'IP blocklist': 'IP 黑名单',
+  'Keeping video sites working': '保持视频网站可用',
+  'Link downloads': '链接下载',
+  'Links from other apps': '其他应用中的链接',
+  'Lists': '列表',
+  'Looking for': '正在查找',
+  'Malware': '恶意软件',
+  'More': '更多',
+  'Multipurpose': '综合规则',
+  'On a blank tab': '空白标签页',
+  'Pages': '网页',
+  'Pop-ups and redirects': '弹窗与重定向',
+  'Privacy': '隐私',
+  'Privacy and safety': '隐私与安全',
+  'Provider': '提供商',
+  'Queue': '队列',
+  'Regions': '地区',
+  'Results': '结果',
+  'Rules': '规则',
+  'Search engine': '搜索引擎',
+  'Security': '安全',
+  'Fixes': '修复',
+  'Hosts': '主机规则',
+  History: '历史记录',
+  Proxy: '代理',
+  Speed: '速度',
+  Status: '状态',
+  Tabs: '标签页',
+  'Text size': '文字大小',
+  "Today's allowance": '今日额度',
+  'Type folders': '按类型分文件夹',
+  'What sources to show': '显示哪些来源',
+  'What to restore': '恢复内容',
+  'When downloads finish': '下载完成后',
+  'Where from': '来源',
+  'Your languages': '你的语言',
+  'Your own indexer': '你自己的搜索站',
+  'Your pages': '你的页面',
+  'Show sources for': '显示来源',
+};
+
+const localizedPages: Readonly<Record<string, string>> = {
+  'Debrid services': '离线下载服务', Updates: '更新', About: '关于', Tips: '使用技巧',
+  Subtitles: '字幕', Languages: '语言', 'Subtitle sources': '字幕来源', Appearance: '外观',
+  Assistant: '助手', 'Backup and restore': '备份与恢复',
+  'Browser · Ads and pop-ups': '浏览器 · 广告与弹窗',
+  'Browser · Filter lists': '浏览器 · 过滤列表',
+  'Browser · General': '浏览器 · 常规',
+  'Browser · Sites with their own setting': '浏览器 · 有独立设置的站点',
+  'Browser · Privacy and site data': '浏览器 · 隐私与站点数据',
+  Browser: '浏览器', 'Auto-download': '自动下载', Network: '网络',
+  'Speed and sharing': '速度与做种', 'Advanced network': '高级网络设置',
+  Notifications: '通知', Power: '电源', 'Video sites': '视频网站',
+  'Adding and finishing': '添加与完成', Scheduling: '定时计划', 'Search sources': '搜索来源',
+  Storage: '存储', Watches: '关注', Licenses: '许可证', 'Release notes': '版本说明',
+  'Browser · Start page': '浏览器 · 起始页', 'Browser · Found files and security': '浏览器 · 找到的文件与安全',
+  'Sites that use your account': '使用你账号的站点', 'Browser · Allowed sites': '浏览器 · 允许站点',
+  'Browser · Blocked pop-ups': '浏览器 · 被拦截的弹窗', Stats: '统计', Settings: '设置',
+};
+
+const chineseKeywords: Readonly<Record<string, readonly string[]>> = {
+  'storage-folder': ['保存目录', '存储位置', '下载位置', '保存位置', '下载目录', '文件保存在哪里'],
+  'storage-change': ['更改下载位置', '更改保存位置', '更改保存目录'],
+  'appearance-mode': ['深色模式', '黑暗模式', '夜间模式', '浅色模式'],
+  'browser-allowed-ads': ['此站点的拦截', '关闭站点拦截', '广告白名单'],
+  'browser-private-browsing': ['隐身浏览', '隐私模式'],
+  'downloads-retry': ['自动重试', '失败重试'],
+  'speed-peer-timeout': ['种子卡住', '停止等待'],
+  'speed-upload-until-shared': ['分享率', '做种比例'],
+  'video-sites-keep-working': ['保持视频网站可用', '视频读取组件自动更新'],
+  'video-sites-helper': ['视频网站助手', '读取器'],
+  'about-support-maglev': ['支持 Maglev', '赞助'],
+  'about-export-debug-log': ['导出调试日志'],
+  'about-website': ['官方网站'],
+  'about-reddit': ['Reddit 社区'],
+  'about-privacy': ['隐私政策'],
+  'about-open-source-licence': ['开源许可证'],
+  'licenses-read': ['阅读许可证'],
+  'licenses-built-with': ['使用的开源项目'],
+  'whats-new-latest': ['版本说明', '更新日志'],
+  'browser-add-list': ['添加列表地址'],
+  'browser-update-list': ['立即更新列表'],
+  'browser-links-in-group': ['在当前组内打开链接'],
+  'browser-dark-pages': ['深色页面'],
+  'browser-list-ubo-filters': ['uBlock Origin 过滤规则'],
+  'browser-list-ubo-privacy': ['uBlock Origin 隐私规则'],
+  'browser-list-ubo-badware': ['uBlock Origin 恶意软件规则'],
+  'browser-list-ubo-unbreak': ['uBlock Origin 修复规则'],
+  'browser-list-ubo-quick-fixes': ['uBlock Origin 快速修复'],
+  'browser-list-maglev-fixes': ['Maglev 修复规则'],
+  'browser-list-hagezi-pro': ['HaGeZi Pro：追踪器与遥测'],
+  'browser-group-malware': ['恶意软件'],
+  'browser-group-multipurpose': ['综合规则'],
+  'browser-group-annoyances': ['干扰内容'],
+  'downloads-offer-links': ['复制链接', '提议下载复制的链接'],
+  'updates-version': ['应用版本'],
+  'network-wifi-only': ['移动流量', '手机流量', 'wifi下载'],
+  'speed-boost-limit': ['移动流量', '手机流量'],
+  'subtitles-languages': ['字幕语言设置', '字幕语言'],
+  'updates-check': ['检查更新', '应用更新', '新版', '更新应用'],
+  'updates-lists-auto': ['列表更新', '自动刷新列表'],
+};
+
 const e = (
   id: string,
   title: string,
@@ -34,11 +351,14 @@ const e = (
   extra?: { lead?: string[]; route?: string },
 ): SettingEntry => ({
   id,
-  title,
+  title: localizedTitles[id] ?? title,
+  originalTitle: localizedTitles[id] ? title : undefined,
   page,
-  pageTitle,
-  section,
-  keywords,
+  pageTitle: localizedPages[pageTitle] ?? pageTitle,
+  originalPageTitle: pageTitle,
+  section: section && (localizedSections[section] ?? localizedPages[section] ?? section),
+  originalSection: section,
+  keywords: [...(localizedTitles[id] ? [title, ...keywords] : keywords), ...(chineseKeywords[id] ?? [])],
   ...extra,
 });
 
@@ -190,7 +510,7 @@ const ALL_SETTINGS: SettingEntry[] = [
   ),
   e(
     "about-crash-log",
-    "Clear crash log",
+    "清除崩溃日志",
     "about",
     "About",
     [
@@ -412,6 +732,9 @@ const ALL_SETTINGS: SettingEntry[] = [
     "interface",
     "Appearance",
     [
+    "颜色",
+    "色彩",
+    "主题颜色",
     "color",
     "colour",
     "theme",
@@ -584,7 +907,7 @@ const ALL_SETTINGS: SettingEntry[] = [
   ),
   e(
     "assistant-tokens",
-    "Tokens used",
+    "已用 token",
     "assistant",
     "Assistant",
     [
@@ -598,7 +921,7 @@ const ALL_SETTINGS: SettingEntry[] = [
   ),
   e(
     "assistant-notice",
-    "Show the usage notice again",
+    "再次显示收费提示",
     "assistant",
     "Assistant",
     ["notice", "warning", "privacy", "usage", "sent"],
@@ -882,7 +1205,7 @@ const ALL_SETTINGS: SettingEntry[] = [
     "Allowed sites",
     "browser-blocking",
     "Browser · Ads and pop-ups",
-    ["allow", "whitelist", "ads", "exception", "blocking off", "sites allowed to show ads", "turn off blocking"],
+    ["allow", "whitelist", "ads", "exception", "blocking off", "sites allowed to show ads", "turn off blocking", "blocking on this site", "per site", "reload without blocking", "broken page"],
     "Ads",
   ),
   e(
@@ -1176,7 +1499,7 @@ const ALL_SETTINGS: SettingEntry[] = [
   ),
   e(
     "browser-open-bookmarks",
-    "Bookmarks",
+    "书签",
     "browser",
     "Browser",
     [
@@ -1892,7 +2215,7 @@ const ALL_SETTINGS: SettingEntry[] = [
   // Search sources
   e(
     "search-adult",
-    "Show adult sources",
+    "显示成人来源",
     "search-providers",
     "Search sources",
     [
@@ -1911,7 +2234,7 @@ const ALL_SETTINGS: SettingEntry[] = [
   ),
   e(
     "search-adult-in-all",
-    "Include adult results in All",
+    "在全部中包含成人结果",
     "search-providers",
     "Search sources",
     ["adult", "nsfw", "porn", "18+", "explicit", "all", "mixed", "chip", "results"],
@@ -1919,7 +2242,7 @@ const ALL_SETTINGS: SettingEntry[] = [
   ),
   e(
     "search-warn-unsafe",
-    "Warn about risky sources",
+    "警示风险来源",
     "search-providers",
     "Search sources",
     [
@@ -2077,6 +2400,10 @@ const ALL_SETTINGS: SettingEntry[] = [
     "speed",
     "Speed and sharing",
     [
+      "限速",
+      "限流",
+      "上传限速",
+      "上传速度",
       "bandwidth",
       "throttle",
       "cap",
@@ -2095,6 +2422,11 @@ const ALL_SETTINGS: SettingEntry[] = [
     "speed",
     "Speed and sharing",
     [
+      "限速",
+      "限流",
+      "下载限速",
+      "下载速度",
+      "网速",
       "bandwidth",
       "throttle",
       "cap",
@@ -2381,7 +2713,7 @@ const ALL_SETTINGS: SettingEntry[] = [
   // Watches
   e(
     "watch-risky-sources",
-    "Download from risky sources",
+    "从风险来源下载",
     "watch",
     "Watches",
     [
@@ -2397,7 +2729,7 @@ const ALL_SETTINGS: SettingEntry[] = [
   ),
   e(
     "watch-mobile-data",
-    "Use mobile data",
+    "使用移动数据",
     "watch",
     "Watches",
     [
@@ -2412,7 +2744,7 @@ const ALL_SETTINGS: SettingEntry[] = [
   ),
   e(
     "watch-interval",
-    "Check every",
+    "检查间隔",
     "watch",
     "Watches",
     [
@@ -3170,13 +3502,6 @@ const ALL_SETTINGS: SettingEntry[] = [
     ["sites", "find site", "filter", "host", "domain", "allowed"],
   ),
   e(
-    "browser-blocking-this-site",
-    "Blocking on this site",
-    "browser-ad-sites",
-    "Browser · Allowed sites",
-    ["site", "turn off", "allow ads", "this site", "per site", "exception", "reload without blocking", "broken page"],
-  ),
-  e(
     "browser-site-rules-search",
     "Search sites",
     "browser-site-list",
@@ -3228,7 +3553,7 @@ const ALL_SETTINGS: SettingEntry[] = [
   ),
   e(
     "about-copy-crash-report",
-    "Copy crash report",
+    "复制崩溃报告",
     "about",
     "About",
     ["crash", "error", "log", "report", "bug", "copy", "problem"],
@@ -3394,9 +3719,11 @@ const WEAK_WORDS = new Set([
   "app", "always", "best", "download", "downloads", "each", "file", "files", "option", "options", "setting", "settings", "time",
 ]);
 
-/** Lowercase and drop every character that is not a letter or digit, so "Wi-Fi", "wi fi" and "wifi" match alike. */
+const HAN = /\p{Script=Han}/u;
+
+/** Fold width and case, and ignore punctuation so "Wi-Fi", "wi fi" and "wifi" match alike. */
 function norm(text: string): string {
-  return text.toLowerCase().replace(/[^a-z0-9À-￿]/g, "");
+  return text.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}\p{M}]/gu, "");
 }
 
 /** Consonant pair left by a suffix ("plugg" -> "plug"). l, s, f and z keep their pair ("call", "pass"). */
@@ -3414,6 +3741,7 @@ function collapseDouble(s: string): string {
  * 4 letters, so "share", "shared" and "sharing" all become "shar".
  */
 export function stem(raw: string): string {
+  if (HAN.test(raw)) return raw;
   const w = raw;
   let s = w;
   if (w.endsWith("ies") && w.length - 3 >= 4) s = `${w.slice(0, -3)}y`;
@@ -3454,6 +3782,7 @@ function partOf(text: string): Part {
 
 interface Fields {
   title: Part;
+  originalTitle: Part | null;
   keywords: Part[];
   /** Section and page name. Never fuzzy-matched. */
   place: Part;
@@ -3469,20 +3798,21 @@ function fieldsOf(entry: SettingEntry): Fields {
   let f = fieldCache.get(entry);
   if (!f) {
     const title = partOf(entry.title);
+    const originalTitle = entry.originalTitle ? partOf(entry.originalTitle) : null;
     const keywords = entry.keywords.map(partOf);
-    const place = partOf(`${entry.section ?? ""} ${entry.pageTitle}`);
-    const tokens = [title, ...keywords]
-      .flatMap((p) => p.words)
+    const place = partOf(`${entry.section ?? ""} ${entry.pageTitle} ${entry.originalSection ?? ""} ${entry.originalPageTitle ?? ""}`);
+    const titleWords = [...title.words, ...(originalTitle?.words ?? [])];
+    const tokens = [...titleWords, ...keywords.flatMap((p) => p.words)]
       .filter((t) => t.length >= 3);
-    f = { title, keywords, place, tokens, titleTokens: title.words.filter((t) => t.length >= 3) };
+    f = { title, originalTitle, keywords, place, tokens, titleTokens: titleWords.filter((t) => t.length >= 3) };
     fieldCache.set(entry, f);
   }
   return f;
 }
 
-/** True when a stemmed query word occurs in a field. Words over 3 letters match anywhere; shorter ones match a word start. */
+/** Han text and words over 3 letters match anywhere; shorter Latin words match a word start. */
 function partMatch(part: Part, q: string): boolean {
-  if (q.length > 3) return part.flat.includes(q);
+  if (q.length > 3 || HAN.test(q)) return part.flat.includes(q);
   return part.words.some((w) => w.startsWith(q));
 }
 
@@ -3508,6 +3838,7 @@ function editDistance(a: string, b: string): number {
  * A 3-letter word matches a 4-letter word when deleting one letter from that word gives it ("wfi" -> "wifi").
  */
 function typoMatch(q: string, token: string): boolean {
+  if (HAN.test(q) || HAN.test(token)) return false;
   const max = q.length >= 7 ? 2 : q.length >= 4 ? 1 : 0;
   if (max > 0) return editDistance(q, token) <= max;
   if (q.length === 3 && token.length === 4) {
@@ -3523,8 +3854,8 @@ function typoMatch(q: string, token: string): boolean {
  * 3 section or page. -1 when it does not match.
  */
 function directTier(f: Fields, q: string): number {
-  if (f.title.flat.startsWith(q)) return 0;
-  if (partMatch(f.title, q)) return 1;
+  if (f.title.flat.startsWith(q) || f.originalTitle?.flat.startsWith(q)) return 0;
+  if (partMatch(f.title, q) || (f.originalTitle && partMatch(f.originalTitle, q))) return 1;
   if (f.keywords.some((k) => partMatch(k, q))) return 2;
   if (partMatch(f.place, q)) return 3;
   return -1;
@@ -3537,7 +3868,7 @@ function directTier(f: Fields, q: string): number {
  */
 function memberTier(f: Fields, m: string): number {
   if (m.length <= 3) {
-    if (f.title.words.includes(m) || f.keywords.some((k) => k.words.includes(m))) return 2.5;
+    if (f.title.words.includes(m) || f.originalTitle?.words.includes(m) || f.keywords.some((k) => k.words.includes(m))) return 2.5;
     if (f.place.words.includes(m)) return 3.5;
     return -1;
   }
@@ -3616,7 +3947,7 @@ export function searchSettings(
   const matchable =
     content.length === 1
       ? content
-      : content.filter((w) => w.length >= 3 || /\d/.test(w));
+      : content.filter((w) => w.length >= 3 || /\d/.test(w) || HAN.test(w));
   const strong = matchable.filter((w) => !WEAK_WORDS.has(w));
   const relaxed = matchable.length === 2 && strong.length === 1;
   const need =
@@ -3627,8 +3958,9 @@ export function searchSettings(
   const scored: { entry: SettingEntry; score: Score }[] = [];
   index.forEach((entry, order) => {
     const f = fieldsOf(entry);
-    const titleLength = norm(entry.title).length;
-    const exact = f.title.flat === queryFlat ? 0 : f.title.flat.startsWith(queryFlat) ? 1 : 2;
+    const titleLength = norm(HAN.test(spaced) ? entry.title : entry.originalTitle ?? entry.title).length;
+    const titles = [f.title, ...(f.originalTitle ? [f.originalTitle] : [])];
+    const exact = titles.some((t) => t.flat === queryFlat) ? 0 : titles.some((t) => t.flat.startsWith(queryFlat)) ? 1 : 2;
     const lead = entry.lead?.some((l) => norm(l) === joined) ? 1 : 0;
     let best: Score | null = null;
 

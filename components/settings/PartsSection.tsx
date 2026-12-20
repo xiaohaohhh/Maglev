@@ -23,7 +23,7 @@ export function PartsSection() {
         onChange={(v) => update({ downloadParts: v as DownloadParts })}
       />
       <SliderSetting
-        label="Video stream parts at once"
+        label="同时下载的视频片段数"
         caption="For videos saved from sites. Faster on a fast connection. Uses more memory."
         stops={STREAM_CHUNK_CHOICES}
         value={prefs.streamChunks}

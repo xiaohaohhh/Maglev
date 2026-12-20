@@ -102,7 +102,7 @@ function NeedsAttention() {
           tone="warning"
           title={banners.settings.notificationsOff.title}
           body={banners.settings.notificationsOff.body}
-          actionLabel="Open settings"
+          actionLabel="打开设置"
           onAction={() => void Linking.openSettings()}
           actionBeside
         />,
@@ -114,7 +114,7 @@ function NeedsAttention() {
           key="battery"
           tone="warning"
           title={banners.settings.batteryRestricted.title}
-          actionLabel="Allow"
+          actionLabel="允许"
           onAction={() => void maglevEngine.openBatterySettings().then(refreshPermissions)}
         />,
       );

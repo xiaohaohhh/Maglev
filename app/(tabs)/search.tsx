@@ -390,7 +390,7 @@ export default function SearchScreen() {
       show({
         tone: 'success',
         title: status === 'already' ? `已在追更：${target.title}` : `已开始追更：${target.title}`,
-        actionLabel: 'Open Feeds',
+        actionLabel: '打开订阅',
         onAction: openFeeds,
       });
     },
@@ -537,7 +537,7 @@ export default function SearchScreen() {
             <Text style={styles.fixBody}>验证后可获得更多结果。</Text>
           </View>
           <Button label="修复" variant="ghost" buttonRef={fixBtnRef} onPress={startFix} accessibilityLabel="修复需要快速检查的来源" />
-          <IconButton icon="close" size={16} onPress={dismissFix} accessibilityLabel="Dismiss" />
+          <IconButton icon="close" size={16} onPress={dismissFix} accessibilityLabel="关闭" />
         </View>
       </Reveal>
     ),

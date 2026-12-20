@@ -66,8 +66,8 @@ export function BatchSheet({ items, onClose, onStart }: { items: FoundItem[] | n
           {/* Its own row: three buttons side by side would not fit at large text sizes. It downloads nothing, so a full phone still allows it. */}
           <Button label={queueCopy.addToQueue} variant="secondary" fullWidth disabled={list.length === 0} onPress={() => start(true)} />
           <ButtonPair>
-            <Button label="Start" fullWidth disabled={doesntFit || list.length === 0} onPress={() => start(false)} />
-            <Button label="Cancel" variant="ghost" fullWidth onPress={onClose} />
+            <Button label="开始" fullWidth disabled={doesntFit || list.length === 0} onPress={() => start(false)} />
+            <Button label="取消" variant="ghost" fullWidth onPress={onClose} />
           </ButtonPair>
         </View>
       </View>

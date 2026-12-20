@@ -29,6 +29,20 @@ async function main() {
     process.exit(1);
   }
   const { SETTINGS_INDEX, searchSettings, SYNONYM_GROUPS } = await import(pathToFileURL(indexPath).href);
+  const idsFor = (q) => searchSettings(q).map((e) => e.id);
+  check('中文短词可匹配标题中间', idsFor('文件夹').includes('storage-folder'));
+  check('中文限速同时找到下载和上传限制', idsFor('限速').includes('speed-download-limit') && idsFor('限速').includes('speed-upload-limit'));
+  check('中文限流同时找到下载和上传限制', idsFor('限流').includes('speed-download-limit') && idsFor('限流').includes('speed-upload-limit'));
+  check('颜色找到主题色', idsFor('颜色').includes('appearance-accent'));
+  for (const [query, id] of [
+    ['保存目录', 'storage-folder'], ['存储位置', 'storage-folder'], ['文件保存在哪里', 'storage-folder'],
+    ['更改下载位置', 'storage-change'], ['深色模式', 'appearance-mode'], ['黑暗模式', 'appearance-mode'],
+    ['夜间模式', 'appearance-mode'], ['移动流量', 'network-wifi-only'], ['手机流量', 'speed-boost-limit'],
+    ['wifi下载', 'network-wifi-only'], ['字幕语言设置', 'subtitles-languages'], ['自动更新列表', 'updates-lists-auto'],
+    ['应用更新', 'updates-check'],
+  ]) check(`中文搜索“${query}”找到 ${id}`, idsFor(query).includes(id));
+  const shortLatin = [{ id: 'one', title: 'alpha wifi', page: 'p', pageTitle: 'P', keywords: [] }];
+  check('英文短词仍不匹配词中间', searchSettings('if', shortLatin).length === 0);
 
   // Pages: every app/settings/*.tsx except redirects and host-parameterized detail screens must have at least one entry.
   const paramPages = new Set(["browser-blocked-popups-site", "browser-site-rules"]);
@@ -83,6 +97,10 @@ async function main() {
     JSON.stringify(ids1) === JSON.stringify(ids3),
   );
   check(
+    "full-width Wi-Fi returns the same ids",
+    JSON.stringify(ids1) === JSON.stringify(searchSettings("Ｗｉ－Ｆｉ").map((e) => e.id)),
+  );
+  check(
     "'wifi' returns at least 2 results",
     ids1.length >= 2,
     `got ${ids1.length}`,
@@ -91,18 +109,27 @@ async function main() {
   const dark = searchSettings("dark");
   check(
     "'dark' finds the Appearance mode entry",
-    dark.some((e) => e.page === "interface" && /mode/i.test(e.title)),
+    dark.some((e) => e.page === "interface" && e.id === "appearance-mode"),
     dark.map((e) => e.title).join(", "),
   );
+  check(
+    "OLED mode keeps its internal value with Chinese display labels",
+    /value: 'oled', label: '深黑'/.test(read('app/settings/interface.tsx')) && /oled: '深黑'/.test(read('app/(tabs)/settings.tsx')),
+  );
+  const bugReport = searchSettings("bug").find((e) => e.id === "about-report-bug");
+  check("'bug' still finds the Chinese report-problem setting", bugReport?.title === "报告问题", bugReport?.title);
+  const assistantUsage = searchSettings("token").find((e) => e.id === "assistant-tokens");
+  check("'token' finds the Chinese assistant usage row", assistantUsage?.title === "文本用量", assistantUsage?.title);
 
   check("'' returns []", searchSettings("").length === 0);
   check("'   ' returns []", searchSettings("   ").length === 0);
   check("'zzzz' returns []", searchSettings("zzzz").length === 0);
+  check('empty Settings search copy is Chinese', read('components/settings/SettingsSearch.tsx').includes('没有与“${query.trim()}”匹配的设置。'));
   check("results are capped at 30", searchSettings("e").length <= 30);
   const redirectToggle = searchSettings("Block automatic redirects")[0];
   check(
     "the exact redirect switch label opens the site manager",
-    redirectToggle?.title === "Block automatic redirects" && redirectToggle.page === "browser-site-list",
+    redirectToggle?.title === "拦截自动跳转" && redirectToggle.page === "browser-site-list",
     redirectToggle ? redirectToggle.title + " / " + redirectToggle.page : "no result",
   );
 
@@ -377,7 +404,7 @@ async function main() {
   check(
     "'App version' entry is not on About (it is a footer there)",
     !SETTINGS_INDEX.some(
-      (e) => e.page === "about" && e.title === "App version",
+      (e) => e.page === "about" && e.title === "应用版本",
     ),
   );
   const ssid = searchSettings("wifi");
@@ -393,8 +420,8 @@ async function main() {
     !settingsTab.includes("persistentScrollbar"),
   );
   check(
-    "settings.tsx contains 'Search sources'",
-    settingsTab.includes("Search sources"),
+    "settings.tsx displays the Chinese Search sources label",
+    settingsTab.includes("搜索来源"),
   );
   check(
     "settings.tsx routes to 'updates'",
@@ -490,7 +517,7 @@ async function main() {
     "Release notes",
     "Source code on GitHub",
   ]) {
-    check(`index has "${t}"`, SETTINGS_INDEX.some((e) => e.title === t));
+    check(`index has "${t}"`, SETTINGS_INDEX.some((e) => (e.originalTitle ?? e.title) === t));
   }
 
   // Rows added with swipe, file icons, tab swipe and stats backup are searchable.
@@ -558,22 +585,22 @@ async function main() {
     check(`audit: '${q}' finds ${id} first`, top(q, 1)[0] === id, top(q, 3).join(","));
   }
   const typo = searchSettings("downlaod")[0];
-  check("audit: 'downlaod' finds a row with download in its title", !!typo && /download/i.test(typo.title), typo && typo.title);
+  check("audit: 'downlaod' finds a download row", !!typo && /download/i.test(typo.originalTitle ?? typo.title), typo && typo.title);
   // Two words, one of them weak: the other word alone qualifies; two strong words still both need to match.
   check("audit: 'dark zzzz' still finds nothing", searchSettings("dark zzzz").length === 0);
 
-  // Moved, renamed and merged rows: the index points at the page that shows them, under the visible label.
-  for (const [id, page, title] of [
-    ["video-sites-keep-working", "video-sites", "Update automatically"],
-    ["video-sites-update-mobile", "video-sites", "Update on mobile data"],
-    ["video-sites-helper", "video-sites", "Video reader"],
-    ["video-sites-type", "video-sites", "Save as"],
-    ["browser-hide-small", "browser-more", "Hide small files in Find videos"],
-    ["browser-https-first", "browser-more", "Use https when possible"],
-    ["browser-keep-private-site-choices", "browser-privacy", "Keep pop-up and ad choices from private tabs"],
+  // Moved, renamed and merged rows keep the upstream label searchable and focus the visible row.
+  for (const [id, page, originalTitle, title] of [
+    ["video-sites-keep-working", "video-sites", "Update automatically", "自动更新"],
+    ["video-sites-update-mobile", "video-sites", "Update on mobile data", "移动数据下更新"],
+    ["video-sites-helper", "video-sites", "Video reader", "视频读取组件"],
+    ["video-sites-type", "video-sites", "Save as", "另存为"],
+    ["browser-hide-small", "browser-more", "Hide small files in Find videos", "在找视频中隐藏小文件"],
+    ["browser-https-first", "browser-more", "Use https when possible", "尽可能使用 HTTPS"],
+    ["browser-keep-private-site-choices", "browser-privacy", "Keep pop-up and ad choices from private tabs", "保留无痕标签页的弹窗和广告设置"],
   ]) {
     const entry = SETTINGS_INDEX.find((x) => x.id === id);
-    check(`entry ${id} is "${title}" on ${page}`, !!entry && entry.page === page && entry.title === title, entry && `${entry.page} / ${entry.title}`);
+    check(`entry ${id} is "${title}" on ${page} and retains "${originalTitle}"`, !!entry && entry.page === page && entry.title === title && entry.originalTitle === originalTitle, entry && `${entry.page} / ${entry.title}`);
   }
   check("the Browser hub entries for the removed pages are gone", !SETTINGS_INDEX.some((x) => x.id === "browser-hub-media" || x.id === "browser-hub-advanced"));
   check("the removed browser pages have no file", !exists("app/settings/browser-media.tsx") && !exists("app/settings/browser-advanced.tsx") && exists("app/settings/browser-more.tsx"));
@@ -582,7 +609,10 @@ async function main() {
     /historyCopy\.settings\.private\}[\s\S]{0,400}historyCopy\.settings\.keepSiteChoices\}[\s\S]{0,300}disabled=\{!prefs\.privateBrowsing\}/.test(read("app/settings/browser-privacy.tsx")),
   );
   const home = read("app/(tabs)/settings.tsx");
-  check("Settings home: Browser has its own icon and sits outside Network and power", /icon: 'browser', title: 'Browser'/.test(home) && !/networkRows[\s\S]{0,400}title: 'Browser'/.test(home));
+  check("Settings home: Browser has its own icon and sits outside Network and power", /icon: 'browser', title: '浏览器'/.test(home) && !/networkRows[\s\S]{0,400}title: '浏览器'/.test(home));
+  check("Chinese search finds the localized proxy row", searchSettings("SOCKS5 代理")[0]?.id === "network-proxy-enable");
+  check("Chinese search finds the bookmark row", searchSettings("导入书签")[0]?.id === "browser-import-bookmarks");
+  check("Chinese two-character terms stay searchable", searchSettings("下载 限制").some((e) => e.id === "speed-download-limit"));
 
   if (failed > 0) {
     console.error(`\n${failed} check(s) failed`);

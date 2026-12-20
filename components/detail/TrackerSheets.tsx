@@ -49,7 +49,7 @@ export function AddTrackerSheet({ visible, onClose, busy, text, onTextChange, er
       <View style={s.actions}>
         <ButtonPair>
           <Button label={count > 1 ? `添加 ${count}` : '添加'} fullWidth loading={busy} disabled={busy} onPress={onSubmit} />
-          <Button label="Cancel" variant="ghost" fullWidth disabled={busy} onPress={onClose} />
+          <Button label="取消" variant="ghost" fullWidth disabled={busy} onPress={onClose} />
         </ButtonPair>
       </View>
     </Sheet>

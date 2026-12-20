@@ -338,10 +338,10 @@ export function StreamSheet({ item, pageTitle, userAgent = '', pageUrl = '', all
               disabled={adding}
             />
             {phase === 'error' ? (
-              canRetry ? <Button label="Try again" onPress={() => setTries((n) => n + 1)} /> : <Button label="Close" onPress={onClose} />
+              canRetry ? <Button label="重试" onPress={() => setTries((n) => n + 1)} /> : <Button label="关闭" onPress={onClose} />
             ) : (
               <View style={styles.startCell}>
-                <MorphButton label="Start" morphed={adding && !queuedAdd} disabled={phase !== 'ready' || !variant || doesntFit || save.blocked} onPress={() => void start()} />
+                <MorphButton label="开始" morphed={adding && !queuedAdd} disabled={phase !== 'ready' || !variant || doesntFit || save.blocked} onPress={() => void start()} />
               </View>
             )}
           </View>

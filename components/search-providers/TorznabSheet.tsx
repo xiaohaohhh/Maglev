@@ -85,7 +85,7 @@ export function TorznabSheet({
       ) : null}
       <ButtonPair>
         <Button label="添加" fullWidth onPress={submit} disabled={!ready} loading={busy} />
-        <Button label="Cancel" variant="ghost" fullWidth onPress={onClose} />
+        <Button label="取消" variant="ghost" fullWidth onPress={onClose} />
       </ButtonPair>
     </Sheet>
   );

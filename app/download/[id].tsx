@@ -467,7 +467,7 @@ export default function DownloadScreen() {
           testID="download-header-action"
         />
       ) : null}
-      <IconButton icon="more" accessibilityLabel="More options" pressableRef={moreRef} onPress={() => setMoreOpen(true)} testID="download-more" />
+      <IconButton icon="more" accessibilityLabel="更多选项" pressableRef={moreRef} onPress={() => setMoreOpen(true)} testID="download-more" />
     </>
   );
 

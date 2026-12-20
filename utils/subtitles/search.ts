@@ -116,7 +116,7 @@ async function guarded<T>(p: SubtitleProvider, waitMs: number, cancel: AbortSign
   try {
     return { state: 'ok', value: await Promise.race([work, gate]) };
   } catch (e) {
-    if (e instanceof ProviderError && e.kind === 'cancelled') return { state: 'cancelled', message: 'Canceled' };
+    if (e instanceof ProviderError && e.kind === 'cancelled') return { state: 'cancelled', message: '已取消' };
     const code = failureCode(e);
     const message = e instanceof Error ? e.message : 'Unexpected error';
     if (code === 'timeout') return { state: 'timeout', message };

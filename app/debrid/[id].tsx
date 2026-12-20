@@ -211,7 +211,7 @@ export default function DebridScreen() {
       {headerAction ? (
         <IconButton icon={headerAction.icon} accessibilityLabel={headerAction.label} onPress={() => void run(headerAction.kind)} />
       ) : null}
-      <IconButton icon="more" accessibilityLabel="More options" pressableRef={moreRef} onPress={() => setMoreOpen(true)} />
+      <IconButton icon="more" accessibilityLabel="更多选项" pressableRef={moreRef} onPress={() => setMoreOpen(true)} />
     </>
   );
 

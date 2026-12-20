@@ -151,7 +151,7 @@ export function AssistantChatView({ chat, onOpenSettings, onChooseFiles, onOpenT
           accessibilityRole="button"
           accessibilityLabel="清空对话"
         >
-          <Text style={styles.clearText}>Clear</Text>
+          <Text style={styles.clearText}>清除</Text>
         </PressableScale>
       ) : null}
     </View>

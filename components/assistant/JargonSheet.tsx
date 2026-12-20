@@ -29,7 +29,7 @@ export function JargonSheet({ termKey, onClose }: JargonSheetProps) {
       visible={!!found}
       onClose={onClose}
       title={entry?.label ?? ''}
-      subtitle={entry?.aka && entry.aka.length > 0 ? `Also called ${entry.aka.join(', ')}` : undefined}
+      subtitle={entry?.aka && entry.aka.length > 0 ? `也称为 ${entry.aka.join(', ')}` : undefined}
     >
       {entry ? (
         <>
@@ -43,7 +43,7 @@ export function JargonSheet({ termKey, onClose }: JargonSheetProps) {
           ) : null}
         </>
       ) : null}
-      <Button label="Close" variant="secondary" fullWidth onPress={onClose} />
+      <Button label="关闭" variant="secondary" fullWidth onPress={onClose} />
     </Sheet>
   );
 }

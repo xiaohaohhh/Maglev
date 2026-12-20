@@ -262,7 +262,7 @@ export default function TorrentDetailScreen() {
               .addTrackers(id, e.urls)
               .then((res) => {
                 if (res.ok) send({ type: 'OK', addedCount: res.added });
-                else send({ type: 'ERR', message: res.debugMessage || "Couldn't add the trackers." });
+                else send({ type: 'ERR', message: res.debugMessage || "无法添加 Tracker。" });
               })
               .catch(() => send({ type: 'ERR', message: "无法添加追踪器，请重试。" }));
           } else {
@@ -274,10 +274,10 @@ export default function TorrentDetailScreen() {
                   setHiddenTrackers((h) => [...h, url]);
                   send({ type: 'OK' });
                 } else {
-                  send({ type: 'ERR', message: res.debugMessage || "Couldn't remove the tracker." });
+                  send({ type: 'ERR', message: res.debugMessage || "无法移除 Tracker。" });
                 }
               })
-              .catch(() => send({ type: 'ERR', message: "Couldn't remove the tracker." }));
+              .catch(() => send({ type: 'ERR', message: "无法移除 Tracker。" }));
           }
           break;
         default:
@@ -943,11 +943,11 @@ export default function TorrentDetailScreen() {
       {snap.state === 'CHECKING' || snap.state === 'INITIALIZING' || snap.state === 'MOVING' || heldByFiles || snap.allSkipped || doneForGood ? null : (
         <IconButton
           icon={btnRunning ? 'pause' : btn?.state === 'ERROR' ? 'retry' : 'play'}
-          accessibilityLabel={btnRunning ? 'Pause' : btn?.state === 'ERROR' ? '重试' : 'Resume'}
+          accessibilityLabel={btnRunning ? '暂停' : btn?.state === 'ERROR' ? '重试' : '继续'}
           onPress={ruleResume ? handleResumeAnyway : handlePlayPause}
         />
       )}
-      <IconButton icon="more" accessibilityLabel="More options" pressableRef={moreRef} onPress={() => setMoreOpen(true)} />
+      <IconButton icon="more" accessibilityLabel="更多选项" pressableRef={moreRef} onPress={() => setMoreOpen(true)} />
     </>
   ) : null;
 
@@ -1193,7 +1193,7 @@ export default function TorrentDetailScreen() {
       <ProgressCard
         badge={<StateBadge state={snap.state} label={snap.allSkipped ? ALL_SKIPPED_TEXT : undefined} pausedBy={snap.pausedBy} moveProgress={snap.moveProgress} resumesAt={resumesAt} resolving={resolving} blocks={blockCtx} finished={snap.finished} />}
         percent={formatProgressPercent(frac)}
-        percentLabel={`${(frac * 100).toFixed(1)} percent`}
+        percentLabel={`${(frac * 100).toFixed(1)}%`}
         progress={frac}
         tone={tone}
         flow={boosting ? 'boost' : null}

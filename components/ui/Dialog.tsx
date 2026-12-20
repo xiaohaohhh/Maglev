@@ -180,7 +180,7 @@ function DialogContent({
     <Modal visible transparent animationType="none" onRequestClose={onClose} statusBarTranslucent navigationBarTranslucent>
       <View style={styles.root}>
         <Animated.View style={[styles.backdrop, backdropStyle]}>
-          <Pressable style={StyleSheet.absoluteFill} onPress={onClose} accessibilityRole="button" accessibilityLabel="Close" />
+          <Pressable style={StyleSheet.absoluteFill} onPress={onClose} accessibilityRole="button" accessibilityLabel="关闭" />
         </Animated.View>
         <Animated.View testID={testID} accessibilityViewIsModal style={[styles.card, { maxHeight }, cardStyle]}>
           {hero}

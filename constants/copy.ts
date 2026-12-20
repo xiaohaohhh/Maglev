@@ -68,10 +68,10 @@ export const notices = {
     notTorrentFile: "这不是 .torrent 文件。",
     openFileFailed: "无法打开此文件。",
     clipboardEmpty: '你的剪贴板是空的。',
-    clipboardNoLink: "What you copied isn't a link.",
+    clipboardNoLink: "复制的内容不是链接。",
     startDownloadFailed: "无法开始此下载。",
     folderPickerFailed: "无法打开文件夹选择器，请重试。",
-    defaultFolderFailed: "Couldn't reset the download folder. Try again.",
+    defaultFolderFailed: "无法重置下载文件夹，请重试。",
     folderNotDirect: "Maglev 无法直接保存到此文件夹，请选择其他文件夹。",
     storageRefused: '存储访问被拒绝。文件改存到应用存储。',
     readFileFailed: "无法读取此文件，请选择其他文件。",
@@ -181,8 +181,8 @@ export const notices = {
     resumedToStream: '已恢复为流式播放。',
   },
   storage: {
-    folderUpdated: 'Download folder updated.',
-    defaultFolderRestored: 'Using the default download folder.',
+    folderUpdated: '下载文件夹已更新。',
+    defaultFolderRestored: '正在使用默认下载文件夹。',
   },
 } as const;
 
@@ -253,11 +253,11 @@ export const SEARCH_ADD_SOURCES = 'Add sources';
 export const offSourcesSentence = (k: number): string => (k === 1 ? '1 more source is off.' : `${k} more sources are off.`);
 
 export const empty = {
-  settingsFeedRules: { title: 'No rules yet', body: 'A rule picks which new items to download.' },
-  settingsFeedRulesNoFeeds: { title: 'No feeds followed', body: 'Add a feed in Feeds first, then make a rule here.' },
-  settingsScheduleRules: { title: 'No rules yet', body: 'Add one to pause or limit speed at certain times.' },
-  settingsSourcesNoneOn: { title: 'No sources on', body: 'Turn on a source below.' },
-  settingsSourcesNoneCover: (category: string) => ({ title: 'Nothing covers this', body: `No source that's on covers ${category}.` }),
+  settingsFeedRules: { title: '暂无规则', body: '规则决定下载哪些新条目。' },
+  settingsFeedRulesNoFeeds: { title: '尚未关注任何订阅源', body: '先在「订阅源」中添加订阅源，再到这里创建规则。' },
+  settingsScheduleRules: { title: '暂无规则', body: '添加计划，在指定时间暂停或限制速度。' },
+  settingsSourcesNoneOn: { title: '未启用任何来源', body: '请在下方启用一个来源。' },
+  settingsSourcesNoneCover: (category: string) => ({ title: '没有来源支持此内容', body: `当前启用的来源均不支持${category}。` }),
   statsCargo: { title: '此时段暂无已完成下载', body: '此时段已完成的下载会按来源显示在这里。' },
   statsSites: { title: '暂无网站记录', body: '来自视频网站、链接和浏览器的下载会在这里显示网站。种子没有网站信息。' },
   statsQuality: { title: '暂无网站下载', body: '从视频网站下载时选择画质，即可在这里查看统计。' },
@@ -458,7 +458,7 @@ export const historyCopy = {
   settings: {
     section: '历史记录',
     private: '无痕浏览',
-    privateSubtitle: 'No history or tabs kept. Cookies are cleared when you leave. Site storage and third-party cookies can stay.',
+    privateSubtitle: '不会保留浏览记录或标签页。离开时会清除 Cookie。网站存储的数据和第三方 Cookie 可能仍会保留。',
     privateIndicator: '已开启无痕浏览',
     keepSiteChoices: '保留无痕标签页的弹窗和广告设置',
     keepSiteChoicesSubtitle:
@@ -477,7 +477,7 @@ export const historyCopy = {
     rangeTitle: '清除历史记录',
     rangeSubtitle: '移除在浏览器中访问过的页面记录。',
     dataTitle: '清除浏览数据',
-    dataSubtitle: 'Signs you out of sites and resets site checks passed in Search.',
+    dataSubtitle: '退出所有网站的登录状态，并重置在搜索中已通过的网站验证。',
     ranges: { hour: '最近一小时', today: '今天', week: '最近 7 天', all: '不限时间' },
     history: '历史记录',
     cookies: 'Cookie 和站点数据',
@@ -653,7 +653,7 @@ export const foundTray = {
   select: 'Select',
   /** Button on the already-in-Transfers notice. */
   open: 'Open',
-  selectLabel: 'Select several files',
+  selectLabel: '选择多个文件',
   selectAll: 'Select all',
   selectNone: 'Select none',
   cancelSelect: 'Cancel',
@@ -695,7 +695,7 @@ export const partsRow = {
  * the More sheet and the New folder sheet. A pick is for one download and never changes the default folder.
  */
 export const saveToCard = {
-  title: 'Save to',
+  title: '保存到',
   chipDefault: 'Default',
   /** The type chip while Maglev can't tell the type yet, and for a batch, where each file has its own. */
   chipByType: 'By type',
@@ -719,27 +719,27 @@ export const saveToCard = {
   missingTitle: (name: string) => `Maglev can't save to ${name}`,
   missingBody: 'The folder was moved or deleted, or access was removed.',
   /** A folder picked just now that was never saved: it did not stop working, it never worked. */
-  neverWorkedBody: 'Pick another one.',
+  neverWorkedBody: '请选择其他选项。',
   pickAgain: 'Pick again',
   /** Spoken for the radio group of chips. */
-  groupLabel: 'Choose where to save',
+  groupLabel: '选择保存位置',
 } as const;
 
 /** Settings, Storage, Saved folders: the list of folders Maglev remembers from the Save to card. */
 export const savedFoldersCopy = {
-  title: 'Saved folders',
-  subtitle: 'Folders you picked for one download',
-  caption: 'Removing a folder only takes it off this list. Your files stay where they are.',
+  title: '已保存的文件夹',
+  subtitle: '为单个下载选过的文件夹',
+  caption: '移除文件夹只会将它从此列表中移除，文件仍保留在原位置。',
   clearAll: '全部清空',
-  clearTitle: 'Clear all saved folders?',
-  clearBody: 'Maglev forgets these folders. Your files stay where they are.',
-  keep: 'Keep them',
+  clearTitle: '清除所有已记住的文件夹？',
+  clearBody: 'Maglev 将清除这些文件夹的记录。你的文件会保留在原处。',
+  keep: '保留',
   remove: (name: string) => `移除 ${name}`,
   removed: (name: string) => `已移除 ${name}。`,
-  cleared: (n: number) => (n === 1 ? 'Cleared 1 saved folder.' : `Cleared ${n} saved folders.`),
-  undo: 'Undo',
-  emptyTitle: 'No saved folders yet',
-  emptyBody: 'Pick a folder from More when you add a download. Maglev keeps your last ones here.',
+  cleared: (n: number) => (n === 1 ? '已清除 1 条文件夹记录。' : `已清除 ${n} 条文件夹记录。`),
+  undo: '撤销',
+  emptyTitle: '暂无保存的文件夹',
+  emptyBody: '添加下载时，在「更多」中选择文件夹。Maglev 会在这里保留最近选过的文件夹。',
 } as const;
 
 /** Labels on the browser's stream sheet. Not linted as notices; they are short field names. */
@@ -799,10 +799,10 @@ export const BROWSER_FILE_REFUSED = 'The site refused this download. Reload the 
 export const linkBatchCopy = {
   title: '复核链接',
   fieldLabel: '链接',
-  found: (n: number) => `Found ${n} ${n === 1 ? 'link' : 'links'}`,
-  foundInFile: (file: string, n: number) => `${file}: found ${n} ${n === 1 ? 'link' : 'links'}`,
+  found: (n: number) => `找到 ${n} 个${n === 1 ? 'link' : 'links'}`,
+  foundInFile: (file: string, n: number) => `${file}：找到 ${n} ${n === 1 ? 'link' : 'links'}`,
   noneFound: '此文字中没有找到链接。',
-  review: (n: number) => `Review ${n} ${n === 1 ? 'link' : 'links'}`,
+  review: (n: number) => `查看 ${n} ${n === 1 ? 'link' : 'links'}`,
   importTxt: '导入 .txt 文件',
   fileTooBig: '此文件太大无法读取。拆分后再试。',
   fileUnreadable: "无法读取此文件。",
@@ -812,12 +812,12 @@ export const linkBatchCopy = {
     inTransfers: (n: number) => `${n} 项已在传输中`,
     cantAdd: (n: number) => `${n} 项无法添加`,
   },
-  filters: { label: 'Show', all: 'All', ticked: '已勾选', notTicked: '未勾选', selectAll: '全选', clear: 'Clear' },
-  add: (n: number) => `Add ${n} ${n === 1 ? 'link' : 'links'}`,
+  filters: { label: '显示', all: '全部', ticked: '已勾选', notTicked: '未勾选', selectAll: '全选', clear: '清除' },
+  add: (n: number) => `添加 ${n} 个${n === 1 ? 'link' : 'links'}`,
   addNone: '至少勾选一个链接',
   capNote: (n: number) => `仅添加前 ${n} 项`,
   lines: {
-    torrent: 'Magnet link',
+    torrent: '磁力链接',
     hash: 'Info hash。勾选后作为种子添加。',
     hashName: '按 info hash 找种子',
     serviceOn: '你保存的服务已开启。单独添加这个。',
@@ -829,7 +829,7 @@ export const linkBatchCopy = {
     playlist: '播放列表。单独添加它以选择视频。',
     ownNetwork: '在你自己的网络中。单独添加它。',
     unsupported: "这不是网页链接，Maglev 无法添加。",
-    inTransfers: 'Already in Transfers',
+    inTransfers: '已在传输列表中',
     overCap: '超出单次添加上限',
     later: '链接 · 添加时已检查',
   },
@@ -837,7 +837,7 @@ export const linkBatchCopy = {
     added: (ok: number, total: number) => `已添加 ${ok} / ${total} 个链接。`,
     someFailed: (n: number) => `${n} 项无法添加。`,
   },
-  undo: 'Undo',
+  undo: '撤销',
   /** The options row above Add: folder, video quality (only when a video page is ticked) and when it starts. */
   options: {
     row: (folder: string, videos: string | null, paused: boolean) =>
@@ -850,14 +850,14 @@ export const linkBatchCopy = {
     startNow: '立即开始',
     addPaused: '以暂停状态添加',
     network: '跟随设置 › 网络。开启仅 Wi-Fi 时它们等待 Wi-Fi。',
-    done: 'Done',
+    done: '完成',
   },
   saveFailed: "无法保存链接列表，请重试。",
   /** The Transfers line for a batch. */
   line: {
     adding: (at: number, total: number) => `正在添加链接：${at} / ${total}`,
-    videos: (n: number) => `${n} video ${n === 1 ? 'page is' : 'pages are'} read one at a time.`,
-    waitingWifi: 'Waiting for Wi-Fi',
+    videos: (n: number) => `${n} 个视频页面将逐个读取（${n === 1 ? 'page is' : 'pages are'}）。`,
+    waitingWifi: '等待 Wi-Fi',
     waitingOnline: '网络未连接',
     waitingTurn: '先等待文件列表',
     removing: '正在移除你添加的链接',
@@ -865,19 +865,19 @@ export const linkBatchCopy = {
   /** Words for an entry's result on the details screen. `failed` entries use the one-link messages. */
   results: {
     added: '已添加',
-    duplicate: 'Already in Transfers',
+    duplicate: '已在传输列表中',
     no_space: '未添加：存储空间已满',
     stopped: '未添加：你已停止',
     listStopped: '未添加：站点已停止这些',
     timeout: '耗时过长',
     removed: '已移除',
-    waiting: 'Waiting',
+    waiting: '等待中',
     reading: '正在读取…',
-    adding: 'Adding…',
+    adding: '正在添加…',
   },
   /** `failed` counts only real failures: already in Transfers and stopped by you are not failures. */
   summary: (added: number, total: number, failed: number) =>
-    failed > 0 ? `Added ${added} of ${total}. ${failed} couldn't be added.` : `Added ${added} of ${total}.`,
+    failed > 0 ? `已添加 ${added}/${total} 项。还有 ${failed} 项未能添加。` : `已添加 ${added}/${total} 项。`,
   summaryUndone: '已移除你添加的链接。',
   detailsTitle: '链接',
   notAFile: '不是文件，页面上也没有视频。',
@@ -928,9 +928,9 @@ export function mobileDataCountLine(onMetered: boolean, wifiOnly: boolean, n: nu
  * closed before it saved it), the download waits with its bytes for the link again.
  */
 export const keptLinkCopy = {
-  lead: 'Paste the link again to continue',
-  title: 'Paste the link again',
-  body: "Maglev couldn't bring this link back after it closed. Paste it again, or a fresh one, to carry on from where it stopped.",
+  lead: '重新粘贴链接以继续',
+  title: '重新粘贴链接',
+  body: "Maglev 关闭后无法恢复此链接。重新粘贴原链接或新链接，即可从中断处继续。",
 } as const;
 
 /**
@@ -942,20 +942,20 @@ export const fontStyleCopy = {
   sampleName: 'Big Buck Bunny 1080p',
   sampleSize: '691 MB',
   options: [
-    { value: 'clean', title: '简洁', description: 'Smooth and easy to read.' },
-    { value: 'retro', title: '复古', description: 'Pixel titles, like an old terminal.' },
-    { value: 'mono', title: '等宽', description: 'Fixed-width titles, names and numbers.' },
+    { value: 'clean', title: '简洁', description: '字形平滑，易于阅读。' },
+    { value: 'retro', title: '复古', description: '像素风标题，仿老式终端。' },
+    { value: 'mono', title: '等宽', description: '标题、名称和数字使用等宽字体。' },
   ],
 } as const;
 
 /** Settings > Interface > Tabs. */
 export const tabsCopy = {
   label: '标签页',
-  hint: 'Choose which tabs show and their order.',
+  hint: '选择要显示的标签页及其顺序。',
   reorderHint: '长按标签页拖动排序。',
   reorder: {
-    title: 'Reorder tabs',
-    position: (n: number, total: number) => `Position ${n} of ${total}`,
+    title: '调整标签页顺序',
+    position: (n: number, total: number) => `位置 ${n}/${total}`,
     moveUp: (name: string) => `上移 ${name}`,
     moveDown: (name: string) => `下移 ${name}`,
   },
@@ -974,9 +974,9 @@ export const tabsCopy = {
 /** Settings > Appearance > App icon. The hint is linted like a banner body: at most 16 words, ends with a period. */
 export const appIconCopy = {
   label: '应用图标',
-  hint: 'Changes when you leave Maglev.',
+  hint: '离开 Maglev 时生效。',
   /** "Teal app icon, selected" */
-  a11y: (name: string, selected: boolean) => `${name} app icon${selected ? ', selected' : ''}`,
+  a11y: (name: string, selected: boolean) => `${name}应用图标${selected ? ', selected' : ''}`,
 } as const;
 
 /** The screen shown when a screen crashes, and the crash log row in Settings > About. */
@@ -990,9 +990,9 @@ export const errorScreenCopy = {
   about: {
     title: '崩溃报告',
     subtitle: '仅保存在此手机。不会发送任何内容。',
-    copySlowStart: 'Copy slow start report',
+    copySlowStart: '复制启动缓慢报告',
     clear: '清除崩溃日志',
-    clearSlowStart: 'Clear slow start notes',
+    clearSlowStart: '清除启动缓慢记录',
   },
 } as const;
 
@@ -1014,9 +1014,9 @@ export const playCopy = {
 // ---------------------------------------------------------------------------------------------
 export const storageCopy = {
   /** Same words as the notification: StorageGuard.PAUSED_TITLE / PAUSED_TEXT. */
-  pausedTitle: 'Paused: phone storage is almost full',
-  freeUp: 'Free up space',
-  screenTitle: 'Free up space',
+  pausedTitle: '已暂停：手机存储空间即将用尽',
+  freeUp: '释放空间',
+  screenTitle: '释放空间',
   freeLabel: '当前可用空间',
   reserveLabel: '为手机预留空间',
   unknown: '—',
@@ -1024,11 +1024,11 @@ export const storageCopy = {
   emptyTitle: '没有可移除的完成项',
   emptyBody: '已完成的种子与下载显示在这里，最大的优先。',
   removeAction: 'Remove and delete files',
-  removeSelected: (n: number) => `Remove and delete ${n} ${n === 1 ? 'item' : 'items'}`,
+  removeSelected: (n: number) => `移除并删除 ${n} ${n === 1 ? 'item' : 'items'}`,
   confirmTitle: 'Delete files from your phone?',
   confirmBody: (count: number, size: string) =>
     `This removes ${count} ${count === 1 ? 'item' : 'items'} and deletes ${size} from your phone. There is no undo.`,
-  removed: (count: number) => `Removed ${count} ${count === 1 ? 'item' : 'items'}.`,
+  removed: (count: number) => `已移除 ${count} ${count === 1 ? 'item' : 'items'}。`,
   removeFailed: "未能全部移除，请重试。",
   selectNone: '全不选',
   selectAll: '全选',
@@ -1041,7 +1041,7 @@ export const sortByTypeCopy = {
   },
   section: {
     title: '按类型分文件夹',
-    caption: 'Only new downloads. Files you have stay where they are.',
+    caption: '仅对新下载生效。现有文件保留在原位置。',
     captionOff: '开启按类型排序以重命名这些。',
   },
   subtitles: {
@@ -1074,7 +1074,7 @@ export const sortByTypeCopy = {
     help: '旧文件夹中的文件保持原样。',
     rename: '重命名',
     useDefault: (def: string) => `使用 “${def}”`,
-    cancel: 'Cancel',
+    cancel: '取消',
     emptyError: '输入文件夹名称。',
     takenError: (otherName: string) => `${otherName} 已使用此名称。`,
   },
@@ -1139,19 +1139,19 @@ export const backupCopy = {
   added: (n: number) => `已添加 ${n} 个`,
   skipped: (n: number) => `${n} 项已在此，已跳过`,
   failed: (n: number) => `${n} 项无法添加`,
-  queued: (n: number) => (n === 1 ? '1 video download is being read and will show in Downloads when it is ready' : `${n} video downloads are being read and will show in Downloads when they are ready`),
-  expired: (n: number) => (n === 1 ? "1 download couldn't be restored because its link expired" : `${n} downloads couldn't be restored because their links expired`),
+  queued: (n: number) => (n === 1 ? '正在读取 1 个视频，准备好后会显示在下载列表中' : `正在读取 ${n} 个视频，准备好后会显示在下载列表中`),
+  expired: (n: number) => (n === 1 ? "有 1 个下载任务的链接已过期，无法恢复" : `有 ${n} 个下载任务的链接已过期，无法恢复`),
   signInAgain: (name: string) => `重新登录 ${name}`,
   openDebrid: '打开离线下载服务',
   defaultFolder: (n: number) => `${n} 项已改存到默认文件夹，原文件夹不在此手机上`,
   sortFoldersReset: (defaults: string[]) =>
     defaults.length === 1
       ? `已恢复。${defaults[0]} 的文件夹名称无效，已重置为默认值。`
-      : `Restored. Some folder names weren't valid, so ${defaults.join(', ')} went back to their defaults.`,
+      : `已恢复。部分文件夹名称无效，${defaults.join(', ')} 已恢复为默认值。`,
   restartNote: '部分更改在重启 Maglev 后生效。',
   startAll: '全部开始',
   started: (n: number) => `已开始 ${n} 项`,
-  done: 'Done',
+  done: '完成',
 } as const;
 
 // ---- stats (Stats screen) ----
@@ -1161,23 +1161,23 @@ export const statsCopy = {
     clockMissing: '下载记录不足',
   },
   title: '统计',
-  ranges: { week: '周', month: '月', year: '年', all: 'All' },
-  allTitle: 'All time',
+  ranges: { week: '周', month: '月', year: '年', all: '全部' },
+  allTitle: '全部时间',
   /** The city readout when the week, month or year on screen has nothing: "Nothing downloaded this week", "… in October". */
-  emptyRange: { title: (period: string) => `Nothing downloaded ${period}`, body: 'When a download finishes, its building goes up' },
-  sections: { overview: '概览', cargo: '来源', saved: 'Saved', speed: '速度', blocker: '拦截', records: '记录' },
+  emptyRange: { title: (period: string) => `${period}没有下载记录`, body: '每完成一个下载，就会建起一栋楼' },
+  sections: { overview: '概览', cargo: '来源', saved: '已保存', speed: '速度', blocker: '拦截', records: '记录' },
   sectionBarLabel: '统计板块',
   hero: {
     week: '本周下载', weekOpen: '到目前为止本周下载',
     month: (m: string) => `${m} 内下载`, monthOpen: (m: string) => `到目前为止 ${m} 内下载`,
     year: (y: string) => `${y} 内下载`, yearOpen: (y: string) => `到目前为止 ${y} 内下载`,
     all: '用 Maglev 下载',
-    vs: (size: string, more: boolean, what: string, soFar: boolean) => `${size} ${more ? 'more' : 'less'} than ${what}${soFar ? ' so far' : ''}`,
+    vs: (size: string, more: boolean, what: string, soFar: boolean) => `${size}（${more ? 'more' : 'less'} than ${what}${soFar ? ' so far' : ''}）`,
     same: (what: string) => `与 ${what} 相同`,
     since: (d: string) => `自 ${d} 起`,
   },
   tiles: {
-    finished: 'Finished', failed: (n: string) => `${n} 项失败`, noneFailed: '没有失败',
+    finished: '已完成', failed: (n: string) => `${n} 项失败`, noneFailed: '没有失败',
     time: '累计用时', timeSub: '下载过程中',
     topSource: '首选位置', ofBytes: (p: number) => `已完成字节的 ${p}%`, notEnough: '数据还不够',
     blocked: '已拦截', blockedSub: '广告与追踪器', countingFromToday: '从今天开始计算',
@@ -1192,13 +1192,13 @@ export const statsCopy = {
     ofFinishedBytes: '占已完成字节',
   },
   sites: {
-    title: 'Top sites', rankLabel: '站点排序依据', lead: 'The sites your downloads came from. Torrents have no site and are left out.',
-    debridTag: '网盘服务', mainTag: 'top',
+    title: '主要来源网站', rankLabel: '站点排序依据', lead: '显示下载来源网站。不统计没有来源网站的 Torrent。',
+    debridTag: '网盘服务', mainTag: '最多',
   },
   saved: {
     title: '你保存的内容',
-    video: 'Video', videoSub: '占追更保存', videoOnly: '仅视频网站',
-    songs: '歌曲', albums: (n: string, count: number) => `in ${n} ${count === 1 ? 'album or playlist' : 'albums or playlists'}`,
+    video: '视频', videoSub: '占追更保存', videoOnly: '仅视频网站',
+    songs: '歌曲', albums: (n: string, count: number) => `来自 ${n} 个${count === 1 ? 'album or playlist' : 'albums or playlists'}`,
     photos: '照片', photosSub: '图片与帖子',
     files: '其他文件', filesSub: '应用、压缩包、文档',
     records: '记录', noNames: '不显示名称',
@@ -1206,10 +1206,10 @@ export const statsCopy = {
   },
   quality: {
     title: '画质与格式',
-    mostly: (q: string) => `多为 ${q}。`, picked4k: (count: number, shown: string) => ` You picked 4K ${shown} ${count === 1 ? 'time' : 'times'}.`,
-    video: 'Video', audio: '仅音频', photo: '照片',
-    videos: (n: number) => (n === 1 ? 'video' : 'videos'), tracks: (n: number) => (n === 1 ? 'track' : 'tracks'), photosUnit: (n: number) => (n === 1 ? 'photo' : 'photos'),
-    lowest: '480p 及以下', original: 'Original',
+    mostly: (q: string) => `多为 ${q}。`, picked4k: (count: number, shown: string) => ` 你选择了 4K，共 ${shown} ${count === 1 ? 'time' : 'times'}。`,
+    video: '视频', audio: '仅音频', photo: '照片',
+    videos: (n: number) => (n === 1 ? '视频' : '视频'), tracks: (n: number) => (n === 1 ? '音轨' : '音轨'), photosUnit: (n: number) => (n === 1 ? '照片' : '照片'),
+    lowest: '480p 及以下', original: '原始格式',
     favouriteNote: '每组中的青柠色方块表示最常用项。',
   },
   speed: {
@@ -1217,11 +1217,11 @@ export const statsCopy = {
     fastest: '最快的下载', bySource: '按来源的平均速度',
     debridFaster: (x: string) => `网盘比你的种子快 ${x} 倍。`,
     boostFaster: (x: string) => `加速的下载比同站点其他下载快 ${x} 倍。`,
-    boost: '加速模式', boosted: (count: number) => (count === 1 ? 'download boosted' : '个下载被加速'), boostOf: '占加速下载字节。',
+    boost: '加速模式', boosted: (count: number) => (count === 1 ? '下载已加速' : '个下载被加速'), boostOf: '占加速下载字节。',
     wifi: 'Wi-Fi', mobile: '移动数据',
     busiest: '最繁忙的日期与时段', usually: (h: string) => `下载通常到 ${h} 左右完成`,
     heatHint: '点按或拖过方块查看。', heatLabel: '按星期与时段的完成下载',
-    heatRead: (d: string, from: string, to: string, n: string, busiest: boolean) => `${d} ${from}–${to} · ${n} finished${busiest ? ' · busiest' : ''}`,
+    heatRead: (d: string, from: string, to: string, n: string, busiest: boolean) => `${d} ${from}–${to} · 已完成 ${n} 项${busiest ? ' · busiest' : ''}`,
     histTitle: '你的下载速度（MB/s）',
     histMost: (a: string, b: string) => `多在 ${a} 到 ${b} MB/s。点按条形查看。`,
     histTop: (a: string) => `多在 ${a} MB/s 以上。点按条形查看。`,
@@ -1245,7 +1245,7 @@ export const statsCopy = {
     milestones: {
       gb100: '前 100 GB', dl1000: '1,000 次下载', first4k: '第一个 4K 视频', streak: '最长连续',
       firstDebrid: '首次网盘下载', night50: '午夜后的 50 次下载',
-      tb1: (gb: string) => `1,024 GB 中的 ${gb}`, dl5000: (n: string) => `${n} of 5,000`,
+      tb1: (gb: string) => `1,024 GB 中的 ${gb}`, dl5000: (n: string) => `${n}/5,000`,
     },
   },
   year: {
@@ -1261,9 +1261,9 @@ export const statsCopy = {
     labels: { media: '视频与音乐', shared: '上传分享', run: '最长连续记录', speed: '最高速度', biggest: '最大文件', site: '最常用网站', ads: '已拦截' },
     /** "blocked" counts ads and trackers; the longer words do not fit under a figure in a row of three. */
     loadFailed: "无法加载你的卡片。", retry: '重试',
-    downloadsUnit: (count: number) => (count === 1 ? 'download' : 'downloads'),
+    downloadsUnit: (count: number) => (count === 1 ? '下载' : '下载'),
     privacyNote: '最多包含统计数值和一个网站名称，不包含标题、文件名、网页地址或搜索词。',
-    shareImage: '分享图片', close: 'Close',
+    shareImage: '分享图片', close: '关闭',
     /** Drawn in capitals on the card (textTransform), so the copy itself stays in sentence case. */
     kicker: (y: string) => `我在 Maglev 的 ${y} 年`,
     /** "1,284 downloads, mostly after dark." The night words only when most finishes were from 21:00 to 04:59. Without the count (it is the big number) only the night words. */
@@ -1275,16 +1275,16 @@ export const statsCopy = {
   },
   board: {
     title: '极客详情', button: '发车信息', sub: '此范围的原始数字',
-    head: { platform: '平台', number: 'Number' },
+    head: { platform: '平台', number: '数量' },
     p1: '1 号站台 · 种子', p2: '2 号站台 · 网络', p3: '3 号站台 · 可靠性', p4: '4 号站台 · 时间',
-    downloaded: 'Downloaded', uploaded: '已上传', ratio: '分享率',
+    downloaded: '已下载', uploaded: '已上传', ratio: '分享率',
     wifi: '使用 Wi-Fi', mobile: '使用移动数据', boost: '加速模式的移动数据字节', debrid: '通过网盘',
-    firstTry: '一次完成', retried: '已重试', failed: 'Failed', cancelled: 'Canceled',
-    downloading: 'Downloading', avgWait: '平均等待完成时间', kept: '保留记录',
+    firstTry: '一次完成', retried: '已重试', failed: '失败', cancelled: '已取消',
+    downloading: '正在下载', avgWait: '平均等待完成时间', kept: '保留记录',
   },
   tabsLabel: '范围', prev: (k: string) => `上 ${k} 个`, next: (k: string) => `下 ${k} 个`,
   footer: '统计只保存在此手机上。',
-  menu: { title: '统计选项', label: 'More options', shareCard: '分享年度卡片', keepsLabel: '统计会保留' },
+  menu: { title: '统计选项', label: '更多选项', shareCard: '分享年度卡片', keepsLabel: '统计会保留' },
   privacy: {
     title: '统计会保留',
     rows: { title: '每个完成的下载一行', keep: '1 年', what: '大小、时长、Wi-Fi 与移动流量字节、重试、类型、文件名、来源、站点名（仅主机）、格式、长度。' },
@@ -1293,13 +1293,13 @@ export const statsCopy = {
     names: '文件名只留在本机。它们不会出现在共享车票上。',
     never: '从不保留：页面地址、页面标题、搜索词。',
     backup: '勾选后统计（含新数据）会进入备份。',
-    forget: '清除历史', close: 'Close',
+    forget: '清除历史', close: '关闭',
     keep: '记录统计', keepOn: '在此手机上统计新的下载。', keepOff: "关闭后停止记录新数据，已有记录会保留，直到手动清除。",
   },
   forget: {
     title: '清除统计历史？',
     body: "This removes every recorded download, day and month. Your downloaded files stay. This can't be undone.",
-    confirm: '清除历史', cancel: 'Cancel',
+    confirm: '清除历史', cancel: '取消',
   },
   off: { title: '统计已关闭', body: "Maglev 当前未记录统计。", turnOn: '开启统计', card: '开启统计才能在此看你的下载。统计关闭时不记录。' },
   failedRead: { title: "无法读取统计数据", body: '请稍后再试。' },
@@ -1311,15 +1311,15 @@ export const statsCopy = {
  * Quick card (share/QuickShareText.kt holds the card's words; scripts/test-video-sites.js keeps them equal).
  */
 export const photoCopy = {
-  label: 'Photo',
+  label: '照片',
   listLabel: '照片',
   row: (position: number) => `照片 ${position}`,
   size: (width: number | null, height: number | null) => (width && height ? `${width} × ${height}` : '原图'),
-  one: (width: number | null, height: number | null) => (width && height ? `照片 · ${width} × ${height}` : 'Photo'),
-  youllGetOne: (width: number | null, height: number | null) => (width && height ? `将下载照片 · ${width} × ${height}` : "You'll get the photo"),
-  youllGetSome: (n: number) => (n === 1 ? "You'll get 1 photo" : `You'll get ${n} photos`),
+  one: (width: number | null, height: number | null) => (width && height ? `照片 · ${width} × ${height}` : '照片'),
+  youllGetOne: (width: number | null, height: number | null) => (width && height ? `将下载照片 · ${width} × ${height}` : "将保存这张照片"),
+  youllGetSome: (n: number) => (n === 1 ? "将保存 1 张照片" : `将保存 ${n} 张照片`),
   cardAll: (n: number) => `将下载全部 ${n} 张照片`,
-  oneByOne: 'Full size, saved one after another.',
+  oneByOne: '按原始尺寸依次保存。',
   picked: (k: number, n: number) => `已选 ${k} / ${n}`,
   pickAll: '全选',
   clearAll: '全部清空',
@@ -1327,17 +1327,17 @@ export const photoCopy = {
   /** The file names of a carousel: the name you type, then each photo's place in the post. */
   namesHint: (ext: string) => `每张照片按序号命名：2.${ext}、3.${ext}…`,
   /** All: a post with photos and videos, every item saved, photos as photos and videos as video. Where such a post opens. */
-  allLabel: 'All',
+  allLabel: '全部',
   itemsLabel: '照片与视频',
-  videoRow: (position: number) => `Video ${position}`,
+  videoRow: (position: number) => `视频 ${position}`,
   youllGetItems: (photos: number, videos: number) =>
     photos === 0
-      ? `You'll get ${videos === 1 ? '1 video' : `${videos} videos`}`
+      ? `将保存视频：${videos === 1 ? '1 video' : `${videos} videos`}`
       : videos === 0
-        ? `You'll get ${photos === 1 ? '1 photo' : `${photos} photos`}`
-        : `You'll get ${photos === 1 ? '1 photo' : `${photos} photos`} and ${videos === 1 ? '1 video' : `${videos} videos`}`,
+        ? `将保存照片：${photos === 1 ? '1 photo' : `${photos} photos`}`
+        : `将保存照片和视频：${photos === 1 ? '1 photo' : `${photos} photos`}、${videos === 1 ? '1 video' : `${videos} videos`}`,
   allOneByOne: (quality: string) =>
-    quality === 'best' ? 'Photos full size, videos at their best, saved one after another.' : `照片使用原图，视频最高 ${quality}，依次保存。`,
+    quality === 'best' ? '逐个保存原尺寸照片和最高画质的视频。' : `照片使用原图，视频最高 ${quality}，依次保存。`,
   itemNamesHint: '每张照片和视频在帖子中占其序号的位置。',
   pickOneItem: '至少选择一张照片或视频。',
 } as const;
@@ -1349,10 +1349,10 @@ export const photoCopy = {
  * `VideoSites` and `QuickShareText` hold the same words; scripts/test-video-sites.js keeps them equal.
  */
 export const snapchatCopy = {
-  downTitle: 'Try Snapchat again later',
-  down: "Snapchat isn't working right now. Maglev updates its video reader on its own, so try again later.",
-  storyTitle: "Maglev can't save this from Snapchat",
-  story: "Snapchat stories and profiles can't be saved.",
+  downTitle: '请稍后重试 Snapchat',
+  down: "暂时无法读取 Snapchat。Maglev 会自动更新视频读取组件，请稍后重试。",
+  storyTitle: "Maglev 无法保存这项 Snapchat 内容",
+  story: "无法保存 Snapchat 快拍和个人主页。",
 } as const;
 // endregion snapchat
 
@@ -1360,96 +1360,96 @@ export const snapchatCopy = {
 /** The card that floats over the app you shared from. Mirrored in share/QuickShareText.kt; scripts/test-quick-share.js keeps them equal. */
 export const quickShareCopy = {
   setting: {
-    title: 'Start shared links right away',
-    subtitle: 'Magnets, torrent files and file links from other apps start at once, with all their files. With a default debrid service, magnets go there instead. Web pages still ask.',
+    title: '立即下载分享的链接',
+    subtitle: '从其他应用分享的磁力链接、种子文件和文件链接会立即下载其中的全部文件。设置了默认 Debrid 服务后，磁力链接会交给该服务处理。分享网页时仍会询问。',
   },
-  gettingDetails: 'Getting details…',
-  magnetName: 'Magnet link',
-  torrentName: 'Torrent file',
-  adding: 'Adding…',
-  sizeUnknown: 'Size unknown',
-  savesTo: 'Saves to',
-  download: 'Download',
-  downloadAnyway: 'Download anyway',
-  openInMaglev: 'Open in Maglev',
-  freeUpSpace: 'Free up space',
-  findVideos: 'Find videos on this page',
-  close: 'Close',
-  webPage: 'This is a web page, not a file',
+  gettingDetails: '正在获取详情…',
+  magnetName: '磁力链接',
+  torrentName: 'Torrent 文件',
+  adding: '正在添加…',
+  sizeUnknown: '大小未知',
+  savesTo: '保存位置',
+  download: '下载',
+  downloadAnyway: '仍要下载',
+  openInMaglev: '在 Maglev 中打开',
+  freeUpSpace: '释放空间',
+  findVideos: '查找此页面上的视频',
+  close: '关闭',
+  webPage: '此链接指向网页，不是文件',
   /** A link whose name doesn't say what it is, while the card asks its server (at most 5 s). */
-  checking: 'Checking the link…',
+  checking: '正在检查链接…',
   /** The server answered 429 or 503 when the card asked what the link is. */
-  serverBusy: 'The server is busy',
+  serverBusy: '服务器繁忙',
   /** The card got no usable answer (no network, an error, or 5 s passed). It is not a claim that the link is a page. */
-  couldNotCheck: "Couldn't check this link",
-  tryAgain: 'Try again',
+  couldNotCheck: "无法检查此链接",
+  tryAgain: '重试',
   /** A cloud share link with no file behind it (a folder, a private or deleted file): opens Add a link. */
-  pasteAnother: 'Paste another link',
-  noLink: 'No link in what you shared',
-  copyDetails: 'Copy details',
-  detailsCopied: 'Copied. Paste it into your bug report.',
-  alreadyIn: 'Already in Maglev',
+  pasteAnother: '粘贴其他链接',
+  noLink: '分享的内容中没有链接',
+  copyDetails: '复制详情',
+  detailsCopied: '已复制，可以粘贴到问题报告中。',
+  alreadyIn: '已在 Maglev 中',
   /** Add to queue: the same add, paused. Mirrored in share/QuickShareText.kt. */
-  addToQueue: 'Add to queue',
-  addedToQueue: 'Added to queue',
-  addingToQueue: 'Adding to queue',
-  added: 'Added to Maglev',
-  addedServiceLater: 'Added to Maglev. It starts when you open the app.',
-  couldNotAdd: "Couldn't add that. Try again.",
+  addToQueue: '加入队列',
+  addedToQueue: '已加入队列',
+  addingToQueue: '正在加入队列',
+  added: '已添加到 Maglev',
+  addedServiceLater: '已添加到 Maglev，打开应用后开始下载。',
+  couldNotAdd: "无法添加，请重试。",
   /** A magnet sent to the default debrid service without the card. The service gets it a few seconds later, so this
    * says it is on its way, not that it arrived. Mirrored in share/QuickShareText.kt sendingTo. */
   sendingTo: (service: string) => `正在发送到 ${service}`,
-  engineFailed: "Maglev couldn't start. Open the app and try again.",
+  engineFailed: "Maglev 无法启动。打开应用后重试。",
   /** The low-space line. Same wording as freeUpLine in utils/admissionCopy.ts; mirrored in QuickShareText.kt notEnoughSpace. */
   notEnoughSpace: (shortfall: string, othersPending: boolean) =>
-    `Not enough space. Free up ${shortfall} to download this.${othersPending ? ' Your other downloads are using the rest.' : ''}`,
+    `存储空间不足。请释放 ${shortfall} 空间以下载此内容。${othersPending ? ' Your other downloads are using the rest.' : ''}`,
   /** Mirrored in share/QuickShareText.kt someKept. */
-  someKept: (kept: number, total: number) => `Added ${kept} of ${total} files. The rest couldn't be read.`,
+  someKept: (kept: number, total: number) => `已添加 ${kept}/${total} 个文件，其余文件无法读取。`,
   /**
    * The bar a share shows with Download right away on (share/QuickShareBar.kt): "Adding to Maglev" with Undo and Open,
    * its muted line is the site and what will be saved (`video.upTo`, the audio format), never a claim about the video.
    */
   bar: {
-    startsLater: 'It starts when you open the app.',
-    already: 'Already adding this video',
-    cancelled: 'Canceled',
-    undo: 'Undo',
-    open: 'Open',
+    startsLater: '打开应用后开始下载。',
+    already: '正在添加此视频',
+    cancelled: '已取消',
+    undo: '撤销',
+    open: '打开',
   },
   /** The Quick card for a video link (share/QuickVideoFlow.kt) and its background job's notices (VideoJobs.kt). */
   video: {
-    experimental: 'Experimental',
-    readingVideo: 'Reading the video…',
-    lookingForVideo: 'Looking for a video on this page…',
-    readingPlaylist: 'Reading the playlist…',
-    stillReading: 'Still reading. Some sites take a while.',
-    downloadAfterRead: "Download saves it as soon as it's read.",
-    gettingReady: 'Getting video support ready…',
-    moreOptions: 'More options',
-    pickQuality: 'Pick a quality',
-    readThisVideo: 'Read this video',
-    pageLinkTitle: 'A link to a video page',
-    partOfPlaylist: 'Part of a playlist',
-    getPlaylist: 'Get the playlist',
-    chooseVideos: 'Choose videos',
-    openInBrowser: "Open in Maglev's browser",
-    updateNow: 'Update now',
-    addingToMaglev: 'Adding to Maglev',
-    slowTitle: 'This site is taking too long',
-    slowBody: "Maglev keeps trying for a little longer. You can also open it in Maglev's browser.",
-    playlistTitle: 'This link is a playlist',
-    playlistBody: 'Choose which videos to download.',
-    tooLongBody: "Try again, or open it in Maglev's browser.",
-    noSpaceTitle: 'Not enough space for this video',
-    alreadyBody: "It's in Transfers.",
+    experimental: '实验功能',
+    readingVideo: '正在读取视频…',
+    lookingForVideo: '正在查找此页面上的视频…',
+    readingPlaylist: '正在读取播放列表…',
+    stillReading: '仍在读取。部分网站需要多等一会儿。',
+    downloadAfterRead: "选择「下载」会在读取完成后立即保存。",
+    gettingReady: '正在准备视频下载功能…',
+    moreOptions: '更多选项',
+    pickQuality: '选择画质',
+    readThisVideo: '读取此视频',
+    pageLinkTitle: '视频页面链接',
+    partOfPlaylist: '来自播放列表',
+    getPlaylist: '下载播放列表',
+    chooseVideos: '选择视频',
+    openInBrowser: "在 Maglev 浏览器中打开",
+    updateNow: '立即更新',
+    addingToMaglev: '正在添加到 Maglev',
+    slowTitle: '此网站响应超时',
+    slowBody: "Maglev 还会再尝试一会儿。你也可以在 Maglev 浏览器中打开此链接。",
+    playlistTitle: '此链接指向播放列表',
+    playlistBody: '选择要下载的视频。',
+    tooLongBody: "请重试，或在 Maglev 浏览器中打开。",
+    noSpaceTitle: '存储空间不足，无法下载此视频',
+    alreadyBody: "可在传输列表中查看。",
     /** A background job whose add the engine refused because the download folder can't be written. */
-    storageTitle: "Maglev can't save to your download folder",
-    storageBody: 'Pick the folder again in Storage settings.',
-    openStorage: 'Storage settings',
-    show: 'Show',
+    storageTitle: "Maglev 无法保存到你的下载文件夹",
+    storageBody: '请在存储设置中重新选择文件夹。',
+    openStorage: '存储设置',
+    show: '显示',
     /** Under the quality chips when Download right away is on and Video quality is Ask each time; Change opens the setting. */
-    askHint: 'You chose Ask each time for video quality. To download without this card, pick a quality in Settings › Video sites.',
-    change: 'Change',
+    askHint: '视频画质已设为「每次询问」。如需跳过此卡片，请前往「设置 › 视频网站」选择画质。',
+    change: '更改',
     /** Under the title when Download right away is on but notifications are off, so the card opened. */
     needsNotifications: 'Download right away needs notifications. Turn them on in Settings.',
     upTo: (quality: string) => `最高 ${quality === '720p' ? '720p' : '1080p'}`,
@@ -1458,34 +1458,34 @@ export const quickShareCopy = {
     freeUp: (size: string) => `请释放 ${size} 空间后再下载。`,
     /** Error titles, banner style. The bodies are VIDEO_SITE_MESSAGES' wording. */
     errorTitles: {
-      SITE_NOT_SUPPORTED: 'No video Maglev can read here',
-      SITE_STREAM_ONLY: "Save this one from Maglev's browser",
-      SITE_NO_FORMAT: "Maglev can't save this video",
-      SITE_PROTECTED: 'This video is locked',
-      SITE_UNAVAILABLE: "This video isn't available",
-      SITE_NEEDS_LOGIN: 'Needs your account',
-      SITE_SIGN_IN_REFUSED: "Your account can't watch this",
-      SITE_BLOCKED_WITH_SIGN_IN: 'YouTube blocked it',
-      SITE_RATE_LIMITED: 'Too many videos for now',
-      SIGN_IN_PRIVATE: 'Private browsing is on',
-      SIGN_IN_BROWSER_UNSUPPORTED: "Can't use Maglev's browser",
-      SIGN_IN_MISSING: 'Needs your account',
+      SITE_NOT_SUPPORTED: '这里没有 Maglev 能读取的视频',
+      SITE_STREAM_ONLY: "从 Maglev 浏览器保存此内容",
+      SITE_NO_FORMAT: "Maglev 无法保存此视频",
+      SITE_PROTECTED: '此视频受访问限制',
+      SITE_UNAVAILABLE: "此视频不可用",
+      SITE_NEEDS_LOGIN: '需要登录账号',
+      SITE_SIGN_IN_REFUSED: "你的账号无法观看此内容",
+      SITE_BLOCKED_WITH_SIGN_IN: 'YouTube 拒绝了请求',
+      SITE_RATE_LIMITED: '当前待处理的视频过多',
+      SIGN_IN_PRIVATE: '已开启无痕浏览',
+      SIGN_IN_BROWSER_UNSUPPORTED: "无法使用 Maglev 浏览器",
+      SIGN_IN_MISSING: '需要登录账号',
       /** `SIGN_IN_MISSING` from your cookies file. */
-      SIGN_IN_MISSING_FILE: 'Not in your cookies file',
-      SIGN_IN_FILE_UNREADABLE: 'Import your cookies file again',
-      SIGN_IN_UNAVAILABLE: "Couldn't use your account",
-      SITE_NO_VIDEO: 'No video in this post',
+      SIGN_IN_MISSING_FILE: 'Cookie 文件中没有该站点的信息',
+      SIGN_IN_FILE_UNREADABLE: '重新导入 Cookie 文件',
+      SIGN_IN_UNAVAILABLE: "无法使用你的账号",
+      SITE_NO_VIDEO: '这条帖子没有视频',
       SITE_SNAPCHAT_DOWN: snapchatCopy.downTitle,
       SITE_SNAPCHAT_STORY: snapchatCopy.storyTitle,
-      STREAM_LIVE: 'This is a live stream',
-      SITE_UPCOMING: "This video hasn't started yet",
-      NETWORK: "You're offline",
-      VIDEO_SITES_OUTDATED: 'Video support needs an update',
-      SITE_JS_ENGINE_FAILED: "Can't read YouTube on this phone",
-      SITE_BLOCKS_READER: 'This site is blocking Maglev',
-      PLAYLIST_EMPTY: 'Nothing to download in this playlist',
-      LAN_ADDRESS: 'This address is on your own network',
-      SITE_FAILED: "Couldn't read this video",
+      STREAM_LIVE: '这是直播',
+      SITE_UPCOMING: "此视频尚未开始",
+      NETWORK: "当前未连接网络",
+      VIDEO_SITES_OUTDATED: '视频支持需要更新',
+      SITE_JS_ENGINE_FAILED: "此手机无法读取 YouTube",
+      SITE_BLOCKS_READER: '此网站正在阻止 Maglev 访问',
+      PLAYLIST_EMPTY: '此播放列表没有可下载的内容',
+      LAN_ADDRESS: '此地址位于你的本地网络',
+      SITE_FAILED: "无法读取此视频",
     },
   },
 } as const;
@@ -1494,13 +1494,13 @@ export const quickShareCopy = {
 // region watch
 /** Watch for a title. Screens: Settings > Watches, the Watch button on Search. */
 export const watchCopy = {
-  title: 'Watches',
-  rowTitle: 'Watches',
-  rowValue: (n: number) => (n === 0 ? '无' : n === 1 ? '1 title' : `${n} titles`),
-  intro: 'Get told when a new copy of a title shows up.',
-  emptyTitle: 'Not watching anything',
-  empty: 'Search for a title and tap Watch.',
-  watchButton: 'Watch',
+  title: '追踪',
+  rowTitle: '追踪',
+  rowValue: (n: number) => (n === 0 ? '无' : n === 1 ? '1 个标题' : `${n} 个标题`),
+  intro: '发现所关注作品的新资源时通知你。',
+  emptyTitle: '尚未追踪任何内容',
+  empty: '搜索标题并点按「追踪」。',
+  watchButton: '追踪',
   watchHint: '追踪此搜索',
   watching: (q: string) => `正在追 “${q}”`,
   watchingBody: '有新副本时会收到通知。在设置的追更中更改。',
@@ -1508,18 +1508,18 @@ export const watchCopy = {
   alreadyNotice: '你已在追更它。',
   mobileData: '使用移动数据',
   mobileDataHint: '关闭表示仅限 Wi-Fi。',
-  pause: 'Pause',
-  resume: 'Resume',
-  paused: 'Paused',
+  pause: '暂停',
+  resume: '继续',
+  paused: '已暂停',
   delete: '删除',
   deleteTitle: '删除此追更？',
   deleteBody: '你将不再收到它的通知。',
   lastNew: (name: string) => `最新：${name}`,
   noneNew: '暂无新内容',
   every: '检查间隔',
-  backgroundNote: 'Checks can run a little late. Force-stopping Maglev pauses them.',
+  backgroundNote: '检查可能会延迟。强行停止 Maglev 会暂停检查。',
   riskyRow: '从风险来源下载',
-  riskyHint: 'Off: a copy found only on a risky source opens in Search first, with its warning.',
+  riskyHint: '关闭后，如果仅在有风险的来源中找到资源，Maglev 会先在搜索页打开并显示警告。',
   riskyHintNoWarnings: '请先在设置的搜索来源中开启“风险来源警告”。',
   /** The Add screen banner for a copy a watch found only on risky sources. Same words as the Search row. */
   riskyBanner: (names: string) => `风险来源：${names}`,
@@ -1551,7 +1551,7 @@ export const updateCopy = {
     dialogBody:
       "Maglev 通常仅提供更新信息已签名的版本。此次检查会读取 GitHub 发布列表。安装前 Maglev 和 Android 仍会核对文件来源及版本号。需要你确认安装，检查结果也不会被保存。",
     confirm: '检查 GitHub',
-    cancel: 'Cancel',
+    cancel: '取消',
   },
   available: (version: string) => `Maglev ${version} 可用`,
   managedBy: (by: 'fdroid' | 'obtainium' | 'play' | 'accrescent' | 'store') =>
@@ -1560,7 +1560,7 @@ export const updateCopy = {
       : by === 'store'
         ? '请通过安装 Maglev 的应用商店更新。'
         : `更新由 ${by === 'fdroid' ? 'F-Droid' : by === 'obtainium' ? 'Obtainium' : 'Google Play'} 提供。`,
-  updatesRow: { title: 'Updates', autoCheck: '自动检查', autoCheckHint: '每天一次，Maglev 向 GitHub 询问最新版本。' },
+  updatesRow: { title: '更新', autoCheck: '自动检查', autoCheckHint: '每天一次，Maglev 向 GitHub 询问最新版本。' },
   modes: [
     { value: 'ask', title: '告诉我', description: '有新版本时收到通知。' },
     { value: 'download', title: 'Wi-Fi 下载，之后询问', description: '文件在 Wi-Fi 下下载。你决定何时安装。' },
@@ -1570,20 +1570,20 @@ export const updateCopy = {
     title: (version: string) => `Maglev ${version}`,
     whatsNew: "更新内容",
     noNotes: '没有更新日志。',
-    download: 'Download',
+    download: '下载',
     downloadSize: (size: string) => `下载 · ${size}`,
     unsigned: "此版本缺少更新信息签名。安装前 Maglev 仍会检查文件，并由你确认安装。",
     later: '稍后',
     openNetwork: '打开网络设置',
     skip: '跳过此版本',
-    checkAgain: 'Check again',
+    checkAgain: '重新检查',
     stillNewest: '这仍是最新版本。',
     checkAgainFailed: "无法检查，请稍后重试。",
-    install: 'Install',
-    retry: 'Try again',
+    install: '安装',
+    retry: '重试',
     allowInstalls: '允许安装',
-    downloading: 'Downloading',
-    waitingForWifi: 'Waiting for Wi-Fi',
+    downloading: '正在下载',
+    waitingForWifi: '等待 Wi-Fi',
     /** A tapped Download while Wi-Fi only is on and the phone is on mobile data. */
     waitingForWifiRule: '正在等待 Wi-Fi。设置 → 网络 中已开启仅 Wi-Fi。',
     installing: '正在安装',
@@ -1623,16 +1623,16 @@ export const updateCopy = {
     blocked: "暂时无法下载，请检查网络连接后重试。",
     storageFull: "空间不足，无法保存更新。",
     installFailed: "Android 未能安装更新，请重试。",
-    cantInstallHere: "This update can't install on this phone.",
+    cantInstallHere: "此更新无法在这部手机上安装。",
     notOffered: '此更新已不可用。正在重新检查。',
-    androidBlocked: 'Android blocked the update. Tap to try again.',
-    checkFirst: "Couldn't check the update again. Try again later.",
+    androidBlocked: 'Android 阻止了更新。点按重试。',
+    checkFirst: "无法重新检查更新，请稍后重试。",
     checkFirstAt: (time: string) => `无法重新检查更新，请在 ${time} 后重试。`,
     /** The install never reported back, so the file is still here and Install tries again. */
     installDidntFinish: "安装未完成，点击安装以重试。",
   },
   hints: {
-    firstUpdate: 'Android asks you to confirm the first update. After that, updates can install on their own.',
+    firstUpdate: '首次更新时，Android 会要求你确认。此后，更新可自动安装。',
   },
   /** A copy signed with another key than the releases: Android refuses every update over it. */
   foreign: {
@@ -1641,7 +1641,7 @@ export const updateCopy = {
     devBuild: "这是调试构建，无法自行更新。",
   },
   report: {
-    title: 'Report a bug',
+    title: '报告问题',
     subtitle: '打开 GitHub',
   },
 } as const;
@@ -1651,7 +1651,7 @@ export const updateCopy = {
 export const listsCopy = {
   autoUpdate: '自动更新列表',
   checkNow: '立即检查',
-  checking: 'Checking',
+  checking: '正在检查',
   adList: {
     title: '过滤列表',
     updated: (when: string) => `${when} 更新`,
@@ -1674,7 +1674,7 @@ export const listsCopy = {
   hints: {
     autoUpdateSubtitle: '过滤列表、搜索来源与追踪器，每天一次。',
     rejected: "列表未通过 Maglev 的检查，未应用此次更新。",
-    blocked: 'Your network settings block this download right now.',
+    blocked: '当前网络设置阻止了此下载。',
     noBrowser: "此手机无法打开内置浏览器，因此不会使用广告过滤列表。",
   },
   providers: {
@@ -1691,7 +1691,7 @@ export const listsCopy = {
 export const findCopy = {
   menuRow: '页内查找',
   placeholder: '页内查找',
-  noMatches: 'No matches',
+  noMatches: '没有匹配结果',
   count: (n: number | string, total: number | string) => `${n}/${total}`,
   matchLabel: (n: number | string, total: number | string) => `第 ${n} / ${total} 个匹配`,
   previous: '上一个匹配',
@@ -1722,7 +1722,7 @@ export const starCopy = {
   title: '喜欢 Maglev 吗？',
   body: 'GitHub 上的一颗星帮别人找到它。',
   star: '在 GitHub 上标星',
-  notNow: 'Not now',
+  notNow: '暂不',
   never: "不再询问",
 } as const;
 // endregion star prompt
@@ -1731,12 +1731,12 @@ export const starCopy = {
 export const subtitleSettingsCopy = {
   languages: {
     title: '语言',
-    caption: 'First on the list wins. Empty follows your phone.',
+    caption: '优先使用列表中的第一项。留空则跟随手机设置。',
     yours: '你的语言',
     all: '所有语言',
     search: '搜索语言',
     followsPhone: '跟随你手机，直到你选择语言。',
-    noMatchTitle: 'No language found',
+    noMatchTitle: '未找到语言',
     noMatch: (query: string) => `没有语言匹配 “${query}”。`,
     moveUp: (name: string) => `上移 ${name}`,
     moveDown: (name: string) => `下移 ${name}`,
@@ -1752,10 +1752,10 @@ export const subtitleSettingsCopy = {
     caption: '你点按找字幕时，Maglev 询问你开启的来源。',
     empty: '还没有来源',
     emptyBody: '来源随应用和列表更新到来。',
-    on: (n: number) => `On · ${n}`,
-    off: 'Off',
-    nothingOnTitle: 'No sources on',
-    nothingOn: 'Turn on a source below.',
+    on: (n: number) => `已开启 · ${n}`,
+    off: '关闭',
+    nothingOnTitle: '未启用任何来源',
+    nothingOn: '请在下方启用一个来源。',
     footer: "Maglev 不托管字幕，字幕来自第三方网站。",
     listLine: (when: string) => `来源列表：${when}`,
     toggle: (name: string) => `字幕用 ${name}`,
@@ -1784,7 +1784,7 @@ export const subtitleSettingsCopy = {
     accountSection: '账号',
     modeKeyOnly: '仅密钥 · 每天 5 次',
     modeAccount: '免费账号 · 每天 20 次',
-    anonNote: 'Without signing in, you get 5 downloads a day.',
+    anonNote: '未登录时，每天可下载 5 次。',
     passwordNote: '密码仅用于登录并换取有效期 24 小时的访问凭证，不会保存。',
     signIn: '登录',
     signingIn: '登录中',
@@ -1811,7 +1811,7 @@ export const subtitleSettingsCopy = {
     sheet: {
       rejectedTitle: "OpenSubtitles 拒绝了此密钥",
       quotaUsedUp: (time: string) => `OpenSubtitles 下载额度已用完，将于 ${time} 恢复`,
-      openSettings: 'Open settings',
+      openSettings: '打开设置',
       quotaLeft: (remaining: number, limit: number) => `OpenSubtitles · 今天还剩 ${remaining} / ${limit}`,
     },
   },
@@ -1820,11 +1820,11 @@ export const subtitleSettingsCopy = {
 
 // region new-feature highlight
 export const highlightCopy = {
-  notNow: 'Not now',
+  notNow: '暂不',
   allNotes: '全部更新日志',
   footer: '可在设置 → 更新中关闭这些',
   settingTitle: '更新后显示新功能',
-  settingSubtitle: 'A short card after a big update.',
+  settingSubtitle: '大版本更新后显示一张简短的介绍卡片。',
 } as const;
 // endregion new-feature highlight
 
@@ -1832,7 +1832,7 @@ export const highlightCopy = {
 /** app/settings/network.tsx, app/settings/network-advanced.tsx, components/settings/NetworkRestartBanner.tsx, utils/networkStatus.ts */
 export const networkAdvancedCopy = {
   rowTitle: '高级',
-  rowSubtitle: 'Port, encryption, proxy, peer finding and blocked addresses.',
+  rowSubtitle: '端口、加密、代理、Peer 发现和已屏蔽的地址。',
   pageTitle: '高级网络',
   restartTitle: '重启下载器以应用这些更改',
   restartAction: '重启',
@@ -1841,17 +1841,17 @@ export const networkAdvancedCopy = {
   restartFailed: "无法重启下载器，请重试。",
   noFile: '尚未选择文件',
   unreadable: "无法读取拦截列表",
-  rules: (count: number) => (count === 1 ? '1 rule' : `${toName(count)} rules`),
+  rules: (count: number) => (count === 1 ? '1 条规则' : `${toName(count)} 条规则`),
   // Peer connection encryption. Each choice says what it costs; the note is true for all three.
   encryptionTitle: '加密节点连接',
   encryptionPrefer: '尽可能',
-  encryptionPreferDetail: 'Encrypts when the other side can. Unencrypted connections can still be spotted.',
+  encryptionPreferDetail: '对方支持加密时才会加密。未加密的连接仍可能被发现。',
   encryptionRequire: '始终',
-  encryptionRequireDetail: "Skips peers that can't encrypt. Some torrents may find no one.",
-  encryptionOff: 'Off',
-  encryptionOffDetail: "Never encrypts. Some peers won't connect.",
+  encryptionRequireDetail: "跳过不支持加密的 Peer。部分 Torrent 可能找不到可连接的 Peer。",
+  encryptionOff: '关闭',
+  encryptionOffDetail: "始终不加密。部分 Peer 将无法连接。",
   encryptionCaption: '让种子流量更难被运营商识别。',
-  encryptionNote: "It doesn't hide what you download or your address from peers. Use a VPN for that.",
+  encryptionNote: "这不会对 Peer 隐藏你的下载内容或地址。要隐藏这些信息，请使用 VPN。",
 } as const;
 // endregion network advanced
 
@@ -1862,7 +1862,7 @@ export const networkCopy = {
     header: '加速模式',
     title: '加速模式',
     subtitle: 'Wi-Fi 与移动数据一起用，下载更快。',
-    caption: 'Uses more battery. Stops at your limit, while roaming and on a VPN.',
+    caption: '会消耗更多电量。达到你设置的上限、处于漫游状态或连接 VPN 时会停止。',
     limitLabel: '移动数据限制',
     noLimit: '无限制',
     limitRange: '在 50 MB 到 1 TB 之间选择。',
@@ -1873,7 +1873,7 @@ export const networkCopy = {
     perMonth: '每月',
     monthStartTitle: '每月计量的开始日',
     monthStartSheetTitle: '每月计量的开始日',
-    monthStartSheetBody: 'The day your plan renews, from 1 to 31.',
+    monthStartSheetBody: '套餐续期的日期，可填 1 到 31。',
     monthStartInvalid: '输入 1 到 31 的整数。',
     chargingTitle: '仅在充电时',
     chargingSubtitle: '手机未在充电时加速模式暂停。',
@@ -1887,7 +1887,7 @@ export const networkCopy = {
     sheetBody: '加速模式运行时消耗你的移动流量与更多电量。设了限额会在限额停、漫游时停、开 VPN 时停。',
     sheetNote: '有些站点只走一条连接，它们保持 Wi-Fi。',
     sheetConfirm: '开启',
-    sheetCancel: 'Cancel',
+    sheetCancel: '取消',
     stripOn: '加速模式已开启',
     stripStarting: '加速模式正在启动',
     stripWaiting: '正在等待移动数据',
@@ -1908,7 +1908,7 @@ export const networkCopy = {
     stripDataSaverLine: 'Maglev 的流量节省已开启。',
     stop: '停止',
     changeLimit: '更换限制',
-    openSettings: 'Open settings',
+    openSettings: '打开设置',
     onMobileData: '使用移动数据',
     connectionsOnMobile: (n: number) => `移动数据 ${n} 项`,
     oneConnection: '此站点只用一条连接，所以保持 Wi-Fi。',
@@ -1920,9 +1920,9 @@ export const networkCopy = {
 export const pageMenuCopy = {
   forward: '前进',
   /** The icon row's Files: opens the found-files list, with the count once something is found. */
-  files: (n: number) => (n > 0 ? `Files · ${n}` : '文件'),
+  files: (n: number) => (n > 0 ? `文件 · ${n}` : '文件'),
   /** The icon row's switch for "Blocking on this site", lit while it is on. */
-  blockAds: 'Block ads',
+  blockAds: '拦截广告',
   reload: '重新加载',
   stop: '停止',
   bookmark: '书签',
@@ -1956,7 +1956,7 @@ export const siteSheetCopy = {
   popupsSection: '弹窗与跳转',
   blockedOnPage: (n: number | string) => `此页拦截 ${n} 项`,
   ask: '询问',
-  allow: 'Allow',
+  allow: '允许',
   block: '拦截',
   askHint: '弹窗打开前卡片会询问。',
   allowHint: '此站点的弹窗在新标签页打开。',
@@ -1990,7 +1990,7 @@ export const blockedPageCopy = {
   openAnyway: '仍然打开',
   couldntStartTitle: "无法启动拦截",
   couldntStartBody: "广告拦截未能就绪，Maglev 已停止打开此网页。",
-  tryAgain: 'Try again',
+  tryAgain: '重试',
 } as const;
 
 /** The browser's own page for a load that failed. A title that says what happened, one line on what to do, Try again. */
@@ -2001,14 +2001,14 @@ export const loadErrorCopy = {
   timeout: { title: '网站响应超时', body: '网站可能暂时不可用或响应缓慢，请稍后重试。' },
   refused: { title: "无法连接此网站", body: "网站拒绝了连接，可能暂时不可用。" },
   other: { title: "无法打开此网页", body: '页面加载中断，请重试。' },
-  tryAgain: 'Try again',
+  tryAgain: '重试',
   goBack: '返回',
 } as const;
 
 /** Detail screens: when a download was added and when it finished. Unknown times hide their row. */
 export const timeRowsCopy = {
   started: '开始时间',
-  finished: 'Finished',
+  finished: '已完成',
 } as const;
 
 /** Search: the Custom size sheet under the size slider. */
@@ -2016,7 +2016,7 @@ export const customSizeCopy = {
   button: '自定义大小',
   title: '自定义大小',
   subtitle: '未知大小的文件始终显示。',
-  smallest: 'Smallest',
+  smallest: '最小',
   largest: '最大',
   noMinimum: '无下限',
   noMaximum: '无上限',
@@ -2025,7 +2025,7 @@ export const customSizeCopy = {
   smallestUnit: '最小单位',
   largestUnit: '最大单位',
   apply: '应用',
-  cancel: 'Cancel',
+  cancel: '取消',
   removeChip: '移除大小筛选',
   errors: {
     bad: '输入一个数字，例如 1.5',
@@ -2037,20 +2037,20 @@ export const customSizeCopy = {
 
 /** Playlists: the Choose videos screen, its result list and the lines on Transfers. */
 export const PLAYLIST_COPY = {
-  title: 'Choose videos',
-  reading: 'Reading the playlist…',
+  title: '选择视频',
+  reading: '正在读取播放列表…',
   readFailedTitle: "无法读取播放列表",
-  tryAgain: 'Try again',
+  tryAgain: '重试',
   /** On a finished playlist: runs only the videos that failed again, in the same list. */
   tryAgainFailed: (n: number) => `重试 ${n} 个失败项`,
   back: '返回',
   picked: (n: number, total: number) => `已选 ${n} / ${total}`,
   showingFirst: (shown: number, total: number) => `显示前 ${shown} / ${total}`,
   selectAll: '全选',
-  clear: 'Clear',
+  clear: '清除',
   pickRange: '选择一个范围',
   rangeTitle: '选择一个范围',
-  from: 'From',
+  from: '来源',
   to: '至',
   pickThese: '选择这些',
   rangeHelper: "在已选内容的基础上继续选择。",
@@ -2058,35 +2058,35 @@ export const PLAYLIST_COPY = {
   loadMore: '再加载 100 条',
   loadingMore: '正在加载…',
   qualityLabel: '统一清晰度',
-  qualities: { best: 'Best', '720p': '720p', '480p': '480p', audio: '仅音频' },
+  qualities: { best: '最高', '720p': '720p', '480p': '480p', audio: '仅音频' },
   unavailable: "无法下载",
   pickAtLeastOne: '至少选择一个视频',
-  download: (n: number) => `Download ${n} ${n === 1 ? 'video' : 'videos'}`,
+  download: (n: number) => `下载 ${n} 个${n === 1 ? 'video' : 'videos'}`,
   /** One add takes this many videos (the engine keeps the same cap), so a long playlist goes in several adds. */
   addLimit: 500,
   /** Shown under the picks when more than `addLimit` are picked: the first ones go in, the rest wait for another add. */
   capNote: (limit: number, picked: number) =>
-    `Only the first ${limit.toLocaleString('en-US')} of ${picked.toLocaleString('en-US')} videos are added at once. Pick the rest again afterwards.`,
+    `一次最多添加 ${limit.toLocaleString('en-US')} 个，你选了 ${picked.toLocaleString('en-US')} 个。之后请重新选择剩余的视频。`,
   starting: '正在开始…',
   startFailed: "无法开始此列表，请重试。",
   /** A queue that is running: `at` is the video being added. */
   adding: (at: number, total: number) => `正在添加 ${at} / ${total}…`,
-  stopAdding: 'Stop adding',
+  stopAdding: '停止添加',
   stopping: '正在停止…',
   resultsTitle: '结果',
-  done: 'Done',
+  done: '完成',
   gone: "此列表已不存在。",
   results: {
     added: '已添加',
-    duplicate: 'Already in Maglev',
+    duplicate: '已在 Maglev 中',
     timeout: '耗时过长',
     no_space: '未添加：存储空间已满',
     stopped: '未添加：你已停止',
     /** An entry that never ran because the list stopped itself. The queue card's line is `signInCopy.queueListStoppedLine`. */
     listStopped: '列表已停止',
-    waiting: 'Waiting',
+    waiting: '等待中',
     reading: '正在读取…',
-    adding: 'Adding…',
+    adding: '正在添加…',
   },
   /**
    * The line on Transfers and the top of the result list once a queue has ended. `added` is only what this queue added;
@@ -2094,32 +2094,32 @@ export const PLAYLIST_COPY = {
    */
   summary: {
     done: (added: number, total: number, notAdded: number, already = 0) =>
-      `Added ${added} of ${total}.${already > 0 ? ` ${already} already in Maglev.` : ''}${notAdded > 0 ? ` ${notAdded} couldn't be downloaded.` : ''}`,
+      `已添加 ${added}/${total} 项。${already > 0 ? ` ${already} already in Maglev.` : ''}${notAdded > 0 ? ` ${notAdded} couldn't be downloaded.` : ''}`,
     full: (added: number, total: number, already = 0) =>
-      `Storage full. Added ${added} of ${total}.${already > 0 ? ` ${already} already in Maglev.` : ''}`,
+      `存储空间已满。已添加 ${added}/${total} 项。${already > 0 ? ` ${already} already in Maglev.` : ''}`,
     stopped: (added: number, total: number, already = 0) =>
-      `Stopped. Added ${added} of ${total}.${already > 0 ? ` ${already} already in Maglev.` : ''}`,
+      `已停止。已添加 ${added}/${total} 项。${already > 0 ? ` ${already} already in Maglev.` : ''}`,
   },
-  showDetails: 'Show details',
-  dismiss: 'Dismiss',
-  openJob: 'Open',
+  showDetails: '显示详情',
+  dismiss: '关闭',
+  openJob: '打开',
   jobWaiting: '等待开始…',
-  jobReading: 'Reading the video…',
-  jobAdding: 'Adding to Maglev',
+  jobReading: '正在读取视频…',
+  jobAdding: '正在添加到 Maglev',
   jobFailedTitle: "无法添加视频",
   /** On a job's banner while it waits, reads or adds: stops it. */
-  cancelJob: 'Cancel',
+  cancelJob: '取消',
 } as const;
 
 /** The same screen on a music site's album or set: songs, not videos. Only the words that name the items differ. */
 const PLAYLIST_SONGS_COPY = {
   ...PLAYLIST_COPY,
-  title: 'Choose songs',
+  title: '选择歌曲',
   reading: '正在读取列表…',
   readFailedTitle: "无法读取此列表",
-  pickAtLeastOne: '请至少选择一首歌曲',  download: (n: number) => `Download ${n} ${n === 1 ? 'song' : 'songs'}`,
+  pickAtLeastOne: '请至少选择一首歌曲',  download: (n: number) => `下载 ${n} 首${n === 1 ? 'song' : 'songs'}`,
   capNote: (limit: number, picked: number) =>
-    `Only the first ${limit.toLocaleString('en-US')} of ${picked.toLocaleString('en-US')} songs are added at once. Pick the rest again afterwards.`,
+    `一次最多添加 ${limit.toLocaleString('en-US')} 首，你选了 ${picked.toLocaleString('en-US')} 首。之后请重新选择剩余的歌曲。`,
 } as const;
 
 /** The Choose videos words for a video list, or the song words for a music list. */
@@ -2135,31 +2135,31 @@ export function playlistCopy(music: boolean): typeof PLAYLIST_COPY | typeof PLAY
  */
 export const signInCopy = {
   needsTitle: '此视频需要你的账号',
-  needsTitleShort: 'Needs your account',
+  needsTitleShort: '需要登录账号',
   needsBody: (site: string) => `${site} 只向已登录的人显示此视频。`,
   signInTo: (site: string) => `登录 ${site}`,
-  signInToCaption: "Opens Maglev's browser. Come back here when you're done.",
-  tryWithAccount: 'Try again with my account',
+  signInToCaption: "将打开 Maglev 浏览器。完成后请回到这里。",
+  tryWithAccount: '使用我的账号重试',
   signedInTo: (site: string) => `已登录 ${site}`,
-  anotherAccount: 'Sign in with another account',
-  otherWays: 'Use a cookies file',
+  anotherAccount: '使用其他账号登录',
+  otherWays: '使用 Cookie 文件',
   otherWaysCaption: "用于无法在此登录的网站",
   askNextTime: (site: string) => `下次自动使用你在 ${site} 的账号？`,
-  yes: 'Yes',
-  no: 'No',
-  ytRisk: 'Using your account for lots of downloads can get it limited or banned by YouTube.',
+  yes: '是',
+  no: '否',
+  ytRisk: '使用你的账号大量下载，可能导致 YouTube 限制或封禁你的账号。',
   optionsRow: '你的账号',
   optionsDontUse: "不使用",
   optionsUse: '用我的账号',
   checkingAgain: '正在重新检查视频…',
   tabBar: '已登录？回到视频',
   tabNotPrivate: "此标签页使用普通浏览模式以保留登录状态。现有无痕标签页继续保持无痕。",
-  privateSignInTitle: 'Private browsing is on',
-  privateSignInBody: 'On this phone, signing in only lasts until you leave the browser.',
-  openSettings: 'Open settings',
-  close: 'Close',
-  tryAgain: 'Try again',
-  openCookiesFile: 'Open cookies file',
+  privateSignInTitle: '已开启无痕浏览',
+  privateSignInBody: '在这部手机上，登录状态仅保留到你离开浏览器为止。',
+  openSettings: '打开设置',
+  close: '关闭',
+  tryAgain: '重试',
+  openCookiesFile: '打开 Cookie 文件',
   queueUseAccount: (n: number) => `这些 ${n} 个视频用我的账号`,
   queueNextTime: (site: string) => `下次也在 ${site} 使用`,
   queueTryWithAccount: '用我的账号试试这些',
@@ -2173,18 +2173,18 @@ export const signInCopy = {
     SITE_RATE_LIMITED: 'YouTube 正在限制你的账号，最多一小时。',
     SIGN_IN_PRIVATE: '隐私浏览已开启。',
     SIGN_IN_FILE_UNREADABLE: '再次导入你的 Cookies 文件。',
-    SIGN_IN_BROWSER_UNSUPPORTED: "Maglev's browser can't share its sign-in on this phone.",
+    SIGN_IN_BROWSER_UNSUPPORTED: "在此手机上，Maglev 浏览器无法共享登录状态。",
   },
   listStoppedRateLimited: (site?: string | null) =>
     site && site !== 'youtube.com'
-      ? `${site} is limiting your account or connection for now.`
+      ? `${site} 暂时限制了你的账号或连接。`
       : 'YouTube 正在限制你的账号，最多一小时。',
   listStoppedNotSignedIn: (site: string) => `Maglev 尚未登录 ${site}。`,
   settingsRow: '使用你账号的站点',
   settingsRowNone: '暂无',
   settingsRowMore: (site: string, n: number) => `${site} 及其他 ${n} 项`,
   pageIntro:
-    'Used only when a video needs it, for that site only. The downloader gets a copy of your sign-in, deleted after.',
+    '仅在视频需要登录时使用，且只用于对应的网站。下载器会取得一份登录信息副本，用完后删除。',
   /** The status word of a site's row (`SignInStatusWord`). */
   status: {
     signedIn: 'Signed in',
@@ -2205,7 +2205,7 @@ export const signInCopy = {
   /** Screen readers hear what each short button does to the account. */
   removeKeepLabel: '停止使用账号，保留登录状态',
   removeSignOutLabel: '停止使用账号并退出登录',
-  cancel: 'Cancel',
+  cancel: '取消',
   removeSignOutCaption: (site: string) => `同时退出 Maglev 浏览器中 ${site} 的登录。`,
   removeSignOutCaptionGoogle: "同时退出 Maglev 浏览器中的 YouTube 和 Google（包括 Gmail）账号。",
   otherIntro:
@@ -2218,8 +2218,8 @@ export const signInCopy = {
   fileRow: 'Cookies 文件',
   /** `list` is up to three sites joined with commas and "and", then "and {n} more"; `date` is the short date (2 Dec). */
   fileCovers: (list: string, date: string) => `覆盖 ${list}。导入于 ${date}。`,
-  fileUnreadable: 'Import your cookies file again',
-  imported: (n: number) => `Imported cookies for ${n} ${n === 1 ? 'site' : 'sites'}.`,
+  fileUnreadable: '重新导入 Cookie 文件',
+  imported: (n: number) => `已导入 ${n} 个${n === 1 ? 'site' : 'sites'}的 Cookie。`,
   /** The inline line under Import, by the code Kotlin answered. */
   importErrors: {
     COOKIES_FILE_UNREADABLE: "Maglev 无法打开此文件。",
@@ -2231,7 +2231,7 @@ export const signInCopy = {
     SAVE_FAILED: "Maglev 暂时无法保存，请重试。",
   },
   replace: '替换',
-  removeFile: 'Remove',
+  removeFile: '移除',
   ytRotation:
     'YouTube 请在无痕窗口中登录，在同一标签页打开 youtube.com/robots.txt，导出后关闭窗口，否则 YouTube 可能使导出的登录状态失效。',
   privateOffTitle: '关闭隐私浏览？',
@@ -2242,16 +2242,16 @@ export const signInCopy = {
   /** A title by code, for the screens (the card's shorter ones are `quickShareCopy.video.errorTitles`). */
   titles: {
     SITE_NEEDS_LOGIN: '此视频需要你的账号',
-    SITE_SIGN_IN_REFUSED: "Your account can't watch this",
-    SITE_BLOCKED_WITH_SIGN_IN: 'YouTube blocked it',
-    SITE_RATE_LIMITED: 'Too many videos for now',
-    SIGN_IN_PRIVATE: 'Private browsing is on',
-    SIGN_IN_BROWSER_UNSUPPORTED: "Can't use Maglev's browser",
+    SITE_SIGN_IN_REFUSED: "你的账号无法观看此内容",
+    SITE_BLOCKED_WITH_SIGN_IN: 'YouTube 拒绝了请求',
+    SITE_RATE_LIMITED: '当前待处理的视频过多',
+    SIGN_IN_PRIVATE: '已开启无痕浏览',
+    SIGN_IN_BROWSER_UNSUPPORTED: "无法使用 Maglev 浏览器",
     SIGN_IN_MISSING: '此视频需要你的账号',
-    SIGN_IN_FILE_UNREADABLE: 'Import your cookies file again',
-    SIGN_IN_UNAVAILABLE: "Couldn't use your account",
+    SIGN_IN_FILE_UNREADABLE: '重新导入 Cookie 文件',
+    SIGN_IN_UNAVAILABLE: "无法使用你的账号",
   },
-  notInCookiesFile: 'Not in your cookies file',
+  notInCookiesFile: 'Cookie 文件中没有该站点的信息',
 } as const;
 // endregion sign-in
 
@@ -2302,7 +2302,7 @@ export function videoReadErrorTitle(code: string | null | undefined, post = fals
     case 'SITE_JS_ENGINE_FAILED':
       return "无法在此手机上解析 YouTube";
     case 'SITE_BLOCKS_READER':
-      return 'This site is blocking Maglev';
+      return '此网站正在阻止 Maglev 访问';
     case 'LAN_ADDRESS':
       return empty.addDownload.badLink.title;
     default:
@@ -2356,21 +2356,21 @@ export const videoSitesCopy = {
     label: '你分享链接时',
     card: '显示卡片',
     download: '立即下载',
-    captionCard: 'Pick a quality or tap Download.',
-    captionDownload: 'Uses the settings below. Playlists still open the card.',
-    captionAsk: 'Video quality is Ask each time, so the card still opens.',
-    captionNoNotifications: 'The card still opens until notifications are on.',
+    captionCard: '选择画质或点按「下载」。',
+    captionDownload: '使用下方设置。播放列表仍会打开下载卡片。',
+    captionAsk: '视频画质设为「每次询问」，因此仍会打开下载卡片。',
+    captionNoNotifications: '开启通知前，仍会打开下载卡片。',
     turnOnNotifications: '开启通知',
   },
   embedInVideo: {
-    title: 'Save extras in the video',
-    caption: 'Cover, chapters and subtitles.',
+    title: '将附加内容保存到视频中',
+    caption: '封面、章节和字幕。',
   },
   playlist: {
     folders: '为播放列表创建独立文件夹',
-    foldersSubtitle: 'Albums too.',
+    foldersSubtitle: '也支持专辑。',
     numbering: '按播放列表顺序为文件编号',
-    numberingSubtitle: 'Example: 01 - Title',
+    numberingSubtitle: '示例：01 - 标题',
   },
 } as const;
 
@@ -2389,7 +2389,7 @@ export const existingFilesCopy = {
   // The card's lead for the first minute after files that were already there were counted.
   readyLead: (ready: number, toGo: number) => `${ready} 个就绪 · 还差 ${toGo}`,
   filesHere: {
-    title: (n: number) => (n === 1 ? '1 file already here' : `${n} files already here`),
+    title: (n: number) => (n === 1 ? '这里已有 1 个文件' : `这里已有 ${n} 个文件`),
     // Both sentences stay true whoever saved the files: nothing differing is ever changed without asking.
     detailsContinue: '另一个应用保存了它们。Android 会询问你为 Maglev 打开此文件夹。不同的文件未经询问绝不被改动。',
     detailsNoAccess: "这些文件由其他应用保存，Maglev 无法打开。使用新文件夹可保留原文件。",
@@ -2399,7 +2399,7 @@ export const existingFilesCopy = {
     failed: "无法开始检查这些文件，请重试。",
   },
   differ: {
-    title: (n: number) => (n === 1 ? '1 file is different' : `${n} files are different`),
+    title: (n: number) => (n === 1 ? '有 1 个文件不一致' : `有 ${n} 个文件不一致`),
     more: (n: number) => `及其他 ${n} 项`,
     // Another app made the file again while Maglev swapped its copy in, so Maglev's copy was saved under a new name.
     keptAside: (names: string) => `Maglev 的副本已另存为 ${names}`,
@@ -2407,13 +2407,13 @@ export const existingFilesCopy = {
   cantUse: {
     title: "无法使用这些文件",
     space: (more: string) => `空间不足 · 还差 ${more}`,
-    access: 'No access to this folder',
-    removed: 'Storage was removed',
+    access: '无法访问此文件夹',
+    removed: '存储设备已移除',
   },
   buttons: {
-    continue: 'Continue',
+    continue: '继续',
     newFolder: '新建文件夹',
-    notNow: 'Not now',
+    notNow: '暂不',
     skip: '跳过',
     replace: '替换',
     keep: '保留文件',
@@ -2423,41 +2423,41 @@ export const existingFilesCopy = {
   checking: {
     title: '正在检查文件',
     bar: (done: string, total: string) => `已检查 ${done} / ${total}`,
-    notHere: (n: number) => (n === 1 ? '1 file' : `${n} files`),
+    notHere: (n: number) => (n === 1 ? '1 个文件' : `${n} 个文件`),
     ready: '就绪',
     different: '内容不同',
-    checking: 'Checking',
-    waiting: 'Waiting',
+    checking: '正在检查',
+    waiting: '等待中',
     toDownload: '不在此处',
-    cancel: 'Cancel',
+    cancel: '取消',
   },
 } as const;
 
 /** Audio defaults (Settings › Video sites) and the Audio section of Download options. Codec names stay; nothing else is jargon. */
 export const audioCopy = {
   qualityLabel: '音频质量',
-  qualityCaption: 'Or the closest one below it.',
+  qualityCaption: '没有时选择低于且最接近该画质的选项。',
   qualities: {
-    best: 'Best',
+    best: '最高',
     '160': '最高 160 kbps',
     '128': '最高 128 kbps',
     '96': '最高 96 kbps',
     '64': '最高 64 kbps',
-    smallest: 'Smallest',
+    smallest: '最小',
   },
   formatLabel: '音频格式',
-  formatCaption: "Original keeps the site's file. M4A and MP3 play everywhere.",
-  formats: { best: '最佳画质', original: 'Original', opus: 'Opus', m4a: 'M4A', mp3: 'MP3' },
+  formatCaption: "原始格式会保留网站提供的文件。M4A 和 MP3 兼容大多数播放器。",
+  formats: { best: '最佳画质', original: '原始格式', opus: 'Opus', m4a: 'M4A', mp3: 'MP3' },
   mp3Label: 'MP3 比特率',
-  mp3Caption: 'Above the source, a file gets bigger, not better.',
+  mp3Caption: '高于原始质量只会增大文件，不会改善音质。',
   lyricsLabel: '歌词',
-  lyricsCaption: 'Saves lyrics with the song.',
+  lyricsCaption: '保存歌曲时一并保存歌词。',
   /** The second line under the Lyrics toggle: exactly what leaves the phone (see LyricsStaging.kt). */
-  lyricsSent: 'If the site has none or is slow, looks them up online by title, artist, album and length. Not for private videos.',
+  lyricsSent: '如果网站没有提供这些信息或响应太慢，会根据标题、艺人、专辑和时长在线查找。私密视频不会查找。',
   mp3Rates: { variable: '可变比特率', '320': '320 kbps', '256': '256 kbps', '192': '192 kbps', '128': '128 kbps', '96': '96 kbps' },
   /** Download options: the section titles above the ladder, the format chips and the MP3 chips. */
   soundQuality: '音质',
-  format: 'Format',
+  format: '格式',
   mp3Bitrate: 'MP3 比特率',
   /** The lead of a Transfers row while the sound is being converted. */
   makingMp3: '正在制作 MP3…',
@@ -2470,9 +2470,9 @@ export const audioCopy = {
 export const notificationsCopy = {
   downloadsTitle: '下载通知样式',
   summaryTitle: '一份摘要',
-  summaryBody: 'One notification and one bar for everything.',
+  summaryBody: '用一条通知和一个进度条显示所有下载。',
   eachTitle: '每个下载一份',
-  eachBody: 'Each with its own bar, Pause and Cancel. Up to 5.',
+  eachBody: '每项都有自己的进度条，可单独暂停或取消。最多 5 项。',
   bigTitle: '大下载的专属通知',
   bigBody: '超过 1 GB 的下载有专属通知。',
   followTitle: '在通知中显示',
@@ -2483,7 +2483,7 @@ export const notificationsCopy = {
   stopConfirmBody: '下载保持停止，直到你再打开 Maglev。',
   stopConfirmAction: '停止',
   stopFailed: "无法停止 Maglev，请重试。",
-  stopRetry: 'Try again',
+  stopRetry: '重试',
 } as const;
 
 /**
@@ -2502,11 +2502,11 @@ export const notificationPreviewCopy = {
     { file: 'Linux.iso', pct: 18, text: '18% · 3.3 MB/s' },
     { file: '播客.mp3', pct: 9, text: '9% · 1.2 MB/s' },
   ],
-  pauseAll: 'Pause all',
+  pauseAll: '全部暂停',
   stopMaglev: '停止 Maglev',
   previewLabel: '通知效果预览',
-  pause: 'Pause',
-  cancel: 'Cancel',
+  pause: '暂停',
+  cancel: '取消',
   appName: 'Maglev',
   spokenSummary: '在一条通知中显示全部下载。',
   spokenSummaryBig: '在一条通知中显示全部下载，并为大型下载显示独立通知。',
@@ -2518,7 +2518,7 @@ export const feedsTabOffCopy = {
   title: '订阅已关闭',
   body: '显示订阅标签页，即可查看和添加订阅源。',
   show: '显示订阅标签页',
-  notNow: 'Not now',
+  notNow: '暂不',
 } as const;
 
 /**
@@ -2527,16 +2527,16 @@ export const feedsTabOffCopy = {
  * words in `quickShareCopy`.
  */
 export const queueCopy = {
-  addToQueue: 'Add to queue',
-  added: 'Added to queue',
+  addToQueue: '加入队列',
+  added: '已加入队列',
   view: '查看',
   /** The row's own status line, the same words as the group header above it. */
-  rowStatus: 'Not started',
-  groupTitle: (n: number) => `Not started · ${n}`,
+  rowStatus: '未开始',
+  groupTitle: (n: number) => `未开始 · ${n}`,
   startAll: '全部开始',
-  startAllLabel: (n: number) => (n === 1 ? 'Start the 1 download that has not started' : `Start all ${n} downloads that have not started`),
+  startAllLabel: (n: number) => (n === 1 ? '开始这 1 个尚未开始的下载' : `开始全部 ${n} 个尚未开始的下载`),
   /** Said when Start all could not start any row. */
-  startAllFailed: "Couldn't start those. Try again.",
+  startAllFailed: "无法开始这些任务，请重试。",
   /** Said when Start all left some rows: `held` ones wait for free space and start by themselves once there is room. */
   startAllPartly: (started: number, held: number, failed: number) =>
     [started > 0 ? `Started ${started}.` : '', held > 0 ? `${held} ${held === 1 ? 'waits' : 'wait'} for free space.` : '', failed > 0 ? `Couldn't start ${failed}.` : ''].filter(Boolean).join(' '),
@@ -2545,9 +2545,9 @@ export const queueCopy = {
 /** The header menu on the Transfers tab. */
 export const transfersMenuCopy = {
   title: '更多',
-  pauseAll: 'Pause all',
+  pauseAll: '全部暂停',
   pauseAllBody: '暂停所有正在运行的下载。',
-  resumeAll: 'Resume all',
+  resumeAll: '全部继续',
   resumeAllBody: '继续所有已暂停的下载。',
   select: '选择…',
   selectBody: '选择多个下载以暂停、继续或移除。',
@@ -2571,7 +2571,7 @@ export const transfersMenuCopy = {
 export const refreshCopy = {
   pull: '下拉刷新',
   release: '松开刷新',
-  checking: 'Checking',
+  checking: '正在检查',
   accessibilityAction: '刷新',
   /** Spoken by the screen reader when a refresh starts and when it has finished. */
   refreshing: '正在刷新',
@@ -2582,7 +2582,7 @@ export const refreshCopy = {
 /** A torrent whose downloaded files were deleted outside Maglev: the card says how many are gone, never "Done". */
 export const filesMissingCopy = {
   /** The card's status line. A count of 0 means the engine hasn't counted yet. */
-  lead: (n: number): string => (n === 1 ? '文件缺失' : n > 1 ? `${n} files missing` : 'Files missing'),
+  lead: (n: number): string => (n === 1 ? '文件缺失' : n > 1 ? `缺少 ${n} 个文件` : '文件缺失'),
   /** The card's button: it opens the torrent's page, where the choice (download them again, or pick a folder) is. */
   action: '修复文件',
   /** Under Fix problems → Recheck files, while files are missing: a recheck downloads them again. */
@@ -2676,21 +2676,21 @@ export const messageBarCopy = {
     /** A batch or playlist where everything went in: the one toast it gets. */
     added: (n: number, batch: boolean) => {
       const noun = batch ? 'link' : 'video';
-      return n === 1 ? `Added 1 ${noun}.` : `Added all ${n} ${noun}s.`;
+      return n === 1 ? `已添加 1 个${noun}。` : `已添加全部 ${n} 个${noun}。`;
     },
   },
-  undo: 'Undo',
-  tryAgain: 'Try again',
-  openSettings: 'Open settings',
+  undo: '撤销',
+  tryAgain: '重试',
+  openSettings: '打开设置',
   /** A batch's or playlist's line while it is being added (the folded bar's words when it leads). One link has no count. */
   adding: (done: number, total: number, noun: 'links' | 'videos' | null) =>
-    total === 1 ? `Adding 1 ${noun === 'videos' ? 'video' : 'link'}` : `Adding ${done} of ${total}${noun ? ` ${noun}` : ''}`,
+    total === 1 ? `正在添加 1 个${noun === 'videos' ? 'video' : 'link'}` : `正在添加 ${done}/${total}${noun ? ` ${noun}` : ''}`,
   /**
    * What a screen reader hears when links being added start to lead the bar: the batch's size and not how many are in
    * yet, so it is said once per batch, and a new batch leading says it again.
    */
   addingAnnounce: (total: number, noun: 'links' | 'videos') =>
-    total === 1 ? (noun === 'videos' ? 'Adding 1 video' : 'Adding 1 link') : `Adding ${total} ${noun}`,
+    total === 1 ? (noun === 'videos' ? '正在添加 1 个视频' : '正在添加 1 个链接') : `正在添加 ${total} 个${noun}`,
   /** What a screen reader hears when Boost leads the bar, the same for every Boost state: its details are in the open bar. */
   boostAnnounce: '加速',
   /** The muted count after the lead's words: how many more items the bar holds. */
@@ -2698,17 +2698,17 @@ export const messageBarCopy = {
   /** The bar's line while the train docks. */
   arrived: (n: number, batch: boolean) => {
     const noun = batch ? 'link' : 'video';
-    return n === 1 ? `1 ${noun} added` : `All ${n} ${noun}s added`;
+    return n === 1 ? `已添加 1 项${noun}` : `已添加全部 ${n} 个${noun}`;
   },
   lowSpace: '空间不足',
   copiedLink: '已复制的链接',
-  label: (n: number, line: string) => `Message bar, ${n} ${n === 1 ? 'item' : 'items'}. ${line}`,
+  label: (n: number, line: string) => `消息栏，${n} 条${n === 1 ? 'item' : 'items'}。${line}`,
   openHint: '显示详情。',
   foldHint: '隐藏详情。',
   /** The screen reader's action on one open message, and the spoken name of its Hide button. */
   hideOne: '隐藏此消息',
   /** The button on an open message that hides it without a swipe. */
-  hide: 'Hide',
+  hide: '隐藏',
   /** The screen reader's action on the folded bar: it hides the message its line names. */
   hideLead: '隐藏消息栏中的此消息',
   /** The same action while the train plays: it ends the arrival's line ("All 8 links added"). */
@@ -2718,10 +2718,10 @@ export const messageBarCopy = {
 /** Rows in the Transfers list for links and videos that aren't transfers yet. */
 export const workRowCopy = {
   links: '链接',
-  remove: 'Remove',
-  paused: 'Paused',
-  resume: 'Resume',
-  freeSpace: 'Free up space',
+  remove: '移除',
+  paused: '已暂停',
+  resume: '继续',
+  freeSpace: '释放空间',
   update: '更新',
   openHint: '打开详情。',
 } as const;
@@ -2729,7 +2729,7 @@ export const workRowCopy = {
 /** Folders in a torrent's file list: rows, the bar over them and the sort sheet. See handbook/designs/folder-view.md. */
 export const folderViewCopy = {
   files: (n: number) => `${n} ${n === 1 ? 'file' : 'files'}`,
-  filesOf: (k: number, n: number) => `${k} of ${n} files`,
+  filesOf: (k: number, n: number) => `${k}/${n} 个文件`,
   skipped: '已跳过',
   upTitle: '..',
   backToAll: '返回所有文件',
@@ -2753,20 +2753,20 @@ export const folderViewCopy = {
   ascending: '升序',
   descending: '降序',
   sortKeys: { name: 'Name', size: '大小', type: 'Type' },
-  show: 'Show',
-  all: 'All',
-  kinds: { video: '视频', audio: 'Audio', subtitles: 'Subtitles', image: '图片', other: '其他' },
+  show: '显示',
+  all: '全部',
+  kinds: { video: '视频', audio: '音频', subtitles: '字幕', image: '图片', other: '其他' },
   /** What a folder row counts while one Show kind is on: "9 of 10 videos". */
-  kindNouns: { video: 'videos', audio: '音频文件', subtitles: '字幕文件', image: '图片', other: '其他文件' },
+  kindNouns: { video: '视频', audio: '音频文件', subtitles: '字幕文件', image: '图片', other: '其他文件' },
   matches: (n: number) => `${n} ${n === 1 ? 'match' : 'matches'}`,
   only: (kind: string) => `仅${kind}`,
-  clear: 'Clear',
+  clear: '清除',
   clearLabel: '清除搜索与筛选',
   selectedOf: (a: string, b: string) => `已选 ${a}/${b} 项`,
   doneOf: (a: string, b: string) => `已完成 ${a}/${b} 项`,
-  doneLine: (files: number, skipped: number) => (skipped > 0 ? `${files} files · ${skipped} skipped` : `${files} files`),
-  doneFilesOf: (k: number, n: number, skipped: number) => `${k} of ${n} files${skipped > 0 ? ` · ${skipped} skipped` : ''}`,
-  done: 'Done',
+  doneLine: (files: number, skipped: number) => (skipped > 0 ? `${files} 个文件 · 已跳过 ${skipped} 个` : `${files} 个文件`),
+  doneFilesOf: (k: number, n: number, skipped: number) => `${k}/${n} 个文件${skipped > 0 ? ` · ${skipped} skipped` : ''}`,
+  done: '完成',
 } as const;
 
 /**
@@ -2774,7 +2774,7 @@ export const folderViewCopy = {
  * refuses Maglev's downloader serves Android's own network stacks.
  */
 export const connectionTest = {
-  title: "Test this download's connection",
+  title: "测试此下载的连接",
   action: (name: string) => `Test this download's connection: ${name}`,
   running: 'Sending the same request four ways. This can take a minute.',
   host: (host: string) => `Host: ${host}`,
@@ -2800,5 +2800,5 @@ export const connectionTest = {
   copyFailed: "Couldn't copy the results",
   again: 'Test again',
   back: 'Back to files',
-  reportTitle: 'Maglev connection test',
+  reportTitle: 'Maglev 连接测试',
 } as const;

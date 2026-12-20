@@ -524,7 +524,7 @@ function stateCardAction(t: CardActionInput, ctx: BlockContext): TorrentCardActi
       return t.takingOver ? { icon: 'close', label: existingFilesCopy.checking.cancel, kind: 'cancelCheck' } : null;
     case 'DOWNLOADING':
     case 'SEEDING':
-      return { icon: 'pause', label: 'Pause', kind: 'pause' };
+      return { icon: 'pause', label: '暂停', kind: 'pause' };
     case 'PAUSED': {
       const by = t.pausedBy;
       // Nothing to resume: the page is where a file is ticked again.
@@ -537,20 +537,20 @@ function stateCardAction(t: CardActionInput, ctx: BlockContext): TorrentCardActi
       if (isHeldByFiles(t)) return null;
       if (by === 'no_peers') return { icon: 'retry', label: '继续尝试', kind: 'keepTrying' };
       // Finished by the seed limit: the button opens the file. Seed again lives in the detail screen.
-      if (seedStopDone(t)) return { icon: 'external', label: 'Open', kind: 'open' };
+      if (seedStopDone(t)) return { icon: 'external', label: '打开', kind: 'open' };
       // Storage full: Resume stays on the card so room freed elsewhere can be used at once. If the room still isn't
       // there the engine holds it again and the notice offers Free up space (the banner has it too).
-      if (by === 'storage_full') return { icon: 'play', label: 'Resume', kind: 'resume' };
+      if (by === 'storage_full') return { icon: 'play', label: '继续', kind: 'resume' };
       if (by === 'files_changed' || by === 'storage_unavailable' || t.health === 'storage_unavailable') return null;
       if (canResumeAnyway(by, ctx)) return { icon: 'play', label: resumeAnywayLabel(by), kind: 'resumeAnyway' };
       // Android stopped the app in the background: a plain Resume starts it again.
-      if (by === 'fgs_timeout') return { icon: 'play', label: 'Resume', kind: 'resume' };
+      if (by === 'fgs_timeout') return { icon: 'play', label: '继续', kind: 'resume' };
       // A rule that Resume would only trip again: the card points at the setting that holds it, or waits for it to clear.
       if (by && GOVERNANCE_HOLDS.has(by)) {
         const setting = reasonFor(by, ctx)?.setting;
-        return setting ? { icon: 'settings', label: 'Change in Settings', kind: 'setting', route: setting.route } : null;
+        return setting ? { icon: 'settings', label: '在设置中更改', kind: 'setting', route: setting.route } : null;
       }
-      return { icon: 'play', label: 'Resume', kind: 'resume' };
+      return { icon: 'play', label: '继续', kind: 'resume' };
     }
     // Finished and stopped seeding: the files are here, so the button opens them. Every case that holds the torrent
     // (files to choose or fix, storage gone, a failed copy, nothing ticked) keeps no button, as before.
@@ -558,7 +558,7 @@ function stateCardAction(t: CardActionInput, ctx: BlockContext): TorrentCardActi
       if (t.allSkipped || t.copyFailed || needsChoice(t) || isHeldByFiles(t)) return null;
       if (!isFinished({ ...t, downloadedBytes: t.downloadedBytes ?? 0, includedBytes: t.includedBytes ?? 0, totalSizeBytes: t.totalSizeBytes ?? 0 })) return null;
       if (t.health === 'storage_unavailable' || t.pausedBy === 'storage_unavailable') return null;
-      return { icon: 'external', label: 'Open', kind: 'open' };
+      return { icon: 'external', label: '打开', kind: 'open' };
     case 'ERROR':
       return { icon: 'retry', label: '重试', kind: 'resume' };
     default:

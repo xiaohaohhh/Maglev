@@ -129,7 +129,7 @@ export function SortFilterSheet({
         <View style={styles.footer}>
           <Text style={styles.count} accessibilityLiveRegion="polite">{`显示 ${shownCount} / ${totalCount} 个结果`}</Text>
           <ButtonPair>
-            <Button label="Done" variant="primary" fullWidth onPress={onClose} />
+            <Button label="完成" variant="primary" fullWidth onPress={onClose} />
             {dirty ? <Button label="重置" variant="ghost" fullWidth onPress={onReset} /> : null}
           </ButtonPair>
         </View>

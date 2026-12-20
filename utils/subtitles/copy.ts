@@ -210,7 +210,7 @@ export function statusSummary(c: { saved: number; needsYou: number; waiting: num
 }
 
 // The Subtitles row on the download page.
-export const ROW_LABEL = 'Subtitles';
+export const ROW_LABEL = '字幕';
 export const ROW_NOT_STARTED = FILE_NOT_STARTED;
 export const ROW_NOT_ASKED = 'Not asked yet';
 export const ROW_QUEUED_NO_LIST = 'Starts when the file list arrives';

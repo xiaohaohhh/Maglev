@@ -73,7 +73,7 @@ export function QueueSection() {
           typing={countTyping('Sharing at once')}
         />
         <ChipGroup
-          label="Stop a stuck torrent after"
+          label="Torrent 停滞多久后停止"
           caption="It frees its place in the queue and is tried again every hour. Or tap Keep trying."
           options={PEER_TIMEOUTS}
           value={b.peerTimeoutMins}
@@ -95,8 +95,8 @@ export function QueueSection() {
         {/* Kept, and still changeable, while the switch is on: a torrent set to keep sharing in its own options
             still stops at these limits. The captions say so. */}
         <ChipGroup
-          label="Share until I have uploaded this many times the size"
-          caption={b.stopWhenDone ? stopCopy.limitsWhileOn : '×1 means one full copy, ×2 means two.'}
+          label="上传到文件大小的指定倍数后停止"
+          caption={b.stopWhenDone ? stopCopy.limitsWhileOn : '×1 表示上传一份完整副本，×2 表示上传两份。'}
           options={RATIOS}
           value={b.seedingRatioLimit}
           onChange={(v) => updateSettings((prev) => ({ bandwidth: { ...prev.bandwidth, seedingRatioLimit: v } }))}

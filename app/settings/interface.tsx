@@ -74,7 +74,7 @@ export default function InterfaceSettings() {
             onChange={(mode) => set({ mode })}
             accessibilityLabel="模式"
           />
-          <Caption>System follows your phone.</Caption>
+          <Caption>选择「跟随系统」时使用手机的设置。</Caption>
         </View>
         <View style={s.block}>
           <Text style={s.label}>主题色</Text>
@@ -154,8 +154,8 @@ export default function InterfaceSettings() {
           minChipWidth={touch.min}
         />
         <ChipGroup
-          label="File name lines"
-          caption="For long names in a torrent's file list."
+          label="文件名行数"
+          caption="用于在种子的文件列表中显示较长的文件名。"
           options={TRANSFER_LINE_CHOICES}
           value={fileNameLines}
           onChange={setFileNameLines}
@@ -163,7 +163,7 @@ export default function InterfaceSettings() {
         />
         <ListRow
           title="速度合计"
-          subtitle="Total speed and Pause all, above Transfers."
+          subtitle="在传输列表上方显示总速度和「全部暂停」。"
           accessory={
             <Toggle
               value={a.showSpeedTotals}

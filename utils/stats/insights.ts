@@ -557,7 +557,7 @@ export interface CategorySlice {
 
 /** Search categories with a name of their own. Anything else ('other', 'all', none) is Unsorted. */
 export const CATEGORY_LABELS: Record<string, string> = {
-  movies: '电影', tv: '剧集', anime: '动漫', music: '音乐', apps: '应用', games: '游戏', books: 'Books', adult: '成人内容',
+  movies: '电影', tv: '剧集', anime: '动漫', music: '音乐', apps: '应用', games: '游戏', books: '图书', adult: '成人内容',
 };
 const UNSORTED = 'unsorted';
 

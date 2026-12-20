@@ -125,7 +125,7 @@ export default function VideoSitesSettings() {
       <Card>
         <ChipGroup
           label="视频画质"
-          caption="Or the closest one below it. Picks a normal (SDR) version when there is one."
+          caption="没有时选择低于且最接近该画质的选项。有普通（SDR）版本时优先选择。"
           options={QUALITIES}
           value={prefs.streamQuality}
           onChange={(streamQuality) => setPrefs({ streamQuality })}

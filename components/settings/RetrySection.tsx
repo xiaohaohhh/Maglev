@@ -7,8 +7,8 @@ import { SliderSetting } from './SliderSetting';
 
 const retryCopy = {
   title: '重试失败的下载',
-  keepTitle: 'Retry with no limit',
-  keepSubtitle: 'Off: stops after 3 tries.',
+  keepTitle: '无限重试',
+  keepSubtitle: '关闭后，尝试 3 次便停止。',
   caption: '仅用于因连接差或服务器忙而失败的下载。',
   custom: '自定义',
   typeSubtitle: '重试前等待 1 至 1440 分钟（一天），设为 0 则关闭。',

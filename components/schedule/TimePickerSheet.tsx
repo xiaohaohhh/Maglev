@@ -50,7 +50,7 @@ export function TimePickerSheet({ visible, title, value, onClose, onSubmit }: Ti
       <View style={styles.actions}>
         <ButtonPair>
           <Button label={`设为 ${hour}:${minute}`} fullWidth onPress={() => onSubmit(`${hour}:${minute}`)} />
-          <Button label="Cancel" variant="ghost" fullWidth onPress={onClose} />
+          <Button label="取消" variant="ghost" fullWidth onPress={onClose} />
         </ButtonPair>
       </View>
     </Sheet>

@@ -57,8 +57,8 @@ export function NewFeedSheet({ visible, onClose, onSubmit }: NewFeedSheetProps) 
       />
       <View style={styles.actions}>
         <ButtonPair>
-          <Button label={busy ? 'Checking' : '添加订阅源'} fullWidth onPress={submit} loading={busy} disabled={url.trim().length === 0} />
-          <Button label="Cancel" variant="ghost" fullWidth onPress={onClose} />
+          <Button label={busy ? '正在检查' : '添加订阅源'} fullWidth onPress={submit} loading={busy} disabled={url.trim().length === 0} />
+          <Button label="取消" variant="ghost" fullWidth onPress={onClose} />
         </ButtonPair>
       </View>
     </Sheet>

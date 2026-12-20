@@ -870,7 +870,7 @@ export default function AddDownloadScreen() {
             error={nameError ?? undefined}
             accessibilityLabel="文件名"
           />
-          {stackExt && siteExt ? <Text style={styles.extBelow}>{`File extension: ${siteExt}`}</Text> : null}
+          {stackExt && siteExt ? <Text style={styles.extBelow}>{`文件扩展名：${siteExt}`}</Text> : null}
         </View>
         {fullPlaylistUrl ? (
           <View style={styles.actions}>
@@ -914,14 +914,14 @@ export default function AddDownloadScreen() {
           />
         ) : null}
         <View style={styles.captionRow}>
-          <Text style={styles.caption}>Some video links can fail. If this one does,</Text>
+          <Text style={styles.caption}>部分视频链接可能下载失败。若此链接无法下载，</Text>
           <PressableScale
             onPress={openBugReport}
             hitSlop={{ top: 14, bottom: 14, left: 8, right: 8 }}
             accessibilityRole="link"
-            accessibilityLabel="Report a bug"
+            accessibilityLabel="报告问题"
           >
-            <Text style={styles.captionLink}>report it.</Text>
+            <Text style={styles.captionLink}>请报告问题。</Text>
           </PressableScale>
         </View>
         <SaveToCard save={save} disabled={adding} />
@@ -944,7 +944,7 @@ export default function AddDownloadScreen() {
         <View style={styles.buttons}>
           <Button label={queueCopy.addToQueue} variant="secondary" size="lg" fullWidth loading={adding && queuedAdd} disabled={(adding && !queuedAdd) || nameInvalid || save.blocked} onPress={() => void startSite(true)} />
           <MorphButton label="开始" morphed={adding && !queuedAdd} disabled={doesntFit || nameInvalid || save.blocked || (adding && queuedAdd)} onPress={() => void startSite()} />
-          <Button label="Cancel" variant="ghost" size="lg" fullWidth disabled={adding} onPress={close} />
+          <Button label="取消" variant="ghost" size="lg" fullWidth disabled={adding} onPress={close} />
         </View>
       </Screen>
     );
@@ -972,7 +972,7 @@ export default function AddDownloadScreen() {
             error={nameError ?? undefined}
             accessibilityLabel="文件名"
           />
-          {stackExt && probeExt ? <Text style={styles.extBelow}>{`File extension: ${probeExt}`}</Text> : null}
+          {stackExt && probeExt ? <Text style={styles.extBelow}>{`文件扩展名：${probeExt}`}</Text> : null}
         </View>
         <Text style={styles.meta}>{size != null ? formatBytes(size) : '大小未知'}</Text>
         <Text style={styles.meta} numberOfLines={2}>{probe.urlDisplay}</Text>
@@ -1002,7 +1002,7 @@ export default function AddDownloadScreen() {
         <View style={styles.buttons}>
           <Button label={queueCopy.addToQueue} variant="secondary" size="lg" fullWidth loading={adding && queuedAdd} disabled={(adding && !queuedAdd) || nameInvalid || save.blocked} onPress={() => void start(false, true)} />
           <MorphButton label="开始" morphed={adding && !queuedAdd} disabled={doesntFit || nameInvalid || save.blocked || (adding && queuedAdd)} onPress={() => void start()} />
-          <Button label="Cancel" variant="ghost" size="lg" fullWidth disabled={adding} onPress={close} />
+          <Button label="取消" variant="ghost" size="lg" fullWidth disabled={adding} onPress={close} />
         </View>
       </Screen>
     );

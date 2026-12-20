@@ -45,7 +45,7 @@ function fallbackEntryTitle(entryUrl: string, position: number, music: boolean):
     const words = slug.replace(/[-_+]+/g, ' ').trim().split(/\s+/);
     return words.map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
   }
-  return music ? `Song ${position}` : `Video ${position}`;
+  return music ? `Song ${position}` : `视频 ${position}`;
 }
 
 /** Entry availabilities that can't be downloaded. The same list Kotlin keeps (`VideoSites.UNAVAILABLE_ENTRY`). */

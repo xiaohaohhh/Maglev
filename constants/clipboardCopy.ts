@@ -2,7 +2,7 @@
 export const clipboardCopy = {
   title: '下载已复制的链接？',
   download: '下载',
-  downloadSpoken: 'Download the copied link',
+  downloadSpoken: '下载已复制的链接',
   notNow: '稍后再说',
   torrentFallback: '来自剪贴板的种子',
   settingTitle: 'Ask about copied links',

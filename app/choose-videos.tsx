@@ -337,7 +337,7 @@ function PickerView({ url, onClose }: { url: string; onClose: () => void }) {
     const steps = videoSiteErrorAction(errorCode ?? undefined);
     const button = (step: VideoSiteErrorStep) =>
       step === 'browser'
-        ? { label: "Open in Maglev's browser", onPress: () => openBrowser(router, { url }, 'replace') }
+        ? { label: "在 Maglev 浏览器中打开", onPress: () => openBrowser(router, { url }, 'replace') }
         : step === 'close'
           ? { label: C.back, onPress: onClose }
           : { label: C.tryAgain, onPress: () => void read() };

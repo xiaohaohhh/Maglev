@@ -124,7 +124,7 @@ export default function SearchProvidersSettings() {
         const r = await testProvider(id, { extraProviders, mirrorOverride: prefs.mirrorOverride, waitSeconds: prefs.waitSeconds });
         setTests((t) => ({ ...t, [id]: { ok: r.ok, ms: r.ms, message: r.message } }));
       } catch {
-        setTests((t) => ({ ...t, [id]: { ok: false, ms: 0, message: "Didn't answer" } }));
+        setTests((t) => ({ ...t, [id]: { ok: false, ms: 0, message: "未响应" } }));
       } finally {
         setTesting(null);
       }

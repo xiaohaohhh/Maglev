@@ -44,7 +44,7 @@ export const debridSettingsCopy = {
   /** Under the Services card. Every service is Experimental. */
   experimentalNote: 'Experimental. Each needs a paid plan and may not work for every account.',
   /** Under a TorBox row on its Free plan. The account stays connected. */
-  torboxFreeNote: "TorBox Free doesn't work in apps. A paid plan does.",
+  torboxFreeNote: "TorBox 免费套餐不支持在应用内使用，付费套餐支持。",
 } as const;
 
 /** One account sheet. `code` is "code" for TorBox and Real-Debrid, "PIN" for AllDebrid; Offcloud has only a pasted key. */

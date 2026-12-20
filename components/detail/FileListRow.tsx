@@ -53,7 +53,7 @@ function FileListRowBase({ file, label = file.path, selecting, selected, hasActi
       onLongPress={() => onLongPress(file)}
       accessibilityRole={selecting ? 'checkbox' : 'button'}
       accessibilityLabel={`${label}, ${formatBytes(file.length)}, ${skipped ? 'skipped' : missing ? 'missing' : `${pct} percent`}, ${priorityWord}`}
-      accessibilityHint={selecting ? undefined : done && !skipped && !missing ? 'Show file options' : '更改优先级'}
+      accessibilityHint={selecting ? undefined : done && !skipped && !missing ? '显示文件选项' : '更改优先级'}
       accessibilityState={selecting ? { checked: selected } : undefined}
       scaleTo={0.99}
       style={[styles.card, skipped && styles.cardSkipped, selected && styles.cardSelected]}
@@ -84,13 +84,13 @@ function FileListRowBase({ file, label = file.path, selecting, selected, hasActi
                 `缺失 · ${size}`
               ) : done ? (
                 <>
-                  <Text style={styles.metaDone}>Done</Text>
+                  <Text style={styles.metaDone}>完成</Text>
                   {` · ${size}`}
                 </>
               ) : paused ? (
                 <>
                   {`${pct}% · `}
-                  <Text style={styles.metaPaused}>Paused</Text>
+                  <Text style={styles.metaPaused}>已暂停</Text>
                   {` · ${size}`}
                 </>
               ) : (
