@@ -152,7 +152,7 @@ export function OverviewSection({ slice, cards, today, kind, range, live, off, o
             sub={C.tiles.timeSub}
             picture={<Hourglass fraction={mostSecs > 0 ? Math.min(1, cards.activeSecs / mostSecs) : 0} ink={ink} />}
             onPress={() => onGo('speed')}
-            accessibilityLabel={`Time spent downloading: ${cards.activeSecs > 0 ? fmtDuration(cards.activeSecs) : '0 min'}`}
+            accessibilityLabel={`下载耗时：${cards.activeSecs > 0 ? fmtDuration(cards.activeSecs) : '0 分钟'}`}
           />
           <StatCard
             title={C.tiles.topSource}

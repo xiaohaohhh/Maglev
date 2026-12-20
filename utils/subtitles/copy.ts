@@ -248,7 +248,7 @@ export function rowPackLine(c: { saved: number; total: number; needYou: number }
   return c.needYou > 0 ? `${base} · ${c.needYou} ${c.needYou === 1 ? 'needs' : 'need'} you` : base;
 }
 /** What TalkBack reads: "Subtitles, {line}, button {label}". */
-export const rowLabel = (line: string, button: string | null): string => (button ? `${ROW_LABEL}, ${line}, button ${button}` : `${ROW_LABEL}, ${line}`);
+export const rowLabel = (line: string, button: string | null): string => (button ? `${ROW_LABEL}，${line}，${button}按钮` : `${ROW_LABEL}，${line}`);
 
 // ---------------------------------------------------------------- sources that are off
 

@@ -66,7 +66,7 @@ function DebridCardImpl({ row, onPress, onAction, selectionMode = false, selecte
         delayLongPress={SELECT_HOLD_MS}
         scaleTo={0.99}
         accessibilityRole="button"
-        accessibilityLabel={`${job.name}, ${status.text}, ${pct} percent${selectionMode && selected ? ', selected' : ''}`}
+        accessibilityLabel={`${job.name}，${status.text}，完成 ${pct}%${selectionMode && selected ? '，已选中' : ''}`}
         accessibilityActions={[
           { name: 'activate', label: selectionMode ? (selected ? '取消选择' : '选择') : '打开' },
           ...(action && !selectionMode ? [{ name: action.kind, label: action.label }] : []),
