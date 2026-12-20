@@ -7,20 +7,20 @@ object QuickShareText {
     const val TORRENT_NAME = "种子文件"
     const val ADDING = "正在添加…"
     const val SIZE_UNKNOWN = "大小未知"
-    const val SAVES_TO = "Saves to"
-    const val DOWNLOAD = "Download"
+    const val SAVES_TO = "保存到"
+    const val DOWNLOAD = "下载"
     const val DOWNLOAD_ANYWAY = "Download anyway"
-    const val OPEN_IN_MAGLEV = "Open in Maglev"
-    const val FREE_UP_SPACE = "Free up space"
-    const val FIND_VIDEOS = "Find videos on this page"
-    const val CLOSE = "Close"
-    const val CANCEL = "Cancel"
-    const val WEB_PAGE = "This is a web page, not a file"
-    const val CHECKING = "Checking the link…"
-    const val SERVER_BUSY = "The server is busy"
-    const val COULD_NOT_CHECK = "Couldn't check this link"
-    const val TRY_AGAIN = "Try again"
-    const val PASTE_ANOTHER = "Paste another link"
+    const val OPEN_IN_MAGLEV = "在 Maglev 中打开"
+    const val FREE_UP_SPACE = "释放存储空间"
+    const val FIND_VIDEOS = "在此页面查找视频"
+    const val CLOSE = "关闭"
+    const val CANCEL = "取消"
+    const val WEB_PAGE = "这是网页链接，不是文件链接"
+    const val CHECKING = "正在检查链接…"
+    const val SERVER_BUSY = "服务器繁忙"
+    const val COULD_NOT_CHECK = "无法检查此链接"
+    const val TRY_AGAIN = "重试"
+    const val PASTE_ANOTHER = "粘贴其他链接"
 
     /** The card's title over a share link's own words (`SHARE_*`, http_dl/share_link.rs), short enough for one line. */
     fun shareTitle(code: String): String = when (code) {
@@ -35,13 +35,13 @@ object QuickShareText {
     const val COPY_DETAILS = "复制详情"
     const val DETAILS_COPIED = "已复制，可以粘贴到问题报告中。"
     const val ALREADY_IN = "已在 Maglev 中"
-    const val ADD_TO_QUEUE = "Add to queue"
-    const val ADDED_TO_QUEUE = "Added to queue"
-    const val ADDING_TO_QUEUE = "Adding to queue"
-    const val ADDED = "Added to Maglev"
-    const val ADDED_SERVICE_LATER = "Added to Maglev. It starts when you open the app."
-    const val COULD_NOT_ADD = "Couldn't add that. Try again."
-    const val ENGINE_FAILED = "Maglev couldn't start. Open the app and try again."
+    const val ADD_TO_QUEUE = "加入队列"
+    const val ADDED_TO_QUEUE = "已加入队列"
+    const val ADDING_TO_QUEUE = "正在加入队列"
+    const val ADDED = "已添加到 Maglev"
+    const val ADDED_SERVICE_LATER = "已添加到 Maglev，打开应用后开始下载。"
+    const val COULD_NOT_ADD = "无法添加，请重试。"
+    const val ENGINE_FAILED = "Maglev 无法启动，请打开应用后重试。"
 
     /** The low-space line: the space to free, as formatted by the card. Mirrors `quickShareCopy.notEnoughSpace`. */
     fun notEnoughSpace(shortfall: String, othersPending: Boolean) =
@@ -51,7 +51,7 @@ object QuickShareText {
     fun sendingTo(service: String) = "正在发送到 $service"
 
     /** Some files of a share were skipped. [total] is how many the user shared. Mirrors `quickShareCopy.someKept`. */
-    fun someKept(kept: Int, total: Int) = "Added $kept of $total files. The rest couldn't be read."
+    fun someKept(kept: Int, total: Int) = "共 $total 个文件，已添加 $kept 个，其余文件无法读取。"
 
     // The Quick card for a video link. Mirrors `quickShareCopy.video`.
     const val EXPERIMENTAL = "实验性功能"
@@ -131,7 +131,7 @@ object QuickShareText {
     /** All, for a post of photos and videos: every item, photos as photos and videos as video. As `photoCopy` in constants/copy.ts. */
     const val ALL = "全部"
     fun youllGetEverything(photos: Int, videos: Int) =
-        "You'll get " + (if (photos == 1) "1 photo" else "$photos photos") + " and " + (if (videos == 1) "1 video" else "$videos videos")
+        "将保存 " + (if (photos == 1) "1 张照片" else "$photos 张照片") + "和 " + (if (videos == 1) "1 个视频" else "$videos 个视频")
     fun allOneByOne(quality: String) =
         if (quality == "best") "照片使用原图，视频使用最佳画质，依次保存。" else "照片使用原图，视频最高 $quality，依次保存。"
 
@@ -156,17 +156,17 @@ object QuickShareText {
 
     /** "You'll get 1080p video · 252 MB", "You'll get 1080p video · ~252 MB", "You'll get M4A audio · size unknown": what the read says the file will be. */
     /** [size] is already a size label from `VideoSiteInfo.sizeLabel`, null when the site gave none. */
-    fun youllGet(what: String, size: String?) = "You'll get $what · ${size ?: "size unknown"}"
+    fun youllGet(what: String, size: String?) = "将保存 $what · ${size ?: SIZE_UNKNOWN}"
     /** [line] is the Audio plan's own line ("Opus audio, 160 kbps · ~4.1 MB"): the kind, the bitrate and the size in one. */
     fun youllGetLine(line: String) = "将保存 $line"
     fun postVideos(n: Int) = "此帖子有 $n 个视频，Maglev 将保存第一个。"
     fun playlistMeta(n: Int, music: Boolean = false) =
-        if (music) (if (n == 1) "Playlist · 1 song" else "播放列表 · $n 个视频")
-        else if (n == 1) "Playlist · 1 video" else "Playlist · $n videos"
-    fun firstOf(shown: Int, total: Int) = "Showing the first $shown of $total"
+        if (music) (if (n == 1) "播放列表 · 1 首歌曲" else "播放列表 · $n 首歌曲")
+        else if (n == 1) "播放列表 · 1 个视频" else "播放列表 · $n 个视频"
+    fun firstOf(shown: Int, total: Int) = "共 $total 项，显示前 $shown 项"
     fun unavailableLine(n: Int, songs: Boolean = false): String {
-        val one = if (songs) "song" else "video"
-        return if (n == 1) "1 $one can't be downloaded. It's private or removed." else "$n ${one}s can't be downloaded. They're private or removed."
+        val one = if (songs) "首歌曲" else "个视频"
+        return if (n == 1) "有 1 $one 无法下载，可能已设为私密或被移除。" else "有 $n $one 无法下载，可能已设为私密或被移除。"
     }
     fun tooLong(host: String) = "$host 响应超时"
     fun freeUp(size: String) = "请释放 $size 空间后再下载。"
@@ -231,15 +231,15 @@ object QuickShareText {
         "SIGN_IN_BROWSER_UNSUPPORTED" -> "Maglev's browser can't share its sign-in on this phone."
         "SIGN_IN_MISSING" ->
             if (source == "file") "The cookies file you imported has nothing for ${site ?: "this site"}." else "${siteOr(site)} only shows this ${if (post) "post" else "video"} to people who are signed in."
-        "SIGN_IN_FILE_UNREADABLE" -> "Maglev 暂时无法使用你的账号，请重试。"
-        "SIGN_IN_UNAVAILABLE" -> "此帖子中没有视频。请在 Maglev 浏览器中打开查看。"
-        "SITE_NO_VIDEO" -> "There's no video in this post. Open it in Maglev's browser to see it."
+        "SIGN_IN_FILE_UNREADABLE" -> "Maglev 无法再打开已导入的 Cookie 文件。"
+        "SIGN_IN_UNAVAILABLE" -> "Maglev 暂时无法使用你的账号，请重试。"
+        "SITE_NO_VIDEO" -> "此帖子中没有视频。请在 Maglev 浏览器中打开查看。"
         "SITE_SNAPCHAT_DOWN" -> "Snapchat isn't working right now. Maglev updates its video reader on its own, so try again later."
         "SITE_SNAPCHAT_STORY" -> "Snapchat stories and profiles can't be saved."
         "STREAM_LIVE" -> "Maglev can save it once the stream has ended."
         "SITE_UPCOMING" -> "Try again once it's out."
-        "READ_TIMEOUT" -> "请连接互联网后重试。"
-        "NETWORK" -> "Connect to the internet, then try again."
+        "READ_TIMEOUT" -> "网站未及时响应，请重试。"
+        "NETWORK" -> "请连接互联网后重试。"
         "VIDEO_SITES_OUTDATED" -> "Video support still runs the version that came with the app, and sites refuse it. Maglev gets the new one by itself on Wi-Fi, or tap Update now."
         "SITE_JS_ENGINE_FAILED" -> "YouTube needs a part of Maglev that doesn't run on this phone. Reinstalling Maglev may fix it."
         "SITE_BLOCKS_READER" -> "This site isn't letting Maglev read this page right now. Open it in Maglev's browser instead."

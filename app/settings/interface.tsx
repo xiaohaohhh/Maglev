@@ -147,7 +147,7 @@ export default function InterfaceSettings() {
         />
         <ChipGroup
           label="传输名称行数"
-          caption="For long names in Transfers."
+          caption="适用于「传输」中的长名称。"
           options={TRANSFER_LINE_CHOICES}
           value={transferNameLines}
           onChange={setTransferNameLines}
@@ -174,7 +174,7 @@ export default function InterfaceSettings() {
         />
         <ListRow
           title="滑动暂停或移除"
-          subtitle="In Transfers. Files are kept."
+          subtitle="仅影响「传输」列表，文件会保留。"
           accessory={
             <Toggle
               value={a.swipeActions}

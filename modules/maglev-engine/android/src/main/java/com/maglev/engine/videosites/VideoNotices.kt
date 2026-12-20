@@ -235,30 +235,30 @@ object QueueText {
      * new downloads ("Added 0 of 11. 11 already in Maglev."). A batch keeps its own words, where both count as added.
      */
     fun result(state: String, n: Counts, batch: Boolean = false, songs: Boolean = false): String {
-        val alreadyLine = if (!batch && n.already > 0) " ${n.already} already in Maglev." else ""
+        val alreadyLine = if (!batch && n.already > 0) "已有 ${n.already} 项在 Maglev 中。" else ""
         return when {
-            state == "full" -> "Storage full. Added ${n.added} of ${n.total}.$alreadyLine"
-            state == "stopped" -> "Stopped. Added ${n.added} of ${n.total}.$alreadyLine"
+            state == "full" -> "存储空间已满，已添加 ${n.added}/${n.total} 项。$alreadyLine"
+            state == "stopped" -> "已停止，已添加 ${n.added}/${n.total} 项。$alreadyLine"
             batch -> if (n.notAdded == 0) {
-                if (n.total == 1) "Added 1 link." else "Added all ${n.total} links."
+                if (n.total == 1) "已添加 1 个链接。" else "已添加全部 ${n.total} 个链接。"
             } else {
-                val couldnt = if (n.notAdded == 1) "1 couldn't be added." else "${n.notAdded} couldn't be added."
-                "Added ${n.added + n.already} of ${n.total}. $couldnt"
+                val couldnt = if (n.notAdded == 1) "1 项无法添加。" else "${n.notAdded} 项无法添加。"
+                "已添加 ${n.added + n.already}/${n.total} 项。$couldnt"
             }
             n.already > 0 -> {
-                val couldnt = if (n.notAdded == 0) "" else " ${n.notAdded} couldn't be downloaded."
-                "Added ${n.added} of ${n.total}.$alreadyLine$couldnt"
+                val couldnt = if (n.notAdded == 0) "" else "${n.notAdded} 项无法下载。"
+                "已添加 ${n.added}/${n.total} 项。$alreadyLine$couldnt"
             }
             else -> plainResult(n, songs)
         }
     }
 
     private fun plainResult(n: Counts, songs: Boolean): String = if (n.notAdded == 0) {
-        val what = if (songs) "song" else "video"
-        if (n.total == 1) "Added 1 $what." else "Added all ${n.total} ${what}s."
+        val what = if (songs) "首歌曲" else "个视频"
+        if (n.total == 1) "已添加 1 $what。" else "已添加全部 ${n.total} $what。"
     } else {
-        val couldnt = if (n.notAdded == 1) "1 couldn't be downloaded." else "${n.notAdded} couldn't be downloaded."
-        "Added ${n.added} of ${n.total}. $couldnt"
+        val couldnt = if (n.notAdded == 1) "1 项无法下载。" else "${n.notAdded} 项无法下载。"
+        "已添加 ${n.added}/${n.total} 项。$couldnt"
     }
 
     /**

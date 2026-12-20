@@ -632,7 +632,7 @@ object EngineHost {
     private fun ensureStartedSince(epoch: Long): Map<String, Any?> = synchronized(lifecycleLock) {
         when {
             initialized -> mapOf("ok" to true)
-            shutdownEpoch.get() != epoch -> Json.failure("ENGINE_UNAVAILABLE", "Maglev was shut down")
+            shutdownEpoch.get() != epoch -> Json.failure("ENGINE_UNAVAILABLE", "Maglev 已关闭")
             else -> startEngine("")
         }
     }
@@ -2132,7 +2132,7 @@ object EngineHost {
         // An answer that sends the caller to restart the engine carries the count this call was judged against, so the
         // call that follows the restart is judged against the same tap and not against a later Pause all.
         fun unavailable(res: Map<String, Any?>): Map<String, Any?> = LinkedHashMap(res).apply { put("pauses_before", pauseAllsBefore) }
-        if (!initialized) return unavailable(Json.failure("NOT_INITIALIZED", "The engine is not running"))
+        if (!initialized) return unavailable(Json.failure("NOT_INITIALIZED", "下载服务未运行"))
         val skipped = ArrayList<String>()
         var started = 0
         var failed = 0
@@ -2399,7 +2399,7 @@ object EngineHost {
         val res = NotStarted.held {
             val added = if (TorrentFetcher.isWeb(src)) {
                 // Only without a context, which has no marks to keep either: Rust would fetch it under the lock.
-                Json.failure("NOT_INITIALIZED", "The engine is not running")
+                Json.failure("NOT_INITIALIZED", "下载服务未运行")
             } else {
                 call { NativeCore.nativeAddTorrent(src, Json.toJson(opts)) }
             }
@@ -2639,7 +2639,7 @@ object EngineHost {
     fun freeSpace(folder: String? = null): Map<String, Any?> {
         val c = requireCtx() ?: return Json.failure("ENGINE_UNAVAILABLE", "Module is not attached")
         if (folder != null) {
-            val own = statOf(File(folder)) ?: return Json.failure("INTERNAL", "Could not read free space")
+            val own = statOf(File(folder)) ?: return Json.failure("INTERNAL", "无法读取剩余存储空间")
             val direct = linkedMapOf<String, Any?>("ok" to true, "path" to folder, "freeBytes" to own.first, "totalBytes" to own.second, "mode" to "direct")
             // Work staged for the chosen folder still has to be copied there, which may be this very folder's drive.
             val active = StorageManager.activeTarget(c)
@@ -2650,7 +2650,7 @@ object EngineHost {
             return direct
         }
         val t = StorageManager.activeTarget(c)
-        val own = statOf(File(t.path)) ?: return Json.failure("INTERNAL", "Could not read free space")
+        val own = statOf(File(t.path)) ?: return Json.failure("INTERNAL", "无法读取剩余存储空间")
         val m = linkedMapOf<String, Any?>(
             "ok" to true,
             "path" to t.path,

@@ -72,13 +72,13 @@ class FeedWorker(context: Context, params: WorkerParameters) : CoroutineWorker(c
                 val bytes = fetch(feed.url)
                 val items = bytes?.let { parse(it) }
                 if (items == null) {
-                    error = "Could not read ${feed.name}."
+                    error = "无法读取订阅源“${feed.name}”。"
                     continue
                 }
                 queued.addAll(process(c, cfg, feed, items, queuedBefore, episodes))
             } catch (t: Throwable) {
                 Log.w(TAG, "feed ${feed.id} failed", t)
-                error = "Could not read ${feed.name}."
+                error = "无法读取订阅源“${feed.name}”。"
             }
         }
         FeedStore.recordRun(c, error, 0)

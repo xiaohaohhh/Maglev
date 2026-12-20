@@ -5,8 +5,8 @@ export const clipboardCopy = {
   downloadSpoken: '下载已复制的链接',
   notNow: '稍后再说',
   torrentFallback: '来自剪贴板的种子',
-  settingTitle: 'Ask about copied links',
-  settingSubtitle: 'Maglev reads the clipboard when you open it. Android 12+ shows a notice.',
+  settingTitle: '复制链接后询问',
+  settingSubtitle: '打开 Maglev 时，它会读取剪贴板。Android 12 及以上版本会显示提示。',
 } as const;
 
 const MAGNET = /^magnet:/i;

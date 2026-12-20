@@ -105,7 +105,7 @@ object VideoSites {
      * A second read gets the same page and a newer yt-dlp doesn't change that, so it is never [FAILED] or [OUTDATED].
      */
     const val BLOCKS_READER = "SITE_BLOCKS_READER"
-    private const val BLOCKS_READER_MESSAGE = "This site isn't letting Maglev read this page right now. Open it in Maglev's browser instead."
+    private const val BLOCKS_READER_MESSAGE = "此网站暂不允许 Maglev 读取此页面，请在 Maglev 浏览器中打开。"
     private const val JS_ENGINE_FAILED_MESSAGE = "此设备无法运行 YouTube 需要的 Maglev 组件。重新安装 Maglev 可能可以解决。"
 
     @Volatile
@@ -1287,10 +1287,10 @@ object VideoSites {
                 VideoSitesException(RATE_LIMITED, "YouTube 限制了你的账号或网络连接，最长可能持续一小时，请稍后重试。", SignInSites.YOUTUBE, null, stale)
             m.contains("--cookies") -> signIn { it.contains("--cookies") }
             UNAVAILABLE_HINTS.any { m.contains(it) } -> failed(VIDEO_UNAVAILABLE, "视频可能是私有内容、已删除，或在你所在地区被屏蔽。")
-            UPCOMING_HINTS.any { m.contains(it) } -> failed(UPCOMING, "Try again once it's out.")
+            UPCOMING_HINTS.any { m.contains(it) } -> failed(UPCOMING, "请在视频发布后重试。")
             BLOCKS_READER_HINTS.any { m.contains(it) } -> failed(BLOCKS_READER, BLOCKS_READER_MESSAGE)
             LOGIN_HINTS.any { m.contains(it) } -> signIn { line -> LOGIN_HINTS.any { line.contains(it) } }
-            else -> failed(FAILED, "Couldn't read this video. Try again.")
+            else -> failed(FAILED, "无法读取此视频，请重试。")
         }
     }
 

@@ -39,7 +39,7 @@ export function DensitySheet({ visible, onClose, value, onChange }: DensitySheet
       visible={visible}
       onClose={onClose}
       title="下载页样式"
-      subtitle="How much a download's page shows."
+      subtitle="选择下载详情页显示多少信息。"
       testID="density-sheet"
       scroll={false}
     >

@@ -545,7 +545,7 @@ object Notifications {
             context, banded(FEED_BAND, ruleId),
             NotificationCompat.Builder(context, CH_NEEDS_YOU)
                 .setSmallIcon(R.drawable.ic_tile_maglev)
-                .setContentTitle("$count new from $ruleName")
+                .setContentTitle("“$ruleName”有 $count 条新内容")
                 .setContentText("点按下载。")
                 .setAutoCancel(true)
                 .setCategory(NotificationCompat.CATEGORY_REMINDER)
@@ -604,7 +604,7 @@ object Notifications {
      * one). Tapping opens the app on Transfers, where each download offers a new link. Same id, so the count updates in place.
      */
     fun notifyNeedsLink(context: Context, count: Int) {
-        val title = if (count == 1) "1 download needs a new link" else "$count downloads need a new link"
+        val title = if (count == 1) "1 个下载需要更新链接" else "$count 个下载需要更新链接"
         post(
             context, ID_NEEDS_LINK,
             NotificationCompat.Builder(context, CH_NEEDS_YOU)

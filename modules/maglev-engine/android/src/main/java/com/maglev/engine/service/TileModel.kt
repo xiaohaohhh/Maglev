@@ -12,12 +12,12 @@ data class TileModel(val state: TileUiState, val subtitle: String, val tapAction
             if (s == null) return TileModel(TileUiState.INACTIVE, "暂无传输", TileTap.OPEN_APP)
             if (s.busy > 0) {
                 val subtitle = when {
-                    s.downloading > 0 -> "${s.downloading} downloading · ${Notifications.speed(s.downBps)}"
-                    s.seeding > 0 -> "Seeding ${s.seeding}"
-                    s.streaming && s.initializing == 0 && s.checking == 0 && s.queued == 0 -> "Streaming"
-                    s.lookingForInfo -> "Looking for info"
-                    s.checking > 0 -> "Checking files"
-                    else -> "Waiting for a free slot"
+                    s.downloading > 0 -> "${s.downloading} 项正在下载 · ${Notifications.speed(s.downBps)}"
+                    s.seeding > 0 -> "正在做种 ${s.seeding} 项"
+                    s.streaming && s.initializing == 0 && s.checking == 0 && s.queued == 0 -> "正在流式播放"
+                    s.lookingForInfo -> "正在获取信息"
+                    s.checking > 0 -> "正在检查文件"
+                    else -> "正在排队"
                 }
                 return TileModel(TileUiState.ACTIVE, subtitle, TileTap.PAUSE_ALL)
             }

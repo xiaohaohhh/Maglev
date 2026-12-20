@@ -18,7 +18,7 @@ import { haptic } from '../../constants/haptics';
 
 const hideCopy = {
   title: '从图库隐藏',
-  subtitle: "Gallery apps won't list Maglev's downloads.",
+  subtitle: "图库应用不会显示 Maglev 下载的文件。",
   caption: '关闭后，新文件会立即显示在相册应用中。旧文件可能需要等一会儿才会出现。',
 } as const;
 

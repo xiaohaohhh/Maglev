@@ -148,7 +148,7 @@ export const TIPS: readonly Tip[] = [
   { id: 'fresh-link', topic: 'downloads', icon: 'retry', needs: 'videoSites', title: '获取新链接', body: '网站拒绝视频链接时，Maglev 会尝试更新视频解析器或获取新链接后重试。此功能处于实验阶段，部分网站可能失败。', where: 'Transfers › the download marked "Video sites need an update" or "Link expired"', action: { label: '打开传输', route: '/' } },
 
   // Data and battery
-  { id: 'wifi-only', topic: 'data', icon: 'wifi', title: '仅 Wi-Fi', body: 'Downloads pause on mobile data and continue on Wi-Fi.', where: 'Settings › Network › Wi-Fi only', action: { label: '打开网络设置', route: '/settings/network', focus: 'network-wifi-only' } },
+  { id: 'wifi-only', topic: 'data', icon: 'wifi', title: '仅 Wi-Fi', body: '使用移动数据时暂停下载，连接 Wi-Fi 后继续。', where: 'Settings › Network › Wi-Fi only', action: { label: '打开网络设置', route: '/settings/network', focus: 'network-wifi-only' } },
   { id: 'boost', topic: 'data', icon: 'bandwidth', title: '加速模式：Wi-Fi 与移动数据', body: '同时使用 Wi-Fi 和移动数据加速下载，达到设定的移动数据上限后停止。如果套餐流量不限量，可关闭上限。此模式会增加耗电。', where: 'Settings › Speed and sharing › Boost mode', action: { label: '打开速度与分享', route: '/settings/speed', focus: 'speed-boost' } },
   { id: 'night', topic: 'data', icon: 'schedule', title: '夜间下载', body: '设置允许下载的时段，其余时间暂停下载。夜间预设为 01:00 至 07:00。', where: 'Settings › Scheduling › Only download at night', action: { label: '打开定时计划', route: '/settings/scheduling', focus: 'scheduling-night' } },
   { id: 'battery', topic: 'data', icon: 'power', title: '节省电量', body: '设置仅充电时下载，或电量不足时暂停。', where: 'Settings › Power', action: { label: '打开电源设置', route: '/settings/power', focus: 'power-charging-only' } },

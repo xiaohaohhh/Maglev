@@ -116,7 +116,7 @@ export default function VideoSitesSettings() {
       <Card>
         <ChipGroup
           label="另存为"
-          caption="Music sites always start on Audio."
+          caption="音乐网站始终默认选择「音频」。"
           options={TYPES}
           value={prefs.videoType}
           onChange={(videoType) => setPrefs({ videoType })}
@@ -134,7 +134,7 @@ export default function VideoSitesSettings() {
       <Card>
         <ChipGroup
           label="声音语言"
-          caption="For videos with more than one. Falls back to the original."
+          caption="适用于有多条音轨的视频。找不到所选语言时，使用原始音轨。"
           options={LANGUAGES}
           value={prefs.soundLanguage}
           onChange={(soundLanguage) => setPrefs({ soundLanguage })}

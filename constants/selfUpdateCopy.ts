@@ -20,7 +20,7 @@ export const videoSitesCopy = {
     current: (version: string | null) => `视频读取组件已是最新版本${version ? ` (${version})` : ''}`,
     rolledBack: "最新版视频读取组件无法在这部手机上运行，Maglev 保留了可用的版本。",
     blocked: '你的网络设置正在拦截此下载。',
-    failed: "Couldn't update the video reader. Check your connection.",
+    failed: "无法更新视频读取组件。请检查网络连接。",
   },
   /** The add screen, after a read failed on the copy that came with the app. */
   add: {

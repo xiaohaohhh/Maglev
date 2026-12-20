@@ -387,7 +387,7 @@ export const addTorrentSpaceCopy = {
   stagingFree: (size: string) => `${size} 可用`,
   stagingNote: '移动前文件会暂存在 Maglev 存储中，因此该位置需要预留双份空间。',
   barLabel: (picked: string, room: string, over: boolean) =>
-    `${picked} picked. Room for ${room}.${over ? ' Over the room.' : ''}`,
+    `已选 ${picked}，可容纳 ${room}。${over ? '已超出可用空间。' : ''}`,
 } as const;
 
 /**
@@ -717,7 +717,7 @@ export const saveToCard = {
   useFolder: 'Use folder',
   cancel: 'Cancel',
   missingTitle: (name: string) => `Maglev can't save to ${name}`,
-  missingBody: 'The folder was moved or deleted, or access was removed.',
+  missingBody: '文件夹已移动或删除，或者访问权限已被撤销。',
   /** A folder picked just now that was never saved: it did not stop working, it never worked. */
   neverWorkedBody: '请选择其他选项。',
   pickAgain: 'Pick again',
@@ -756,25 +756,25 @@ export const streamSheet = {
 // ---------------------------------------------------------------------------------------------
 export const onboarding = {
   welcome: {
-    title: 'Download almost any link',
-    body: 'Share it to Maglev, or paste it here. Torrents work too.',
-    detail: 'Search many sources at once, find videos in the browser, and follow feeds for new releases.',
+    title: '下载来自各种链接的内容',
+    body: '将链接分享给 Maglev，或粘贴到这里。也支持种子。',
+    detail: '同时搜索多个来源，在浏览器中查找视频，或通过订阅源追踪更新。',
   },
   notifications: {
-    title: 'Know when it is done',
-    body: 'Maglev tells you when a download finishes, and shows progress while it runs in the background.',
+    title: '接收下载完成提醒',
+    body: 'Maglev 会在下载完成时提醒你，也会在后台下载时显示进度。',
   },
   folder: {
-    title: 'Download folder',
-    body: 'Finished files are saved here. You can change it later in Settings.',
+    title: '下载文件夹',
+    body: '下载完成的文件会保存在这里。之后可以在设置中更改。',
   },
   background: {
-    title: 'Keep running',
-    body: 'Android may stop downloads to save battery. Allow Maglev to keep running?',
+    title: '保持后台运行',
+    body: 'Android 可能会为节省电量而停止下载。是否允许 Maglev 保持后台运行？',
   },
   mobileData: {
-    title: 'Download on mobile data?',
-    body: 'Large downloads can use a lot of your data plan.',
+    title: '使用移动数据下载？',
+    body: '下载大文件可能会消耗大量移动数据。',
   },
 };
 /** The + button's menu (components/add/AddMenuSheet.tsx). */
@@ -1023,11 +1023,11 @@ export const storageCopy = {
   listTitle: '已完成的下载，最大的优先',
   emptyTitle: '没有可移除的完成项',
   emptyBody: '已完成的种子与下载显示在这里，最大的优先。',
-  removeAction: 'Remove and delete files',
+  removeAction: '移除并删除文件',
   removeSelected: (n: number) => `移除并删除 ${n} ${n === 1 ? 'item' : 'items'}`,
-  confirmTitle: 'Delete files from your phone?',
+  confirmTitle: '要从手机中删除文件吗？',
   confirmBody: (count: number, size: string) =>
-    `This removes ${count} ${count === 1 ? 'item' : 'items'} and deletes ${size} from your phone. There is no undo.`,
+    `将移除 ${count} 个任务，并从手机中删除 ${size} 的文件。此操作无法撤销。`,
   removed: (count: number) => `已移除 ${count} ${count === 1 ? 'item' : 'items'}。`,
   removeFailed: "未能全部移除，请重试。",
   selectNone: '全不选',
@@ -1225,7 +1225,7 @@ export const statsCopy = {
     histTitle: '你的下载速度（MB/s）',
     histMost: (a: string, b: string) => `多在 ${a} 到 ${b} MB/s。点按条形查看。`,
     histTop: (a: string) => `多在 ${a} MB/s 以上。点按条形查看。`,
-    histRead: (k: string, count: number, shown: string) => `${k} MB/s · ${shown} ${count === 1 ? 'download' : 'downloads'}`,
+    histRead: (k: string, _count: number, shown: string) => `${k} MB/s · ${shown} 个下载`,
   },
   blocker: {
     title: '广告拦截', lead: '在浏览器中拦截', sub: '广告、追踪器与 Cookie 提示',
@@ -1298,7 +1298,7 @@ export const statsCopy = {
   },
   forget: {
     title: '清除统计历史？',
-    body: "This removes every recorded download, day and month. Your downloaded files stay. This can't be undone.",
+    body: "将清除所有下载统计，包括每日和每月记录。已下载的文件会保留。此操作无法撤销。",
     confirm: '清除历史', cancel: '取消',
   },
   off: { title: '统计已关闭', body: "Maglev 当前未记录统计。", turnOn: '开启统计', card: '开启统计才能在此看你的下载。统计关闭时不记录。' },
@@ -1451,7 +1451,7 @@ export const quickShareCopy = {
     askHint: '视频画质已设为「每次询问」。如需跳过此卡片，请前往「设置 › 视频网站」选择画质。',
     change: '更改',
     /** Under the title when Download right away is on but notifications are off, so the card opened. */
-    needsNotifications: 'Download right away needs notifications. Turn them on in Settings.',
+    needsNotifications: '立即下载需要通知权限。请在设置中开启通知。',
     upTo: (quality: string) => `最高 ${quality === '720p' ? '720p' : '1080p'}`,
     postVideos: (n: number) => `此帖子有 ${n} 个视频，Maglev 将保存第一个。`,
     tooLong: (host: string) => `${host} 响应超时`,
@@ -1618,7 +1618,7 @@ export const updateCopy = {
   } as Record<string, string>,
   notices: {
     invalid: "此更新未通过 Maglev 的检查，安装已停止。",
-    needsPermission: 'To install updates, allow Maglev to install apps.',
+    needsPermission: '要安装更新，请允许 Maglev 安装应用。',
     restartWarning: 'Maglev 将关闭以安装更新，点击通知可重新打开。',    downloadFailed: "无法下载更新，请重试。",
     blocked: "暂时无法下载，请检查网络连接后重试。",
     storageFull: "空间不足，无法保存更新。",
@@ -1982,7 +1982,7 @@ export const blockedPageCopy = {
   linkTitle: 'Maglev 已拦截此链接',
   /** Lists of trackers: the page is a tracking link on the way somewhere else. */
   trackerBody: (host: string, list: string) => `此链接经过 ${host}，它在 ${list} 中，一份跟踪你的站点列表。`,
-  scamBody: (host: string, list: string) => `${host} is on ${list}, a list of sites known for scams and malware.`,
+  scamBody: (host: string, list: string) => `${host} 位于 ${list}。该列表收录了已知涉及诈骗和恶意软件的站点。`,
   adBody: (host: string, list: string) => `${host} 在 ${list} 中，一份广告与追踪器地址列表。`,
   unknownBody: (host: string) => `${host} 在你的某个过滤列表中。`,
   openOnce: "确认可信后，可选择仅此次打开。",

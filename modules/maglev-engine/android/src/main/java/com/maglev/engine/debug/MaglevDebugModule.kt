@@ -53,13 +53,13 @@ class MaglevDebugModule : Module() {
         AsyncFunction("testConnection") { url: String, optionsJson: String, promise: Promise ->
             val c = context
             if (c == null) {
-                promise.resolve(Json.failure("ENGINE_UNAVAILABLE", "The app isn't ready"))
+                promise.resolve(Json.failure("ENGINE_UNAVAILABLE", "应用尚未准备就绪"))
             } else {
                 Thread({
                     val out = try {
                         ConnectionTest.run(c, url, optionsJson)
                     } catch (t: Throwable) {
-                        Json.failure("INTERNAL", t.message ?: "The test failed")
+                        Json.failure("INTERNAL", t.message ?: "测试失败")
                     }
                     promise.resolve(out)
                 }, "maglev-connection-test").start()

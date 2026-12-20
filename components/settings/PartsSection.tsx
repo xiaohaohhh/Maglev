@@ -16,7 +16,7 @@ export function PartsSection() {
     <Card>
       <SliderSetting
         label="每个下载的分卷数"
-        caption="More can be faster. Some servers allow only one."
+        caption="增加分段数可能加快下载速度。有些服务器只允许单段下载。"
         stops={PART_CHOICES}
         value={prefs.downloadParts}
         format={String}
@@ -24,7 +24,7 @@ export function PartsSection() {
       />
       <SliderSetting
         label="同时下载的视频片段数"
-        caption="For videos saved from sites. Faster on a fast connection. Uses more memory."
+        caption="适用于从网站下载的视频。在高速网络下可以加快下载，但会占用更多内存。"
         stops={STREAM_CHUNK_CHOICES}
         value={prefs.streamChunks}
         format={String}

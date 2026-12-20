@@ -110,7 +110,7 @@ export function VideoSiteUpdates() {
               variant="secondary"
               loading={checking}
               onPress={() => void check()}
-              accessibilityLabel="Check now: Video reader"
+              accessibilityLabel="立即检查视频读取组件"
             />
           }
         />

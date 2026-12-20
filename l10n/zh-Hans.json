@@ -17216,7 +17216,13 @@
   "That link sent Maglev to a device on your own network or to this phone, so it was not followed.": {
     "zh": "此链接将 Maglev 指向本地网络中的设备或这部手机，因此 Maglev 没有继续访问。",
     "status": "needs_review",
-    "risk": "normal",
+    "risk": "high_risk",
+    "placeholders": []
+  },
+  "modules/maglev-engine/android/src/main/java/com/maglev/engine/util/TorrentFetcher.kt::fetchNow:Json.failure[1]#5::That link sent Maglev to a device on your own network or to this phone, so it was not followed.": {
+    "zh": "此链接将 Maglev 指向本地网络中的设备或这部手机，因此 Maglev 没有继续访问。",
+    "status": "draft",
+    "risk": "high_risk",
     "placeholders": []
   },
   "That list isn't using your account.": {
@@ -21013,6 +21019,12 @@
     "risk": "high_risk",
     "placeholders": []
   },
+  "app/(tabs)/settings.tsx::/FunctionDeclaration:NeedsAttention[0]/Block[0]/FirstStatement[3]/VariableDeclarationList[0]/VariableDeclaration:attention[0]/CallExpression[0]/ArrowFunction[0]/Block[0]/IfStatement[3]/Block[0]/ExpressionStatement[0]/CallExpression[0]/JsxSelfClosingElement:Banner[0]/JsxAttributes[0]/JsxAttribute:actionLabel[0]/StringLiteral[0]/jsx-attribute::Grant access": {
+    "zh": "授予访问权限",
+    "status": "draft",
+    "risk": "high_risk",
+    "placeholders": []
+  },
   "app/(tabs)/settings.tsx::/FunctionDeclaration:SettingsIndex[0]/Block[0]/FirstStatement[31]/VariableDeclarationList[0]/VariableDeclaration:findRows[0]/ArrayLiteralExpression[0]/ObjectLiteralExpression[2]/PropertyAssignment:title[0]/StringLiteral[0]/copy-field::Subtitles": {
     "zh": "字幕",
     "status": "approved",
@@ -21431,6 +21443,12 @@
     "risk": "high_risk",
     "placeholders": []
   },
+  "app/settings/assistant.tsx::/FunctionDeclaration:AssistantSettings[0]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxElement:SettingsPage[0]/JsxElement:Card[0]/JsxSelfClosingElement:ListRow[0]/JsxAttributes[0]/JsxAttribute:subtitle[0]/StringLiteral[0]/jsx-attribute::Adds an Assistant tab. Nothing is sent while it's off.": {
+    "zh": "添加「助手」标签页。关闭时不会发送任何内容。",
+    "status": "draft",
+    "risk": "high_risk",
+    "placeholders": []
+  },
   "app/settings/backup.tsx::/FunctionDeclaration:BackupSettings[0]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxElement:SettingsPage[0]/JsxExpression[2]/ConditionalExpression[0]/ParenthesizedExpression[0]/JsxFragment[0]/JsxSelfClosingElement:Button[1]/JsxAttributes[0]/JsxAttribute:label[0]/StringLiteral[0]/jsx-attribute::Cancel": {
     "zh": "取消",
     "status": "approved",
@@ -21464,6 +21482,18 @@
   "app/settings/interface.tsx::/FirstStatement[2]/VariableDeclarationList[0]/VariableDeclaration:ACCENTS[0]/ArrayLiteralExpression[0]/ObjectLiteralExpression[4]/PropertyAssignment:label[0]/StringLiteral[0]/copy-field::Violet": {
     "zh": "紫色",
     "status": "approved",
+    "risk": "normal",
+    "placeholders": []
+  },
+  "app/settings/interface.tsx::/FunctionDeclaration:InterfaceSettings[0]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxElement:SettingsPage[0]/JsxElement:Card[0]/JsxSelfClosingElement:ChipGroup[0]/JsxAttributes[0]/JsxAttribute:caption[0]/StringLiteral[0]/jsx-attribute::For long names in Transfers.": {
+    "zh": "适用于「传输」中的长名称。",
+    "status": "draft",
+    "risk": "normal",
+    "placeholders": []
+  },
+  "app/settings/interface.tsx::/FunctionDeclaration:InterfaceSettings[0]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxElement:SettingsPage[0]/JsxElement:Card[0]/JsxSelfClosingElement:ListRow[2]/JsxAttributes[0]/JsxAttribute:subtitle[0]/StringLiteral[0]/jsx-attribute::In Transfers. Files are kept.": {
+    "zh": "仅影响「传输」列表，文件会保留。",
+    "status": "draft",
     "risk": "normal",
     "placeholders": []
   },
@@ -21503,6 +21533,12 @@
     "risk": "normal",
     "placeholders": []
   },
+  "app/settings/storage.tsx::/FirstStatement[0]/VariableDeclarationList[0]/VariableDeclaration:hideCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:subtitle[0]/StringLiteral[0]/copy-field::Gallery apps won't list Maglev's downloads.": {
+    "zh": "图库应用不会显示 Maglev 下载的文件。",
+    "status": "draft",
+    "risk": "normal",
+    "placeholders": []
+  },
   "app/settings/storage.tsx::/FunctionDeclaration:StorageSettings[0]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxElement:SettingsPage[0]/JsxElement:Card[0]/JsxSelfClosingElement:ListRow[0]/JsxAttributes[0]/JsxAttribute:title[0]/StringLiteral[0]/jsx-attribute::Download folder": {
     "zh": "下载文件夹",
     "status": "approved",
@@ -21539,9 +21575,21 @@
     "risk": "normal",
     "placeholders": []
   },
+  "app/settings/video-sites.tsx::/FunctionDeclaration:VideoSitesSettings[0]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxElement:SettingsPage[0]/JsxElement:Card[1]/JsxSelfClosingElement:ChipGroup[0]/JsxAttributes[0]/JsxAttribute:caption[0]/StringLiteral[0]/jsx-attribute::Music sites always start on Audio.": {
+    "zh": "音乐网站始终默认选择「音频」。",
+    "status": "draft",
+    "risk": "normal",
+    "placeholders": []
+  },
   "app/settings/video-sites.tsx::/FunctionDeclaration:VideoSitesSettings[0]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxElement:SettingsPage[0]/JsxElement:Card[1]/JsxSelfClosingElement:ChipGroup[0]/JsxAttributes[0]/JsxAttribute:label[0]/StringLiteral[0]/jsx-attribute::Save as": {
     "zh": "另存为",
     "status": "approved",
+    "risk": "normal",
+    "placeholders": []
+  },
+  "app/settings/video-sites.tsx::/FunctionDeclaration:VideoSitesSettings[0]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxElement:SettingsPage[0]/JsxElement:Card[3]/JsxSelfClosingElement:ChipGroup[0]/JsxAttributes[0]/JsxAttribute:caption[0]/StringLiteral[0]/jsx-attribute::For videos with more than one. Falls back to the original.": {
+    "zh": "适用于有多条音轨的视频。找不到所选语言时，使用原始音轨。",
+    "status": "draft",
     "risk": "normal",
     "placeholders": []
   },
@@ -21923,6 +21971,12 @@
     "risk": "normal",
     "placeholders": []
   },
+  "components/detail/TorrentMoreSheet.tsx::/FunctionDeclaration:TorrentMoreSheet[0]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxElement:Sheet[0]/JsxSelfClosingElement:IconActionRow[0]/JsxAttributes[0]/JsxAttribute:actions[0]/JsxExpression[0]/ArrayLiteralExpression[0]/ObjectLiteralExpression[1]/PropertyAssignment:label[0]/StringLiteral[0]/copy-field::Copy magnet": {
+    "zh": "复制磁力链接",
+    "status": "draft",
+    "risk": "normal",
+    "placeholders": []
+  },
   "components/detail/TorrentStats.tsx::/FunctionDeclaration:TorrentStats[0]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxElement:View[0]/JsxSelfClosingElement:StatGrid[0]/JsxAttributes[0]/JsxAttribute:stats[0]/JsxExpression[0]/ArrayLiteralExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:label[0]/StringLiteral[0]/copy-field::Download": {
     "zh": "下载",
     "status": "approved",
@@ -22294,6 +22348,30 @@
     "risk": "normal",
     "placeholders": []
   },
+  "components/settings/DensitySheet.tsx::/FunctionDeclaration:DensitySheet[0]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxElement:Sheet[0]/JsxOpeningElement:Sheet[0]/JsxAttributes[0]/JsxAttribute:subtitle[0]/StringLiteral[0]/jsx-attribute::How much a download's page shows.": {
+    "zh": "选择下载详情页显示多少信息。",
+    "status": "draft",
+    "risk": "normal",
+    "placeholders": []
+  },
+  "components/settings/PartsSection.tsx::/FunctionDeclaration:PartsSection[0]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxElement:Card[0]/JsxSelfClosingElement:SliderSetting[0]/JsxAttributes[0]/JsxAttribute:caption[0]/StringLiteral[0]/jsx-attribute::More can be faster. Some servers allow only one.": {
+    "zh": "增加分段数可能加快下载速度。有些服务器只允许单段下载。",
+    "status": "draft",
+    "risk": "normal",
+    "placeholders": []
+  },
+  "components/settings/PartsSection.tsx::/FunctionDeclaration:PartsSection[0]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxElement:Card[0]/JsxSelfClosingElement:SliderSetting[1]/JsxAttributes[0]/JsxAttribute:caption[0]/StringLiteral[0]/jsx-attribute::For videos saved from sites. Faster on a fast connection. Uses more memory.": {
+    "zh": "适用于从网站下载的视频。在高速网络下可以加快下载，但会占用更多内存。",
+    "status": "draft",
+    "risk": "normal",
+    "placeholders": []
+  },
+  "components/settings/QueueSection.tsx::/FunctionDeclaration:QueueSection[0]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxFragment[0]/JsxElement:Card[0]/JsxSelfClosingElement:ChipGroup[0]/JsxAttributes[0]/JsxAttribute:caption[0]/StringLiteral[0]/jsx-attribute::It frees its place in the queue and is tried again every hour. Or tap Keep trying.": {
+    "zh": "任务会让出队列位置，此后每小时重试一次。也可以点「继续尝试」。",
+    "status": "draft",
+    "risk": "normal",
+    "placeholders": []
+  },
   "components/settings/SettingsParts.tsx::/FunctionDeclaration:InputSheet[0]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxElement:Sheet[0]/JsxElement:View[0]/JsxSelfClosingElement:Button[0]/JsxAttributes[0]/JsxAttribute:label[0]/StringLiteral[0]/jsx-attribute::Cancel": {
     "zh": "取消",
     "status": "approved",
@@ -22303,6 +22381,12 @@
   "components/settings/StopMaglev.tsx::/FunctionDeclaration:StopMaglevDialog[0]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxElement:Dialog[0]/JsxOpeningElement:Dialog[0]/JsxAttributes[0]/JsxAttribute:actions[0]/JsxExpression[0]/JsxElement:ButtonPair[0]/JsxSelfClosingElement:Button[1]/JsxAttributes[0]/JsxAttribute:label[0]/StringLiteral[0]/jsx-attribute::Cancel": {
     "zh": "取消",
     "status": "approved",
+    "risk": "normal",
+    "placeholders": []
+  },
+  "components/settings/VideoSiteUpdates.tsx::/FunctionDeclaration:VideoSiteUpdates[0]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxFragment[0]/JsxElement:Card[0]/JsxSelfClosingElement:ListRow[2]/JsxAttributes[0]/JsxAttribute:accessory[0]/JsxExpression[0]/JsxSelfClosingElement:Button[0]/JsxAttributes[0]/JsxAttribute:accessibilityLabel[0]/StringLiteral[0]/jsx-attribute::Check now: Video reader": {
+    "zh": "立即检查视频读取组件",
+    "status": "draft",
     "risk": "normal",
     "placeholders": []
   },
@@ -22596,6 +22680,12 @@
     "risk": "normal",
     "placeholders": []
   },
+  "constants/browserSettingsCopy.ts::/FirstStatement[2]/VariableDeclarationList[0]/VariableDeclaration:browserSettingsCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:general[0]/ObjectLiteralExpression[0]/PropertyAssignment:openLinksDefaultNote[0]/StringLiteral[0]/copy-object::Maglev is your default browser.": {
+    "zh": "Maglev 是你的默认浏览器。",
+    "status": "draft",
+    "risk": "normal",
+    "placeholders": []
+  },
   "constants/browserSettingsCopy.ts::/FirstStatement[2]/VariableDeclarationList[0]/VariableDeclaration:browserSettingsCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:general[0]/ObjectLiteralExpression[0]/PropertyAssignment:undo[0]/StringLiteral[0]/copy-object::Undo": {
     "zh": "撤销",
     "status": "approved",
@@ -22632,6 +22722,14 @@
     "risk": "normal",
     "placeholders": []
   },
+  "constants/browserSettingsCopy.ts::/FirstStatement[2]/VariableDeclarationList[0]/VariableDeclaration:browserSettingsCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:siteRules[0]/ObjectLiteralExpression[0]/PropertyAssignment:addDestinationHint[0]/ArrowFunction[0]/TemplateExpression[0]/copy-object::Let ${host} send you to this address.": {
+    "zh": "允许 ${host} 将你跳转到此地址。",
+    "status": "draft",
+    "risk": "high_risk",
+    "placeholders": [
+      "${host}"
+    ]
+  },
   "constants/browserSettingsCopy.ts::/FirstStatement[2]/VariableDeclarationList[0]/VariableDeclaration:browserSettingsCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:siteRules[0]/ObjectLiteralExpression[0]/PropertyAssignment:remove[0]/StringLiteral[0]/copy-object::Remove": {
     "zh": "移除",
     "status": "approved",
@@ -22647,6 +22745,18 @@
   "constants/clipboardCopy.ts::/FirstStatement[0]/VariableDeclarationList[0]/VariableDeclaration:clipboardCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:notNow[0]/StringLiteral[0]/copy-object::Not now": {
     "zh": "稍后再说",
     "status": "approved",
+    "risk": "normal",
+    "placeholders": []
+  },
+  "constants/clipboardCopy.ts::/FirstStatement[0]/VariableDeclarationList[0]/VariableDeclaration:clipboardCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:settingSubtitle[0]/StringLiteral[0]/copy-object::Maglev reads the clipboard when you open it. Android 12+ shows a notice.": {
+    "zh": "打开 Maglev 时，它会读取剪贴板。Android 12 及以上版本会显示提示。",
+    "status": "draft",
+    "risk": "high_risk",
+    "placeholders": []
+  },
+  "constants/clipboardCopy.ts::/FirstStatement[0]/VariableDeclarationList[0]/VariableDeclaration:clipboardCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:settingTitle[0]/StringLiteral[0]/copy-field::Ask about copied links": {
+    "zh": "复制链接后询问",
+    "status": "draft",
     "risk": "normal",
     "placeholders": []
   },
@@ -22726,6 +22836,12 @@
     "zh": "保存到",
     "status": "approved",
     "risk": "normal",
+    "placeholders": []
+  },
+  "constants/copy.ts::/FirstStatement[20]/VariableDeclarationList[0]/VariableDeclaration:saveToCard[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:missingBody[0]/StringLiteral[0]/copy-field::The folder was moved or deleted, or access was removed.": {
+    "zh": "文件夹已移动或删除，或者访问权限已被撤销。",
+    "status": "draft",
+    "risk": "high_risk",
     "placeholders": []
   },
   "constants/copy.ts::/FirstStatement[21]/VariableDeclarationList[0]/VariableDeclaration:onboarding[0]/ObjectLiteralExpression[0]/PropertyAssignment:background[0]/ObjectLiteralExpression[0]/PropertyAssignment:body[0]/StringLiteral[0]/copy-field::Android may stop downloads to save battery. Allow Maglev to keep running?": {
@@ -22864,6 +22980,72 @@
     "zh": "撤销",
     "status": "approved",
     "risk": "normal",
+    "placeholders": []
+  },
+  "constants/copy.ts::/FirstStatement[23]/VariableDeclarationList[0]/VariableDeclaration:onboarding[0]/ObjectLiteralExpression[0]/PropertyAssignment:background[0]/ObjectLiteralExpression[0]/PropertyAssignment:body[0]/StringLiteral[0]/copy-field::Android may stop downloads to save battery. Allow Maglev to keep running?": {
+    "zh": "Android 可能会为节省电量而停止下载。是否允许 Maglev 保持后台运行？",
+    "status": "draft",
+    "risk": "high_risk",
+    "placeholders": []
+  },
+  "constants/copy.ts::/FirstStatement[23]/VariableDeclarationList[0]/VariableDeclaration:onboarding[0]/ObjectLiteralExpression[0]/PropertyAssignment:background[0]/ObjectLiteralExpression[0]/PropertyAssignment:title[0]/StringLiteral[0]/copy-field::Keep running": {
+    "zh": "保持后台运行",
+    "status": "draft",
+    "risk": "high_risk",
+    "placeholders": []
+  },
+  "constants/copy.ts::/FirstStatement[23]/VariableDeclarationList[0]/VariableDeclaration:onboarding[0]/ObjectLiteralExpression[0]/PropertyAssignment:folder[0]/ObjectLiteralExpression[0]/PropertyAssignment:body[0]/StringLiteral[0]/copy-field::Finished files are saved here. You can change it later in Settings.": {
+    "zh": "下载完成的文件会保存在这里。之后可以在设置中更改。",
+    "status": "draft",
+    "risk": "high_risk",
+    "placeholders": []
+  },
+  "constants/copy.ts::/FirstStatement[23]/VariableDeclarationList[0]/VariableDeclaration:onboarding[0]/ObjectLiteralExpression[0]/PropertyAssignment:folder[0]/ObjectLiteralExpression[0]/PropertyAssignment:title[0]/StringLiteral[0]/copy-field::Download folder": {
+    "zh": "下载文件夹",
+    "status": "draft",
+    "risk": "high_risk",
+    "placeholders": []
+  },
+  "constants/copy.ts::/FirstStatement[23]/VariableDeclarationList[0]/VariableDeclaration:onboarding[0]/ObjectLiteralExpression[0]/PropertyAssignment:mobileData[0]/ObjectLiteralExpression[0]/PropertyAssignment:body[0]/StringLiteral[0]/copy-field::Large downloads can use a lot of your data plan.": {
+    "zh": "下载大文件可能会消耗大量移动数据。",
+    "status": "draft",
+    "risk": "high_risk",
+    "placeholders": []
+  },
+  "constants/copy.ts::/FirstStatement[23]/VariableDeclarationList[0]/VariableDeclaration:onboarding[0]/ObjectLiteralExpression[0]/PropertyAssignment:mobileData[0]/ObjectLiteralExpression[0]/PropertyAssignment:title[0]/StringLiteral[0]/copy-field::Download on mobile data?": {
+    "zh": "使用移动数据下载？",
+    "status": "draft",
+    "risk": "high_risk",
+    "placeholders": []
+  },
+  "constants/copy.ts::/FirstStatement[23]/VariableDeclarationList[0]/VariableDeclaration:onboarding[0]/ObjectLiteralExpression[0]/PropertyAssignment:notifications[0]/ObjectLiteralExpression[0]/PropertyAssignment:body[0]/StringLiteral[0]/copy-field::Maglev tells you when a download finishes, and shows progress while it runs in the background.": {
+    "zh": "Maglev 会在下载完成时提醒你，也会在后台下载时显示进度。",
+    "status": "draft",
+    "risk": "high_risk",
+    "placeholders": []
+  },
+  "constants/copy.ts::/FirstStatement[23]/VariableDeclarationList[0]/VariableDeclaration:onboarding[0]/ObjectLiteralExpression[0]/PropertyAssignment:notifications[0]/ObjectLiteralExpression[0]/PropertyAssignment:title[0]/StringLiteral[0]/copy-field::Know when it is done": {
+    "zh": "接收下载完成提醒",
+    "status": "draft",
+    "risk": "high_risk",
+    "placeholders": []
+  },
+  "constants/copy.ts::/FirstStatement[23]/VariableDeclarationList[0]/VariableDeclaration:onboarding[0]/ObjectLiteralExpression[0]/PropertyAssignment:welcome[0]/ObjectLiteralExpression[0]/PropertyAssignment:body[0]/StringLiteral[0]/copy-field::Share it to Maglev, or paste it here. Torrents work too.": {
+    "zh": "将链接分享给 Maglev，或粘贴到这里。也支持种子。",
+    "status": "draft",
+    "risk": "high_risk",
+    "placeholders": []
+  },
+  "constants/copy.ts::/FirstStatement[23]/VariableDeclarationList[0]/VariableDeclaration:onboarding[0]/ObjectLiteralExpression[0]/PropertyAssignment:welcome[0]/ObjectLiteralExpression[0]/PropertyAssignment:detail[0]/StringLiteral[0]/copy-field::Search many sources at once, find videos in the browser, and follow feeds for new releases.": {
+    "zh": "同时搜索多个来源，在浏览器中查找视频，或通过订阅源追踪更新。",
+    "status": "draft",
+    "risk": "high_risk",
+    "placeholders": []
+  },
+  "constants/copy.ts::/FirstStatement[23]/VariableDeclarationList[0]/VariableDeclaration:onboarding[0]/ObjectLiteralExpression[0]/PropertyAssignment:welcome[0]/ObjectLiteralExpression[0]/PropertyAssignment:title[0]/StringLiteral[0]/copy-field::Download almost any link": {
+    "zh": "下载来自各种链接的内容",
+    "status": "draft",
+    "risk": "high_risk",
     "placeholders": []
   },
   "constants/copy.ts::/FirstStatement[29]/VariableDeclarationList[0]/VariableDeclaration:storageCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:confirmTitle[0]/StringLiteral[0]/copy-field::Delete files from your phone?": {
@@ -23076,6 +23258,27 @@
     "zh": "无法保存 Snapchat 故事和个人主页。",
     "status": "approved",
     "risk": "normal",
+    "placeholders": []
+  },
+  "constants/copy.ts::/FirstStatement[34]/VariableDeclarationList[0]/VariableDeclaration:storageCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:confirmBody[0]/ArrowFunction[0]/TemplateExpression[0]/copy-object::This removes ${count} items and deletes ${size} from your phone. There is no undo.": {
+    "zh": "将移除 ${count} 个任务，并从手机中删除 ${size} 的文件。此操作无法撤销。",
+    "status": "draft",
+    "risk": "high_risk",
+    "placeholders": [
+      "${count}",
+      "${size}"
+    ]
+  },
+  "constants/copy.ts::/FirstStatement[34]/VariableDeclarationList[0]/VariableDeclaration:storageCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:confirmTitle[0]/StringLiteral[0]/copy-field::Delete files from your phone?": {
+    "zh": "要从手机中删除文件吗？",
+    "status": "draft",
+    "risk": "high_risk",
+    "placeholders": []
+  },
+  "constants/copy.ts::/FirstStatement[34]/VariableDeclarationList[0]/VariableDeclaration:storageCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:removeAction[0]/StringLiteral[0]/copy-object::Remove and delete files": {
+    "zh": "移除并删除文件",
+    "status": "draft",
+    "risk": "high_risk",
     "placeholders": []
   },
   "constants/copy.ts::/FirstStatement[35]/VariableDeclarationList[0]/VariableDeclaration:quickShareCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:addedServiceLater[0]/StringLiteral[0]/copy-object::Added to Maglev. It starts when you open the app.": {
@@ -23624,6 +23827,21 @@
     "risk": "normal",
     "placeholders": []
   },
+  "constants/copy.ts::/FirstStatement[37]/VariableDeclarationList[0]/VariableDeclaration:statsCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:forget[0]/ObjectLiteralExpression[0]/PropertyAssignment:body[0]/StringLiteral[0]/copy-field::This removes every recorded download, day and month. Your downloaded files stay. This can't be undone.": {
+    "zh": "将清除所有下载统计，包括每日和每月记录。已下载的文件会保留。此操作无法撤销。",
+    "status": "draft",
+    "risk": "high_risk",
+    "placeholders": []
+  },
+  "constants/copy.ts::/FirstStatement[37]/VariableDeclarationList[0]/VariableDeclaration:statsCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:speed[0]/ObjectLiteralExpression[0]/PropertyAssignment:histRead[0]/ArrowFunction[0]/TemplateExpression[0]/copy-object::${k} MB/s · ${shown} downloads": {
+    "zh": "${k} MB/s · ${shown} 个下载",
+    "status": "draft",
+    "risk": "normal",
+    "placeholders": [
+      "${k}",
+      "${shown}"
+    ]
+  },
   "constants/copy.ts::/FirstStatement[37]/VariableDeclarationList[0]/VariableDeclaration:updateCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:card[0]/ObjectLiteralExpression[0]/PropertyAssignment:checkAgain[0]/StringLiteral[0]/copy-object::Check again": {
     "zh": "再查一次",
     "status": "approved",
@@ -23720,10 +23938,22 @@
     "risk": "normal",
     "placeholders": []
   },
+  "constants/copy.ts::/FirstStatement[40]/VariableDeclarationList[0]/VariableDeclaration:quickShareCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:video[0]/ObjectLiteralExpression[0]/PropertyAssignment:needsNotifications[0]/StringLiteral[0]/copy-object::Download right away needs notifications. Turn them on in Settings.": {
+    "zh": "立即下载需要通知权限。请在设置中开启通知。",
+    "status": "draft",
+    "risk": "high_risk",
+    "placeholders": []
+  },
   "constants/copy.ts::/FirstStatement[42]/VariableDeclarationList[0]/VariableDeclaration:starCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:notNow[0]/StringLiteral[0]/copy-object::Not now": {
     "zh": "稍后再说",
     "status": "approved",
     "risk": "normal",
+    "placeholders": []
+  },
+  "constants/copy.ts::/FirstStatement[42]/VariableDeclarationList[0]/VariableDeclaration:updateCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:notices[0]/ObjectLiteralExpression[0]/PropertyAssignment:needsPermission[0]/StringLiteral[0]/copy-object::To install updates, allow Maglev to install apps.": {
+    "zh": "要安装更新，请允许 Maglev 安装应用。",
+    "status": "draft",
+    "risk": "high_risk",
     "placeholders": []
   },
   "constants/copy.ts::/FirstStatement[43]/VariableDeclarationList[0]/VariableDeclaration:subtitleSettingsCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:opensubtitles[0]/ObjectLiteralExpression[0]/PropertyAssignment:sheet[0]/ObjectLiteralExpression[0]/PropertyAssignment:openSettings[0]/StringLiteral[0]/copy-object::Open settings": {
@@ -23941,6 +24171,15 @@
     "status": "approved",
     "risk": "normal",
     "placeholders": []
+  },
+  "constants/copy.ts::/FirstStatement[54]/VariableDeclarationList[0]/VariableDeclaration:blockedPageCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:scamBody[0]/ArrowFunction[0]/TemplateExpression[0]/copy-object::${host} is on ${list}, a list of sites known for scams and malware.": {
+    "zh": "${host} 位于 ${list}。该列表收录了已知涉及诈骗和恶意软件的站点。",
+    "status": "draft",
+    "risk": "high_risk",
+    "placeholders": [
+      "${host}",
+      "${list}"
+    ]
   },
   "constants/copy.ts::/FirstStatement[55]/VariableDeclarationList[0]/VariableDeclaration:signInCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:anotherAccount[0]/StringLiteral[0]/copy-object::Sign in with another account": {
     "zh": "用其他账号登录",
@@ -24404,9 +24643,21 @@
     "risk": "normal",
     "placeholders": []
   },
+  "constants/debridSettingsCopy.ts::/FirstStatement[0]/VariableDeclarationList[0]/VariableDeclaration:debridSettingsCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:experimentalNote[0]/StringLiteral[0]/copy-object::Experimental. Each needs a paid plan and may not work for every account.": {
+    "zh": "实验功能。每项服务都需要付费套餐，部分账号可能无法使用。",
+    "status": "draft",
+    "risk": "normal",
+    "placeholders": []
+  },
   "constants/debridSettingsCopy.ts::/FirstStatement[0]/VariableDeclarationList[0]/VariableDeclaration:debridSettingsCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:hubOff[0]/StringLiteral[0]/copy-object::Off": {
     "zh": "关闭",
     "status": "approved",
+    "risk": "normal",
+    "placeholders": []
+  },
+  "constants/debridSettingsCopy.ts::/FirstStatement[0]/VariableDeclarationList[0]/VariableDeclaration:debridSettingsCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:intro[0]/StringLiteral[0]/copy-object::A paid service that downloads torrents for you, then sends the files over a fast link. Optional.": {
+    "zh": "付费服务，可代你下载种子，再提供高速链接传输文件。可以不使用。",
+    "status": "draft",
     "risk": "normal",
     "placeholders": []
   },
@@ -24446,6 +24697,12 @@
     "risk": "normal",
     "placeholders": []
   },
+  "constants/selfUpdateCopy.ts::/FirstStatement[0]/VariableDeclarationList[0]/VariableDeclaration:videoSitesCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:notices[0]/ObjectLiteralExpression[0]/PropertyAssignment:failed[0]/StringLiteral[0]/copy-object::Couldn't update the video reader. Check your connection.": {
+    "zh": "无法更新视频读取组件。请检查网络连接。",
+    "status": "draft",
+    "risk": "normal",
+    "placeholders": []
+  },
   "constants/selfUpdateCopy.ts::/FirstStatement[0]/VariableDeclarationList[0]/VariableDeclaration:videoSitesCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:results[0]/ObjectLiteralExpression[0]/PropertyAssignment:blocked[0]/StringLiteral[0]/copy-object::Your network settings block this download right now.": {
     "zh": "你的网络设置正在拦截此下载。",
     "status": "approved",
@@ -24479,6 +24736,12 @@
   "constants/tipsCopy.ts::/FirstStatement[2]/VariableDeclarationList[0]/VariableDeclaration:TIPS[0]/ArrayLiteralExpression[0]/ObjectLiteralExpression[39]/PropertyAssignment:action[0]/ObjectLiteralExpression[0]/PropertyAssignment:label[0]/StringLiteral[0]/copy-field::Open Feeds": {
     "zh": "打开订阅",
     "status": "approved",
+    "risk": "normal",
+    "placeholders": []
+  },
+  "constants/tipsCopy.ts::/FirstStatement[2]/VariableDeclarationList[0]/VariableDeclaration:TIPS[0]/ArrayLiteralExpression[0]/ObjectLiteralExpression[67]/PropertyAssignment:body[0]/StringLiteral[0]/copy-field::Downloads pause on mobile data and continue on Wi-Fi.": {
+    "zh": "使用移动数据时暂停下载，连接 Wi-Fi 后继续。",
+    "status": "draft",
     "risk": "normal",
     "placeholders": []
   },

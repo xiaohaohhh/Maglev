@@ -126,7 +126,7 @@ function NeedsAttention() {
           tone="warning"
           title={banners.settings.legacyStorageDenied.title}
           body={banners.settings.legacyStorageDenied.body}
-          actionLabel="Grant access"
+          actionLabel="授予访问权限"
           actionBeside
           onAction={() => void maglevEngine.requestLegacyStorage().then(refreshPermissions)}
         />,

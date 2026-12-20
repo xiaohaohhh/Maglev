@@ -74,7 +74,7 @@ export function QueueSection() {
         />
         <ChipGroup
           label="Torrent 停滞多久后停止"
-          caption="It frees its place in the queue and is tried again every hour. Or tap Keep trying."
+          caption="任务会让出队列位置，此后每小时重试一次。也可以点「继续尝试」。"
           options={PEER_TIMEOUTS}
           value={b.peerTimeoutMins}
           onChange={(v) => updateSettings((prev) => ({ bandwidth: { ...prev.bandwidth, peerTimeoutMins: v } }))}

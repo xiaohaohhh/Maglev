@@ -8,7 +8,7 @@ export const debridSettingsCopy = {
   hubOff: '关闭',
   hubSignIn: '重新登录',
   intro:
-    'A paid service that downloads torrents for you, then sends the files over a fast link. Optional.',
+    '付费服务，可代你下载种子，再提供高速链接传输文件。可以不使用。',
   servicesHeader: '服务',
   notConnected: '未连接',
   signedOut: '已退出登录 · 请重新登录',
@@ -42,7 +42,7 @@ export const debridSettingsCopy = {
   bannerBody: '重新登录以继续传输。',
   bannerAction: '重新登录',
   /** Under the Services card. Every service is Experimental. */
-  experimentalNote: 'Experimental. Each needs a paid plan and may not work for every account.',
+  experimentalNote: '实验功能。每项服务都需要付费套餐，部分账号可能无法使用。',
   /** Under a TorBox row on its Free plan. The account stays connected. */
   torboxFreeNote: "TorBox 免费套餐不支持在应用内使用，付费套餐支持。",
 } as const;

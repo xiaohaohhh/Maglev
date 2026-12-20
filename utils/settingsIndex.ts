@@ -181,6 +181,7 @@ const localizedTitles: Readonly<Record<string, string>> = {
   'browser-import-bookmarks': '导入书签',
   'browser-export-bookmarks': '导出书签',
   'downloads-close-when-done': '完成后关闭',
+  'downloads-offer-links': '复制链接后询问',
   'downloads-resume-restart': '重启后继续',
   'feeds-rule-skip-episodes': '跳过我已有的剧集',
   'feeds-rule-start-paused': '以暂停开始',

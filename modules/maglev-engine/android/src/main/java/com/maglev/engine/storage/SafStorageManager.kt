@@ -774,7 +774,7 @@ object SafStorageManager {
             // cut off: said so, so the caller doesn't write the whole file to that folder again every minute.
             val after = landed(context, doc.uri, source.length())
             android.util.Log.w(LOG_TAG, "copy into the folder failed: ${e.javaClass.simpleName} errno=${errnoOf(e)} copy=$after")
-            Written(e.message ?: "Copy failed for $label", short = after == Landed.SHORT)
+            Written(e.message ?: "复制 $label 失败，请检查所选文件夹的访问权限后重试。", short = after == Landed.SHORT)
         }
     }
 
@@ -1048,7 +1048,7 @@ object SafStorageManager {
             // Neither the rename nor a direct write worked. The verified temp stays so the bytes are not lost, and it is
             // taken off the startup cleanup record so nothing deletes it behind the user's back.
             StorageManager.forgetTemp(context, tmpKey)
-            return@synchronized CopyOutcome("Couldn't finish saving $target in your folder. The copy is kept as $actualTmpName.", null, null)
+            return@synchronized CopyOutcome("无法将 $target 保存到所选文件夹。副本仍保存在临时文件“$actualTmpName”中。", null, null)
         }
         // Checked again under its final name before the caller frees the phone copy or marks it copied, outside the
         // folder lock, since reading a card can be slow.
