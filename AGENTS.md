@@ -143,3 +143,36 @@ npm run models       # when you touched a model or a feature's states (needs Jav
 ```
 
 The whole process, from spec sheet to device test and evidence, is [handbook/verifying.md](handbook/verifying.md). CI runs these (the models first; nothing else runs if they fail) plus the Rust tests and an APK build. [handbook/testing.md](handbook/testing.md) explains each one and how to read a failure.
+
+---
+
+## Agent skills
+
+### Issue tracker
+
+Issues live in GitHub issues of `xiaohaohhh/Maglev`, handled with `gh`; PRs are not a request surface. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Five canonical roles use the default labels: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: one `GLOSSARY.md` at the repo root plus `docs/adr/`. See `docs/agents/domain.md`.
+
+### 中文输出
+
+使用简体中文交流时，表达应自然、直接。普通叙述使用完整中文；专用概念首次出现时可附英文，后文沿用一致的中文称呼。产品名、命令、代码标识符和配置值保持原样。提问、任务和状态汇报应清楚说明实际行动与结果，不逐字直译英文，不堆砌术语。涉及状态、条件和操作时，保持含义准确。
+
+## Simplified Chinese Localization Fork (`xiaohaohhh/Maglev`)
+
+This fork maintains the Simplified Chinese edition (**Maglev 中文版**) as a standalone replacement for upstream `Kaos599/Maglev`.
+
+- **Mandatory reading before any localization, sync, build, or release task**: Read and strictly follow `docs/agents/zh-hans-workflow.md`.
+- **Fork-specific rules**:
+  1. Upstream "plain English" copy rules apply to user-facing clarity and recoverability, rendered in natural Simplified Chinese (keeping brand names, protocol names, code identifiers, and third-party dynamic content untranslated per `docs/agents/zh-hans-workflow.md`).
+  2. Sync upstream **stable releases (`main` / `v*` tags) only**; never merge upstream `dev` directly.
+  3. Never configure or call translation APIs in GitHub Actions; all translation and review happen locally using `l10n/` assets.
+  4. Never edit or commit the untracked `android/` CNG output directory; all Android native/app localization must live in tracked sources (`app.json`, `plugins/`, `modules/maglev-engine/android/`).
+  5. Keep `com.maglev` as the release package name (users uninstall upstream and clean-install this fork; signature compatibility with upstream is not required, while Chinese-to-Chinese upgrades use this fork's own release keystore).
+  6. Never treat static scans as proof of complete localization; real-device smoke verification is required before any formal release.

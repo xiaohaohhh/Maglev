@@ -55,7 +55,10 @@ expo-env.d.ts
 /screens/
 
 # Internal planning docs (kept local, not public)
-/docs/
+/docs/*
+!/docs/agents/
+/docs/agents/**
+!/docs/agents/*.md
 LEDGER.md
 .claude/
 scripts/eval-assistant/out/
