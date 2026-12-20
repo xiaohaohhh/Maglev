@@ -90,6 +90,25 @@ object UpdateSchedule {
 
     private fun prefs(c: Context) = c.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
+    /** Remove only artifacts of the old APK updater; other scheduled jobs must keep running. */
+    fun discardDisabledWork(c: Context) {
+        if (AppUpdater.ENABLED) return
+        fun discard(what: String, action: () -> Unit) {
+            runCatching(action).onFailure { Log.w(TAG, "could not discard $what", it) }
+        }
+        discard("notices") { UpdateNotices.discardAll(c) }
+        discard("install sessions") { AppUpdater.discardDisabledInstall(c) }
+        discard("update APKs") { AppUpdater.cleanup(c, null) }
+        discard("manifests") { UpdatePicker.discardCache(c) }
+        discard("release list cache") { ReleaseFeed.discardCache(c) }
+        discard("schedule preferences") { prefs(c).edit().clear().apply() }
+        discard("daily and Wi-Fi checks") {
+            val wm = WorkManager.getInstance(c)
+            wm.cancelUniqueWork(UNIQUE_DAILY)
+            wm.cancelUniqueWork(UNIQUE_WIFI)
+        }
+    }
+
     fun config(c: Context): Config? = prefs(c).getString(KEY_CONFIG, null)?.let {
         try { Config.fromJson(JSONObject(it)) } catch (e: Exception) { null }
     }
@@ -104,6 +123,7 @@ object UpdateSchedule {
      * also asked for on the next unmetered network, in case Maglev is closed by then. Safe to call often. Never throws.
      */
     fun apply(c: Context, cfg: Config, waitForWifi: Boolean) {
+        if (!AppUpdater.ENABLED) return discardDisabledWork(c)
         try {
             val p = prefs(c)
             p.edit().putString(KEY_CONFIG, cfg.toJson().toString()).apply()
@@ -154,6 +174,10 @@ object UpdateSchedule {
 
     /** One background check. Blocking: WorkManager runs it off the main thread. */
     fun runOnce(c: Context): Outcome {
+        if (!AppUpdater.ENABLED) {
+            discardDisabledWork(c)
+            return Outcome.DONE
+        }
         val cfg = config(c) ?: return Outcome.DONE
         if (!cfg.autoCheck || !selfUpdating(c)) return Outcome.DONE
         val net = AppUpdater.network(c)
@@ -206,6 +230,7 @@ object UpdateSchedule {
      * here too, so a notice the background job already posted isn't posted again when Maglev opens.
      */
     fun claimNotice(c: Context, kind: String, version: String): Boolean {
+        if (!AppUpdater.ENABLED) return false
         val key = "$kind:$version"
         synchronized(this) {
             val p = prefs(c)
@@ -234,6 +259,7 @@ object UpdateSchedule {
      * downloaded and checked APK or null. Both null when there is nothing. The app decides what to do with it.
      */
     fun takeFound(c: Context): Map<String, Any?> {
+        if (!AppUpdater.ENABLED) return linkedMapOf("ok" to true, "info" to null, "path" to null)
         val p = prefs(c)
         val info = p.getString(KEY_FOUND, null)?.let { try { UpdatePicker.Offer.fromJson(JSONObject(it)) } catch (e: Exception) { null } }
         val path = p.getString(KEY_FOUND_PATH, null)

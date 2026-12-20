@@ -23,15 +23,14 @@ check('about keeps Report a bug via updateCopy.report', about.includes('updateCo
 check('about keeps REPO_URL', about.includes('REPO_URL'));
 check('about keeps the crash log', about.includes('copyCrashReport') && about.includes('clearCrashLog'));
 check('about links to /settings/updates', about.includes("'/settings/updates'"));
-check('about has a version footer with a11y label', /Opens Updates/.test(about));
+check('about has a localized version footer with a11y label', /accessibilityLabel=\{`版本 \$\{appVersion\}。打开更新。`\}/.test(about));
 
-check('updates declares checkNow', up.includes('checkNow'));
+check('updates opens the fork releases page', /onPress=\{\(\) => void Linking\.openURL\(RELEASES_PAGE_URL\)\}/.test(up));
 check('updates declares useUpdatePrefs', up.includes('useUpdatePrefs'));
 check('updates declares checkListsNow', up.includes('checkListsNow'));
-check("updates has 'When an update is found'", up.includes('When an update is found'));
+check('updates has no APK automation or install controls', !/\b(?:checkNow|checkUnsignedNow|downloadNow|installNow)\s*\(|\b(?:updateAutoCheck|updateMode)\b/.test(up));
 check("updates has SectionHeader 'App'", /<SectionHeader title="App"/.test(up));
 check("updates has SectionHeader 'Lists'", /<SectionHeader title="Lists"/.test(up));
-check('updates has UpdateCard', up.includes('function UpdateCard'));
 check('updates title is Updates', up.includes('<SettingsPage title="Updates">'));
 
 check('layout declares settings/updates', layout.includes('<Stack.Screen name="settings/updates" />'));

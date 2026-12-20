@@ -354,6 +354,7 @@ export type EngineErrorCode =
   | 'CHECK_FIRST'
   | 'INSTALL_BLOCKED'
   | 'UPDATE_INVALID'
+  | 'UPDATE_DISABLED'
   | 'STORAGE_FULL'
   | 'INSTALL_FAILED'
   | 'INSTALL_CANCELLED';

@@ -18,6 +18,10 @@ class UpdateReplacedReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent?) {
         if (intent?.action != Intent.ACTION_MY_PACKAGE_REPLACED) return
         val app = context.applicationContext
+        if (!AppUpdater.ENABLED) {
+            UpdateSchedule.discardDisabledWork(app)
+            return
+        }
         // What the background check found was for the version before this one.
         UpdateSchedule.clearFound(app)
         // Read (and cleared) first: an update Maglev didn't start must never open the app.

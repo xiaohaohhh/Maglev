@@ -15,6 +15,10 @@ class UpdateInstallReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent?) {
         if (intent == null) return
         val app = context.applicationContext
+        if (!AppUpdater.ENABLED) {
+            UpdateSchedule.discardDisabledWork(app)
+            return
+        }
         if (intent.action == ACTION_INSTALL) return startInstall(app, intent)
         val status = intent.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE)
         val now = UpdateStore.installing(app)

@@ -41,10 +41,25 @@ const release = (tag, over = {}) => ({
   Module.registerHooks({
     resolve(spec, ctx, next) {
       if (spec === 'expo-sqlite/kv-store') return { url: `stub:${spec}`, shortCircuit: true, format: 'commonjs' };
+      if (spec === 'maglev-engine' || (spec === '../lists/index.ts' && ctx.parentURL.endsWith('/utils/update/index.ts'))) {
+        return { url: `stub:${spec}`, shortCircuit: true, format: 'module' };
+      }
       return next(spec, ctx);
     },
     load(url, ctx, next) {
-      if (url.startsWith('stub:')) {
+      if (url === 'stub:maglev-engine') {
+        return { format: 'module', shortCircuit: true, source: `
+          export const calls = [];
+          export const maglevEngine = { configureUpdates: async (...args) => { calls.push(args); } };
+        ` };
+      }
+      if (url === 'stub:../lists/index.ts') {
+        return { format: 'module', shortCircuit: true, source: `
+          export const calls = [];
+          export function startListUpdates() { calls.push('start'); return () => calls.push('stop'); }
+        ` };
+      }
+      if (url === 'stub:expo-sqlite/kv-store') {
         return { format: 'commonjs', shortCircuit: true, source: 'module.exports = { default: { getItemSync: () => null, setItemSync() {} } };' };
       }
       return next(url, ctx);
@@ -54,6 +69,7 @@ const release = (tag, over = {}) => ({
   const m = await import('../utils/update/machine.ts');
   const r = await import('../utils/update/rules.ts');
   const prefs = await import('../utils/prefs/update.ts');
+  const runtime = await import('../utils/update/index.ts');
 
   console.log('[tags]');
   check('v0.23 parses', JSON.stringify(c.parseTag('v0.23')) === '{"major":0,"minor":23,"patch":0}');
@@ -83,32 +99,13 @@ const release = (tag, over = {}) => ({
   check('notes are capped at 4,000 characters', c.parseRelease(release('v0.22', { body: 'x'.repeat(9000) }), { version: '0.21', versionCode: 214 }).notes.length === 4000);
   check('plain notes drop markdown', c.plainNotes('## Hi\n- **bold** [site](http://x)\n\n\n\nend') === 'Hi\n• bold site\n\nend');
 
-  console.log('\n[fetch]');
-  const calls = [];
-  const okFetch = (json, ok = true, status = 200) => async (url, init) => {
-    calls.push({ url, init });
-    return { ok, status, json: async () => json };
-  };
+  console.log('\n[offline release parsing]');
   const inst = { version: '0.21', versionCode: 214 };
   const list = [release('v0.24.1-rc'), release('v0.22'), release('v0.23'), release('v0.25', { draft: true }), release('v0.26', { prerelease: true }), release('v0.27', { assets: [asset('v0.27', 'universal')] })];
-  const got = await c.checkForUpdate(okFetch(list), inst);
-  check('request is GET the 20 most recent releases with the right headers only', calls[0].url === 'https://api.github.com/repos/Kaos599/Maglev/releases?per_page=20' && calls[0].init.headers.Accept === 'application/vnd.github+json' && calls[0].init.headers['User-Agent'] === 'Maglev/0.21' && Object.keys(calls[0].init.headers).length === 2 && !('Authorization' in calls[0].init.headers));
+  const got = c.pickRelease(list, inst);
   check('offers the highest release it can install, skipping unreadable tags, drafts, prereleases and releases with no APK for this phone', got && got.version === '0.23');
-  check('the request omits credentials, so no github.com cookies go out', calls[0].init.credentials === 'omit');
-  check('up to date gives null', (await c.checkForUpdate(okFetch([release('v0.21'), release('v0.20')]), inst)) === null && (await c.checkForUpdate(okFetch([]), inst)) === null);
-  const fails = async (f) => {
-    try {
-      await c.checkForUpdate(f, inst);
-      return null;
-    } catch (e) {
-      return e.kind;
-    }
-  };
-  check('network failure throws', (await fails(async () => { throw new Error('offline'); })) === 'network');
-  check('HTTP error throws', (await fails(okFetch({}, false, 403))) === 'status');
-  check('unreadable body or a body that is not a list throws', (await fails(async () => ({ ok: true, status: 200, json: async () => { throw new Error('x'); } }))) === 'parse' && (await fails(okFetch(release('v0.22')))) === 'parse');
-  const abortFetch = (url, init) => new Promise((_, rej) => init.signal.addEventListener('abort', () => rej(new Error('aborted'))));
-  check('timeout aborts the request', (await (async () => { try { await c.checkForUpdate(abortFetch, inst, 20); return null; } catch (e) { return e.kind; } })()) === 'network');
+  check('up to date gives null', c.pickRelease([release('v0.21'), release('v0.20')], inst) === null && c.pickRelease([], inst) === null);
+  check('the old JS fallback transport is absent', !('checkForUpdate' in c));
 
   console.log('\n[24 h gate and managed sources]');
   const NOW = 1_800_000_000_000;
@@ -178,7 +175,7 @@ const release = (tag, over = {}) => ({
   console.log('\n[managed]');
   for (const by of ['accrescent', 'store']) check(`managed by ${by} is never due`, !m.autoCheckDue({ now: NOW, lastCheckAt: null, autoCheck: true, managedBy: by }));
   const copy = fs0.readFileSync(require('path').join(__dirname, '../constants/copy.ts'), 'utf8');
-  check('About copy for Accrescent and other stores', /'Updates come from Accrescent\.'/.test(copy) && /'Updates come from the app store you installed Maglev from\.'/.test(copy));
+  check('retained store copy identifies Accrescent and Maglev', /managedBy:[\s\S]{0,400}Accrescent[\s\S]{0,180}Maglev/.test(copy));
   for (const by of ['fdroid', 'obtainium', 'play']) check(`Any -> Managed(${by})`, [m.initialState, run(found), run(ready), tapped].every((s) => { const x = m.reduce(s, { type: 'managed', by }); return x.kind === 'managed' && x.by === by; }));
   const managed = m.reduce(m.initialState, { type: 'managed', by: 'play' });
   check('Managed is final: no check, download or install', ['check', 'download', 'install', 'wifi'].every((t) => m.reduce(managed, { type: t }) === managed) && m.reduce(managed, { type: 'route', mode: 'auto', unmetered: true }) === managed);
@@ -200,12 +197,9 @@ const release = (tag, over = {}) => ({
   check('upload in the last 60 s is not safe, older is', !r.safeToInstall(facts({ lastUploadAt: NOW - 59_000 })) && r.safeToInstall(facts({ lastUploadAt: NOW - 61_000 })));
   check('a running plain or stream download is not safe', ['downloading', 'resolving', 'verifying'].every((state) => !r.safeToInstall(facts({ downloads: [{ state }] }))));
   check('an open player screen is not safe', !r.safeToInstall(facts({ playerOpen: true })) && r.safeToInstall(facts({ playerOpen: false })));
-  // The telemetry event carries plain and stream downloads in `downloads` (TelemetryEvent in MaglevEngine.types.ts,
-  // read by EngineContext and by utils/update/index.ts, which feeds `e.downloads` to safeToInstall).
   const fs = require('fs');
   const types = fs.readFileSync(require('path').join(__dirname, '../modules/maglev-engine/src/MaglevEngine.types.ts'), 'utf8');
-  const idx = fs.readFileSync(require('path').join(__dirname, '../utils/update/index.ts'), 'utf8');
-  check('telemetry carries plain and stream downloads in `downloads`, and the updater reads that field', /interface TelemetryEvent \{[^}]*downloads\?: DownloadSnapshot\[\]/s.test(types) && /downloads: e\.downloads \?\? \[\]/.test(idx) && /safeToInstall\(\{[^}]*\.\.\.telemetry/.test(idx));
+  check('telemetry carries plain and stream downloads in `downloads`', /interface TelemetryEvent \{[^}]*downloads\?: DownloadSnapshot\[\]/s.test(types));
   check('every running download state blocks an install', ['resolving', 'downloading', 'verifying'].every((state) => !r.safeToInstall(facts({ downloads: [{ state }] }))));
   // A tick at the very end of the quiet window once cleared the timer set for it and set none, since the window had
   // ended, while the install already read as safe on that tick: nothing woke the automatic install again.
@@ -213,8 +207,7 @@ const release = (tag, over = {}) => ({
   check('the quiet-window timer: set a little after the window ends, kept by a tick at its very end, set again for a new upload',
     wake() === 1_250 && wake({ now: 60_000, timerFor: 0 }) === 'keep' && wake({ now: 60_100, timerFor: 0 }) === 'keep' &&
     wake({ lastUploadAt: 60_000, now: 60_000, timerFor: 0 }) === 60_250 &&
-    wake({ waiting: false, timerFor: 0 }) === 'clear' && wake({ lastUploadAt: null }) === 'clear' && wake({ now: 61_000 }) === 'clear' &&
-    /if \(wake !== 'keep'\) \{\s*if \(quietTimer\) clearTimeout\(quietTimer\);/.test(idx) && /timerFor: quietTimer \? quietTimerFor : null/.test(idx) && /quietTimerFor = lastUploadAt;/.test(idx));
+    wake({ waiting: false, timerFor: 0 }) === 'clear' && wake({ lastUploadAt: null }) === 'clear' && wake({ now: 61_000 }) === 'clear');
   check('paused and finished transfers are safe', r.safeToInstall(facts({ torrents: [{ state: 'PAUSED' }, { state: 'COMPLETED' }], downloads: [{ state: 'paused' }, { state: 'finished' }] })));
 
   console.log('\n[prefs]');
@@ -240,45 +233,31 @@ const release = (tag, over = {}) => ({
   console.log('\n[hardening]');
   const au = await import('../utils/update/audit.ts');
   const cp = require('path');
-  const upIdx = fs.readFileSync(cp.join(__dirname, '../utils/update/index.ts'), 'utf8');
-  const upUi = fs.readFileSync(cp.join(__dirname, '../app/settings/updates.tsx'), 'utf8');
-  // 4: one check at a time
-  check('checks are single-flight by kind: the same kind joins, a manual or unsigned one waits for another kind and then runs its own, a manual Check again never inherits the automatic one, and only this run routes what it found', /type FlightKey = 'auto' \| 'manual' \| 'unsigned' \| 'recheck:auto' \| 'recheck:manual'/.test(upIdx) && /cur\.key === key \|\| \(key === 'auto' && cur\.key === 'manual'\)/.test(upIdx) && /await cur\.p\.catch/.test(upIdx) && /singleFlight\(opts\.manual \? 'manual' : 'auto'/.test(upIdx) && /singleFlight\('unsigned'/.test(upIdx) && /singleFlight\(manual \? 'recheck:manual' : 'recheck:auto'/.test(upIdx) && /after\.kind === 'available'\) await routeFound\(t\)/.test(upIdx));
-  // 5: the day is used up only by a success; a failure waits an hour
-  check('lastCheckAt is written only by a successful check, a failure or a thin github.com answer writes lastCheckFailedAt', /const info = await runCheck\(t\);\s+\/\/ Only a check that got an answer counts for the 24 h gate\.\s+noteCheckDone\(!!info\)/.test(upIdx) && /function noteCheckDone\(found: boolean\)[\s\S]*?checkSource === 'github' && !found\) noteCheckFailed\(\);\s+else updateUpdatePrefs\(\{ lastCheckAt: Date\.now\(\) \}\)/.test(upIdx) && /lastCheckFailedAt: Date\.now\(\)/.test(upIdx) && (upIdx.match(/updateUpdatePrefs\(\{ lastCheckAt/g) || []).length === 1);
+  // A failed check in the dormant rules waits an hour.
   check('a failed automatic check is due again after an hour, not before; a success still waits 24 h', !m.autoCheckDue({ now: NOW, lastCheckAt: NOW - 30 * H, lastFailAt: NOW - 59 * 60_000, autoCheck: true, managedBy: null }) && m.autoCheckDue({ now: NOW, lastCheckAt: NOW - 30 * H, lastFailAt: NOW - 61 * 60_000, autoCheck: true, managedBy: null }) && !m.autoCheckDue({ now: NOW, lastCheckAt: NOW - 2 * H, lastFailAt: NOW - 61 * 60_000, autoCheck: true, managedBy: null }) && m.autoCheckDue({ now: NOW, lastCheckAt: null, lastFailAt: null, autoCheck: true, managedBy: null }));
   check('lastCheckFailedAt defaults to null and survives normalizing', prefs.defaultUpdatePrefs().lastCheckFailedAt === null && prefs.normalizeUpdatePrefs({ lastCheckFailedAt: NOW }).lastCheckFailedAt === NOW && prefs.normalizeUpdatePrefs({ lastCheckFailedAt: 'x' }).lastCheckFailedAt === null);
   // 6: tapped Download on mobile data with Wi-Fi only waits for Wi-Fi
   check('Downloading -> WaitingForWifi (holdForWifi); only from Downloading', kind(run([...dl, { type: 'holdForWifi' }])) === 'waitingForWifi' && kind(m.reduce(run(found), { type: 'holdForWifi' })) === 'available');
   check('and WaitingForWifi downloads when Wi-Fi returns', kind(run([...dl, { type: 'holdForWifi' }, { type: 'wifi' }])) === 'downloading');
   check('Wi-Fi only waits, VPN only and offline fail', r.blockedDownloadOutcome('wifiOnly') === 'waitForWifi' && r.blockedDownloadOutcome('vpnOnly') === 'fail' && r.blockedDownloadOutcome(null) === 'fail');
-  check('downloadNow holds for Wi-Fi and watches for it; the card shows the rule text and Open network settings, and no Download or dead Try again', /dispatch\(\{ type: 'holdForWifi' \}, 'tap'\);\s+startWifiWatch\(\)/.test(upIdx) && /waitingOnRule \? c\.waitingForWifiRule : c\.waitingForWifi/.test(upUi) && /\|\| state\.kind === 'waitingForWifi' \? getBlockedBy\(\)/.test(upUi) && /&& !waitingOnRule;/.test(upUi) && /Waiting for Wi-Fi\. Wi-Fi only is on in Settings → Network\./.test(copy));
   // 7: every code that drops the find re-checks and offers no retry
-  check('DROPS_FIND has the four codes; only CANT_INSTALL_HERE, UPDATE_PULLED and UPDATE_SUPERSEDED re-check at once, UPDATE_INVALID never does (it would loop)', JSON.stringify(r.DROPS_FIND) === JSON.stringify(['UPDATE_INVALID', 'CANT_INSTALL_HERE', 'UPDATE_PULLED', 'UPDATE_SUPERSEDED']) && JSON.stringify(r.RECHECK_ON) === JSON.stringify(['CANT_INSTALL_HERE', 'UPDATE_PULLED', 'UPDATE_SUPERSEDED']) && /if \(RECHECK_ON\.includes\(res\.code\)\) void checkNow\(\{ manual: false \}\)/.test(upIdx) && /if \(RECHECK_ON\.includes\(code\)\) void checkNow/.test(upIdx) && /if \(res\.code === 'UPDATE_INVALID'\) refuse\(info\.sha256\)/.test(upIdx) && /if \(held\) refuse\(held\.sha256\)/.test(upIdx));
-  check('a refused file is skipped by the automatic path for 24 h, then allowed; the manual path and a tap are never blocked', (() => { const SH = 'c'.repeat(64); const l = r.addRefused([], SH, NOW); return r.isRefused(l, SH, NOW + 23 * H) && !r.isRefused(l, SH, NOW + 25 * H) && !r.isRefused(l, 'd'.repeat(64), NOW) && r.addRefused(Array.from({ length: 9 }, (_, k) => ({ sha256: String(k).repeat(64).slice(0, 64), at: NOW })), SH, NOW).length === 8; })() && /isRefused\(getUpdatePrefs\(\)\.refused, state\.info\.sha256, Date\.now\(\)\)\) return;/.test(upIdx) && prefs.defaultUpdatePrefs().refused.length === 0 && prefs.normalizeUpdatePrefs({ refused: [{ sha256: 'c'.repeat(64), at: NOW }, { sha256: 'bad', at: 1 }] }).refused.length === 1);
-  check('a Wi-Fi wait on the rule ends when the setting is off, not before: pollWifi needs the rule off, resume and the screen coming back both re-read it, and the card reads the live setting', /ruleCleared = blockedBy === 'wifiOnly' && !rules\(\)\.wifiOnly && networkAllows\(net, rules\(\)\)/.test(upIdx) && /recheckWifiWait = \(\): Promise<void> => pollWifi\(\)/.test(upIdx) && /useFocusEffect/.test(upUi) && /blockedBy === 'wifiOnly' && wifiOnlyIsOn\(\)/.test(upUi));
-  check('a find that waited is routed when the daily recheck says it is still the pick', /if \(!manual && state\.kind === 'available'\) await routeFound\(t\);\s+return 'same'/.test(upIdx));
-  check('the card offers Try again only while the find still exists', /state\.kind === 'downloadFailed' && !dropsFind\(state\.code\)/.test(upUi) && /state\.kind === 'installFailed' && !dropsFind\(state\.code\)/.test(upUi));
+  check('DROPS_FIND has the four codes; UPDATE_INVALID does not recheck', JSON.stringify(r.DROPS_FIND) === JSON.stringify(['UPDATE_INVALID', 'CANT_INSTALL_HERE', 'UPDATE_PULLED', 'UPDATE_SUPERSEDED']) && JSON.stringify(r.RECHECK_ON) === JSON.stringify(['CANT_INSTALL_HERE', 'UPDATE_PULLED', 'UPDATE_SUPERSEDED']));
+  check('refusals expire after 24 h, are capped at eight entries and require valid hashes', (() => { const SH = 'c'.repeat(64); const l = r.addRefused([], SH, NOW); return r.isRefused(l, SH, NOW + 23 * H) && !r.isRefused(l, SH, NOW + 25 * H) && !r.isRefused(l, 'd'.repeat(64), NOW) && r.addRefused(Array.from({ length: 9 }, (_, k) => ({ sha256: String(k).repeat(64).slice(0, 64), at: NOW })), SH, NOW).length === 8; })() && prefs.defaultUpdatePrefs().refused.length === 0 && prefs.normalizeUpdatePrefs({ refused: [{ sha256: 'c'.repeat(64), at: NOW }, { sha256: 'bad', at: 1 }] }).refused.length === 1);
   // 8: a way out of Installing
   check('Installing -> ReadyAsk (installStalled), only from Installing', kind(m.reduce(tapped, { type: 'installStalled' })) === 'readyAsk' && m.reduce(tapped, { type: 'installStalled' }).path === '/x.apk' && kind(m.reduce(run(found), { type: 'installStalled' })) === 'available');
   check('stalled: no live session means stalled; a live session is never stalled by time alone; with no answer, two minutes count', r.installStalled({ live: false, since: NOW, now: NOW }) && !r.installStalled({ live: true, since: NOW - 10 * r.INSTALL_WAIT_MS, now: NOW }) && !r.installStalled({ live: null, since: NOW - 1000, now: NOW }) && r.installStalled({ live: null, since: NOW - 3 * 60_000, now: NOW }) && r.INSTALL_WAIT_MS === 120_000);
-  check('resume replays a stored result and forgets only that result after applying it, never fires while the install call is on its way, and an automatic install does not loop on a stalled file', /async function reconcileInstall/.test(upIdx) && /installStatus\(null\)/.test(upIdx) && /handleInstallResult\(res\.result\);[\s\S]*?installStatus\(res\.result\.resultId\)/.test(upIdx) && /installCalling/.test(upIdx) && /stalledSha === state\.info\.sha256\) return;/.test(upIdx) && /await reconcileInstall\(\);/.test(upIdx) && /failure = \{ code: e\.code, retryAt: e\.retryAt \?\? null \}/.test(upIdx) && /The install didn't finish\. Tap Install to try again\./.test(copy) && /getInstallStalled\(\) \? updateCopy\.notices\.installDidntFinish/.test(upUi));
-  check('while Installing, the resume reconcile also runs every two minutes in front, so an answer ignored natively for a forgotten session cannot leave the card waiting; it stops when Installing ends', /function armInstallWatch\(\)/.test(upIdx) && /setTimeout\([\s\S]*?reconcileInstall\(\)[\s\S]*?armInstallWatch\(\)[\s\S]*?INSTALL_WAIT_MS\)/.test(upIdx) && /installingSince = Date\.now\(\);\s*armInstallWatch\(\);/.test(upIdx) && /installingSince = null;\s*stopInstallWatch\(\);/.test(upIdx));
-  check('an event about another install session is dropped, so an abandoned old session cannot cancel the new one', /installSession = res\.sessionId/.test(upIdx) && /e\.sessionId !== installSession\) return;/.test(upIdx) && /sessionId\?: number/.test(fs.readFileSync(cp.join(__dirname, '../modules/maglev-engine/src/MaglevEngine.types.ts'), 'utf8')));
+  check('install results carry a session id', /sessionId\?: number/.test(types));
   check('a session that stays live with no answer for half an hour is stalled too', r.INSTALL_LIVE_MAX_MS === 30 * 60_000 && r.installStalled({ live: true, since: NOW - 31 * 60_000, now: NOW }) && !r.installStalled({ live: true, since: NOW - 29 * 60_000, now: NOW }));
   // 2/3: the messages
   const T = new Date(2026, 11, 1, 14, 20).getTime();
   check('the retry time is local HH:mm', r.clockTime(T) === '14:20' && r.clockTime(new Date(2026, 11, 1, 9, 5).getTime()) === '09:05');
-  check('a rate-limited check says when to try again, an install recheck too, and the generic line stays for other failures', /GitHub is busy right now\. Try again after \$\{time\}\./.test(copy) && /Try again after \$\{time\}\./.test(copy) && /f\.code === 'RATE_LIMITED' \? updateCopy\.check\.busy\(/.test(upUi) && /n\.checkFirstAt\(clockTime\(at\)\)/.test(upUi) && /failure = \{ code: res\.code, retryAt: res\.retryAt \?\? null \}/.test(upIdx));
+  check('retained rate-limit copy can show when to try again', /busy:.*GitHub.*\$\{time\}/.test(copy));
   // 9: audit
   check('audit fields are cleaned: 40 characters, letters, digits and _ . : + > - only', au.cleanAuditField('https://x.y/a?token=1 b') === 'https:__x.y_a_token_1_b' && au.cleanAuditField('a'.repeat(99)).length === 40 && au.auditArgs('tap', 'download', 'available', 'downloading', null)[4] === null && au.auditArgs('tap', 'e', 'a', 'b', 'NETWORK')[4] === 'NETWORK');
-  check('every state change goes to the audit trail with its trigger, except progress ticks', /if \(e\.type !== 'progress'\) audit\(trigger, e\.type, before\.kind, next\.kind, codeOf\(e\)\)/.test(upIdx) && /recordUpdateEvent\(\.\.\.auditArgs/.test(upIdx) && ["'tap'", "'auto'", "'restore'"].every((t) => upIdx.includes(t)));
   const brg = fs.readFileSync(cp.join(__dirname, '../modules/maglev-engine/src/MaglevNativeBridge.ts'), 'utf8');
   const mck = fs.readFileSync(cp.join(__dirname, '../modules/maglev-engine/src/MaglevMockEngine.ts'), 'utf8');
   check('the bridge and the mock carry installStatus(consumeId) and recordUpdateEvent', /public installStatus\(consumeId: number \| null\)/.test(brg) && /public recordUpdateEvent\(/.test(brg) && /async installStatus\(_consumeId: number \| null\)/.test(mck) && /async recordUpdateEvent\(\)/.test(mck));
-  check('the unsigned manual check stays: a warning, never kept, never silent', /updateCopy\.unsigned\.dialogBody/.test(upUi) && /manual: true \}, 'tap'\)/.test(upIdx) && /checkNote = \{ reason: res\.reason, newerAndroid: null \}/.test(upIdx));
   {
-    const hook = fs.readFileSync(cp.join(__dirname, '../components/settings/updates/useHasUpdate.ts'), 'utf8');
     const types = fs.readFileSync(cp.join(__dirname, '../modules/maglev-engine/src/MaglevEngine.types.ts'), 'utf8');
     const mf = fs.readFileSync(cp.join(__dirname, 'update-manifest.js'), 'utf8');
     const mach = fs.readFileSync(cp.join(__dirname, '../utils/update/machine.ts'), 'utf8');
@@ -287,12 +266,30 @@ const release = (tag, over = {}) => ({
     const instF = (code) => ({ kind: 'installFailed', info: { version: '9.9', sha256: 'a'.repeat(64), size: 1 }, path: '/x.apk', code });
     const dlF = (code) => ({ kind: 'downloadFailed', info: { version: '9.9', sha256: 'a'.repeat(64), size: 1 }, code });
     check('Later on a failure that dropped its find goes back to Idle (install or download); one that keeps it does not', ['UPDATE_INVALID', 'CANT_INSTALL_HERE', 'UPDATE_PULLED', 'UPDATE_SUPERSEDED'].every((c) => m.reduce(instF(c), { type: 'dismissFailure' }).kind === 'idle' && m.reduce(dlF(c), { type: 'dismissFailure' }).kind === 'idle') && m.reduce(instF('INSTALL_FAILED'), { type: 'dismissFailure' }).kind === 'installFailed' && m.reduce(dlF('NETWORK'), { type: 'dismissFailure' }).kind === 'available');
-    check('a failure that dropped its find is no update: Check for updates shows, the sheet stays open via cardInfo and resets cardOpen, and the card offers Check again and its Later dismisses', /const dropped = \(update\.kind === 'downloadFailed' \|\| update\.kind === 'installFailed'\) && dropsFind\(update\.code\);/.test(hook) && /const info = dropped \? null : updateInfoOf\(update\);/.test(hook) && /const cardInfo = update\.kind !== 'done' \? updateInfoOf\(update\) : null;/.test(upUi) && /if \(cardOpen && cardInfo === null\) setCardOpen\(false\);/.test(upUi) && /const closeCard = \(\) => \{\s*if \(\(update\.kind === 'downloadFailed' \|\| update\.kind === 'installFailed'\) && dropsFind\(update\.code\)\) \{\s*dismissFailure\(\);\s*\}\s*setCardOpen\(false\);\s*\};/.test(upUi) && /<Sheet\s+visible=\{cardOpen && cardInfo !== null\}\s+onClose=\{closeCard\}\s+title=\{cardInfo \? updateCopy\.card\.title\(cardInfo\.version\) : ''\}\s*>\s*\{cardInfo \? <UpdateCard state=\{update\} notes=\{cardInfo\.notes\} onClose=\{\(\) => setCardOpen\(false\)\} \/> : null\}/.test(upUi) && /if \(failed\) dismissFailure\(\);/.test(upUi) && /failed && dropsFind\(state\.code\) \? \(\s*<Button\s*label=\{c\.checkAgain\}[\s\S]*?dismissFailure\(\);\s*onClose\(\);\s*void checkNow\(\{ manual: true \}\);/.test(upUi));
-    check('the updater codes are EngineErrorCodes and the rate-limit check needs no cast', ['RATE_LIMITED', 'MANAGED', 'FOREIGN_BUILD', 'CANT_INSTALL_HERE', 'UPDATE_PULLED', 'UPDATE_SUPERSEDED', 'CHECK_FIRST', 'INSTALL_BLOCKED', 'UPDATE_INVALID', 'STORAGE_FULL', 'INSTALL_FAILED', 'INSTALL_CANCELLED'].every((c) => types.includes(`| '${c}'`)) && !/'RATE_LIMITED' as string/.test(upIdx));
+    check('the updater codes are EngineErrorCodes', ['RATE_LIMITED', 'MANAGED', 'FOREIGN_BUILD', 'CANT_INSTALL_HERE', 'UPDATE_PULLED', 'UPDATE_SUPERSEDED', 'CHECK_FIRST', 'INSTALL_BLOCKED', 'UPDATE_INVALID', 'STORAGE_FULL', 'INSTALL_FAILED', 'INSTALL_CANCELLED'].every((c) => types.includes(`| '${c}'`)));
     check('check-release loads the published tags before its local verify, like sign and verify', /cmd === 'sign' \|\| cmd === 'verify' \|\| cmd === 'check-release'\) \{\s*\/\/[^\n]*\n?[\s\S]{0,40}try \{\s*await R\.loadPublishedTags\(\);/.test(mf) || /cmd === 'sign' \|\| cmd === 'verify' \|\| cmd === 'check-release'\)[\s\S]{0,200}R\.loadPublishedTags\(\)/.test(mf));
-    check('dropping a pulled find in the app clears its available and ready notices', /function dropPulled[\s\S]*?clearUpdateNotice\('available'\)[\s\S]*?clearUpdateNotice\('ready'\)[\s\S]*?\n\}/.test(upIdx));
-    check('a live session with no answer stalls after 30 min, and the comments and the boundary say so', /INSTALL_LIVE_MAX_MS = 30 \* 60_000/.test(rl) && /thirty minutes passed with no answer while the session stays\s+\*?\s*live/.test(upIdx) && /no answer for thirty minutes while the session/.test(mach) && /after thirty minutes with no answer while the session stays live/.test(bnd));
+    check('the dormant 30 min stall rule matches the machine and boundary', /INSTALL_LIVE_MAX_MS = 30 \* 60_000/.test(rl) && /no answer for thirty minutes while the session/.test(mach) && /after thirty minutes with no answer while the session stays live/.test(bnd));
   }
+
+  console.log('\n[fork startup]');
+  prefs.updateUpdatePrefs({
+    updateAutoCheck: true,
+    updateMode: 'auto',
+    available: info,
+    pending: { info, path: '/x.apk' },
+    notifiedVersion: 'ready:0.22',
+    showHighlights: false,
+    videoSitesAuto: false,
+  });
+  const stop = runtime.startUpdates();
+  stop();
+  const { calls: apkWork } = await import('maglev-engine');
+  const { calls: listLifecycle } = await import('stub:../lists/index.ts');
+  const after = prefs.getUpdatePrefs();
+  check('startup asks native to disable scheduled and Wi-Fi APK work', apkWork.length === 1 && apkWork[0][0].autoCheck === false && apkWork[0][1] === false);
+  check('an old offer, APK path and notice leave no active update', !after.updateAutoCheck && after.available === null && after.pending === null && after.notifiedVersion === null && runtime.useUpdateState().kind === 'idle' && runtime.useManagedCheck().status === 'idle');
+  check('list updates keep their lifecycle and unrelated preferences survive', listLifecycle.join(',') === 'start,stop' && !after.showHighlights && !after.videoSitesAuto);
+  check('the manual link opens only the Chinese edition releases page', runtime.RELEASES_PAGE_URL === 'https://github.com/xiaohaohhh/Maglev/releases');
 
   console.log(`\n${passed} passed, ${failed} failed`);
   process.exit(failed ? 1 : 0);

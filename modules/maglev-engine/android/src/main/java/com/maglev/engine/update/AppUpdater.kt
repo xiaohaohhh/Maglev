@@ -30,6 +30,11 @@ import java.util.concurrent.FutureTask
  * picker remembered for that SHA-256 ([UpdateStore.offerFor]), not from the caller.
  */
 object AppUpdater {
+    // The Chinese fork does not yet have a verified in-app update signing chain.
+    const val ENABLED = false
+    const val DISABLED = "UPDATE_DISABLED"
+    const val DISABLED_MESSAGE = "请前往 Maglev 中文版的发布页面获取更新。"
+
     /**
      * Where a download may start and every hop of a redirect must stay: https on github.com or on a host under
      * githubusercontent.com. GitHub moves release files between several of those hosts (objects, release-assets and
@@ -113,6 +118,7 @@ object AppUpdater {
      * waits for it to end first.
      */
     fun download(context: Context, url: String, sha256: String, size: Long, requireVpn: Boolean = false): Map<String, Any?> {
+        if (!ENABLED) return failure(DISABLED, DISABLED_MESSAGE)
         managed(context)?.let { return it }
         // A copy signed with another key can never install a release, so it never downloads one.
         if (ReleaseSigner.isForeign(context)) return failure("FOREIGN_BUILD", "This copy of Maglev was built by someone else, so it can't update itself.")
@@ -522,6 +528,7 @@ object AppUpdater {
      * [UpdateStore.RETRY_LIMIT] FAILURE_BLOCKED answers for this release (a tap still installs).
      */
     fun install(context: Context, path: String, silent: Boolean, sha256: String): Map<String, Any?> {
+        if (!ENABLED) return failure(DISABLED, DISABLED_MESSAGE)
         managed(context)?.let { return it }
         val file = inUpdatesDir(context, path) ?: return failure("UPDATE_INVALID", INVALID)
         // The release sha comes from the caller (pending), not from the file name.
@@ -636,6 +643,7 @@ object AppUpdater {
      * without telling anyone, and the app offers Install again.
      */
     fun installStatus(context: Context, consumeId: Long?): Map<String, Any?> {
+        if (!ENABLED) return linkedMapOf("ok" to true, "live" to false, "result" to null)
         val now = UpdateStore.installing(context)
         val live = now != null && now.sessionId >= 0 &&
             try { context.packageManager.packageInstaller.getSessionInfo(now.sessionId) != null } catch (e: Exception) { false }
@@ -645,6 +653,16 @@ object AppUpdater {
     private fun abandon(installer: PackageInstaller, id: Int) {
         if (id < 0) return
         try { installer.abandonSession(id) } catch (e: Exception) { /* already gone */ }
+    }
+
+    internal fun discardDisabledInstall(context: Context) {
+        val installer = context.packageManager.packageInstaller
+        val recorded = listOfNotNull(UpdateStore.session(context)?.first, UpdateStore.installing(context)?.sessionId)
+        // An old process could have stopped between createSession and recording its id.
+        val owned = installer.mySessions.filter { it.appPackageName == PACKAGE }.map { it.sessionId }
+        (recorded + owned).distinct().forEach { abandon(installer, it) }
+        UpdateStore.clearPending(context)
+        clearInstalling(context)
     }
 
     /** Opens "Install unknown apps" for Maglev (ACTION_MANAGE_UNKNOWN_APP_SOURCES). Returns an error message or null. */

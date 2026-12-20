@@ -72,6 +72,7 @@ object UpdateNotices {
      * For "ready", [path] and [sha256] make the Install action start the install itself; without them it opens About.
      */
     fun show(context: Context, kind: String, version: String, path: String? = null, sha256: String? = null): Boolean {
+        if (!AppUpdater.ENABLED) return false
         when (kind) {
             "available" -> post(context, ID_AVAILABLE, "Maglev $version is available", null, aboutIntent(context))
             "ready" -> {
@@ -90,6 +91,7 @@ object UpdateNotices {
      * Android that doesn't let the app open itself. The tap opens Maglev where it starts.
      */
     fun showUpdatedOpen(context: Context, version: String) {
+        if (!AppUpdater.ENABLED) return
         val launch = context.packageManager.getLaunchIntentForPackage(context.packageName)
         val tap = if (launch == null) {
             aboutIntent(context)
@@ -102,6 +104,7 @@ object UpdateNotices {
 
     /** "Ready, Install" whose tap opens the system confirm screen. Used when the confirm intent arrives in the background. */
     fun showConfirm(context: Context, version: String?, confirm: Intent) {
+        if (!AppUpdater.ENABLED) return
         confirm.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         val tap = PendingIntent.getActivity(context, 4202, confirm, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
         post(context, ID_READY, if (version != null) "Maglev $version is ready" else "Maglev update is ready", null, tap, "Install")
@@ -114,5 +117,16 @@ object UpdateNotices {
             else -> return
         }
         NotificationManagerCompat.from(context).cancel(id)
+    }
+
+    internal fun discardAll(context: Context) {
+        val ids = setOf(ID_AVAILABLE, ID_READY, ID_UPDATED)
+        val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+        // A legacy confirmation notification points directly to Android's installer.
+        nm.activeNotifications.filter { it.id in ids }.forEach { notice ->
+            notice.notification.contentIntent?.cancel()
+            notice.notification.actions?.forEach { it.actionIntent?.cancel() }
+        }
+        ids.forEach { nm.cancel(it) }
     }
 }

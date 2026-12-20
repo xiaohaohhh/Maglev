@@ -1,6 +1,5 @@
 #!/usr/bin/env node
-// In-app updates, static checks on the Kotlin, manifest, plugin and wiring.
-// Gradle is never run locally, so this reads the source and proves the safety rules are there.
+// Static contracts for the fork's disabled updater and the dormant upstream implementation.
 const fs = require('fs');
 const path = require('path');
 const root = path.join(__dirname, '..');
@@ -54,14 +53,38 @@ for (const id of ['app.accrescent.client']) check(`${id} is accrescent`, src.inc
 for (const id of ['com.aurora.store', 'com.sec.android.app.samsungapps', 'com.amazon.venezia', 'com.xiaomi.market', 'com.huawei.appmarket', 'com.heytap.market', 'com.oppo.market']) check(`${id} is store`, src.includes(`"${id}"`));
 check('store installers map to "store"', /installer in STORES -> "store"/.test(src));
 check('a sideload installer (system installer, browser, shell, Maglev) stays unmanaged', !/"com\.android\.packageinstaller"|"com\.android\.shell"|"com\.maglev"/.test(src) && /else -> null/.test(src));
-check('the bridge type and the copy know accrescent and store', /'accrescent' \| 'store'/.test(read('modules/maglev-engine/src/MaglevEngine.types.ts')) && /Updates come from Accrescent\./.test(read('constants/copy.ts')) && /the app store you installed Maglev from/.test(read('constants/copy.ts')));
+check('the bridge type preserves Accrescent and store installer results', /'accrescent' \| 'store'/.test(read('modules/maglev-engine/src/MaglevEngine.types.ts')));
 
-console.log('\n[no updater code when managed]');
-check('download refuses with MANAGED first', /fun download\([^)]*\)[^{]*\{\s*managed\(context\)\?\.let \{ return it \}/.test(upd));
-check('install refuses with MANAGED first', /fun install\([^)]*\)[^{]*\{\s*managed\(context\)\?\.let \{ return it \}/.test(upd));
+console.log('\n[fork disables in-app APK updates]');
+check('the Kotlin fork gate is off and returns UPDATE_DISABLED', /const val ENABLED = false/.test(upd) && /const val DISABLED = "UPDATE_DISABLED"/.test(upd));
+for (const fn of ['download', 'install']) {
+  const entry = body(upd, new RegExp(`fun ${fn}\\(`));
+  check(`${fn} refuses before side effects, otherwise honors MANAGED`, /^\{\s*if \(!ENABLED\) return failure\(DISABLED, DISABLED_MESSAGE\)\s*managed\(context\)\?\.let \{ return it \}/.test(entry));
+}
 check('MANAGED comes from InstallSource.managedBy', /InstallSource\.managedBy\(context\) != null\) failure\("MANAGED"/.test(upd));
-check('the TS store turns Managed on at start, and the machine ignores every event after it', /if \(managedBy\) dispatch\(\{ type: 'managed'/.test(read('utils/update/index.ts')) && /if \(s\.kind === 'managed'\) return s;/.test(read('utils/update/machine.ts')));
-check('the wiring starts no check or download for a managed install', /if \(!managedBy\) \{[\s\S]*onActive/.test(read('utils/update/index.ts')) && /autoCheckDue/.test(read('utils/update/index.ts')));
+for (const [fn, result] of [['check', 'Result.Failed'], ['checkUnsigned', 'Result.Failed'], ['recheck', 'Rechecked']]) {
+  const entry = body(pick, new RegExp(`fun ${fn}\\(`));
+  check(`${fn} refuses before entering the picker`, entry.replace(/\s+/g, ' ').startsWith(`{ if (!AppUpdater.ENABLED) return ${result}(AppUpdater.DISABLED)`));
+}
+check('the native feed and legacy fetchReleases reject with UPDATE_DISABLED before GitHub',
+  /^\{\s*if \(!AppUpdater\.ENABLED\) return Result\.Failed\(AppUpdater\.DISABLED\)/.test(body(feed, /fun fetchUrl\(/)) &&
+  /AsyncFunction\("fetchReleases"\)[\s\S]*?if \(!AppUpdater\.ENABLED\) \{\s*promise\.resolve\(Json\.failure\(AppUpdater\.DISABLED,[\s\S]*?ReleaseFeed\.fetch\(/.test(mod));
+check('legacy package callbacks exit before opening the installer or relaunching the app',
+  /if \(!AppUpdater\.ENABLED\) \{\s*UpdateSchedule\.discardDisabledWork\(app\)\s*return\s*\}\s*if \(intent\.action == ACTION_INSTALL\)/.test(rcv) &&
+  /if \(!AppUpdater\.ENABLED\) \{\s*UpdateSchedule\.discardDisabledWork\(app\)\s*return\s*\}[\s\S]*?AppUpdater\.takeRelaunch/.test(rep));
+check('startup and persisted APK work discard old state without scheduling new checks',
+  /OnCreate \{[\s\S]*?UpdateSchedule\.discardDisabledWork\(it\)/.test(mod) &&
+  /^\{\s*if \(!AppUpdater\.ENABLED\) return discardDisabledWork\(c\)/.test(body(worker, /fun apply\(/)) &&
+  /^\{\s*if \(!AppUpdater\.ENABLED\) \{\s*discardDisabledWork\(c\)\s*return Outcome\.DONE/.test(body(worker, /fun runOnce\(/)));
+const discard = body(worker, /fun discardDisabledWork\(/);
+check('only daily and Wi-Fi APK jobs are cancelled',
+  [...discard.matchAll(/wm\.cancelUniqueWork\((\w+)\)/g)].map((match) => match[1]).join(',') === 'UNIQUE_DAILY,UNIQUE_WIFI' &&
+  !/cancelAllWork/.test(discard));
+check('discard removes updater artifacts and abandons updater install sessions',
+  /AppUpdater\.cleanup\(c, null\)/.test(discard) && /UpdateNotices\.discardAll\(c\)/.test(discard) &&
+  /ReleaseFeed\.discardCache\(c\)/.test(discard) && /UpdatePicker\.discardCache\(c\)/.test(discard) &&
+  /prefs\(c\)\.edit\(\)\.clear\(\)/.test(discard) && /AppUpdater\.discardDisabledInstall\(c\)/.test(discard) &&
+  /installer\.mySessions\.filter \{ it\.appPackageName == PACKAGE \}/.test(upd) && /UpdateStore\.clearPending\(context\)/.test(upd));
 
 console.log('\n[download]');
 check('host rule: github.com or a host under .githubusercontent.com, no fixed list', /GITHUB_HOST = "github\.com"/.test(upd) && /GITHUB_CONTENT_SUFFIX = "\.githubusercontent\.com"/.test(upd) && !/ALLOWED_HOSTS/.test(upd) && /host == GITHUB_HOST \|\| host\.endsWith\(GITHUB_CONTENT_SUFFIX\)/.test(upd));
@@ -123,6 +146,9 @@ check('installing_version is cleared on failure, cancel and a different installe
 check('the module passes path and sha to the ready notice', /path: String\?, sha256: String\?, promise/.test(mod) && /UpdateNotices\.show\(c, kind, version, path, sha256\)/.test(mod));
 check('foreground flag follows the activity', /AppUpdater\.inForeground = true/.test(mod) && /AppUpdater\.inForeground = false/.test(mod));
 check('an Updates notification channel exists', /CH_UPDATES = "maglev_updates"/.test(read(dir + 'UpdateNotices.kt')) && /"Updates"/.test(read(dir + 'UpdateNotices.kt')));
+check('old updater notices and all their PendingIntents are cancelled',
+  /setOf\(ID_AVAILABLE, ID_READY, ID_UPDATED\)/.test(notices) && /filter \{ it\.id in ids \}/.test(notices) &&
+  /contentIntent\?\.cancel\(\)/.test(notices) && /actionIntent\?\.cancel\(\)/.test(notices) && /ids\.forEach \{ nm\.cancel\(it\) \}/.test(notices));
 
 console.log('\n[plugin and permissions]');
 const plugin = require('../plugins/withSelfUpdate.js');
@@ -144,31 +170,27 @@ check('the mock never fakes a download or install', /downloadUpdate\(\)[^\n]*\{\
 
 console.log('\n[About and wiring]');
 const layout = read('app/_layout.tsx');
-check('_layout starts the updater once the engine is ready', /startUpdates\(\)/.test(layout));
+check('_layout starts list updates and legacy APK cleanup once the engine is ready', /startUpdates\(\)/.test(layout));
 const about = read('app/settings/about.tsx');
 const updates = read('app/settings/updates.tsx');
-check('Updates has the check, mode picker and auto-check toggle; About has Report a bug', /updateCopy\.check\.title/.test(updates) && /updateCopy\.modes\.map/.test(updates) && /updateAutoCheck/.test(updates) && /updateCopy\.report\.title/.test(about) && /openBugReport/.test(about));
+const idx = read('utils/update/index.ts');
+check('the Updates screen opens only the fork release page for APK updates',
+  /RELEASES_PAGE_URL = 'https:\/\/github\.com\/xiaohaohhh\/Maglev\/releases'/.test(idx) && /Linking\.openURL\(RELEASES_PAGE_URL\)/.test(updates) &&
+  !/updateCopy\.modes|updateAutoCheck|checkNow\(|checkAnotherWay\(|downloadUpdate\(|installUpdate\(/.test(updates));
+check('About retains Report a bug', /updateCopy\.report\.title/.test(about) && /openBugReport/.test(about));
 const reportBug = read('utils/update/reportBug.ts');
 check('Report a bug sends version, Android release and device', /Platform\.constants/.test(reportBug) && /buildIssueUrl\(\{ version: Constants\.expoConfig\?\.version \?\? '', android, device \}\)/.test(reportBug));
 check('the device name goes through deviceLabel (no repeated maker)', /deviceLabel\(c\.Manufacturer, c\.Model\)/.test(reportBug));
-check('managed installs see "Updates come from"', /updateCopy\.managedBy\(managedBy\)/.test(updates));
-check('the card uses the app Sheet and shows release notes as plain text', /<Sheet/.test(updates) && /plainNotes\(notes\)/.test(updates));
 check('no raw hex colours in the updater UI', !/#[0-9a-fA-F]{6}\b/.test(about + updates));
 
-const idx = read('utils/update/index.ts');
-console.log('\n[wiring: network rules, restore, notices, player, check flag]');
-check('downloadNow checks readNet and networkAllows, and fails with BLOCKED', /async function downloadNow[\s\S]*?networkAllows\(net, rules\(\)\)[\s\S]*?code: 'BLOCKED'/.test(idx));
-check('the download carries the VPN-only rule to Kotlin', /downloadUpdate\(info\.apkUrl, info\.sha256, info\.size, rules\(\)\.vpnOnly\)/.test(idx));
-check('the card names the rule that blocked the download', /Wi-Fi only is on, so this waits for Wi-Fi\./.test(read('constants/copy.ts')) && /VPN only is on, so this waits for a VPN\./.test(read('constants/copy.ts')) && /openNetwork/.test(updates));
-check('install passes the sha of the file at that path', /pending && pending\.path === path \? pending\.info\.sha256 : stateSha/.test(idx) && /installUpdate\(path, silent, sha256\)/.test(idx));
-check('available is persisted on check, restored and re-routed at startup', /available: state\.kind === 'available' \? state\.info : null/.test(idx) && /async function restoreAvailable/.test(idx) && /await restoreAvailable\(\)/.test(idx));
-check('startup cleanup keeps the pending or available sha', /cleanupUpdates\(keep\.pending\?\.path \?\? null, \(keep\.pending\?\.info \?\? keep\.available\)\?\.sha256 \?\? null\)/.test(idx));
-check('notifiedVersion stops a restored update from posting again', /notifiedVersion === key\) return/.test(idx) && /updateUpdatePrefs\(\{ notifiedVersion: key \}\)/.test(idx));
-check('the ready notice carries the file so Install starts the install', /notify\('ready', next\.info\.version, \{ path: next\.path, sha256: next\.info\.sha256 \}\)/.test(idx));
-check('an automatic install waiting on the upload quiet window wakes when it ends', /quietTimer = setTimeout/.test(idx) && /quietWake\(\{/.test(idx));
-check('setPlayerOpen exists and feeds safeToInstall', /export function setPlayerOpen\(open: boolean\)/.test(idx) && (idx.match(/playerOpen, \.\.\.telemetry/g) || []).length === 2);
-check('there is no in-app player screen to call it from (playback goes to another app), so no route calls it', !fs.readdirSync(path.join(root, 'app'), { recursive: true }).some((f) => /player/i.test(String(f))));
-check('checkNow returns whether a check started, and Updates opens the card only for that', /Promise<boolean>/.test(idx) && /checkNow\(\{ manual: true \}\)\.then\(\(started\) =>/.test(updates) && /if \(!started\) return;/.test(updates) && !/pending\.current/.test(updates));
+console.log('\n[list updates and APK cleanup]');
+check('list updates keep their own startup, toggle and manual actions',
+  /startListUpdates\(\)/.test(idx) && /onValueChange=\{setListsAutoCheck\}/.test(updates) &&
+  /checkListsNow\('ad'\)/.test(updates) && /checkListsNow\('sources'\)/.test(updates));
+check('startup removes old APK preferences and only asks native to cancel APK work',
+  /updateUpdatePrefs\(\{ updateAutoCheck: false, available: null, pending: null, notifiedVersion: null \}\)/.test(idx) &&
+  /maglevEngine\.configureUpdates\(\s*\{ autoCheck: false,/.test(idx) &&
+  !/\b(?:checkUpdate|checkUpdateUnsigned|checkForUpdate|fetchReleases|downloadUpdate|installUpdate)\(/.test(idx));
 
 console.log('\n[hardening: github.com fallback, recheck, install way out, audit]');
 check('REPO_SLUG sits beside REPO_ID, and release pages use it', /const val REPO_ID = \d+L\s+[^\n]*\n\s*const val REPO_SLUG = "Kaos599\/Maglev"/.test(pick) && /RELEASES_BASE = "https:\/\/github\.com\/\$REPO_SLUG\/releases"/.test(pick));
@@ -185,9 +207,9 @@ check('the rate-limit wait window answers RATE_LIMITED without a request, so a t
 const recheck = body(pick, /fun recheck\(/);
 check('recheck: API first; pulled always refuses; behind the fallback the latest manifest\'s own code supersedes (even with no offer for this phone), and only the latest release being this very one (same tag, normalised) clears it, anything else waits', /Rechecked\("UPDATE_PULLED"\)/.test(recheck) && /\(res\.latestCode \?: 0L\) > was\.versionCode \/ 10 -> Rechecked\("UPDATE_SUPERSEDED"\)/.test(recheck) && /sameTag\(res\.latestTag, was\.tag\) -> Rechecked\(null\)/.test(recheck) && /else -> Rechecked\("NETWORK", res\.apiRetryAt\)/.test(recheck) && /sameTag\(m\.tag, was\.tag\) -> Rechecked\(null\)/.test(body(pick, /private fun recheckManualViaGithub\(/)) && /latestTag = m\.tag, latestCode = m\.versionCode/.test(viaGithub) && /removePrefix\("v"\)/.test(pick) && /lowercase\(\)/.test(body(pick, /fun sameTag\(/)));
 check('install fails closed: with no answer that settles it from either source it is CHECK_FIRST with retryAt, whatever was downloaded or checked before; there is no grace window', /failure\("CHECK_FIRST"[^\n]*\n?\s*\.plus\("retryAt"/.test(install) && !/GRACE|checkedWithin/.test(upd + store + pick) && /else -> \{\s+UpdateAudit\.record\(context, "system", "recheck", "installing", "refused", "CHECK_FIRST"\)/.test(install));
-check('install: pulled and superseded delete the file and refuse; verify still runs after a grace pass', /deleteRelease\(context, sha\)/.test(install) && install.indexOf('checkedWithin') < install.indexOf('verify(context, file, expect)') && /code \/ 10 in UpdateStore\.pulled\(context\)/.test(verify));
+check('install: pulled and superseded delete the file and refuse before verification', /"UPDATE_PULLED", "UPDATE_SUPERSEDED" -> \{[^}]*deleteRelease\(context, sha\)\s*return failure/.test(install) && install.indexOf('deleteRelease(context, sha)') < install.indexOf('verify(context, file, expect)') && /code \/ 10 in UpdateStore\.pulled\(context\)/.test(verify));
 check('the last good check is kept for the debug log, and only when a manifest verified', /fun markChecked/.test(store) && /if \(manifests\.isNotEmpty\(\)\) UpdateStore\.markChecked\(c\)/.test(signed));
-check('an install result with no JS listening is stored with its session id, time and retryAt, returned only for the install in flight, and forgotten only by the id it returned; a new install clears it', /UpdateStore\.putResult\(app, body, session, recordCleared\)/.test(rcv) && /put\("session", sessionId\)/.test(store) && /put\("retryAt"/.test(store) && /put\("at", System\.currentTimeMillis\(\)\)/.test(store) && /optInt\("session", -1\) == \(rec\?\.sessionId \?: -2\)/.test(store) && /consumeId != null && consumeId == id/.test(store) && /"result" to UpdateStore\.result\(context, consumeId\)/.test(upd) && /UpdateStore\.clearResult\(context\)\n\s+val offer/.test(upd) && /installStatus\(c, consumeId\?\.toLong\(\)\)/.test(mod));
+check('an install result with no JS listening is stored with its session id, time and retryAt, returned only for the install in flight, and forgotten only by the id it returned; a new install clears it', /UpdateStore\.putResult\(app, body, session, recordCleared\)/.test(rcv) && /put\("session", sessionId\)/.test(store) && /put\("retryAt"/.test(store) && /put\("at", System\.currentTimeMillis\(\)\)/.test(store) && /optInt\("session", -1\) == \(rec\?\.sessionId \?: -2\)/.test(store) && /consumeId != null && consumeId == id/.test(store) && /"result" to UpdateStore\.result\(context, consumeId\)/.test(upd) && /UpdateStore\.clearResult\(context\)\s+val offer/.test(upd) && /installStatus\(c, consumeId\?\.toLong\(\)\)/.test(mod));
 check('a refusal the receiver clears the install record for is still replayed on resume: it is stored as recordCleared and returned while no install is recorded, and a new install clears it', /"CANT_INSTALL_HERE", "This update can't install on this phone\."\), recordCleared = true\)/.test(rcv) && /if \(recordCleared\) put\("recordCleared", true\)/.test(store) && /\(rec == null && o\.optBoolean\("recordCleared", false\)\)/.test(store));
 check('a status about another session than the install in flight is ignored before it clears or emits anything; events name their session; the notification path reports the real one', /about >= 0 && about != \(now\?\.sessionId \?: -1\)/.test(rcv) && rcv.indexOf('STALE_SESSION') < rcv.indexOf('UpdateStore.clearSession(app)') && /"sessionId" to session\.toDouble\(\)/.test(rcv) && /\(res\["sessionId"\] as\? Number\)\?\.toInt\(\)/.test(rcv) && /"status" to "started", "sessionId" to id\.toDouble\(\)/.test(upd) && /abandon\(installer, it\) \}\s+UpdateStore\.setInstalling\(context, null\)/.test(upd));
 check('a file that failed its checks is remembered natively, and the background job leaves it alone for a day', /UpdateStore\.rememberRefused\(context, sha256\)/.test(upd) && /fun isRefused/.test(store) && /UpdateStore\.isRefused\(c, release\.sha256, REFUSED_MS\)/.test(worker) && /REFUSED_MS = 24L/.test(worker) && body(worker, /fun runOnce\(/).indexOf('isRefused') < body(worker, /fun runOnce\(/).indexOf('AppUpdater.download('));

@@ -1,18 +1,10 @@
 /**
  * Update check helpers. Pure: no React Native imports, so Node tests run it.
  *
- * On a phone the check is the native picker (`checkUpdate`, UpdatePicker.kt), which reads each release's signed
- * manifest. `checkForUpdate` below is 1.1.2's list reader by tag; the app runs it only where there is no native
- * module (dev and web). The request carries no token and nothing but the app version in its User-Agent.
+ * The fork keeps version and release parsing for compatibility tests. It has no JS release-feed transport.
  */
 
-/**
- * The 20 most recent releases, not `/releases/latest`: a newest release with a tag this version can't read, or with
- * no APK for this phone, must not hide an older one it can install. GitHub doesn't document the order, so we compare versions instead of taking the first.
- */
-const RELEASES_URL = 'https://api.github.com/repos/Kaos599/Maglev/releases?per_page=20';
 const ISSUES_URL = 'https://github.com/Kaos599/Maglev/issues/new';
-const CHECK_TIMEOUT_MS = 15_000;
 const NOTES_MAX_CHARS = 4000;
 /** versionCode % 10 per plugins/withAbiSplits.js. */
 const ABI_BY_DIGIT: Readonly<Record<number, Abi>> = { 4: 'arm64-v8a', 1: 'armeabi-v7a', 3: 'x86_64', 0: 'universal' };
@@ -79,14 +71,6 @@ export interface Installed {
   version: string;
   /** The installed versionCode (base * 10 + ABI digit). */
   versionCode: number;
-}
-
-class CheckError extends Error {
-  readonly kind: 'network' | 'status' | 'parse';
-  constructor(kind: 'network' | 'status' | 'parse', message: string) {
-    super(message);
-    this.kind = kind;
-  }
 }
 
 export interface ParsedVersion {
@@ -190,50 +174,6 @@ export function pickRelease(list: readonly unknown[], installed: Installed): Upd
     if (info && (!best || isNewer(info.tag, best.version))) best = info;
   }
   return best;
-}
-
-export type FetchLike = (url: string, init: { headers: Record<string, string>; signal?: AbortSignal; credentials?: 'omit' | 'same-origin' | 'include' }) => Promise<{
-  ok: boolean;
-  status: number;
-  json(): Promise<unknown>;
-}>;
-
-/**
- * GET the recent releases and offer the newest one this phone can install. Throws [CheckError] on a network, status
- * or parse failure (a body that isn't a list counts as a parse failure); the caller shows only
- * "Couldn't check. Try again." and never the detail.
- */
-export async function checkForUpdate(
-  fetchImpl: FetchLike,
-  installed: Installed,
-  timeoutMs: number = CHECK_TIMEOUT_MS,
-): Promise<UpdateInfo | null> {
-  const controller = typeof AbortController === 'function' ? new AbortController() : null;
-  const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
-  try {
-    let res;
-    try {
-      res = await fetchImpl(RELEASES_URL, {
-        headers: { Accept: 'application/vnd.github+json', 'User-Agent': `Maglev/${installed.version}` },
-        signal: controller?.signal,
-        // Never send the browser's github.com cookies.
-        credentials: 'omit',
-      });
-    } catch {
-      throw new CheckError('network', 'request failed');
-    }
-    if (!res.ok) throw new CheckError('status', `status ${res.status}`);
-    let json: unknown;
-    try {
-      json = await res.json();
-    } catch {
-      throw new CheckError('parse', 'unreadable response');
-    }
-    if (!Array.isArray(json)) throw new CheckError('parse', 'not a list of releases');
-    return pickRelease(json, installed);
-  } finally {
-    if (timer) clearTimeout(timer);
-  }
 }
 
 /** Android's version number for an API level: 24 → "7", 27 → "8.1", 32 → "12L", 36 → "16". */

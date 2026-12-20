@@ -52,11 +52,18 @@ object ReleaseFeed {
 
     private fun cacheFile(c: Context, url: String) = File(c.cacheDir, "update-feed-${slot(url)}.json")
 
+    internal fun discardCache(c: Context) = synchronized(lock) {
+        prefs(c).edit().clear().apply()
+        c.cacheDir.listFiles { f -> f.isFile && Regex("update-feed-[0-9a-f]{16}\\.json").matches(f.name) }
+            ?.forEach { it.delete() }
+    }
+
     /** 1.1.2's 20-release list. Blocking. Call off the main thread. */
     fun fetch(context: Context, appVersion: String): Result = fetchUrl(context, appVersion, ReleasePicker.RELEASES_URL)
 
     /** Any release list on api.github.com, with its own ETag and the shared rate-limit wait. Blocking. */
     fun fetchUrl(context: Context, appVersion: String, url: String): Result {
+        if (!AppUpdater.ENABLED) return Result.Failed(AppUpdater.DISABLED)
         if (!url.startsWith(API_PREFIX)) return Result.Failed("HTTP_STATUS")
         return synchronized(lock) { fetchLocked(context.applicationContext, appVersion, url) }
     }

@@ -139,7 +139,11 @@ object UpdatePicker {
             "pulled" to pulled.map { it.toDouble() },
             "source" to if (viaGithub) "github" else "api",
         )
-        is Result.Failed -> linkedMapOf("ok" to false, "code" to code, "message" to "Couldn't check for updates.", "retryAt" to retryAt?.toDouble())
+        is Result.Failed -> linkedMapOf(
+            "ok" to false, "code" to code,
+            "message" to if (code == AppUpdater.DISABLED) AppUpdater.DISABLED_MESSAGE else "Couldn't check for updates.",
+            "retryAt" to retryAt?.toDouble(),
+        )
     }
 
     // region model: the pure pick
@@ -257,6 +261,7 @@ object UpdatePicker {
      * Blocking; call off the main thread. Never throws.
      */
     fun check(context: Context, appVersion: String = versionName(context)): Result {
+        if (!AppUpdater.ENABLED) return Result.Failed(AppUpdater.DISABLED)
         val c = context.applicationContext
         return try {
             checkSigned(c, appVersion)
@@ -409,6 +414,10 @@ object UpdatePicker {
 
     private fun cacheDir(c: Context) = File(c.filesDir, "update-manifests").also { it.mkdirs() }
 
+    internal fun discardCache(c: Context) {
+        File(c.filesDir, "update-manifests").listFiles()?.forEach { it.delete() }
+    }
+
     /**
      * The release's verified manifest, or null when it has none, its signature doesn't check out, it can't be read,
      * or it names another release. Throws IOException only when the network failed, so the check is retried rather
@@ -549,6 +558,7 @@ object UpdatePicker {
      * leaves every APK check to `verify`.
      */
     fun checkUnsigned(context: Context, appVersion: String, mode: String): Result {
+        if (!AppUpdater.ENABLED) return Result.Failed(AppUpdater.DISABLED)
         val c = context.applicationContext
         UpdateStore.clearIfUpdated(c)
         val installed = AppUpdater.installedVersionCode(c) ?: return Result.Failed("NETWORK")
@@ -604,6 +614,7 @@ object UpdatePicker {
      * pulled. A newer latest supersedes it; an older or different one says nothing about it, and the install waits.
      */
     fun recheck(context: Context, sha256: String): Rechecked {
+        if (!AppUpdater.ENABLED) return Rechecked(AppUpdater.DISABLED)
         val c = context.applicationContext
         val was = UpdateStore.offerFor(c, sha256) ?: return Rechecked("UPDATE_SUPERSEDED")
         val res = if (was.mode == MODE_MANUAL) checkUnsigned(c, versionName(c), MODE_MANUAL) else check(c)

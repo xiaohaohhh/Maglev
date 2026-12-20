@@ -45,6 +45,10 @@ object UpdateStore {
         prefs(c).edit().apply { if (o == null) remove(key) else putString(key, o.toString()) }.apply()
     }
 
+    internal fun clearPending(c: Context) = synchronized(lock) {
+        prefs(c).edit().remove(KEY_OFFERS).remove(KEY_SESSION).remove(KEY_INSTALLING).remove(KEY_RESULT).apply()
+    }
+
     /**
      * Forgets "can't install here", the blocked count and the install in flight once Maglev's own versionCode changed:
      * an update (or a version installed by hand) may install what the old one couldn't. Called at the start of every

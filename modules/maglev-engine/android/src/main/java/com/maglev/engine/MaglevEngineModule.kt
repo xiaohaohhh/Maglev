@@ -238,6 +238,7 @@ class MaglevEngineModule : Module() {
                 // Alarms do not survive a reboot, and the work constraint can change: re-arm on app start.
                 ScheduleManager.rearm(it)
                 FeedScheduler.apply(it)
+                EngineHost.ioScope.launch { UpdateSchedule.discardDisabledWork(it) }
                 // Ticket images shared from Stats are only needed for one share.
                 com.maglev.engine.storage.ViewPng.clean(it)
             }
@@ -1366,8 +1367,12 @@ class MaglevEngineModule : Module() {
         }
         AsyncFunction("openInstallPermissionSettings") { promise: Promise ->
             val c = context
-            val err = if (c == null) "Module is not attached" else AppUpdater.openInstallPermissionSettings(c)
-            promise.resolve(if (err == null) mapOf("ok" to true) else Json.failure("INTERNAL", err))
+            if (!AppUpdater.ENABLED) {
+                promise.resolve(Json.failure(AppUpdater.DISABLED, AppUpdater.DISABLED_MESSAGE))
+            } else {
+                val err = if (c == null) "Module is not attached" else AppUpdater.openInstallPermissionSettings(c)
+                promise.resolve(if (err == null) mapOf("ok" to true) else Json.failure("INTERNAL", err))
+            }
         }
         AsyncFunction("cleanupUpdates") { keepPath: String?, keepSha: String?, promise: Promise ->
             val c = context
@@ -1405,7 +1410,9 @@ class MaglevEngineModule : Module() {
         // background check. Errors: NETWORK, HTTP_STATUS, RATE_LIMITED (with retryAt, epoch ms).
         AsyncFunction("fetchReleases") { appVersion: String, promise: Promise ->
             val c = context
-            if (c == null) {
+            if (!AppUpdater.ENABLED) {
+                promise.resolve(Json.failure(AppUpdater.DISABLED, AppUpdater.DISABLED_MESSAGE))
+            } else if (c == null) {
                 promise.resolve(Json.failure("ENGINE_UNAVAILABLE", "Module is not attached"))
             } else {
                 EngineHost.ioScope.launch {
@@ -1445,7 +1452,9 @@ class MaglevEngineModule : Module() {
         // What the updater remembers: `{ ok: true, pulled, cantInstall }` (base codes, APK codes), so a saved find can be dropped.
         AsyncFunction("updateMemory") { promise: Promise ->
             val c = context
-            if (c == null) {
+            if (!AppUpdater.ENABLED) {
+                promise.resolve(mapOf("ok" to true, "pulled" to emptyList<Double>(), "cantInstall" to emptyList<Double>()))
+            } else if (c == null) {
                 promise.resolve(Json.failure("ENGINE_UNAVAILABLE", "Module is not attached"))
             } else {
                 EngineHost.ioScope.launch {
