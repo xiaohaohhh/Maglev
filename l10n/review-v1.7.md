@@ -1,467 +1,108 @@
 # v1.7 人工审校清单
 
-本文件是阶段 2B 的人工门禁输入。新增词条保持 `draft`，语义变化保持 `needs_review`；本轮不转为 `approved`。
+仅列本轮待审内容。审校前所有译文继续保持 `draft` 或 `needs_review`；不要将本表当作批准。
 
-## High risk entries
+词典 4187 条。高风险条目中，82 条历史 `approved` 与 v1.6 资产完全相同；33 条未审（32 条 `draft`、1 条 `needs_review`）。
 
-- 原文：${host} is on ${list}, a list of sites known for scams and malware.
-  - 建议：${host} 已被列入 ${list}；该列表收录已知涉及诈骗和恶意软件的网站。
-  - 状态：draft
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：app/(tabs)/settings.tsx::/FunctionDeclaration:NeedsAttention[0]/Block[0]/FirstStatement[2]/VariableDeclarationList[0]/VariableDeclaration:attention[0]/CallExpression[0]/ArrowFunction[0]/Block[0]/IfStatement[3]/Block[0]/ExpressionStatement[0]/CallExpression[0]/JsxSelfClosingElement:Banner[0]/JsxAttributes[0]/JsxAttribute:actionLabel[0]/StringLiteral[0]/jsx-attribute::Grant access
-  - 建议：授予访问权限
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：app/download/[id].tsx::/FunctionDeclaration:DownloadScreen[0]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxElement:Screen[0]/JsxElement:Sheet[1]/JsxOpeningElement:Sheet[0]/JsxAttributes[0]/JsxAttribute:subtitle[0]/JsxExpression[0]/ConditionalExpression[0]/TemplateExpression[0]/jsx-attribute::This permanently deletes ${formatBytes(d.downloaded)} from your device.
-  - 建议：将从设备中永久删除已下载的 ${formatBytes(d.downloaded)} 数据。
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：app/download/[id].tsx::/FunctionDeclaration:DownloadScreen[0]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxElement:Screen[0]/JsxElement:Sheet[1]/JsxOpeningElement:Sheet[0]/JsxAttributes[0]/JsxAttribute:title[0]/JsxExpression[0]/ConditionalExpression[0]/StringLiteral[0]/jsx-attribute::Delete the file?
-  - 建议：删除文件？
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：app/download/[id].tsx::/FunctionDeclaration:DownloadScreen[0]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxElement:Screen[0]/JsxElement:Sheet[1]/JsxOpeningElement:Sheet[0]/JsxAttributes[0]/JsxAttribute:title[0]/JsxExpression[0]/ConditionalExpression[0]/StringLiteral[1]/jsx-attribute::Delete the partial file?
-  - 建议：删除未下载完的文件？
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：app/onboarding.tsx::/FunctionDeclaration:OnboardingScreen[0]/Block[0]/IfStatement[0]/Block[0]/ExpressionStatement[0]/BinaryExpression[0]/ParenthesizedExpression[0]/JsxSelfClosingElement:StepLayout[0]/JsxAttributes[0]/JsxAttribute:actions[0]/JsxExpression[0]/JsxFragment[0]/JsxSelfClosingElement:Button[0]/JsxAttributes[0]/JsxAttribute:label[0]/StringLiteral[0]/jsx-attribute::Get started
-  - 建议：开始使用
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：app/onboarding.tsx::/FunctionDeclaration:OnboardingScreen[0]/Block[0]/IfStatement[0]/Block[0]/ExpressionStatement[0]/BinaryExpression[0]/ParenthesizedExpression[0]/JsxSelfClosingElement:StepLayout[0]/JsxAttributes[0]/JsxAttribute:actions[0]/JsxExpression[0]/JsxFragment[0]/JsxSelfClosingElement:Button[1]/JsxAttributes[0]/JsxAttribute:label[0]/StringLiteral[0]/jsx-attribute::Skip setup
-  - 建议：跳过设置
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：app/onboarding.tsx::/FunctionDeclaration:OnboardingScreen[0]/Block[0]/IfStatement[0]/IfStatement[0]/Block[0]/ExpressionStatement[0]/BinaryExpression[0]/ParenthesizedExpression[0]/JsxSelfClosingElement:StepLayout[0]/JsxAttributes[0]/JsxAttribute:actions[0]/JsxExpression[0]/JsxFragment[0]/JsxSelfClosingElement:Button[0]/JsxAttributes[0]/JsxAttribute:label[0]/StringLiteral[0]/jsx-attribute::Allow
-  - 建议：允许
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：app/onboarding.tsx::/FunctionDeclaration:OnboardingScreen[0]/Block[0]/IfStatement[0]/IfStatement[0]/Block[0]/ExpressionStatement[0]/BinaryExpression[0]/ParenthesizedExpression[0]/JsxSelfClosingElement:StepLayout[0]/JsxAttributes[0]/JsxAttribute:actions[0]/JsxExpression[0]/JsxFragment[0]/JsxSelfClosingElement:Button[1]/JsxAttributes[0]/JsxAttribute:label[0]/StringLiteral[0]/jsx-attribute::Not now
-  - 建议：稍后再说
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：app/onboarding.tsx::/FunctionDeclaration:OnboardingScreen[0]/Block[0]/IfStatement[0]/IfStatement[0]/IfStatement[0]/Block[0]/ExpressionStatement[0]/BinaryExpression[0]/ParenthesizedExpression[0]/JsxSelfClosingElement:StepLayout[0]/JsxAttributes[0]/JsxAttribute:actions[0]/JsxExpression[0]/JsxFragment[0]/JsxSelfClosingElement:Button[0]/JsxAttributes[0]/JsxAttribute:label[0]/StringLiteral[0]/jsx-attribute::Use this folder
-  - 建议：使用此文件夹
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：app/onboarding.tsx::/FunctionDeclaration:OnboardingScreen[0]/Block[0]/IfStatement[0]/IfStatement[0]/IfStatement[0]/Block[0]/ExpressionStatement[0]/BinaryExpression[0]/ParenthesizedExpression[0]/JsxSelfClosingElement:StepLayout[0]/JsxAttributes[0]/JsxAttribute:actions[0]/JsxExpression[0]/JsxFragment[0]/JsxSelfClosingElement:Button[1]/JsxAttributes[0]/JsxAttribute:label[0]/StringLiteral[0]/jsx-attribute::Choose another…
-  - 建议：换一个…
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：app/onboarding.tsx::/FunctionDeclaration:OnboardingScreen[0]/Block[0]/IfStatement[0]/IfStatement[0]/IfStatement[0]/Block[0]/ExpressionStatement[0]/BinaryExpression[0]/ParenthesizedExpression[0]/JsxSelfClosingElement:StepLayout[0]/JsxAttributes[0]/JsxAttribute:actions[0]/JsxExpression[0]/JsxFragment[0]/JsxSelfClosingElement:Button[2]/JsxAttributes[0]/JsxAttribute:label[0]/StringLiteral[0]/jsx-attribute::Skip
-  - 建议：跳过
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：app/onboarding.tsx::/FunctionDeclaration:OnboardingScreen[0]/Block[0]/IfStatement[0]/IfStatement[0]/IfStatement[0]/Block[0]/ExpressionStatement[0]/BinaryExpression[0]/ParenthesizedExpression[0]/JsxSelfClosingElement:StepLayout[0]/JsxAttributes[0]/JsxAttribute:extra[0]/JsxExpression[0]/JsxElement:View[0]/JsxElement:View[0]/JsxOpeningElement:View[0]/JsxAttributes[0]/JsxAttribute:accessibilityLabel[0]/JsxExpression[0]/TemplateExpression[0]/jsx-attribute::Current folder ${folderLabel}
-  - 建议：当前文件夹 ${folderLabel}
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：app/onboarding.tsx::/FunctionDeclaration:OnboardingScreen[0]/Block[0]/IfStatement[0]/IfStatement[0]/IfStatement[0]/Block[0]/ExpressionStatement[0]/BinaryExpression[0]/ParenthesizedExpression[0]/JsxSelfClosingElement:StepLayout[0]/JsxAttributes[0]/JsxAttribute:extra[0]/JsxExpression[0]/JsxElement:View[0]/JsxExpression[0]/ConditionalExpression[0]/ParenthesizedExpression[0]/JsxElement:Text[0]/JsxText[0]/jsx-text::Files are copied there when they finish.
-  - 建议：完成后复制到那里。
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：app/onboarding.tsx::/FunctionDeclaration:OnboardingScreen[0]/Block[0]/IfStatement[0]/IfStatement[0]/IfStatement[0]/IfStatement[0]/Block[0]/ExpressionStatement[0]/BinaryExpression[0]/ParenthesizedExpression[0]/JsxSelfClosingElement:StepLayout[0]/JsxAttributes[0]/JsxAttribute:actions[0]/JsxExpression[0]/JsxFragment[0]/JsxSelfClosingElement:Button[0]/JsxAttributes[0]/JsxAttribute:label[0]/StringLiteral[0]/jsx-attribute::Allow
-  - 建议：允许
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：app/onboarding.tsx::/FunctionDeclaration:OnboardingScreen[0]/Block[0]/IfStatement[0]/IfStatement[0]/IfStatement[0]/IfStatement[0]/Block[0]/ExpressionStatement[0]/BinaryExpression[0]/ParenthesizedExpression[0]/JsxSelfClosingElement:StepLayout[0]/JsxAttributes[0]/JsxAttribute:actions[0]/JsxExpression[0]/JsxFragment[0]/JsxSelfClosingElement:Button[1]/JsxAttributes[0]/JsxAttribute:label[0]/StringLiteral[0]/jsx-attribute::Skip
-  - 建议：跳过
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：app/onboarding.tsx::/FunctionDeclaration:OnboardingScreen[0]/Block[0]/IfStatement[0]/IfStatement[0]/IfStatement[0]/IfStatement[0]/IfStatement[0]/Block[0]/ExpressionStatement[0]/BinaryExpression[0]/ParenthesizedExpression[0]/JsxSelfClosingElement:StepLayout[0]/JsxAttributes[0]/JsxAttribute:actions[0]/JsxExpression[0]/JsxSelfClosingElement:Button[0]/JsxAttributes[0]/JsxAttribute:label[0]/StringLiteral[0]/jsx-attribute::Continue
-  - 建议：继续
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：app/onboarding.tsx::/FunctionDeclaration:OnboardingScreen[0]/Block[0]/IfStatement[0]/IfStatement[0]/IfStatement[0]/IfStatement[0]/IfStatement[0]/Block[0]/ExpressionStatement[0]/BinaryExpression[0]/ParenthesizedExpression[0]/JsxSelfClosingElement:StepLayout[0]/JsxAttributes[0]/JsxAttribute:extra[0]/JsxExpression[0]/JsxElement:View[0]/JsxSelfClosingElement:ListRow[0]/JsxAttributes[0]/JsxAttribute:subtitle[0]/StringLiteral[0]/jsx-attribute::Downloads wait until you are on Wi-Fi
-  - 建议：连接 Wi-Fi 后才开始下载
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：app/onboarding.tsx::/FunctionDeclaration:OnboardingScreen[0]/Block[0]/IfStatement[0]/IfStatement[0]/IfStatement[0]/IfStatement[0]/IfStatement[0]/Block[0]/ExpressionStatement[0]/BinaryExpression[0]/ParenthesizedExpression[0]/JsxSelfClosingElement:StepLayout[0]/JsxAttributes[0]/JsxAttribute:extra[0]/JsxExpression[0]/JsxElement:View[0]/JsxSelfClosingElement:ListRow[0]/JsxAttributes[0]/JsxAttribute:title[0]/StringLiteral[0]/jsx-attribute::Wi-Fi only
-  - 建议：仅 Wi-Fi
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：app/onboarding.tsx::/FunctionDeclaration:OnboardingScreen[0]/Block[0]/IfStatement[0]/IfStatement[0]/IfStatement[0]/IfStatement[0]/IfStatement[0]/Block[0]/ExpressionStatement[0]/BinaryExpression[0]/ParenthesizedExpression[0]/JsxSelfClosingElement:StepLayout[0]/JsxAttributes[0]/JsxAttribute:extra[0]/JsxExpression[0]/JsxElement:View[0]/JsxSelfClosingElement:ListRow[1]/JsxAttributes[0]/JsxAttribute:subtitle[0]/StringLiteral[0]/jsx-attribute::Downloads also run on mobile data
-  - 建议：移动数据下也会下载
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：app/onboarding.tsx::/FunctionDeclaration:OnboardingScreen[0]/Block[0]/IfStatement[0]/IfStatement[0]/IfStatement[0]/IfStatement[0]/IfStatement[0]/Block[0]/ExpressionStatement[0]/BinaryExpression[0]/ParenthesizedExpression[0]/JsxSelfClosingElement:StepLayout[0]/JsxAttributes[0]/JsxAttribute:extra[0]/JsxExpression[0]/JsxElement:View[0]/JsxSelfClosingElement:ListRow[1]/JsxAttributes[0]/JsxAttribute:title[0]/StringLiteral[0]/jsx-attribute::Wi-Fi and mobile data
-  - 建议：Wi-Fi 与移动数据
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：app/settings/network.tsx::/FunctionDeclaration:NetworkSettings[0]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxElement:SettingsPage[0]/JsxExpression[0]/ConditionalExpression[0]/JsxElement:Caption[0]/JsxText[0]/jsx-text::Needs location permission to work
-  - 建议：需要位置权限才能工作
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：app/torrent/[id].tsx::/FunctionDeclaration:TorrentDetailScreen[0]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxElement:Screen[0]/JsxExpression[2]/ConditionalExpression[0]/ParenthesizedExpression[0]/JsxElement:View[0]/JsxElement:View[1]/JsxElement:View[3]/JsxSelfClosingElement:Button[0]/JsxAttributes[0]/JsxAttribute:accessibilityLabel[0]/StringLiteral[0]/jsx-attribute::Delete these files from your phone
-  - 建议：从手机删除这些文件
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：components/detail/errorActions.ts::/FirstStatement[1]/VariableDeclarationList[0]/VariableDeclaration:PERMISSION[0]/ObjectLiteralExpression[0]/PropertyAssignment:message[0]/StringLiteral[0]/copy-field::Maglev can't write to this folder.
-  - 建议：Maglev 无法写入此文件夹。
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：components/detail/removeFilesMachine.ts::/FunctionDeclaration:removeErrorCopy[0]/Block[0]/SwitchStatement[0]/CaseBlock[0]/CaseClause%3AINVALID_STATE[0]/ReturnStatement[0]/StringLiteral[0]/copy-return::Wait until the move or check finishes.
-  - 建议：请等待文件移动或校验完成后重试。
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：components/detail/removeFilesMachine.ts::/FunctionDeclaration:removeErrorCopy[0]/Block[0]/SwitchStatement[0]/CaseBlock[0]/CaseClause%3AIO_ERROR[0]/ReturnStatement[0]/StringLiteral[0]/copy-return::Couldn't delete the files. Check the folder still exists.
-  - 建议：无法删除文件，请检查文件夹是否仍可用。
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：components/detail/removeFilesMachine.ts::/FunctionDeclaration:removeErrorCopy[0]/Block[0]/SwitchStatement[0]/CaseBlock[0]/CaseClause%3ANOT_FOUND[0]/ReturnStatement[0]/StringLiteral[0]/copy-return::This torrent is gone.
-  - 建议：此种子任务已不存在。
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：components/detail/removeFilesMachine.ts::/FunctionDeclaration:removeFilesStep[0]/Block[0]/SwitchStatement[0]/CaseBlock[0]/CaseClause%3Aremoving[0]/Block[0]/IfStatement[0]/Block[0]/ReturnStatement[0]/ObjectLiteralExpression[0]/PropertyAssignment:effects[0]/ArrayLiteralExpression[0]/ObjectLiteralExpression[2]/PropertyAssignment:text[0]/TemplateExpression[0]/copy-field::Freed ${formatBytes(event.freedBytes)}.
-  - 建议：已释放 ${formatBytes(event.freedBytes)}。
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：components/detail/sheets.tsx::/FunctionDeclaration:DeleteSheet[0]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxElement:Sheet[0]/JsxElement:View[0]/JsxExpression[0]/ConditionalExpression[0]/JsxElement:Text[0]/JsxText[0]/jsx-text::The SD card isn't there.
-  - 建议：SD 卡未连接。
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：components/detail/sheets.tsx::/FunctionDeclaration:DeleteSheet[0]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxElement:Sheet[0]/JsxElement:View[0]/JsxSelfClosingElement:Button[0]/JsxAttributes[0]/JsxAttribute:label[0]/StringLiteral[0]/jsx-attribute::Remove from list
-  - 建议：从列表移除
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：components/detail/sheets.tsx::/FunctionDeclaration:DeleteSheet[0]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxElement:Sheet[0]/JsxElement:View[0]/JsxSelfClosingElement:Button[1]/JsxAttributes[0]/JsxAttribute:label[0]/StringLiteral[0]/jsx-attribute::Delete with files
-  - 建议：连同文件删除
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：components/detail/sheets.tsx::/FunctionDeclaration:DeleteSheet[0]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxElement:Sheet[0]/JsxElement:View[0]/JsxSelfClosingElement:Button[2]/JsxAttributes[0]/JsxAttribute:label[0]/StringLiteral[0]/jsx-attribute::Cancel
-  - 建议：取消
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：components/detail/sheets.tsx::/FunctionDeclaration:DeleteSheet[0]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxElement:Sheet[0]/JsxOpeningElement:Sheet[0]/JsxAttributes[0]/JsxAttribute:title[0]/StringLiteral[0]/jsx-attribute::Delete torrent?
-  - 建议：删除种子？
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：components/detail/sheets.tsx::/FunctionDeclaration:RemoveFilesSheet[0]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxElement:Sheet[0]/JsxElement:View[0]/JsxElement:ButtonPair[0]/JsxSelfClosingElement:Button[0]/JsxAttributes[0]/JsxAttribute:label[0]/StringLiteral[0]/jsx-attribute::Remove
-  - 建议：移除
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：components/detail/sheets.tsx::/FunctionDeclaration:RemoveFilesSheet[0]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxElement:Sheet[0]/JsxElement:View[0]/JsxElement:ButtonPair[0]/JsxSelfClosingElement:Button[1]/JsxAttributes[0]/JsxAttribute:label[0]/StringLiteral[0]/jsx-attribute::Cancel
-  - 建议：取消
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：components/detail/torrentLabels.ts::/FunctionDeclaration:moveFailure[0]/Block[0]/SwitchStatement[0]/CaseBlock[0]/CaseClause%3APERMISSION[0]/ReturnStatement[0]/ObjectLiteralExpression[0]/PropertyAssignment:text[0]/StringLiteral[0]/copy-field::Maglev can't write to that folder. Pick another one.
-  - 建议：Maglev 无法写入此文件夹，请选择其他文件夹。
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：components/onboarding/ProgressSquares.tsx::/FunctionDeclaration:ProgressSquares[0]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxElement:View[0]/JsxOpeningElement:View[0]/JsxAttributes[0]/JsxAttribute:accessibilityLabel[0]/JsxExpression[0]/TemplateExpression[0]/jsx-attribute::Step ${index + 1} of ${total}
-  - 建议：第 ${index + 1} 步，共 ${total} 步
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：components/search-providers/ProviderRow.tsx::/FunctionDeclaration:ProviderRow[0]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxElement:View[0]/JsxElement:PressableScale[0]/JsxElement:View[0]/JsxElement:View[0]/JsxExpression[0]/ConditionalExpression[0]/ParenthesizedExpression[0]/JsxElement:View[0]/JsxElement:Text[0]/JsxText[0]/jsx-text::Unsafe
-  - 建议：不安全
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：components/transfers/DeleteSheet.tsx::/FunctionDeclaration:DeleteSheet[0]/Block[0]/IfStatement[0]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxElement:Sheet[0]/JsxElement:View[0]/JsxElement:ButtonPair[0]/JsxSelfClosingElement:Button[0]/JsxAttributes[0]/JsxAttribute:label[0]/StringLiteral[0]/jsx-attribute::Remove
-  - 建议：移除
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：components/transfers/DeleteSheet.tsx::/FunctionDeclaration:DeleteSheet[0]/Block[0]/IfStatement[0]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxElement:Sheet[0]/JsxElement:View[0]/JsxElement:ButtonPair[0]/JsxSelfClosingElement:Button[1]/JsxAttributes[0]/JsxAttribute:label[0]/StringLiteral[0]/jsx-attribute::Cancel
-  - 建议：取消
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：components/transfers/DeleteSheet.tsx::/FunctionDeclaration:DeleteSheet[0]/Block[0]/IfStatement[0]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxElement:Sheet[0]/JsxOpeningElement:Sheet[0]/JsxAttributes[0]/JsxAttribute:subtitle[0]/JsxExpression[0]/ConditionalExpression[0]/StringLiteral[0]/jsx-attribute::Nothing was downloaded, so there are no files to delete.
-  - 建议：尚未下载文件，无需删除。
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：components/transfers/DeleteSheet.tsx::/FunctionDeclaration:DeleteSheet[0]/Block[0]/IfStatement[0]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxElement:Sheet[0]/JsxOpeningElement:Sheet[0]/JsxAttributes[0]/JsxAttribute:subtitle[0]/JsxExpression[0]/ConditionalExpression[0]/TemplateExpression[0]/jsx-attribute::Nothing was downloaded, so there are no files to delete. ${note}
-  - 建议：尚未下载文件，没有需要删除的数据。${note}
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：components/transfers/DeleteSheet.tsx::/FunctionDeclaration:DeleteSheet[0]/Block[0]/IfStatement[1]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxElement:Sheet[0]/JsxElement:View[0]/JsxElement:ButtonPair[0]/JsxSelfClosingElement:Button[0]/JsxAttributes[0]/JsxAttribute:label[0]/JsxExpression[0]/ConditionalExpression[0]/StringLiteral[0]/jsx-attribute::Delete files
-  - 建议：删除文件
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：components/transfers/DeleteSheet.tsx::/FunctionDeclaration:DeleteSheet[0]/Block[0]/IfStatement[1]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxElement:Sheet[0]/JsxElement:View[0]/JsxElement:ButtonPair[0]/JsxSelfClosingElement:Button[0]/JsxAttributes[0]/JsxAttribute:label[0]/JsxExpression[0]/ConditionalExpression[0]/TemplateExpression[0]/jsx-attribute::Delete ${size}
-  - 建议：删除 ${size} 的文件
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：components/transfers/DeleteSheet.tsx::/FunctionDeclaration:DeleteSheet[0]/Block[0]/IfStatement[1]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxElement:Sheet[0]/JsxElement:View[0]/JsxElement:ButtonPair[0]/JsxSelfClosingElement:Button[1]/JsxAttributes[0]/JsxAttribute:label[0]/StringLiteral[0]/jsx-attribute::Cancel
-  - 建议：取消
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：components/transfers/DeleteSheet.tsx::/FunctionDeclaration:DeleteSheet[0]/Block[0]/IfStatement[1]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxElement:Sheet[0]/JsxOpeningElement:Sheet[0]/JsxAttributes[0]/JsxAttribute:subtitle[0]/JsxExpression[0]/ConditionalExpression[0]/StringLiteral[0]/jsx-attribute::This permanently deletes the downloaded files.
-  - 建议：这将永久删除已下载的文件。
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：components/transfers/DeleteSheet.tsx::/FunctionDeclaration:DeleteSheet[0]/Block[0]/IfStatement[1]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxElement:Sheet[0]/JsxOpeningElement:Sheet[0]/JsxAttributes[0]/JsxAttribute:subtitle[0]/JsxExpression[0]/ConditionalExpression[0]/TemplateExpression[0]/jsx-attribute::This permanently deletes ${size} from your device.
-  - 建议：将从设备永久删除 ${size} 的文件。
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：components/transfers/DeleteSheet.tsx::/FunctionDeclaration:DeleteSheet[0]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxElement:Sheet[0]/JsxElement:View[0]/JsxElement:ButtonPair[0]/JsxSelfClosingElement:Button[0]/JsxAttributes[0]/JsxAttribute:label[0]/StringLiteral[0]/jsx-attribute::Delete files
-  - 建议：删除文件
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：components/transfers/DeleteSheet.tsx::/FunctionDeclaration:DeleteSheet[0]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxElement:Sheet[0]/JsxElement:View[0]/JsxElement:ButtonPair[0]/JsxSelfClosingElement:Button[1]/JsxAttributes[0]/JsxAttribute:label[0]/StringLiteral[0]/jsx-attribute::Keep files
-  - 建议：保留文件
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：components/transfers/DeleteSheet.tsx::/FunctionDeclaration:DeleteSheet[0]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxElement:Sheet[0]/JsxElement:View[0]/JsxSelfClosingElement:Button[0]/JsxAttributes[0]/JsxAttribute:label[0]/StringLiteral[0]/jsx-attribute::Cancel
-  - 建议：取消
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：components/transfers/DeleteSheet.tsx::/FunctionDeclaration:DeleteSheet[0]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxElement:Sheet[0]/JsxOpeningElement:Sheet[0]/JsxAttributes[0]/JsxAttribute:subtitle[0]/JsxExpression[0]/ConditionalExpression[0]/StringLiteral[0]/jsx-attribute::Downloaded files can stay on your device or be deleted too.
-  - 建议：可保留设备上的已下载文件，也可一并删除。
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：components/transfers/DeleteSheet.tsx::/FunctionDeclaration:DeleteSheet[0]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxElement:Sheet[0]/JsxOpeningElement:Sheet[0]/JsxAttributes[0]/JsxAttribute:subtitle[0]/JsxExpression[0]/ConditionalExpression[0]/TemplateExpression[0]/jsx-attribute::Downloaded files can stay on your device or be deleted too. ${note}
-  - 建议：已下载的文件可保留在设备上，也可一并删除。${note}
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：constants/browserSettingsCopy.ts::/FirstStatement[2]/VariableDeclarationList[0]/VariableDeclaration:browserSettingsCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:headers[0]/ObjectLiteralExpression[0]/PropertyAssignment:security[0]/StringLiteral[0]/copy-object::Security
-  - 建议：安全
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：constants/copy.ts::/FirstStatement[21]/VariableDeclarationList[0]/VariableDeclaration:onboarding[0]/ObjectLiteralExpression[0]/PropertyAssignment:background[0]/ObjectLiteralExpression[0]/PropertyAssignment:body[0]/StringLiteral[0]/copy-field::Android may stop downloads to save battery. Allow Maglev to keep running?
-  - 建议：Android 为省电可能停止下载。允许 Maglev 继续运行？
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：constants/copy.ts::/FirstStatement[21]/VariableDeclarationList[0]/VariableDeclaration:onboarding[0]/ObjectLiteralExpression[0]/PropertyAssignment:background[0]/ObjectLiteralExpression[0]/PropertyAssignment:title[0]/StringLiteral[0]/copy-field::Keep running
-  - 建议：保持运行
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：constants/copy.ts::/FirstStatement[21]/VariableDeclarationList[0]/VariableDeclaration:onboarding[0]/ObjectLiteralExpression[0]/PropertyAssignment:folder[0]/ObjectLiteralExpression[0]/PropertyAssignment:body[0]/StringLiteral[0]/copy-field::Finished files are saved here. You can change it later in Settings.
-  - 建议：完成的文件存在这里。之后可在设置中更改。
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：constants/copy.ts::/FirstStatement[21]/VariableDeclarationList[0]/VariableDeclaration:onboarding[0]/ObjectLiteralExpression[0]/PropertyAssignment:folder[0]/ObjectLiteralExpression[0]/PropertyAssignment:title[0]/StringLiteral[0]/copy-field::Download folder
-  - 建议：下载文件夹
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：constants/copy.ts::/FirstStatement[21]/VariableDeclarationList[0]/VariableDeclaration:onboarding[0]/ObjectLiteralExpression[0]/PropertyAssignment:mobileData[0]/ObjectLiteralExpression[0]/PropertyAssignment:body[0]/StringLiteral[0]/copy-field::Large downloads can use a lot of your data plan.
-  - 建议：大下载可能大量消耗你的流量套餐。
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：constants/copy.ts::/FirstStatement[21]/VariableDeclarationList[0]/VariableDeclaration:onboarding[0]/ObjectLiteralExpression[0]/PropertyAssignment:mobileData[0]/ObjectLiteralExpression[0]/PropertyAssignment:title[0]/StringLiteral[0]/copy-field::Download on mobile data?
-  - 建议：使用移动数据下载？
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：constants/copy.ts::/FirstStatement[21]/VariableDeclarationList[0]/VariableDeclaration:onboarding[0]/ObjectLiteralExpression[0]/PropertyAssignment:notifications[0]/ObjectLiteralExpression[0]/PropertyAssignment:body[0]/StringLiteral[0]/copy-field::Maglev tells you when a download finishes, and shows progress while it runs in the background.
-  - 建议：下载完成时 Maglev 告诉你，并在后台运行时显示进度。
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：constants/copy.ts::/FirstStatement[21]/VariableDeclarationList[0]/VariableDeclaration:onboarding[0]/ObjectLiteralExpression[0]/PropertyAssignment:notifications[0]/ObjectLiteralExpression[0]/PropertyAssignment:title[0]/StringLiteral[0]/copy-field::Know when it is done
-  - 建议：完成时知晓
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：constants/copy.ts::/FirstStatement[21]/VariableDeclarationList[0]/VariableDeclaration:onboarding[0]/ObjectLiteralExpression[0]/PropertyAssignment:welcome[0]/ObjectLiteralExpression[0]/PropertyAssignment:body[0]/StringLiteral[0]/copy-field::Share it to Maglev, or paste it here. Torrents work too.
-  - 建议：分享到 Maglev，或粘贴在此。种子也行。
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：constants/copy.ts::/FirstStatement[21]/VariableDeclarationList[0]/VariableDeclaration:onboarding[0]/ObjectLiteralExpression[0]/PropertyAssignment:welcome[0]/ObjectLiteralExpression[0]/PropertyAssignment:detail[0]/StringLiteral[0]/copy-field::Search many sources at once, find videos in the browser, and follow feeds for new releases.
-  - 建议：一次搜索多个来源，在浏览器中找视频，关注订阅源看新内容。
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：constants/copy.ts::/FirstStatement[21]/VariableDeclarationList[0]/VariableDeclaration:onboarding[0]/ObjectLiteralExpression[0]/PropertyAssignment:welcome[0]/ObjectLiteralExpression[0]/PropertyAssignment:title[0]/StringLiteral[0]/copy-field::Download almost any link
-  - 建议：下载几乎任何链接
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：constants/copy.ts::/FirstStatement[29]/VariableDeclarationList[0]/VariableDeclaration:storageCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:confirmTitle[0]/StringLiteral[0]/copy-field::Delete files from your phone?
-  - 建议：删除手机上的文件？
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：constants/copy.ts::/FirstStatement[29]/VariableDeclarationList[0]/VariableDeclaration:storageCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:removeAction[0]/StringLiteral[0]/copy-object::Remove and delete files
-  - 建议：移除并删除文件
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：constants/copy.ts::/FirstStatement[32]/VariableDeclarationList[0]/VariableDeclaration:statsCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:forget[0]/ObjectLiteralExpression[0]/PropertyAssignment:body[0]/StringLiteral[0]/copy-field::This removes every recorded download, day and month. Your downloaded files stay. This can't be undone.
-  - 建议：这将清除所有下载、每日和每月统计记录。已下载文件会保留。此操作无法撤销。
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：constants/copy.ts::/FirstStatement[35]/VariableDeclarationList[0]/VariableDeclaration:quickShareCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:video[0]/ObjectLiteralExpression[0]/PropertyAssignment:needsNotifications[0]/StringLiteral[0]/copy-object::Download right away needs notifications. Turn them on in Settings.
-  - 建议：直接下载需要通知权限，请在设置中开启。
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：constants/copy.ts::/FirstStatement[36]/VariableDeclarationList[0]/VariableDeclaration:watchCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:riskyHint[0]/StringLiteral[0]/copy-object::Off: a new copy only on a source known for fakes or malware opens Search, where you see the warning.
-  - 建议：关闭：仅以造假或恶意软件著称的来源有新副本时才打开搜索，并在那里看到警示。
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：constants/copy.ts::/FirstStatement[37]/VariableDeclarationList[0]/VariableDeclaration:updateCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:notices[0]/ObjectLiteralExpression[0]/PropertyAssignment:needsPermission[0]/StringLiteral[0]/copy-object::To install updates, allow Maglev to install apps.
-  - 建议：安装更新需允许 Maglev 安装应用。
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：constants/copy.ts::/FirstStatement[4]/VariableDeclarationList[0]/VariableDeclaration:notices[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:browser[0]/ObjectLiteralExpression[0]/PropertyAssignment:permission[0]/StringLiteral[0]/copy-object::Blocked a request for your camera, mic or location.
-  - 建议：已拦截对相机、麦克风或位置的请求。
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：constants/copy.ts::/FirstStatement[49]/VariableDeclarationList[0]/VariableDeclaration:blockedPageCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:scamBody[0]/ArrowFunction[0]/TemplateExpression[0]/copy-object::${host} is on ${list}, a list of sites known for scams and malware.
-  - 建议：${host} 在 ${list} 中，一份以欺诈和恶意软件著称的站点列表。
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：constants/copy.ts::/FirstStatement[5]/VariableDeclarationList[0]/VariableDeclaration:banners[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:sources[0]/ObjectLiteralExpression[0]/PropertyAssignment:unsafe[0]/ObjectLiteralExpression[0]/PropertyAssignment:title[0]/StringLiteral[0]/copy-field::Unsafe source
-  - 建议：来源不安全
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：constants/copy.ts::/FirstStatement[5]/VariableDeclarationList[0]/VariableDeclaration:banners[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:storage[0]/ObjectLiteralExpression[0]/PropertyAssignment:folderAccessLost[0]/ObjectLiteralExpression[0]/PropertyAssignment:title[0]/StringLiteral[0]/copy-field::Folder access lost
-  - 建议：文件夹访问权限丢失
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：constants/copy.ts::/FirstStatement[59]/VariableDeclarationList[0]/VariableDeclaration:existingFilesCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:cantUse[0]/ObjectLiteralExpression[0]/PropertyAssignment:removed[0]/StringLiteral[0]/copy-object::Storage was removed
-  - 建议：存储权限已被移除
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：Delete files from your phone?
-  - 建议：从手机中删除这些文件？
-  - 状态：draft
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：Download right away needs notifications. Turn them on in Settings.
-  - 建议：立即下载需要通知权限，请在设置中开启通知。
-  - 状态：draft
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：Grant access
-  - 建议：授予访问权限
-  - 状态：draft
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：modules/maglev-engine/android/src/main/java/com/maglev/engine/MaglevEngineModule.kt::requestRuntimePermission:Json.failure[1]#1::Module is not attached
-  - 建议：模块尚未连接到应用
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：modules/maglev-engine/android/src/main/java/com/maglev/engine/share/QuickShareText.kt::someKept:NEEDS_NOTIFICATIONS#1::Download right away needs notifications. Turn them on in Settings.
-  - 建议：直接下载需要通知权限，请在设置中开启。
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：modules/maglev-engine/android/src/main/java/com/maglev/engine/storage/SafStorageManager.kt::writeVerified:literal#3::Copy failed for $label
-  - 建议：复制 $label 失败，请检查所选文件夹的访问权限后重试。
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：Remove and delete files
-  - 建议：移除并删除文件
-  - 状态：draft
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：The folder was moved or deleted, or access was removed.
-  - 建议：文件夹已移动、被删除，或访问权限已撤销。
-  - 状态：draft
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：This removes ${count} ${count === 1 ? 'item' : 'items'} and deletes ${size} from your phone. There is no undo.
-  - 建议：此操作将移除 ${count} ${count === 1 ? 'item' : 'items'}，并从手机中删除 ${size} 的文件。此操作无法撤销。
-  - 状态：draft
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：This removes every recorded download, day and month. Your downloaded files stay. This can't be undone.
-  - 建议：这会清空所有下载记录以及每日和每月统计。已下载的文件会保留。此操作无法撤销。
-  - 状态：draft
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：utils/assistant/toolRunner.ts::/FunctionDeclaration:createToolRunner[0]/Block[0]/FunctionDeclaration:buildDelete[0]/Block[0]/ReturnStatement[0]/ObjectLiteralExpression[0]/PropertyAssignment:confirmLabel[0]/ConditionalExpression[0]/StringLiteral[0]/copy-field::Remove and delete files
-  - 建议：移除并删除文件
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：utils/assistant/tools.ts::/FirstStatement[25]/VariableDeclarationList[0]/VariableDeclaration:PROPOSE_DELETE[0]/ObjectLiteralExpression[0]/PropertyAssignment:properties[0]/ObjectLiteralExpression[0]/PropertyAssignment:delete_files[0]/ObjectLiteralExpression[0]/PropertyAssignment:description[0]/StringLiteral[0]/copy-field::Also delete the files from the phone.
-  - 建议：同时删除手机上的文件。
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：utils/debridCopy.ts::/FirstStatement[6]/VariableDeclarationList[0]/VariableDeclaration:debridDetailCopy[0]/ObjectLiteralExpression[0]/PropertyAssignment:removeDelete[0]/StringLiteral[0]/copy-object::Remove and delete files
-  - 建议：移除并删除文件
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：utils/downloadCopy.ts::/FunctionDeclaration:removeCopy[0]/Block[0]/IfStatement[1]/Block[0]/ReturnStatement[0]/ObjectLiteralExpression[0]/PropertyAssignment:deleteLabel[0]/StringLiteral[0]/copy-field::Remove and delete file
-  - 建议：移除并删除文件
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
-- 原文：utils/downloadCopy.ts::/FunctionDeclaration:removeCopy[0]/Block[0]/ReturnStatement[0]/ObjectLiteralExpression[0]/PropertyAssignment:deleteLabel[0]/StringLiteral[0]/copy-field::Remove and delete partial file
-  - 建议：移除并删除部分文件
-  - 状态：approved
-  - 风险：权限、安全、存储、删除或第三方内容；请结合词条位置复核。
+## 待审高风险
 
-共 90 条。
+同一原文可含通用词条和位置专用词条，分别列出，避免遗漏待审记录。文件行号取自上游 v1.7 扫描快照。
 
-## Changed candidates
+| 文件或词条 | 英文原文 | 当前中文 | 状态与风险原因 |
+|---|---|---|---|
+| constants/copy.ts:1981〔通用〕 | ${host} is on ${list}, a list of sites known for scams and malware. | ${host} 已被列入 ${list}；该列表收录已知涉及诈骗和恶意软件的网站。 | draft：第三方清单的诈骗和恶意软件警示 |
+| constants/copy.ts:1028〔通用〕 | Delete files from your phone? | 从手机中删除这些文件？ | draft：不可撤销删除、存储位置或访问风险 |
+| constants/copy.ts:1450〔通用〕 | Download right away needs notifications. Turn them on in Settings. | 立即下载需要通知权限，请在设置中开启通知。 | draft：系统权限或后台运行 |
+| app/(tabs)/settings.tsx:129〔通用〕 | Grant access | 授予访问权限 | draft：系统权限或后台运行 |
+| constants/copy.ts:1026〔通用〕 | Remove and delete files | 移除并删除文件 | draft：不可撤销删除、存储位置或访问风险 |
+| modules/maglev-engine/android/src/main/java/com/maglev/engine/util/TorrentFetcher.kt:98〔通用〕 | That link sent Maglev to a device on your own network or to this phone, so it was not followed. | 此链接将 Maglev 指向本地网络中的设备或这部手机，因此 Maglev 没有继续访问。 | needs_review：本地网络拦截 |
+| modules/maglev-engine/android/src/main/java/com/maglev/engine/util/TorrentFetcher.kt:98 | That link sent Maglev to a device on your own network or to this phone, so it was not followed. | 此链接将 Maglev 指向本地网络中的设备或这部手机，因此 Maglev 没有继续访问。 | draft：本地网络拦截 |
+| constants/copy.ts:720〔通用〕 | The folder was moved or deleted, or access was removed. | 文件夹已移动、被删除，或访问权限已撤销。 | draft：不可撤销删除、存储位置或访问风险 |
+| constants/copy.ts:1030〔通用〕 | This removes ${count} ${count === 1 ? 'item' : 'items'} and deletes ${size} from your phone. There is no undo. | 此操作将移除 ${count} ${count === 1 ? 'item' : 'items'}，并从手机中删除 ${size} 的文件。此操作无法撤销。 | draft：不可撤销删除、存储位置或访问风险 |
+| constants/copy.ts:1297〔通用〕 | This removes every recorded download, day and month. Your downloaded files stay. This can't be undone. | 这会清空所有下载记录以及每日和每月统计。已下载的文件会保留。此操作无法撤销。 | draft：不可撤销删除、存储位置或访问风险 |
+| app/(tabs)/settings.tsx:129 | Grant access | 授予访问权限 | draft：系统权限或后台运行 |
+| app/settings/assistant.tsx:23 | Adds an Assistant tab. Nothing is sent while it's off. | 添加「助手」标签页。关闭时不会发送任何内容。 | draft：向助手服务发送数据的隐私承诺 |
+| constants/browserSettingsCopy.ts:136 | Let ${host} send you to this address. | 允许 ${host} 将你跳转到此地址。 | draft：允许站点重定向 |
+| constants/clipboardCopy.ts:9 | Maglev reads the clipboard when you open it. Android 12+ shows a notice. | 打开 Maglev 时，它会读取剪贴板。Android 12 及以上版本会显示提示。 | draft：剪贴板隐私及系统通知 |
+| constants/copy.ts:720 | The folder was moved or deleted, or access was removed. | 文件夹已移动或删除，或者访问权限已被撤销。 | draft：不可撤销删除、存储位置或访问风险 |
+| constants/copy.ts:773 | Android may stop downloads to save battery. Allow Maglev to keep running? | Android 可能会为节省电量而停止下载。是否允许 Maglev 保持后台运行？ | draft：系统权限或后台运行 |
+| constants/copy.ts:772 | Keep running | 保持后台运行 | draft：系统权限或后台运行 |
+| constants/copy.ts:769 | Finished files are saved here. You can change it later in Settings. | 下载完成的文件会保存在这里。之后可以在设置中更改。 | draft：不可撤销删除、存储位置或访问风险 |
+| constants/copy.ts:768 | Download folder | 下载文件夹 | draft：不可撤销删除、存储位置或访问风险 |
+| constants/copy.ts:777 | Large downloads can use a lot of your data plan. | 下载大文件可能会消耗大量移动数据。 | draft：移动数据消耗 |
+| constants/copy.ts:776 | Download on mobile data? | 使用移动数据下载？ | draft：移动数据消耗 |
+| constants/copy.ts:765 | Maglev tells you when a download finishes, and shows progress while it runs in the background. | Maglev 会在下载完成时提醒你，也会在后台下载时显示进度。 | draft：引导页能力说明（位于权限引导流程） |
+| constants/copy.ts:764 | Know when it is done | 接收下载完成提醒 | draft：系统权限或后台运行 |
+| constants/copy.ts:760 | Share it to Maglev, or paste it here. Torrents work too. | 将链接分享给 Maglev，或粘贴到这里。也支持种子。 | draft：引导页能力说明（位于权限引导流程） |
+| constants/copy.ts:761 | Search many sources at once, find videos in the browser, and follow feeds for new releases. | 同时搜索多个来源，在浏览器中查找视频，或通过订阅源追踪更新。 | draft：引导页能力说明（位于权限引导流程） |
+| constants/copy.ts:759 | Download almost any link | 下载来自各种链接的内容 | draft：引导页能力说明（位于权限引导流程） |
+| constants/copy.ts | This removes ${count} items and deletes ${size} from your phone. There is no undo. | 将移除 ${count} 个任务，并从手机中删除 ${size} 的文件。此操作无法撤销。 | draft：不可撤销删除、存储位置或访问风险 |
+| constants/copy.ts:1028 | Delete files from your phone? | 要从手机中删除文件吗？ | draft：不可撤销删除、存储位置或访问风险 |
+| constants/copy.ts:1026 | Remove and delete files | 移除并删除文件 | draft：不可撤销删除、存储位置或访问风险 |
+| constants/copy.ts:1297 | This removes every recorded download, day and month. Your downloaded files stay. This can't be undone. | 将清除所有下载统计，包括每日和每月记录。已下载的文件会保留。此操作无法撤销。 | draft：不可撤销删除、存储位置或访问风险 |
+| constants/copy.ts:1450 | Download right away needs notifications. Turn them on in Settings. | 立即下载需要通知权限。请在设置中开启通知。 | draft：系统权限或后台运行 |
+| constants/copy.ts:1617 | To install updates, allow Maglev to install apps. | 要安装更新，请允许 Maglev 安装应用。 | draft：安装应用权限（官方 APK 自更新入口停用） |
+| constants/copy.ts:1981 | ${host} is on ${list}, a list of sites known for scams and malware. | ${host} 位于 ${list}。该列表收录了已知涉及诈骗和恶意软件的站点。 | draft：第三方清单的诈骗和恶意软件警示 |
 
-- app/settings/assistant.tsx:23 · normal · "Adds an Assistant tab. Nothing is sent while it's off." （原 "Adds an Assistant tab. When off, the tab is gone and nothing is sent anywhere."） · /FunctionDeclaration:AssistantSettings[0]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxElement:SettingsPage[0]/JsxElement:Card[0]/JsxSelfClosingElement:ListRow[0]/JsxAttributes[0]/JsxAttribute:subtitle[0]/StringLiteral[0]/jsx-attribute
-- app/settings/interface.tsx:77 · normal · "System follows your phone." （原 "System follows your phone's dark or light setting."） · /FunctionDeclaration:InterfaceSettings[0]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxElement:SettingsPage[0]/JsxElement:Card[0]/JsxElement:View[0]/JsxElement:Caption[0]/JsxText[0]/jsx-text
-- app/settings/interface.tsx:150 · normal · "For long names in Transfers." （原 "How many lines a long name can use on each card in Transfers. Full name shows all of it."） · /FunctionDeclaration:InterfaceSettings[0]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxElement:SettingsPage[0]/JsxElement:Card[0]/JsxSelfClosingElement:ChipGroup[0]/JsxAttributes[0]/JsxAttribute:caption[0]/StringLiteral[0]/jsx-attribute
-- app/settings/interface.tsx:166 · normal · "Total speed and Pause all, above Transfers." （原 "Shows total download and upload speed above your transfers, with Pause all."） · /FunctionDeclaration:InterfaceSettings[0]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxElement:SettingsPage[0]/JsxElement:Card[0]/JsxSelfClosingElement:ListRow[1]/JsxAttributes[0]/JsxAttribute:subtitle[0]/StringLiteral[0]/jsx-attribute
-- app/settings/interface.tsx:177 · normal · "In Transfers. Files are kept." （原 "Swipe a download right to pause or resume it, or left to remove it from the list. Files are kept."） · /FunctionDeclaration:InterfaceSettings[0]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxElement:SettingsPage[0]/JsxElement:Card[0]/JsxSelfClosingElement:ListRow[2]/JsxAttributes[0]/JsxAttribute:subtitle[0]/StringLiteral[0]/jsx-attribute
-- app/settings/storage.tsx:21 · normal · "Gallery apps won't list Maglev's downloads." （原 "Photos and video apps won't list Maglev's downloads. Your files stay in the folder."） · /FirstStatement[0]/VariableDeclarationList[0]/VariableDeclaration:hideCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:subtitle[0]/StringLiteral[0]/copy-field
-- app/settings/storage.tsx:22 · normal · "Turn it off and new files show in gallery apps at once. Older ones can take a while to appear." （原 "Turning this off shows only new files. Files already hidden show up the next time they are scanned."） · /FirstStatement[0]/VariableDeclarationList[0]/VariableDeclaration:hideCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:caption[0]/StringLiteral[0]/copy-field
-- app/settings/video-sites.tsx:119 · normal · "Music sites always start on Audio." （原 "Used for video links. Audio uses the audio settings below. Links from music sites always start on Audio."） · /FunctionDeclaration:VideoSitesSettings[0]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxElement:SettingsPage[0]/JsxElement:Card[1]/JsxSelfClosingElement:ChipGroup[0]/JsxAttributes[0]/JsxAttribute:caption[0]/StringLiteral[0]/jsx-attribute
-- app/settings/video-sites.tsx:128 · normal · "Or the closest one below it. Picks a normal (SDR) version when there is one." （原 "Maglev takes this height, or the closest one below it. HDR versions are their own choices on the download screen and are never picked for you."） · /FunctionDeclaration:VideoSitesSettings[0]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxElement:SettingsPage[0]/JsxElement:Card[2]/JsxSelfClosingElement:ChipGroup[0]/JsxAttributes[0]/JsxAttribute:caption[0]/StringLiteral[0]/jsx-attribute
-- app/settings/video-sites.tsx:137 · normal · "For videos with more than one. Falls back to the original." （原 "Used when a video has more than one. If it has none in your language, you get the original."） · /FunctionDeclaration:VideoSitesSettings[0]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxElement:SettingsPage[0]/JsxElement:Card[3]/JsxSelfClosingElement:ChipGroup[0]/JsxAttributes[0]/JsxAttribute:caption[0]/StringLiteral[0]/jsx-attribute
-- components/assistant/provider/OpenRouterSignIn.tsx:20 · normal · "One account works with many AI models. You sign in on openrouter.ai, then paste the code it shows you." （原 "One key for many models. You sign in on openrouter.ai, then paste the code it shows you."） · /FunctionDeclaration:OpenRouterSignInButton[0]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxElement:View[0]/JsxElement:Text[0]/JsxText[0]/jsx-text
-- components/detail/TorrentMoreSheet.tsx:61 · normal · "Copy magnet" （原 "Copy link"） · /FunctionDeclaration:TorrentMoreSheet[0]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxElement:Sheet[0]/JsxSelfClosingElement:IconActionRow[0]/JsxAttributes[0]/JsxAttribute:actions[0]/JsxExpression[0]/ArrayLiteralExpression[0]/ObjectLiteralExpression[1]/PropertyAssignment:label[0]/StringLiteral[0]/copy-field
-- components/settings/DensitySheet.tsx:42 · normal · "How much a download's page shows." （原 "How much you see when you tap a download in Transfers. The buttons and files are the same in both."） · /FunctionDeclaration:DensitySheet[0]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxElement:Sheet[0]/JsxOpeningElement:Sheet[0]/JsxAttributes[0]/JsxAttribute:subtitle[0]/StringLiteral[0]/jsx-attribute
-- components/settings/PartsSection.tsx:19 · normal · "More can be faster. Some servers allow only one." （原 "More parts can be faster. Some servers refuse many at once, and Maglev then uses one."） · /FunctionDeclaration:PartsSection[0]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxElement:Card[0]/JsxSelfClosingElement:SliderSetting[0]/JsxAttributes[0]/JsxAttribute:caption[0]/StringLiteral[0]/jsx-attribute
-- components/settings/PartsSection.tsx:26 · normal · "Video stream parts at once" （原 "Video stream chunks at once"） · /FunctionDeclaration:PartsSection[0]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxElement:Card[0]/JsxSelfClosingElement:SliderSetting[1]/JsxAttributes[0]/JsxAttribute:label[0]/StringLiteral[0]/jsx-attribute
-- components/settings/PartsSection.tsx:27 · normal · "For videos saved from sites. Faster on a fast connection. Uses more memory." （原 "More can be faster on a fast connection. It also uses more memory."） · /FunctionDeclaration:PartsSection[0]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxElement:Card[0]/JsxSelfClosingElement:SliderSetting[1]/JsxAttributes[0]/JsxAttribute:caption[0]/StringLiteral[0]/jsx-attribute
-- components/settings/QueueSection.tsx:76 · normal · "Stop a stuck torrent after" （原 "Give up on a stuck torrent after"） · /FunctionDeclaration:QueueSection[0]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxFragment[0]/JsxElement:Card[0]/JsxSelfClosingElement:ChipGroup[0]/JsxAttributes[0]/JsxAttribute:label[0]/StringLiteral[0]/jsx-attribute
-- components/settings/QueueSection.tsx:77 · normal · "It frees its place in the queue and is tried again every hour. Or tap Keep trying." （原 "A download that finds no one stops and frees its place. Keep trying brings it back."） · /FunctionDeclaration:QueueSection[0]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxFragment[0]/JsxElement:Card[0]/JsxSelfClosingElement:ChipGroup[0]/JsxAttributes[0]/JsxAttribute:caption[0]/StringLiteral[0]/jsx-attribute
-- components/settings/QueueSection.tsx:98 · normal · "Share until I have uploaded this many times the size" （原 "Share until I have uploaded N× the size"） · /FunctionDeclaration:QueueSection[0]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxFragment[0]/JsxElement:Card[1]/JsxSelfClosingElement:ChipGroup[0]/JsxAttributes[0]/JsxAttribute:label[0]/StringLiteral[0]/jsx-attribute
-- components/settings/QueueSection.tsx:99 · normal · "×1 means one full copy, ×2 means two." （原 "Stop sharing after you upload this many times the size. 1.0 means one full copy."） · /FunctionDeclaration:QueueSection[0]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxFragment[0]/JsxElement:Card[1]/JsxSelfClosingElement:ChipGroup[0]/JsxAttributes[0]/JsxAttribute:caption[0]/JsxExpression[0]/ConditionalExpression[0]/StringLiteral[0]/jsx-attribute
-- components/settings/RetrySection.tsx:10 · normal · "Retry with no limit" （原 "Keep trying"） · /FirstStatement[0]/VariableDeclarationList[0]/VariableDeclaration:retryCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:keepTitle[0]/StringLiteral[0]/copy-field
-- components/settings/RetrySection.tsx:11 · normal · "Off: stops after 3 tries." （原 "Off: stop after 3 tries."） · /FirstStatement[0]/VariableDeclarationList[0]/VariableDeclaration:retryCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:keepSubtitle[0]/StringLiteral[0]/copy-object
-- components/settings/VideoSiteUpdates.tsx:80 · normal · "Video support" （原 "Keeping video sites working"） · /FunctionDeclaration:VideoSiteUpdates[0]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxFragment[0]/JsxSelfClosingElement:SectionHeader[0]/JsxAttributes[0]/JsxAttribute:title[0]/StringLiteral[0]/jsx-attribute
-- components/settings/VideoSiteUpdates.tsx:84 · normal · "Update automatically" （原 "Keep video sites working"） · /FunctionDeclaration:VideoSiteUpdates[0]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxFragment[0]/JsxElement:Card[0]/JsxSelfClosingElement:ListRow[0]/JsxAttributes[0]/JsxAttribute:title[0]/StringLiteral[0]/jsx-attribute
-- components/settings/VideoSiteUpdates.tsx:90 · normal · "Update the video reader automatically" （原 "Keep video sites working"） · /FunctionDeclaration:VideoSiteUpdates[0]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxFragment[0]/JsxElement:Card[0]/JsxSelfClosingElement:ListRow[0]/JsxAttributes[0]/JsxAttribute:accessory[0]/JsxExpression[0]/JsxSelfClosingElement:Toggle[0]/JsxAttributes[0]/JsxAttribute:accessibilityLabel[0]/StringLiteral[0]/jsx-attribute
-- components/settings/VideoSiteUpdates.tsx:105 · normal · "Video reader" （原 "Video site helper"） · /FunctionDeclaration:VideoSiteUpdates[0]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxFragment[0]/JsxElement:Card[0]/JsxSelfClosingElement:ListRow[2]/JsxAttributes[0]/JsxAttribute:title[0]/StringLiteral[0]/jsx-attribute
-- components/settings/VideoSiteUpdates.tsx:113 · normal · "Check now: Video reader" （原 "Check now: Video site helper"） · /FunctionDeclaration:VideoSiteUpdates[0]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxFragment[0]/JsxElement:Card[0]/JsxSelfClosingElement:ListRow[2]/JsxAttributes[0]/JsxAttribute:accessory[0]/JsxExpression[0]/JsxSelfClosingElement:Button[0]/JsxAttributes[0]/JsxAttribute:accessibilityLabel[0]/StringLiteral[0]/jsx-attribute
-- constants/browserSettingsCopy.ts:58 · normal · "Pop-ups never open." （原 "Pop-ups never open. Site settings and Blocked pop-ups count them."） · /FirstStatement[2]/VariableDeclarationList[0]/VariableDeclaration:browserSettingsCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:popupLines[0]/ObjectLiteralExpression[0]/PropertyAssignment:block[0]/StringLiteral[0]/copy-object
-- constants/browserSettingsCopy.ts:66 · normal · "Tells every site you visit. Some only see it on pages you open yourself." （原 "Tells every site you visit, through Global Privacy Control. Sites that read it on their server only see it when you open an address yourself."） · /FirstStatement[2]/VariableDeclarationList[0]/VariableDeclaration:browserSettingsCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:privacy[0]/ObjectLiteralExpression[0]/PropertyAssignment:gpcSubtitle[0]/StringLiteral[0]/copy-object
-- constants/browserSettingsCopy.ts:69 · normal · "Use https when possible" （原 "Try https first"） · /FirstStatement[2]/VariableDeclarationList[0]/VariableDeclaration:browserSettingsCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:advanced[0]/ObjectLiteralExpression[0]/PropertyAssignment:httpsFirst[0]/StringLiteral[0]/copy-object
-- constants/browserSettingsCopy.ts:70 · normal · "Opens the secure version of a site first, and falls back to http if it fails." （原 "Opens the secure version of a site when there is one."） · /FirstStatement[2]/VariableDeclarationList[0]/VariableDeclaration:browserSettingsCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:advanced[0]/ObjectLiteralExpression[0]/PropertyAssignment:httpsFirstSubtitle[0]/StringLiteral[0]/copy-object
-- constants/browserSettingsCopy.ts:78 · normal · "Web pages open in Maglev's browser. File and video links open a download card." （原 "Pages open in Maglev's browser. File and video links open a card where you can download them."） · /FirstStatement[2]/VariableDeclarationList[0]/VariableDeclaration:browserSettingsCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:general[0]/ObjectLiteralExpression[0]/PropertyAssignment:openLinksCaption[0]/StringLiteral[0]/copy-object
-- constants/browserSettingsCopy.ts:79 · normal · "Maglev is your default browser." （原 "Maglev is your default browser. If you turn this off, Android uses another browser or asks you which one to use."） · /FirstStatement[2]/VariableDeclarationList[0]/VariableDeclaration:browserSettingsCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:general[0]/ObjectLiteralExpression[0]/PropertyAssignment:openLinksDefaultNote[0]/StringLiteral[0]/copy-object
-- constants/browserSettingsCopy.ts:114 · normal · "Sites with blocking off. Remove one to block it again." （原 "Sites where \"Blocking on this site\" is off. Turn it off from a page's ⋮ menu, in Site settings. Remove a site to block on it again."） · /FirstStatement[2]/VariableDeclarationList[0]/VariableDeclaration:browserSettingsCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:blocking[0]/ObjectLiteralExpression[0]/PropertyAssignment:adSitesCaption[0]/StringLiteral[0]/copy-object
-- constants/browserSettingsCopy.ts:117 · normal · "Pages load with ads and trackers." （原 "Pages load with ads and trackers. Lists still update, so they are ready when you turn it back on."） · /FirstStatement[2]/VariableDeclarationList[0]/VariableDeclaration:browserSettingsCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:blocking[0]/ObjectLiteralExpression[0]/PropertyAssignment:offHint[0]/StringLiteral[0]/copy-object
-- constants/browserSettingsCopy.ts:136 · normal · "Let ${host} send you to this address." （原 "Allow redirects from ${host} to this address, including pages that send you there on their own. Names in other alphabets are converted for you."） · /FirstStatement[2]/VariableDeclarationList[0]/VariableDeclaration:browserSettingsCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:siteRules[0]/ObjectLiteralExpression[0]/PropertyAssignment:addDestinationHint[0]/ArrowFunction[0]/TemplateExpression[0]/copy-object
-- constants/browserSettingsCopy.ts:150 · normal · "Video and audio under 1 MB, images under 50 KB." （原 "Hides video and audio under 1 MB and images under 50 KB in the list of found files."） · /FirstStatement[2]/VariableDeclarationList[0]/VariableDeclaration:browserSettingsCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:media[0]/ObjectLiteralExpression[0]/PropertyAssignment:hideSmallSubtitle[0]/StringLiteral[0]/copy-object
-- constants/clipboardCopy.ts:8 · normal · "Ask about copied links" （原 "Offer to download copied links"） · /FirstStatement[0]/VariableDeclarationList[0]/VariableDeclaration:clipboardCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:settingTitle[0]/StringLiteral[0]/copy-field
-- constants/clipboardCopy.ts:9 · normal · "Maglev reads the clipboard when you open it. Android 12+ shows a notice." （原 "Asks when you open Maglev with a link copied. Android shows a notice when it reads it."） · /FirstStatement[0]/VariableDeclarationList[0]/VariableDeclaration:clipboardCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:settingSubtitle[0]/StringLiteral[0]/copy-object
-- constants/copy.ts:461 · normal · "No history or tabs kept. Cookies are cleared when you leave. Site storage and third-party cookies can stay." （原 "Don't keep history or open tabs, and clear cookies and cached pages from sites you visit when you leave the browser. Site storage and third-party cookies can stay."） · /FirstStatement[15]/VariableDeclarationList[0]/VariableDeclaration:historyCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:settings[0]/ObjectLiteralExpression[0]/PropertyAssignment:privateSubtitle[0]/StringLiteral[0]/copy-object
-- constants/copy.ts:480 · normal · "Signs you out of sites and resets site checks passed in Search." （原 "Cookies sign you out of sites. Clearing them also resets the checks Search passed with Cloudflare."） · /FirstStatement[15]/VariableDeclarationList[0]/VariableDeclaration:historyCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:sheet[0]/ObjectLiteralExpression[0]/PropertyAssignment:dataSubtitle[0]/StringLiteral[0]/copy-object
-- constants/debridSettingsCopy.ts:11 · normal · "A paid service that downloads torrents for you, then sends the files over a fast link. Optional." （原 "A debrid service downloads torrents on its own servers, then sends you the files over a fast direct link. It's a paid service you sign up for yourself. Maglev works the same without one."） · /FirstStatement[0]/VariableDeclarationList[0]/VariableDeclaration:debridSettingsCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:intro[0]/StringLiteral[0]/copy-object
-- constants/debridSettingsCopy.ts:45 · normal · "Experimental. Each needs a paid plan and may not work for every account." （原 "Every debrid service here is Experimental. Each needs a paid plan with that service, and may not work for every account."） · /FirstStatement[0]/VariableDeclarationList[0]/VariableDeclaration:debridSettingsCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:experimentalNote[0]/StringLiteral[0]/copy-object
-- constants/debridSettingsCopy.ts:47 · normal · "TorBox Free doesn't work in apps. A paid plan does." （原 "TorBox Free accounts can't be used from apps. TorBox's website still works. A paid TorBox plan lets Maglev use it."） · /FirstStatement[0]/VariableDeclarationList[0]/VariableDeclaration:debridSettingsCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:torboxFreeNote[0]/StringLiteral[0]/copy-object
-- constants/selfUpdateCopy.ts:7 · normal · "Version ${version ?? 'built in'} · ${checked ? `checked ${checked}` : 'not checked yet'}" （原 "yt-dlp ${version ?? 'built in'} · ${checked ? `checked ${checked}` : 'not checked yet'}"） · /FirstStatement[0]/VariableDeclarationList[0]/VariableDeclaration:videoSitesCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:readerLine[0]/ArrowFunction[0]/TemplateExpression[0]/copy-object
-- constants/selfUpdateCopy.ts:19 · normal · "Updated the video reader to ${version ?? 'the newest version'}" （原 "Updated yt-dlp to ${version ?? 'the newest version'}"） · /FirstStatement[0]/VariableDeclarationList[0]/VariableDeclaration:videoSitesCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:notices[0]/ObjectLiteralExpression[0]/PropertyAssignment:updated[0]/ArrowFunction[0]/TemplateExpression[0]/copy-object
-- constants/selfUpdateCopy.ts:20 · normal · "The video reader is up to date${version ? ` (${version})` : ''}" （原 "yt-dlp is up to date${version ? ` (${version})` : ''}"） · /FirstStatement[0]/VariableDeclarationList[0]/VariableDeclaration:videoSitesCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:notices[0]/ObjectLiteralExpression[0]/PropertyAssignment:current[0]/ArrowFunction[0]/TemplateExpression[0]/copy-object
-- constants/selfUpdateCopy.ts:21 · normal · "The newest video reader didn't run on this phone, so Maglev kept the one that works." （原 "The newest yt-dlp didn't run on this phone, so Maglev kept the one that works."） · /FirstStatement[0]/VariableDeclarationList[0]/VariableDeclaration:videoSitesCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:notices[0]/ObjectLiteralExpression[0]/PropertyAssignment:rolledBack[0]/StringLiteral[0]/copy-object
-- constants/selfUpdateCopy.ts:23 · normal · "Couldn't update the video reader. Check your connection." （原 "Couldn't update yt-dlp. Check your connection."） · /FirstStatement[0]/VariableDeclarationList[0]/VariableDeclaration:videoSitesCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:notices[0]/ObjectLiteralExpression[0]/PropertyAssignment:failed[0]/StringLiteral[0]/copy-object
-- constants/tipsCopy.ts:86 · normal · "Paste a link to a video page, or share it to Maglev. Maglev lists the qualities and you pick one. Some sites may fail." （原 "Paste a link to a video page, or share it to Maglev. Maglev lists the qualities and you pick one. Experimental: some sites may fail."） · /FirstStatement[2]/VariableDeclarationList[0]/VariableDeclaration:TIPS[0]/ArrayLiteralExpression[0]/ObjectLiteralExpression[12]/PropertyAssignment:body[0]/StringLiteral[0]/copy-field
-- constants/tipsCopy.ts:91 · normal · "Share or paste a song, album or playlist link from YouTube Music, SoundCloud, Bandcamp, Audiomack or JioSaavn. It saves as audio. For an album or playlist, tick the songs you want." （原 "Share or paste a song, album or playlist link from YouTube Music, SoundCloud or JioSaavn. It saves as audio. For an album or playlist, tick the songs you want."） · /FirstStatement[2]/VariableDeclarationList[0]/VariableDeclaration:TIPS[0]/ArrayLiteralExpression[0]/ObjectLiteralExpression[17]/PropertyAssignment:body[0]/StringLiteral[0]/copy-field
-- constants/tipsCopy.ts:111 · normal · "Use https when possible" （原 "Try https first"） · /FirstStatement[2]/VariableDeclarationList[0]/VariableDeclaration:TIPS[0]/ArrayLiteralExpression[0]/ObjectLiteralExpression[35]/PropertyAssignment:title[0]/StringLiteral[0]/copy-field
-- constants/tipsCopy.ts:111 · normal · "Opens the secure version of a site first, and falls back to http if it fails." （原 "Opens the secure version of a site when there is one."） · /FirstStatement[2]/VariableDeclarationList[0]/VariableDeclaration:TIPS[0]/ArrayLiteralExpression[0]/ObjectLiteralExpression[35]/PropertyAssignment:body[0]/StringLiteral[0]/copy-field
-- constants/tipsCopy.ts:151 · normal · "Downloads pause on mobile data and continue on Wi-Fi." （原 "Downloads pause on mobile data. Or name the Wi-Fi networks Maglev may use."） · /FirstStatement[2]/VariableDeclarationList[0]/VariableDeclaration:TIPS[0]/ArrayLiteralExpression[0]/ObjectLiteralExpression[67]/PropertyAssignment:body[0]/StringLiteral[0]/copy-field
-- modules/maglev-engine/android/src/main/java/com/maglev/engine/service/TileModel.kt:26 · normal · "${s.notStarted} not started" （原 "No transfers"） · from:TileModel[1]#2
-- modules/maglev-engine/android/src/main/java/com/maglev/engine/share/QuickShareText.kt:201 · normal · "This site is blocking Maglev" （原 "Video sites aren't available"） · errorTitle:literal#48
-- modules/maglev-engine/android/src/main/java/com/maglev/engine/share/QuickShareText.kt:202 · normal · "Video sites aren't available" （原 "Nothing to download in this playlist"） · errorTitle:literal#50
-- modules/maglev-engine/android/src/main/java/com/maglev/engine/share/QuickShareText.kt:203 · normal · "Nothing to download in this playlist" （原 "This address is on your own network"） · errorTitle:literal#52
-- modules/maglev-engine/android/src/main/java/com/maglev/engine/share/QuickShareText.kt:204 · normal · "This address is on your own network" （原 "Couldn't read this video"） · errorTitle:literal#54
-- modules/maglev-engine/android/src/main/java/com/maglev/engine/share/QuickShareText.kt:228 · normal · "YouTube is limiting your account or connection for up to an hour. Try again later." （原 "Turn off private browsing to use your account. On this phone, turning it off also signs you out of every site in Maglev's browser."） · errorBody:literal#21
-- modules/maglev-engine/android/src/main/java/com/maglev/engine/share/QuickShareText.kt:230 · normal · "Turn off private browsing to use your account. On this phone, turning it off also signs you out of every site in Maglev's browser." （原 "Maglev's browser can't share its sign-in on this phone."） · errorBody:literal#23
-- modules/maglev-engine/android/src/main/java/com/maglev/engine/share/QuickShareText.kt:233 · normal · "${siteOr(site)} only shows this ${if (post) \"post\" else \"video\"} to people who are signed in." （原 "Maglev can't open the cookies file you imported any more."） · errorBody:literal#29
-- modules/maglev-engine/android/src/main/java/com/maglev/engine/share/QuickShareText.kt:236 · normal · "There's no video in this post. Open it in Maglev's browser to see it." （原 "Snapchat isn't working right now. Maglev updates its video reader on its own, so try again later."） · errorBody:literal#35
-- modules/maglev-engine/android/src/main/java/com/maglev/engine/share/QuickShareText.kt:237 · normal · "Snapchat isn't working right now. Maglev updates its video reader on its own, so try again later." （原 "Snapchat stories and profiles can't be saved."） · errorBody:literal#37
-- modules/maglev-engine/android/src/main/java/com/maglev/engine/share/QuickShareText.kt:238 · normal · "Snapchat stories and profiles can't be saved." （原 "Maglev can save it once the stream has ended."） · errorBody:literal#39
-- modules/maglev-engine/android/src/main/java/com/maglev/engine/share/QuickShareText.kt:239 · normal · "Maglev can save it once the stream has ended." （原 "Try again once it's out."） · errorBody:literal#41
-- modules/maglev-engine/android/src/main/java/com/maglev/engine/share/QuickShareText.kt:240 · normal · "Try again once it's out." （原 "The site didn't answer in time. Try again."） · errorBody:literal#43
-- modules/maglev-engine/android/src/main/java/com/maglev/engine/share/QuickShareText.kt:242 · normal · "Connect to the internet, then try again." （原 "Video support still runs the version that came with the app, and sites refuse it. Maglev gets the new one by itself on Wi-Fi, or tap Update now."） · errorBody:literal#47
-- modules/maglev-engine/android/src/main/java/com/maglev/engine/share/QuickShareText.kt:243 · normal · "Video support still runs the version that came with the app, and sites refuse it. Maglev gets the new one by itself on Wi-Fi, or tap Update now." （原 "YouTube needs a part of Maglev that doesn't run on this phone. Reinstalling Maglev may fix it."） · errorBody:literal#49
-- modules/maglev-engine/android/src/main/java/com/maglev/engine/share/QuickShareText.kt:244 · normal · "YouTube needs a part of Maglev that doesn't run on this phone. Reinstalling Maglev may fix it." （原 "Video sites aren't available in this build."） · errorBody:literal#51
-- modules/maglev-engine/android/src/main/java/com/maglev/engine/share/QuickShareText.kt:245 · normal · "This site isn't letting Maglev read this page right now. Open it in Maglev's browser instead." （原 "It's empty, or every video in it is private or removed."） · errorBody:literal#53
-- modules/maglev-engine/android/src/main/java/com/maglev/engine/share/QuickShareText.kt:246 · normal · "Video sites aren't available in this build." （原 "Maglev doesn't read video from addresses on your own network."） · errorBody:literal#55
-- modules/maglev-engine/android/src/main/java/com/maglev/engine/share/QuickShareText.kt:247 · normal · "It's empty, or every video in it is private or removed." （原 "Something went wrong on the site's side. Try again."） · errorBody:literal#57
-- modules/maglev-engine/android/src/main/java/com/maglev/engine/storage/SafStorageManager.kt:1051 · normal · "Couldn't finish saving $target in your folder. The copy is kept as $actualTmpName." （原 "Couldn't finish saving $target in your folder. The copy is kept as ${tmp.name}."） · clearTarget:CopyOutcome[0]#3
-- modules/maglev-engine/android/src/main/java/com/maglev/engine/util/TorrentFetcher.kt:98 · normal · "That link sent Maglev to a device on your own network or to this phone, so it was not followed." （原 "The server took too long to answer."） · fetchNow:Json.failure[1]#5
-- modules/maglev-engine/android/src/main/java/com/maglev/engine/util/TorrentFetcher.kt:100 · normal · "The server took too long to answer." （原 "That link is not valid."） · fetchNow:Json.failure[1]#6
-- modules/maglev-engine/android/src/main/java/com/maglev/engine/util/TorrentFetcher.kt:102 · normal · "That link is not valid." （原 "Could not download the torrent file."） · fetchNow:Json.failure[1]#7
-- modules/maglev-engine/android/src/main/java/com/maglev/engine/videosites/VideoNotices.kt:246 · normal · "Added ${n.added + n.already} of ${n.total}. $couldnt" （原 "Added ${n.added} of ${n.total}. $couldnt"） · result:literal#7
-- modules/maglev-engine/android/src/main/java/com/maglev/engine/videosites/VideoNotices.kt:249 · normal · " ${n.notAdded} couldn't be downloaded." （原 "${n.notAdded} couldn't be downloaded."） · result:couldnt#4
-- modules/maglev-engine/android/src/main/java/com/maglev/engine/videosites/VideoNotices.kt:250 · normal · "Added ${n.added} of ${n.total}.$alreadyLine$couldnt" （原 "Added 1 $what."） · result:literal#8
-- modules/maglev-engine/android/src/main/java/com/maglev/engine/videosites/VideoSites.kt:1290 · normal · "Try again once it's out." （原 "It may be private, removed or blocked where you are."） · signIn:failed[1]#5
-- modules/maglev-engine/android/src/main/java/com/maglev/engine/videosites/VideoSites.kt:1293 · normal · "Couldn't read this video. Try again." （原 "Try again once it's out."） · signIn:failed[1]#6
+## 文案变更
 
-共 82 个位置；完整路径、上下文与建议译文见 l10n/diff-report.md 和 l10n/zh-Hans.json。
+共有 46 条 `needs_review`。旧文依据阶段 2A 的位置匹配；对原生扫描器因分支移位而误配的行，已按旧版错误码或条件分支重新核对；其中原文不变的项继续保留待审状态。
 
-## Residual disposition
+| 文件 | 旧英文 | 新英文 | 建议中文 |
+|---|---|---|---|
+| modules/maglev-engine/android/src/main/java/com/maglev/engine/videosites/VideoNotices.kt:249 | ${n.notAdded} couldn't be downloaded. |  ${n.notAdded} couldn't be downloaded. |  有 ${n.notAdded} 项无法下载。 |
+| modules/maglev-engine/android/src/main/java/com/maglev/engine/service/TileModel.kt:26 | 无同义旧提示；原分支显示 No transfers | ${s.notStarted} not started | ${s.notStarted} 项未开始 |
+| modules/maglev-engine/android/src/main/java/com/maglev/engine/share/QuickShareText.kt:233 | ${siteOr(site)} only shows this ${if (post) "post" else "video"} to people who are signed in.〔原文不变，扫描位置偏移〕 | ${siteOr(site)} only shows this ${if (post) "post" else "video"} to people who are signed in. | ${siteOr(site)} 仅向已登录的用户显示此内容（${if (post) "post" else "video"}）。 |
+| constants/copy.ts:461 | Don't keep history or open tabs, and clear cookies and cached pages from sites you visit when you leave the browser. Site storage and third-party cookies can stay. | No history or tabs kept. Cookies are cleared when you leave. Site storage and third-party cookies can stay. | 不会保留浏览记录或标签页。离开时会清除 Cookie。网站存储的数据和第三方 Cookie 可能仍会保留。 |
+| components/settings/RetrySection.tsx:11 | Off: stop after 3 tries. | Off: stops after 3 tries. | 关闭后，尝试 3 次便停止。 |
+| components/assistant/provider/OpenRouterSignIn.tsx:20 | One key for many models. You sign in on openrouter.ai, then paste the code it shows you. | One account works with many AI models. You sign in on openrouter.ai, then paste the code it shows you. | 一个账号可使用多种 AI 模型。请先在 openrouter.ai 登录，然后粘贴页面上显示的代码。 |
+| constants/browserSettingsCopy.ts:70；constants/tipsCopy.ts:111 | Opens the secure version of a site when there is one. | Opens the secure version of a site first, and falls back to http if it fails. | 优先通过 HTTPS 打开网站，失败后改用 HTTP。 |
+| app/settings/video-sites.tsx:128 | Maglev takes this height, or the closest one below it. HDR versions are their own choices on the download screen and are never picked for you. | Or the closest one below it. Picks a normal (SDR) version when there is one. | 没有时选择低于且最接近该画质的选项。有普通（SDR）版本时优先选择。 |
+| constants/browserSettingsCopy.ts:117 | Pages load with ads and trackers. Lists still update, so they are ready when you turn it back on. | Pages load with ads and trackers. | 打开网页时会加载广告和跟踪器。 |
+| constants/tipsCopy.ts:86 | Paste a link to a video page, or share it to Maglev. Maglev lists the qualities and you pick one. Experimental: some sites may fail. | Paste a link to a video page, or share it to Maglev. Maglev lists the qualities and you pick one. Some sites may fail. | 粘贴视频页面链接，或将链接分享到 Maglev。Maglev 会列出画质供你选择。部分网站可能无法下载。 |
+| constants/browserSettingsCopy.ts:58 | Pop-ups never open. Site settings and Blocked pop-ups count them. | Pop-ups never open. | 不打开任何弹出窗口。 |
+| components/settings/RetrySection.tsx:10 | Keep trying | Retry with no limit | 无限重试 |
+| constants/tipsCopy.ts:91 | Share or paste a song, album or playlist link from YouTube Music, SoundCloud or JioSaavn. It saves as audio. For an album or playlist, tick the songs you want. | Share or paste a song, album or playlist link from YouTube Music, SoundCloud, Bandcamp, Audiomack or JioSaavn. It saves as audio. For an album or playlist, tick the songs you want. | 分享或粘贴来自 YouTube Music、SoundCloud、Bandcamp、Audiomack 或 JioSaavn 的歌曲、专辑或播放列表链接，即可保存为音频。下载专辑或播放列表时，可勾选想保存的歌曲。 |
+| components/settings/QueueSection.tsx:98 | Share until I have uploaded N× the size | Share until I have uploaded this many times the size | 上传到文件大小的指定倍数后停止 |
+| constants/copy.ts:480 | Cookies sign you out of sites. Clearing them also resets the checks Search passed with Cloudflare. | Signs you out of sites and resets site checks passed in Search. | 退出所有网站的登录状态，并重置在搜索中已通过的网站验证。 |
+| constants/browserSettingsCopy.ts:114 | Sites where "Blocking on this site" is off. Turn it off from a page's ⋮ menu, in Site settings. Remove a site to block on it again. | Sites with blocking off. Remove one to block it again. | 这些网站已关闭拦截。从列表中移除某个网站即可重新拦截。 |
+| components/settings/QueueSection.tsx:76 | Give up on a stuck torrent after | Stop a stuck torrent after | Torrent 停滞多久后停止 |
+| app/settings/interface.tsx:77 | System follows your phone's dark or light setting. | System follows your phone. | 选择「跟随系统」时使用手机的设置。 |
+| constants/browserSettingsCopy.ts:66 | Tells every site you visit, through Global Privacy Control. Sites that read it on their server only see it when you open an address yourself. | Tells every site you visit. Some only see it on pages you open yourself. | 向你访问的每个网站发送此信号。有些网站只会在你亲自打开页面时收到。 |
+| modules/maglev-engine/android/src/main/java/com/maglev/engine/util/TorrentFetcher.kt:102 | That link is not valid.〔原文不变，扫描位置偏移〕 | That link is not valid. | 此链接无效。 |
+| modules/maglev-engine/android/src/main/java/com/maglev/engine/util/TorrentFetcher.kt:98 | 无；v1.7 新增本地网络拦截提示 | That link sent Maglev to a device on your own network or to this phone, so it was not followed. | 此链接将 Maglev 指向本地网络中的设备或这部手机，因此 Maglev 没有继续访问。 |
+| constants/selfUpdateCopy.ts:21 | The newest yt-dlp didn't run on this phone, so Maglev kept the one that works. | The newest video reader didn't run on this phone, so Maglev kept the one that works. | 最新版视频读取组件无法在这部手机上运行，Maglev 保留了可用的版本。 |
+| modules/maglev-engine/android/src/main/java/com/maglev/engine/util/TorrentFetcher.kt:100 | The server took too long to answer.〔原文不变，扫描位置偏移〕 | The server took too long to answer. | 服务器响应超时。 |
+| constants/selfUpdateCopy.ts:20 | yt-dlp is up to date${version ? ` (${version})` : ''} | The video reader is up to date${version ? ` (${version})` : ''} | 视频读取组件已是最新版本${version ? ` (${version})` : ''} |
+| modules/maglev-engine/android/src/main/java/com/maglev/engine/share/QuickShareText.kt:236 | There's no video in this post. Open it in Maglev's browser to see it.〔原文不变，扫描位置偏移〕 | There's no video in this post. Open it in Maglev's browser to see it. | 这条帖子没有视频。可在 Maglev 浏览器中查看帖子。 |
+| constants/debridSettingsCopy.ts:47 | TorBox Free accounts can't be used from apps. TorBox's website still works. A paid TorBox plan lets Maglev use it. | TorBox Free doesn't work in apps. A paid plan does. | TorBox 免费套餐不支持在应用内使用，付费套餐支持。 |
+| app/settings/interface.tsx:166 | Shows total download and upload speed above your transfers, with Pause all. | Total speed and Pause all, above Transfers. | 在传输列表上方显示总速度和「全部暂停」。 |
+| modules/maglev-engine/android/src/main/java/com/maglev/engine/share/QuickShareText.kt:240；modules/maglev-engine/android/src/main/java/com/maglev/engine/videosites/VideoSites.kt:1290 | Try again once it's out.〔原文不变，扫描位置偏移〕 | Try again once it's out. | 请在发布后重试。 |
+| app/settings/storage.tsx:22 | Turning this off shows only new files. Files already hidden show up the next time they are scanned. | Turn it off and new files show in gallery apps at once. Older ones can take a while to appear. | 关闭后，新文件会立即显示在相册应用中。旧文件可能需要等一会儿才会出现。 |
+| modules/maglev-engine/android/src/main/java/com/maglev/engine/share/QuickShareText.kt:230 | Turn off private browsing to use your account. On this phone, turning it off also signs you out of every site in Maglev's browser.〔原文不变，扫描位置偏移〕 | Turn off private browsing to use your account. On this phone, turning it off also signs you out of every site in Maglev's browser. | 请关闭无痕浏览以使用你的账号。在这部手机上，关闭无痕浏览也会退出 Maglev 浏览器中所有已登录的网站。 |
+| components/settings/VideoSiteUpdates.tsx:84 | Keep video sites working | Update automatically | 自动更新 |
+| components/settings/VideoSiteUpdates.tsx:90 | Keep video sites working | Update the video reader automatically | 自动更新视频读取组件 |
+| constants/selfUpdateCopy.ts:19 | Updated yt-dlp to ${version ?? 'the newest version'} | Updated the video reader to ${version ?? 'the newest version'} | 已将视频读取组件更新到 ${version ?? 'the newest version'} |
+| constants/browserSettingsCopy.ts:69；constants/tipsCopy.ts:111 | Try https first | Use https when possible | 尽可能使用 HTTPS |
+| constants/selfUpdateCopy.ts:7 | yt-dlp ${version ?? 'built in'} · ${checked ? `checked ${checked}` : 'not checked yet'} | Version ${version ?? 'built in'} · ${checked ? `checked ${checked}` : 'not checked yet'} | 版本 ${version ?? 'built in'} · ${checked ? `checked ${checked}` : 'not checked yet'} |
+| constants/browserSettingsCopy.ts:150 | Hides video and audio under 1 MB and images under 50 KB in the list of found files. | Video and audio under 1 MB, images under 50 KB. | 视频和音频小于 1 MB，图片小于 50 KB。 |
+| components/settings/VideoSiteUpdates.tsx:105 | Video site helper | Video reader | 视频读取组件 |
+| modules/maglev-engine/android/src/main/java/com/maglev/engine/share/QuickShareText.kt:202 | Video sites aren't available〔原文不变，扫描位置偏移〕 | Video sites aren't available | 视频网站功能不可用 |
+| modules/maglev-engine/android/src/main/java/com/maglev/engine/share/QuickShareText.kt:246 | Video sites aren't available in this build.〔原文不变，扫描位置偏移〕 | Video sites aren't available in this build. | 此版本不支持视频网站功能。 |
+| components/settings/PartsSection.tsx:26 | Video stream chunks at once | Video stream parts at once | 同时下载的视频片段数 |
+| components/settings/VideoSiteUpdates.tsx:80 | Keeping video sites working | Video support | 视频支持 |
+| modules/maglev-engine/android/src/main/java/com/maglev/engine/share/QuickShareText.kt:243 | Video support still runs the version that came with the app, and sites refuse it. Maglev gets the new one by itself on Wi-Fi, or tap Update now.〔原文不变，扫描位置偏移〕 | Video support still runs the version that came with the app, and sites refuse it. Maglev gets the new one by itself on Wi-Fi, or tap Update now. | 视频读取组件仍在使用应用自带的版本，网站已拒绝访问。Maglev 会在连接 Wi-Fi 时自动获取新版，你也可以点按「立即更新」。 |
+| constants/browserSettingsCopy.ts:78 | Pages open in Maglev's browser. File and video links open a card where you can download them. | Web pages open in Maglev's browser. File and video links open a download card. | 网页会在 Maglev 浏览器中打开。文件和视频链接会打开下载卡片。 |
+| modules/maglev-engine/android/src/main/java/com/maglev/engine/share/QuickShareText.kt:228 | YouTube is limiting your account or connection for up to an hour. Try again later.〔原文不变，扫描位置偏移〕 | YouTube is limiting your account or connection for up to an hour. Try again later. | YouTube 正在限制你的账号或连接，最长可能持续一小时。请稍后重试。 |
+| modules/maglev-engine/android/src/main/java/com/maglev/engine/share/QuickShareText.kt:244 | YouTube needs a part of Maglev that doesn't run on this phone. Reinstalling Maglev may fix it.〔原文不变，扫描位置偏移〕 | YouTube needs a part of Maglev that doesn't run on this phone. Reinstalling Maglev may fix it. | YouTube 所需的 Maglev 组件无法在这部手机上运行。重新安装 Maglev 可能解决此问题。 |
+| components/settings/QueueSection.tsx:99 | Stop sharing after you upload this many times the size. 1.0 means one full copy. | ×1 means one full copy, ×2 means two. | ×1 表示上传一份完整副本，×2 表示上传两份。 |
 
-- 旧译与 v1.7 重叠文件已完成自动回放。
-- `MISSING_AT_ANCHOR`、`AMBIGUOUS`、`REMOVED` 均保留在 residual-report.md；复杂插值、结构移动和非 UI 代码未静默覆盖。
-- 需要人工决定：恢复旧译、按新变量重译、确认上游删除，或加入 ignore。
+## 历史插值残差
 
-## Ignore additions
+[历史插值残差](residual-report.md) 中的 `MISSING_AT_ANCHOR` 和 `AMBIGUOUS` 是候选差异块，不是已确认的用户可见漏翻。按恢复、重译、回放覆盖、非 UI、上游移除或待核查记录出处；未判定项不得记作已解决。
 
-- 本轮仅加入明确的技术标识、文件格式或不应作为 UI 的精确字符串；其余英文候选保留在词典或待审报告中。
-
-审校完成后，人工将对应条目标为 `approved`，再运行 `node scripts/l10n/l10n-check.mjs` 和 `node scripts/l10n/l10n-apply.mjs`。
+- 初始 373 个插值候选：329 个 TypeScript/JavaScript、44 个 Kotlin。另有 10 个块已被上游移除，不计入 373。
+- TypeScript 结构比对确认 4 块可无损恢复（统计概览、Debrid 卡片、通用文案、字幕各一处），另有 1 块旧译已存在，尚不能证明它来自通用回放。其余 324 块未按这条保守规则判定。
+- Kotlin 复扫给出 1 块原位仍缺译和 24 块歧义。与初次扫描的分类并非一一对应，不把差值当作恢复数。原位缺译是 `SafStorageManager.kt` 的同名文件夹处理建议。未运行 Kotlin 单测或真机验证。
+- 本次增量门禁的 55 处已消除（TypeScript 41、Kotlin 14）。该门禁不覆盖未改原文、扫描器未识别文案或所有插值内部字符串。
+- 最新全量回归：133 通过、0 跳过、72 失败。剩余失败包含旧英文期望和仍需核实的功能契约，当前不是可发布基线。
