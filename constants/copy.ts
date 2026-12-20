@@ -1156,6 +1156,10 @@ export const backupCopy = {
 
 // ---- stats (Stats screen) ----
 export const statsCopy = {
+  pictures: {
+    cratesLabel: (finished: string, per: number) => `已完成 ${finished} 次下载，每 ${per} 次下载增加一节货厢。`,
+    clockMissing: '下载记录不足',
+  },
   title: 'Stats',
   ranges: { week: 'Week', month: 'Month', year: 'Year', all: 'All' },
   allTitle: 'All time',

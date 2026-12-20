@@ -5,7 +5,7 @@ import { useTheme } from '../../context/ThemeContext';
 import { ThemeColors, spacing, type } from '../../constants/theme';
 import { formatBytes } from '../../constants/format';
 import { OPEN_FOLDER_FAILED_TEXT } from '../../utils/downloadCopy';
-import { fileKind, openLabel } from '../../utils/fileKind';
+import { canInstallFile, fileKind, openLabel } from '../../utils/fileKind';
 import { openWithHelp } from '../../utils/openFile';
 import { pickMainFile } from '../../utils/mainFile';
 import { Button, ButtonPair, ListRow, Sheet } from '../ui';
@@ -58,7 +58,7 @@ export function DoneActions({ id, files, onNotice }: DoneActionsProps) {
 
   return (
     <View style={styles.wrap}>
-      <Button label={openLabel(target?.path ?? '')} icon={isVideo ? 'play' : openLabel(target?.path ?? '') === 'Install' ? 'file-app' : 'file'} size="lg" fullWidth onPress={onOpen} />
+      <Button label={openLabel(target?.path ?? '')} icon={isVideo ? 'play' : canInstallFile(target?.path ?? '') ? 'file-app' : 'file'} size="lg" fullWidth onPress={onOpen} />
       <ButtonPair keepOrder>
         <Button label="Share" icon="share" variant="secondary" fullWidth onPress={onShare} />
         <Button label="Open folder" icon="folder" variant="secondary" fullWidth onPress={() => void folder()} />

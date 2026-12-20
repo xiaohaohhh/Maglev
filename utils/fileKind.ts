@@ -28,8 +28,12 @@ export function isApk(path: string): boolean {
 }
 
 /** The primary action for a file: install APKs when this build supports it, open everything else. */
+export function canInstallFile(path: string): boolean {
+  return isApk(path) && canInstallApks();
+}
+
 export function openLabel(path: string): '安装' | '打开' {
-  return isApk(path) && canInstallApks() ? '安装' : '打开';
+  return canInstallFile(path) ? '安装' : '打开';
 }
 
 const GLYPH: Record<FileKind, PixelIconName> = {

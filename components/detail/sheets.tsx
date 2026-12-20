@@ -5,7 +5,7 @@ import { useTheme } from '../../context/ThemeContext';
 import { ThemeColors, spacing, type } from '../../constants/theme';
 import { formatBytes } from '../../constants/format';
 import { Banner, Button, ButtonPair, ListRow, Sheet } from '../ui';
-import { openLabel } from '../../utils/fileKind';
+import { canInstallFile, openLabel } from '../../utils/fileKind';
 import { openWithHelp } from '../../utils/openFile';
 import { fileName, isStreamable, streamReadiness } from './torrentLabels';
 import { banners, notices } from '../../constants/copy';
@@ -210,7 +210,7 @@ export function FileActionsSheet({ id, file, torrentState, pausedBy, onResume, o
         <>
           <ListRow
             title={openLabel(file.path)}
-            icon={openLabel(file.path) === 'Install' ? 'file-app' : 'file'}
+            icon={canInstallFile(file.path) ? 'file-app' : 'file'}
             onPress={() => void openWithHelp(() => maglevEngine.openFile(id, file.index), { showNotice: (n) => {
                   setError(n.message);
                   setErrorAction(n.actionLabel && n.onAction ? { label: n.actionLabel, run: n.onAction } : null);
