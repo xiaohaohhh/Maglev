@@ -171,9 +171,10 @@ export function matches(memory, file, item) {
   return null;
 }
 
-export function approvedMatch(memory, file, item) {
+export function approvedMatch(memory, file, item, includeDraft = false) {
   const match = matches(memory, file, item);
-  if (!match || match[1].status !== 'approved' || match[1].archived ||
+  if (!match || (match[1].status !== 'approved' &&
+      !(includeDraft && ['draft', 'needs_review'].includes(match[1].status))) || match[1].archived ||
       Boolean(match[1].syntax === 'kotlin') !== file.endsWith('.kt')) return null;
   if (riskOf(file, item.context, item.text, match[1].zh) === 'high_risk' &&
       (match[0] !== scopedKey(file, item) || match[1].risk !== 'high_risk')) return null;

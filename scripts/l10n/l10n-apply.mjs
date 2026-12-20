@@ -6,11 +6,12 @@ import {
 } from './common.mjs';
 
 main(() => {
-  const { root, from, to, 'dry-run': dry } = options({ root: 'value', from: 'value', to: 'value', 'dry-run': 'boolean' });
+  const { root, from, to, 'dry-run': dry, 'include-draft': includeDraft } =
+    options({ root: 'value', from: 'value', to: 'value', 'dry-run': 'boolean', 'include-draft': 'boolean' });
   const memory = readJson('zh-Hans.json');
   for (const [key, entry] of Object.entries(memory)) {
     const error = validateEntry(key, entry, true);
-    if (entry.status === 'approved' && error) throw new Error(`Invalid approved entry (${error}): ${key}`);
+    if ((entry.status === 'approved' || includeDraft) && error) throw new Error(`Invalid translation (${error}): ${key}`);
   }
   const changed = from ? new Set(changedPaths(root, from, to)) : null;
   const plans = [];
@@ -22,7 +23,7 @@ main(() => {
     const replacements = [];
     for (const item of scan(file, before)) {
       if (!englishCandidate(item)) continue;
-      const match = approvedMatch(memory, file, item);
+      const match = approvedMatch(memory, file, item, includeDraft);
       if (!match) continue;
       const entry = match[1];
       const replacement = item.render(entry.zh);

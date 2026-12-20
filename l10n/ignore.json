@@ -5,7 +5,25 @@
     "application/x-bittorrent",
     "Content-Type",
     "text/event-stream",
-    "X-Requested-With"
+    "X-Requested-With",
+    "Big Buck Bunny 1080p",
+    "Linux.iso",
+    "Maglev ${version}",
+    "Maglev",
+    "MP3",
+    "128 kbps",
+    "18% · 3.3 MB/s",
+    "192 kbps",
+    "256 kbps",
+    "320 kbps",
+    "41% · 3.9 MB/s",
+    "691 MB",
+    "72% · 5.2 MB/s",
+    "9% · 1.2 MB/s",
+    "96 kbps",
+    "OpenSubtitles",
+    "Opus",
+    "Wi-Fi"
   ],
   "reason": "这些精确字符串是 MIME 类型或 HTTP 请求头名称，必须保留原值。"
 }

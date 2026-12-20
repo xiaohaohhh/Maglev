@@ -47,3 +47,14 @@ test('layer C and generated Android output are outside the write scope', () => {
   }
   assert.equal(isLayerB('android/app/src/main/Foo.kt'), false);
 });
+
+test('preview opts into draft and review entries without bypassing risk scope', () => {
+  const file = 'components/DeleteSheet.tsx';
+  const [item] = scan(file, 'const x = <Button label="Continue" />;');
+  const entry = { zh: '继续', status: 'needs_review', risk: 'high_risk', placeholders: [] };
+  const memory = { [scopedKey(file, item)]: entry };
+  assert.equal(approvedMatch(memory, file, item), null);
+  assert.ok(approvedMatch(memory, file, item, true));
+  assert.equal(approvedMatch({ Continue: entry }, file, item, true), null);
+  assert.match(validateEntry(scopedKey(file, item), entry), /unreviewed/);
+});
