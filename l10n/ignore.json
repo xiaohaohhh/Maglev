@@ -1,0 +1,11 @@
+{
+  "strings": [
+    "application/json",
+    "application/octet-stream",
+    "application/x-bittorrent",
+    "Content-Type",
+    "text/event-stream",
+    "X-Requested-With"
+  ],
+  "reason": "这些精确字符串是 MIME 类型或 HTTP 请求头名称，必须保留原值。"
+}

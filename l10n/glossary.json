@@ -1,0 +1,36 @@
+{
+  "protected": [
+    "Android",
+    "arm64-v8a",
+    "armeabi-v7a",
+    "DHT",
+    "DNS",
+    "F-Droid",
+    "GitHub",
+    "HTTP",
+    "HTTPS",
+    "Maglev",
+    "OpenSubtitles",
+    "SAF",
+    "SHA-256",
+    "SOCKS5",
+    "TLS",
+    "URI",
+    "URL",
+    "VLC",
+    "WebDAV",
+    "Wi-Fi",
+    "x86_64",
+    "YouTube",
+    "yt-dlp"
+  ],
+  "terms": {
+    "Add torrent": "添加种子",
+    "Pause": "暂停",
+    "Resume": "继续",
+    "Retry": "重试",
+    "Settings": "设置",
+    "Transfers": "传输",
+    "magnet link": "磁力链接"
+  }
+}

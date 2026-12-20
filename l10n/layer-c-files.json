@@ -1,0 +1,25 @@
+{
+  "files": [
+    "README.md",
+    "components/assistant/provider/ModelPicker.tsx",
+    "components/browser/streamChoice.ts",
+    "constants/aboutCopy.ts",
+    "constants/filterListsCopy.ts",
+    "constants/releaseNotes.generated.ts",
+    "context/EngineContext.tsx",
+    "utils/addErrorNotice.ts",
+    "utils/assistant/systemPrompt.ts",
+    "utils/feedErrorCopy.ts",
+    "utils/settingsIndex.ts",
+    "utils/videoSites.ts"
+  ],
+  "prefixes": [
+    "modules/maglev-engine/android/src/androidTest/",
+    "modules/maglev-engine/android/src/test/",
+    "release-notes/",
+    "scripts/fixtures/"
+  ],
+  "patterns": [
+    "^scripts/test-[^/]+\\.js$"
+  ]
+}
