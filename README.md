@@ -1,3 +1,5 @@
+> **Maglev 中文版**基于上游 Maglev v1.7。请从 [中文版 Releases](https://github.com/xiaohaohhh/Maglev/releases) 获取安装包；从官方英文版迁移时，请先卸载英文版，再安装中文版。卸载可能移除应用数据，请先备份。第三方站点、搜索结果和远程返回的动态内容仍可能为英文。下方上游下载链接为原版。
+
 <div align="center">
 
 <img src="assets/brand/readme-header.svg" alt="Maglev, an open-source Android app that downloads videos, files and torrents" width="100%">
