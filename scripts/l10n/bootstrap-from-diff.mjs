@@ -35,7 +35,7 @@ function lineIndex(text) {
 }
 
 main(() => {
-  const { root, from = readJson('upstream-base.json').commit, to = resolveCommit(root, 'e57dd876'), 'dry-run': dry } =
+  const { root, from = resolveCommit(root, '64ab4ac2'), to = resolveCommit(root, 'e57dd876'), 'dry-run': dry } =
     options({ root: 'value', from: 'value', to: 'value', 'dry-run': 'boolean' });
   const paths = changedPaths(root, from, to);
   const files = paths.filter(isLayerB);
