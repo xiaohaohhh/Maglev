@@ -29,6 +29,9 @@ const splitsBlock = (abis) => `
             include ${abis.map((a) => `"${a}"`).join(', ')}
         }
     }
+    defaultConfig {
+        ndk { abiFilters ${abis.map((a) => `"${a}"`).join(', ')} }
+    }
 `;
 
 // One scheme for every output: versionCode = base * 10 + ABI digit. Split APKs get their ABI digit; the
