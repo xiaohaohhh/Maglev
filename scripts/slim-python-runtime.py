@@ -16,6 +16,7 @@ Run it with `python3 -I`. Standard library only, so it needs nothing installed o
 """
 import fnmatch
 import os
+import posixpath
 import struct
 import sys
 import tempfile
@@ -136,15 +137,15 @@ def problems(zf, names):
     """Everything wrong with the entries that stay: a symlink to nothing, a needed library that is gone."""
     found = []
     have = set(names)
-    lib_names = {os.path.basename(n) for n in names}
+    lib_names = {posixpath.basename(n) for n in names}
     for info in zf.infolist():
         if info.filename not in have:
             continue
         if is_symlink(info):
-            target = os.path.normpath(os.path.join(os.path.dirname(info.filename), zf.read(info).decode()))
+            target = posixpath.normpath(posixpath.join(posixpath.dirname(info.filename), zf.read(info).decode()))
             if target not in have:
                 found.append("%s is a symlink to %s, which is not in the zip" % (info.filename, target))
-        elif ".so" in os.path.basename(info.filename):
+        elif ".so" in posixpath.basename(info.filename):
             for need in elf_needed(zf.read(info)):
                 # Names like libc.so, libm.so and libdl.so come from Android itself; the rest must ship in the zip.
                 if need in ("libc.so", "libm.so", "libdl.so", "liblog.so", "libandroid.so"):
@@ -205,6 +206,7 @@ def rewrite(path):
                 out.comment = MARK
             os.chmod(tmp, os.stat(path).st_mode & 0o7777)
             check(tmp)
+            zf.close()
             os.replace(tmp, path)
         finally:
             if os.path.exists(tmp):
