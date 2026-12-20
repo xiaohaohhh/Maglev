@@ -55,17 +55,17 @@ export function TeachingEmptyState({ onAdd, onOpenFile, onSearch, onBrowse, sear
       </Text>
       <Text style={styles.body}>{empty.transfers.none.body}</Text>
       <View style={styles.actions}>
-        <Button label="Add a link" icon="link" fullWidth onPress={onAdd} />
-        <Button label="Open a .torrent file" icon="file" variant="ghost" fullWidth onPress={onOpenFile} />
+        <Button label="添加链接" icon="link" fullWidth onPress={onAdd} />
+        <Button label="打开 .torrent 文件" icon="file" variant="ghost" fullWidth onPress={onOpenFile} />
       </View>
       <View style={styles.divider}>
         <View style={styles.rule} />
-        <Text style={styles.dividerLabel}>or find something</Text>
+        <Text style={styles.dividerLabel}>或找点别的</Text>
         <View style={styles.rule} />
       </View>
       <View style={styles.finders}>
-        <FinderTile icon="search" title="Search" subtitle={`${searchSources} ${searchSources === 1 ? 'source' : 'sources'} at once`} onPress={onSearch} />
-        <FinderTile icon="network" title="Browser" subtitle="Find videos on a page" onPress={onBrowse} />
+        <FinderTile icon="search" title="搜索" subtitle={`${searchSources} ${searchSources === 1 ? 'source' : 'sources'} at once`} onPress={onSearch} />
+        <FinderTile icon="network" title="浏览器" subtitle="在页面中找视频" onPress={onBrowse} />
       </View>
       <View style={styles.hint} accessible accessibilityLabel={hint}>
         <PixelIcon name="share" size={16} color={colors.textMuted} />

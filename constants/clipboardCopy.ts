@@ -1,10 +1,10 @@
 /** Copy and pure helpers for the "Download the copied link?" prompt on Transfers. */
 export const clipboardCopy = {
-  title: 'Download the copied link?',
-  download: 'Download',
+  title: '下载已复制的链接？',
+  download: '下载',
   downloadSpoken: 'Download the copied link',
-  notNow: 'Not now',
-  torrentFallback: 'Torrent from your clipboard',
+  notNow: '稍后再说',
+  torrentFallback: '来自剪贴板的种子',
   settingTitle: 'Ask about copied links',
   settingSubtitle: 'Maglev reads the clipboard when you open it. Android 12+ shows a notice.',
 } as const;

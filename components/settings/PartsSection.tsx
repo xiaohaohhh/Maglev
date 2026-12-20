@@ -15,7 +15,7 @@ export function PartsSection() {
   return (
     <Card>
       <SliderSetting
-        label="Parts per download"
+        label="每个下载的分卷数"
         caption="More can be faster. Some servers allow only one."
         stops={PART_CHOICES}
         value={prefs.downloadParts}

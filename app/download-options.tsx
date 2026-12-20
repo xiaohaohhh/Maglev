@@ -695,7 +695,7 @@ function DownloadOptions({ url, holder, since, handoff, ticketSite, account, fre
           <View style={styles.loadingBar}>
             <ProgressBar indeterminate decorative />
           </View>
-          <Button label="Cancel" variant="ghost" onPress={close} />
+          <Button label="取消" variant="ghost" onPress={close} />
         </View>
       </Screen>
     );
@@ -732,10 +732,10 @@ function DownloadOptions({ url, holder, since, handoff, ticketSite, account, fre
             canRetry
               ? { label: C.tryAgain, onPress: () => void startRead(true, null) }
               : toBrowser
-                ? { label: "Open in Maglev's browser", onPress: () => openBrowser(router, { url }, 'replace') }
+                ? { label: "在 Maglev 浏览器中打开", onPress: () => openBrowser(router, { url }, 'replace') }
                 : { label: C.close, onPress: close }
           }
-          secondary={canRetry && toBrowser ? { label: "Open in Maglev's browser", onPress: () => openBrowser(router, { url }, 'replace') } : undefined}
+          secondary={canRetry && toBrowser ? { label: "在 Maglev 浏览器中打开", onPress: () => openBrowser(router, { url }, 'replace') } : undefined}
         />
       </Screen>
     );
@@ -886,7 +886,7 @@ function DownloadOptions({ url, holder, since, handoff, ticketSite, account, fre
           )}
 
           <TextField
-            label="File name"
+            label="文件名"
             value={baseName}
             onChangeText={(t) => {
               setNameTouched(true);
@@ -899,7 +899,7 @@ function DownloadOptions({ url, holder, since, handoff, ticketSite, account, fre
             // Only the extension: the numbered names are explained under the field, and a longer suffix got cut off beside a wrapped name.
             trailing={<Text style={styles.ext}>{dotExt(firstExt)}</Text>}
             error={nameError ?? undefined}
-            accessibilityLabel="File name"
+            accessibilityLabel="文件名"
           />
           {single ? null : <Text style={styles.meta}>{all ? photoCopy.itemNamesHint : photoCopy.namesHint(firstExt)}</Text>}
           {all ? <Text style={styles.meta}>{photoCopy.allOneByOne(allQueueQuality(videoPrefs.streamQuality))}</Text> : null}
@@ -1057,7 +1057,7 @@ function DownloadOptions({ url, holder, since, handoff, ticketSite, account, fre
         ) : null}
 
         <TextField
-          label="File name"
+          label="文件名"
           value={baseName}
           onChangeText={(t) => {
             setNameTouched(true);
@@ -1069,7 +1069,7 @@ function DownloadOptions({ url, holder, since, handoff, ticketSite, account, fre
           minLines={1}
           trailing={<Text style={styles.ext}>{dotExt(outExtShown)}</Text>}
           error={nameError ?? undefined}
-          accessibilityLabel="File name"
+          accessibilityLabel="文件名"
         />
         {destBlock}
 

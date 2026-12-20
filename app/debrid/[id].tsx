@@ -164,7 +164,7 @@ export default function DebridScreen() {
   // A cold start from a notification lands here before the engine's first list: wait for it rather than say "gone".
   if (id && !job && !listsLive) {
     return (
-      <Screen title="Transfer" onBack={goBack}>
+      <Screen title="传输" onBack={goBack}>
         <Text style={[styles.hint, styles.content]}>{copy.loading}</Text>
       </Screen>
     );
@@ -172,7 +172,7 @@ export default function DebridScreen() {
 
   if (!id || !job || !row) {
     return (
-      <Screen title="Transfer" onBack={goBack}>
+      <Screen title="传输" onBack={goBack}>
         <EmptyBlock icon="warning" error title={copy.missingTitle} body={copy.missingBody} primary={{ label: copy.back, onPress: goBack }} />
       </Screen>
     );
@@ -285,7 +285,7 @@ export default function DebridScreen() {
               indeterminate={bar.indeterminate}
               tone={bar.tone}
               flow={job.phase === 'downloading' && totals.downBps > 0 ? 'debrid' : null}
-              barLabel="Transfer progress"
+              barLabel="传输进度"
               accessibilityLabel={`${status.lead}, ${bar.indeterminate ? 'in progress' : `${pct} percent`}`}
             />
 
@@ -315,8 +315,8 @@ export default function DebridScreen() {
                 ))}
                 {doneOne ? (
                   <ButtonPair keepOrder>
-                    <Button label="Share" icon="share" variant="secondary" fullWidth disabled={busy} onPress={() => void run('share')} />
-                    <Button label="Open folder" icon="folder" variant="secondary" fullWidth disabled={busy} onPress={() => void run('openFolder')} />
+                    <Button label="分享" icon="share" variant="secondary" fullWidth disabled={busy} onPress={() => void run('share')} />
+                    <Button label="打开文件夹" icon="folder" variant="secondary" fullWidth disabled={busy} onPress={() => void run('openFolder')} />
                   </ButtonPair>
                 ) : null}
               </View>
@@ -340,7 +340,7 @@ export default function DebridScreen() {
         }
       />
 
-      <Sheet visible={moreOpen} onClose={() => setMoreOpen(false)} title={job.name || 'Torrent'} returnFocusRef={moreRef}>
+      <Sheet visible={moreOpen} onClose={() => setMoreOpen(false)} title={job.name || '种子'} returnFocusRef={moreRef}>
         {choosing ? <ListRow title={copy.chooseTitle} icon="file" onPress={() => setMoreOpen(false)} /> : null}
         <ListRow title={copy.copyMagnet} icon="magnet" onPress={() => void copyMagnet()} />
         <ListRow

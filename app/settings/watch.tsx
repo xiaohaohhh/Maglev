@@ -120,7 +120,7 @@ export default function WatchSettings() {
                 closeDelete();
               }}
             />
-            <Button label="Cancel" variant="secondary" fullWidth onPress={closeDelete} />
+            <Button label="取消" variant="secondary" fullWidth onPress={closeDelete} />
           </ButtonPair>
         }
       >

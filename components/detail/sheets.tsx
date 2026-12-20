@@ -28,13 +28,13 @@ export function DeleteSheet({ visible, name, busy, error, onClose, onRemove, onD
   const { colors } = useTheme();
   const styles = useMemo(() => makeStyles(colors), [colors]);
   return (
-    <Sheet visible={visible} onClose={onClose} title="Delete torrent?" subtitle={name}>
+    <Sheet visible={visible} onClose={onClose} title="删除种子？" subtitle={name}>
       {error ? <Banner tone="danger" title={banners.detail.deleteFailed.title} body={error} /> : null}
       <View style={styles.stack}>
-        <Button label="Remove from list" variant="secondary" fullWidth loading={busy} onPress={onRemove} />
-        <Button label="Delete with files" variant="danger" fullWidth disabled={busy || storageGone} onPress={onDeleteFiles} />
-        {storageGone ? <Text style={styles.hint}>The SD card isn't there.</Text> : null}
-        <Button label="Cancel" variant="ghost" fullWidth disabled={busy} onPress={onClose} />
+        <Button label="从列表移除" variant="secondary" fullWidth loading={busy} onPress={onRemove} />
+        <Button label="连同文件删除" variant="danger" fullWidth disabled={busy || storageGone} onPress={onDeleteFiles} />
+        {storageGone ? <Text style={styles.hint}>SD 卡未连接。</Text> : null}
+        <Button label="取消" variant="ghost" fullWidth disabled={busy} onPress={onClose} />
       </View>
     </Sheet>
   );
@@ -64,8 +64,8 @@ export function RemoveFilesSheet({ visible, count, bytes, busy, error, onClose, 
       </Text>
       <View style={styles.stack}>
         <ButtonPair>
-          <Button label="Remove" icon="trash" variant="danger" fullWidth loading={busy} onPress={onConfirm} />
-          <Button label="Cancel" variant="ghost" fullWidth disabled={busy} onPress={onClose} />
+          <Button label="移除" icon="trash" variant="danger" fullWidth loading={busy} onPress={onConfirm} />
+          <Button label="取消" variant="ghost" fullWidth disabled={busy} onPress={onClose} />
         </ButtonPair>
       </View>
     </Sheet>
@@ -100,13 +100,13 @@ export function SavedTorrentSheet({ saved, onClose }: SavedTorrentSheetProps) {
   };
 
   return (
-    <Sheet visible={!!saved} onClose={onClose} title="Saved" subtitle={saved ? `${saved.folder}/${saved.name}` : undefined}>
+    <Sheet visible={!!saved} onClose={onClose} title="已保存" subtitle={saved ? `${saved.folder}/${saved.name}` : undefined}>
       {error ? <Banner tone="danger" title={banners.detail.shareFailed.title} body={error} /> : null}
-      <Text style={styles.hint}>The file keeps this torrent's current trackers.</Text>
+      <Text style={styles.hint}>文件将保留此种子当前的追踪器。</Text>
       <View style={styles.stack}>
         <ButtonPair>
-          <Button label="Share" icon="share" variant="secondary" fullWidth onPress={share} />
-          <Button label="Done" variant="ghost" fullWidth onPress={onClose} />
+          <Button label="分享" icon="share" variant="secondary" fullWidth onPress={share} />
+          <Button label="完成" variant="ghost" fullWidth onPress={onClose} />
         </ButtonPair>
       </View>
     </Sheet>
@@ -204,7 +204,7 @@ export function FileActionsSheet({ id, file, torrentState, pausedBy, onResume, o
         : `Starting may pause to buffer (${readiness?.percent ?? 0}% ready)`;
 
   return (
-    <Sheet visible={!!file} onClose={onClose} title={file ? fileName(file.path) : 'File'}>
+    <Sheet visible={!!file} onClose={onClose} title={file ? fileName(file.path) : '文件'}>
       {error ? <Banner tone="danger" title={banners.detail.actionFailed.title} body={error} actionLabel={errorAction?.label} onAction={errorAction?.run} /> : null}
       {file && done ? (
         <>
@@ -216,11 +216,11 @@ export function FileActionsSheet({ id, file, torrentState, pausedBy, onResume, o
                   setErrorAction(n.actionLabel && n.onAction ? { label: n.actionLabel, run: n.onAction } : null);
                 }, showFolder: () => maglevEngine.openFolder(id) }).then((ok) => ok && openIndex.current === file.index && onClose())}
           />
-          <ListRow title="Share" icon="share" onPress={() => run(maglevEngine.shareFile(id, file.index), 'Sharing failed.')} />
+          <ListRow title="分享" icon="share" onPress={() => run(maglevEngine.shareFile(id, file.index), 'Sharing failed.')} />
         </>
       ) : null}
       {file && streamable ? (
-        <ListRow title="Stream" subtitle={streamSubtitle} icon="stream" disabled={skipped || moving || busy} onPress={stream} />
+        <ListRow title="流" subtitle={streamSubtitle} icon="stream" disabled={skipped || moving || busy} onPress={stream} />
       ) : null}
       {file && subtitles !== 'hidden' ? (
         <ListRow
@@ -231,11 +231,11 @@ export function FileActionsSheet({ id, file, torrentState, pausedBy, onResume, o
           onPress={() => onFindSubtitles?.(file)}
         />
       ) : null}
-      {file && missing ? <Text style={styles.hint}>This file was deleted outside Maglev. The banner on this page has what to do.</Text> : null}
-      {file && !missing && !done && !streamable ? <Text style={styles.hint}>Available once the file finishes downloading.</Text> : null}
+      {file && missing ? <Text style={styles.hint}>此文件在 Maglev 之外被删除。此页的横幅说明怎么办。</Text> : null}
+      {file && !missing && !done && !streamable ? <Text style={styles.hint}>文件下载完成后可用。</Text> : null}
       {file && done && onRemove ? (
         <View style={styles.remove}>
-          <Button label="Remove file" icon="trash" variant="danger" fullWidth onPress={onRemove} />
+          <Button label="移除文件" icon="trash" variant="danger" fullWidth onPress={onRemove} />
         </View>
       ) : null}
     </Sheet>

@@ -10,7 +10,7 @@ import { notices } from '../../constants/copy.ts';
 import { isHeldByFiles, needsChoice } from './model.ts';
 
 /** The toast action that goes to the torrent's page, where the Recheck banner or the folder choice is. */
-export const OPEN_TORRENT_LABEL = 'Open';
+export const OPEN_TORRENT_LABEL = '查看';
 
 export interface ResumeNotice {
   message: string;

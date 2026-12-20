@@ -6,13 +6,13 @@ import { Caption, Card, parseIntIn } from './SettingsParts';
 import { SliderSetting } from './SliderSetting';
 
 const retryCopy = {
-  title: 'Retry failed downloads',
+  title: '重试失败的下载',
   keepTitle: 'Retry with no limit',
   keepSubtitle: 'Off: stops after 3 tries.',
-  caption: 'Only for downloads that failed on a bad connection or a busy server.',
-  custom: 'Custom',
-  typeSubtitle: 'Minutes to wait before trying again: 1 to 1440 (one day). 0 is Off.',
-  typeError: 'Pick 1 to 1440 minutes, or 0 for Off.',
+  caption: '仅用于因连接差或服务器忙而失败的下载。',
+  custom: '自定义',
+  typeSubtitle: '重试前等待 1 至 1440 分钟（一天），设为 0 则关闭。',
+  typeError: '请输入 1 至 1440 分钟，或输入 0 关闭。',
 } as const;
 
 /** The slider's stops: 0 is Off, the rest are minutes to wait. A typed wait that is not a stop keeps its exact value. */

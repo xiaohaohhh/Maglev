@@ -575,11 +575,11 @@ export function createToolRunner(deps: ToolRunnerDeps): ToolRunner {
       handle,
       title,
       chips: chipsFor(parsed),
-      sizeText: r.sizeBytes !== undefined && r.sizeBytes > 0 ? formatBytes(r.sizeBytes) : 'Size unknown',
-      sharingText: r.seeders === undefined ? 'Sharing unknown' : `${r.seeders} sharing`,
+      sizeText: r.sizeBytes !== undefined && r.sizeBytes > 0 ? formatBytes(r.sizeBytes) : '大小未知',
+      sharingText: r.seeders === undefined ? '分享人数未知' : `${r.seeders} 人分享`,
       sourcesText: r.sources.map((id) => clean(prefs.providers.get(id)?.name ?? id, 40)).join(', '),
       fit: fitOf(adm, space.known),
-      fitText: adm && space.known ? (adm.result === 'DoesntFit' ? `Needs ${formatBytes(-adm.leftAfter)} more space` : `${formatBytes(adm.leftAfter)} left after`) : '',
+      fitText: adm && space.known ? (adm.result === 'DoesntFit' ? `还需要 ${formatBytes(-adm.leftAfter)} 空间` : `完成后剩余 ${formatBytes(adm.leftAfter)}`) : '',
       reasons: (ranked?.reasons ?? []).slice(0, 3).map((x) => clean(x, MAX_REASON_CHARS)),
       tier: ranked?.tier ?? 'ok',
     };
@@ -1357,7 +1357,7 @@ export function createToolRunner(deps: ToolRunnerDeps): ToolRunner {
       data.free_text = formatBytes(s.freeBytes);
       data.free_after_promised_text = formatBytes(Math.max(0, admitFor(s, 0).budget));
     }
-    return succeed(data, { detail: items.length === 0 ? 'No downloads' : plural(items.length, 'download') });
+    return succeed(data, { detail: items.length === 0 ? '没有下载' : plural(items.length, 'download') });
   }
 
   /** One download: its details and files, plus the plain status and fix that explain_error gives. */
@@ -1374,7 +1374,7 @@ export function createToolRunner(deps: ToolRunnerDeps): ToolRunner {
     }
     const s = await readSpace();
     if (s.known) data.free_text = formatBytes(s.freeBytes);
-    return succeed(data, { detail: typeof data.status_text === 'string' ? (data.status_text as string) : 'Looked at this download' });
+    return succeed(data, { detail: typeof data.status_text === 'string' ? (data.status_text as string) : '已查看此下载' });
   }
 
   function askUser(args: Data): ToolRunOutput {
@@ -1387,7 +1387,7 @@ export function createToolRunner(deps: ToolRunnerDeps): ToolRunner {
     const out = succeed({
       status: 'asked',
       note: 'The question is on screen with buttons. Stop here. Do not repeat it or answer it. Wait for the reply.',
-    }, { detail: 'Asked you to choose' });
+    }, { detail: '已请求用户选择' });
     return { ...out, question: { question, options } };
   }
 
@@ -1400,7 +1400,7 @@ export function createToolRunner(deps: ToolRunnerDeps): ToolRunner {
     switch (args.screen) {
       case 'transfers': {
         const f = args.filter as 'all' | 'downloading' | 'paused' | 'done' | 'errors' | undefined;
-        link = { label: 'Open Transfers', target: f ? { screen: 'transfers', filter: f } : { screen: 'transfers' } };
+        link = { label: '打开传输', target: f ? { screen: 'transfers', filter: f } : { screen: 'transfers' } };
         break;
       }
       case 'transfer': {
@@ -1408,22 +1408,22 @@ export function createToolRunner(deps: ToolRunnerDeps): ToolRunner {
         if (!ref) return fail('bad_args', 'That download is not in this chat. Look at list_transfers.');
         // A download from a link has no page of its own; it opens in a sheet on Transfers, so the button opens Transfers.
         link = ref.kind === 'link'
-          ? { label: 'Open Transfers', target: { screen: 'transfers' } }
-          : { label: 'Open this download', target: { screen: 'transfer', id: ref.id } };
+          ? { label: '打开传输', target: { screen: 'transfers' } }
+          : { label: '打开此下载', target: { screen: 'transfer', id: ref.id } };
         break;
       }
       case 'search': {
         const q = typeof args.query === 'string' ? clean(args.query, QUERY_MAX) : '';
-        link = { label: 'Open Search', target: q ? { screen: 'search', query: q } : { screen: 'search' } };
+        link = { label: '打开搜索', target: q ? { screen: 'search', query: q } : { screen: 'search' } };
         break;
       }
       case 'add_download':
-        link = { label: 'Add a download', target: { screen: 'add_download' } };
+        link = { label: '添加一个下载', target: { screen: 'add_download' } };
         break;
       case 'settings': {
         const section = args.section as keyof typeof SETTINGS_SECTION | undefined;
         link = {
-          label: section ? `Open Settings → ${SETTINGS_SECTION[section]}` : 'Open Settings',
+          label: section ? `打开设置 → ${SETTINGS_SECTION[section]}` : '打开设置',
           target: section ? { screen: 'settings', section: section as 'storage' } : { screen: 'settings' },
         };
         break;
@@ -1618,8 +1618,8 @@ export function createToolRunner(deps: ToolRunnerDeps): ToolRunner {
     const prefs = deps.searchPrefs();
     return {
       action: { kind: 'add', hash: stored.hash, indices, firsts, sequential: args.sequential === true, selectedBytes, fileCount: files.length },
-      title: 'Add torrent?',
-      confirmLabel: `Add · ${formatBytes(selectedBytes)}`,
+      title: '添加种子？',
+      confirmLabel: `添加 · ${formatBytes(selectedBytes)}`,
       facts,
       sourceName: name,
       line: `Add ${name} · ${formatBytes(selectedBytes)}`,
@@ -1677,8 +1677,8 @@ export function createToolRunner(deps: ToolRunnerDeps): ToolRunner {
     if (growBytes > 0) facts.push(`Adds ${formatBytes(growBytes)} still to download`);
     return {
       action: { kind: 'select', ref, entries, fileCount: d.files.length },
-      title: 'Change which files download?',
-      confirmLabel: 'Update files',
+      title: '更改下载哪些文件？',
+      confirmLabel: '更新文件',
       facts,
       sourceName: name,
       line: `Change files of ${name}`,
@@ -1743,8 +1743,8 @@ export function createToolRunner(deps: ToolRunnerDeps): ToolRunner {
     facts.push(`${used} of ${WATCH_MAX} watches used`);
     return {
       action: { kind: 'watch', query, category, minResolution, maxSizeGb },
-      title: 'Watch for this title?',
-      confirmLabel: 'Watch',
+      title: '追这个标题？',
+      confirmLabel: '追更',
       facts,
       sourceName: query,
       line: `Watch for ${query}`,
@@ -1795,8 +1795,8 @@ export function createToolRunner(deps: ToolRunnerDeps): ToolRunner {
     if (!pause && row.pausedBy && row.pausedBy !== 'user') facts.push(`It was stopped by: ${pauseCopy(row.pausedBy).plain}`);
     return {
       action: { kind: pause ? 'pause' : 'resume', ref },
-      title: pause ? 'Pause this download?' : 'Resume this download?',
-      confirmLabel: pause ? 'Pause' : 'Resume',
+      title: pause ? '暂停此下载？' : '继续此下载？',
+      confirmLabel: pause ? '暂停' : '继续',
       facts,
       sourceName: name,
       line: `${pause ? 'Pause' : 'Resume'} ${name}`,
@@ -1868,8 +1868,8 @@ export function createToolRunner(deps: ToolRunnerDeps): ToolRunner {
     }
     return {
       action: { kind: 'delete', ref, deleteFiles },
-      title: 'Remove download?',
-      confirmLabel: deleteFiles ? 'Remove and delete files' : 'Remove download',
+      title: '移除下载？',
+      confirmLabel: deleteFiles ? '移除并删除文件' : '移除下载',
       facts,
       sourceName: name,
       line: `${deleteFiles ? 'Remove and delete files of' : 'Remove'} ${name}`,
@@ -1899,7 +1899,7 @@ export function createToolRunner(deps: ToolRunnerDeps): ToolRunner {
       if ('error' in built) return built;
       cards.set(cardId, { cardId, tool, actions: [built.action], target: built.target, done: [null] });
       const view: ProposalCardView = {
-        cardId, tool, title: built.title, facts: built.facts, confirmLabel: built.confirmLabel, dismissLabel: 'Not now',
+        cardId, tool, title: built.title, facts: built.facts, confirmLabel: built.confirmLabel, dismissLabel: '暂不执行',
         danger: built.danger, risky: built.risky,
       };
       if (built.sourceName) view.sourceName = built.sourceName;
@@ -1938,7 +1938,7 @@ export function createToolRunner(deps: ToolRunnerDeps): ToolRunner {
     const targets = built.map((b) => b.target).filter((t): t is string => t !== undefined);
     cards.set(cardId, { cardId, tool: 'propose_plan', actions: built.map((b) => b.action), target: targets[0], targets, done: built.map(() => null) });
     const view: ProposalCardView = {
-      cardId, tool: 'propose_plan', title: `Run these ${n} steps?`, facts, confirmLabel: `Run ${n} steps`, dismissLabel: 'Not now',
+      cardId, tool: 'propose_plan', title: `执行这 ${n} 个步骤？`, facts, confirmLabel: `执行 ${n} 个步骤`, dismissLabel: '暂不执行',
       danger: false, risky: built.some((b) => b.risky), steps: built.map((b) => b.line),
     };
     const reason = reasonOf(args);
@@ -2056,11 +2056,11 @@ export function createToolRunner(deps: ToolRunnerDeps): ToolRunner {
           : null;
         // The same call the Add sheet makes (app/add-torrent.tsx doAdd). The folder is filled in natively.
         const res = await callEngine(() => eng.addTorrent(source, { onlyFiles, filePriorities, sequential: a.sequential, outputFolder: null }));
-        return res.ok ? { ok: true, summary: 'Added.' } : failed(res.code);
+        return res.ok ? { ok: true, summary: '已添加。' } : failed(res.code);
       }
       case 'select': {
         const res = await callEngine(() => eng.setFilePriorities(a.ref.id, a.entries));
-        return res.ok ? { ok: true, summary: 'Updated.' } : failed(res.code);
+        return res.ok ? { ok: true, summary: '已更新。' } : failed(res.code);
       }
       case 'pause':
       case 'resume': {
@@ -2068,20 +2068,20 @@ export function createToolRunner(deps: ToolRunnerDeps): ToolRunner {
         const res = await callEngine(() => a.ref.kind === 'link'
           ? (pause ? eng.pauseDownload(a.ref.id) : eng.resumeDownload(a.ref.id))
           : (pause ? eng.pause(a.ref.id) : eng.resume(a.ref.id)));
-        return res.ok ? { ok: true, summary: pause ? 'Paused.' : 'Resumed.' } : failed(res.code);
+        return res.ok ? { ok: true, summary: pause ? '已暂停。' : '已继续。' } : failed(res.code);
       }
       case 'remove_files': {
         const res = await callEngine(() => eng.removeFiles(a.ref.id, a.indices));
-        return res.ok ? { ok: true, summary: `Freed ${formatBytes(res.freedBytes)}.` } : failed(res.code);
+        return res.ok ? { ok: true, summary: `已释放 ${formatBytes(res.freedBytes)}。` } : failed(res.code);
       }
       case 'delete': {
         const res = await callEngine(() => a.ref.kind === 'link' ? eng.removeDownload(a.ref.id, a.deleteFiles) : eng.delete(a.ref.id, a.deleteFiles));
-        return res.ok ? { ok: true, summary: a.deleteFiles ? 'Removed and deleted the files.' : 'Removed.' } : failed(res.code);
+        return res.ok ? { ok: true, summary: a.deleteFiles ? '已移除并删除文件。' : '已移除。' } : failed(res.code);
       }
       case 'watch': {
         const res = deps.watch?.add({ query: a.query, category: a.category, minResolution: a.minResolution, maxSizeGb: a.maxSizeGb });
-        if (!res) return { ok: false, code: 'UNAVAILABLE', message: 'Watching is not available right now.' };
-        return res.ok ? { ok: true, summary: 'Watching.' } : { ok: false, code: 'WATCH', message: res.error };
+        if (!res) return { ok: false, code: 'UNAVAILABLE', message: '追更当前不可用。' };
+        return res.ok ? { ok: true, summary: '追更中。' } : { ok: false, code: 'WATCH', message: res.error };
       }
     }
   }
@@ -2132,7 +2132,7 @@ export function createToolRunner(deps: ToolRunnerDeps): ToolRunner {
         if (startEpoch !== epoch) return { ok: false, code: 'NOT_FOUND', message: STALE_CARD };
         const res = await runStep(rec, i);
         if (!res.ok) {
-          return indices.length > 1 ? { ok: false, code: res.code, message: `Step ${i + 1} didn't run. ${res.message}` } : res;
+          return indices.length > 1 ? { ok: false, code: res.code, message: `第 ${i + 1} 步未执行。${res.message}` } : res;
         }
         last = res.summary;
       }

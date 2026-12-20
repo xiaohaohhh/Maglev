@@ -224,7 +224,7 @@ export default function BrowserHistoryScreen() {
       showNotice(
         {
           message,
-          actionLabel: 'Undo',
+          actionLabel: '撤销',
           onAction: () => {
             restorePages(removed).catch(() => showNotice({ message: notices.browser.historyRestoreFailed }, 3000));
           },
@@ -385,7 +385,7 @@ export default function BrowserHistoryScreen() {
         <TextField
           leadingIcon="search"
           clearable
-          clearLabel="Clear search"
+          clearLabel="清除搜索"
           value={text}
           onChangeText={setText}
           placeholder={historyCopy.searchPlaceholder}

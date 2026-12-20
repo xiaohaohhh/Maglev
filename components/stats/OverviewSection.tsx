@@ -99,11 +99,11 @@ export function OverviewSection({ slice, cards, today, kind, range, live, off, o
           </Text>
           <View style={h.lblRow}>
             <Text style={h.lbl}>{caption}</Text>
-            <IconButton icon="about" size={16} color={colors.textMuted} accessibilityLabel="What is this?" onPress={() => setInfo((v) => !v)} />
+            <IconButton icon="about" size={16} color={colors.textMuted} accessibilityLabel="这是什么？" onPress={() => setInfo((v) => !v)} />
           </View>
           {vs ? <Text style={h.vs}>{vs}</Text> : null}
           {kind === 'all' && slice.firstDay != null ? <Text style={h.vs}>{C.hero.since(shortDate(slice.firstDay))}</Text> : null}
-          {info ? <Text style={h.cap}>{`Each building is one ${unit}. Taller means more downloaded. The train shows the ${unit}: drag it along the rail.`}</Text> : null}
+          {info ? <Text style={h.cap}>{`每栋建筑代表一个${unit}。建筑越高，表示下载量越大。小火车指示当前${unit}，可沿轨道拖动。`}</Text> : null}
         </View>
         <PixelCity
           kind={kind === 'all' ? 'year' : kind}
@@ -116,14 +116,14 @@ export function OverviewSection({ slice, cards, today, kind, range, live, off, o
           live={live.running && (range ? rangeHolds(range, today) : true)}
           inert={inert}
           onPick={setSel}
-          busiestLabel={`Busiest ${unit}`}
-          accessibilityLabel={`Pixel city for ${title}. Each building is one ${unit}.`}
+          busiestLabel={`最繁忙的${unit}`}
+          accessibilityLabel={`${title}的像素城市，每栋建筑代表一个${unit}`}
           valueText={[r1, r2].filter(Boolean).join(', ')}
         />
         <View style={h.readRow}>
           {inert ? null : (
             <View style={h.flip}>
-              <IconButton icon="chevron-right" size={24} accessibilityLabel={`Previous ${unit}`} disabled={sel <= minIndex} onPress={() => nudge(-1)} />
+              <IconButton icon="chevron-right" size={24} accessibilityLabel={`上一个${unit}`} disabled={sel <= minIndex} onPress={() => nudge(-1)} />
             </View>
           )}
           <View style={h.readout} accessibilityLiveRegion="polite">
@@ -132,7 +132,7 @@ export function OverviewSection({ slice, cards, today, kind, range, live, off, o
             {hint ? <Text style={h.hint}>{hint}</Text> : null}
           </View>
           {inert ? null : (
-            <IconButton icon="chevron-right" size={24} accessibilityLabel={`Next ${unit}`} disabled={sel >= buckets.length - 1} onPress={() => nudge(1)} />
+            <IconButton icon="chevron-right" size={24} accessibilityLabel={`下一个${unit}`} disabled={sel >= buckets.length - 1} onPress={() => nudge(1)} />
           )}
         </View>
       </View>
@@ -148,7 +148,7 @@ export function OverviewSection({ slice, cards, today, kind, range, live, off, o
           />
           <StatCard
             title={C.tiles.time}
-            value={cards.activeSecs > 0 ? <BigValue parts={durationParts(cards.activeSecs)} /> : <BigValue text="0 min" tone="dim" />}
+            value={cards.activeSecs > 0 ? <BigValue parts={durationParts(cards.activeSecs)} /> : <BigValue text="0 分钟" tone="dim" />}
             sub={C.tiles.timeSub}
             picture={<Hourglass fraction={mostSecs > 0 ? Math.min(1, cards.activeSecs / mostSecs) : 0} ink={ink} />}
             onPress={() => onGo('speed')}
@@ -162,7 +162,7 @@ export function OverviewSection({ slice, cards, today, kind, range, live, off, o
             icon="download"
             iconColor={places ? ink.data : ink.lineStrong}
             onPress={() => onGo('cargo')}
-            accessibilityLabel={places ? `Top place: ${C.viaShort[places.via as keyof typeof C.viaShort]}, ${C.tiles.ofBytes(places.pct)}` : `Top place: ${C.tiles.notEnough}`}
+            accessibilityLabel={places ? `主要来源：${C.viaShort[places.via as keyof typeof C.viaShort]}，${C.tiles.ofBytes(places.pct)}` : `主要来源：${C.tiles.notEnough}`}
           />
           <StatCard
             title={C.tiles.blocked}
@@ -172,7 +172,7 @@ export function OverviewSection({ slice, cards, today, kind, range, live, off, o
             icon="shield"
             iconColor={cards.blocker.blocked ? ink.data : ink.lineStrong}
             onPress={() => onGo('blocker')}
-            accessibilityLabel={`Blocked: ${cards.blocker.blocked}, ${C.tiles.blockedSub}`}
+            accessibilityLabel={`已拦截 ${cards.blocker.blocked} 项，${C.tiles.blockedSub}`}
           />
       </View>
     </View>

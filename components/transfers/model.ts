@@ -13,24 +13,24 @@ import { ERROR_ACTION_KIND, debridActionLabel, debridDetailCopy, debridErrorCopy
 export type TransferFilter = 'all' | 'downloading' | 'seeding' | 'paused' | 'done' | 'errors';
 
 export const FILTERS: readonly { id: TransferFilter; label: string }[] = [
-  { id: 'all', label: 'All' },
-  { id: 'downloading', label: 'Downloading' },
-  { id: 'seeding', label: 'Seeding' },
-  { id: 'paused', label: 'Paused' },
-  { id: 'done', label: 'Done' },
-  { id: 'errors', label: 'Errors' },
+  { id: 'all', label: '全部' },
+  { id: 'downloading', label: '下载中' },
+  { id: 'seeding', label: '做种中' },
+  { id: 'paused', label: '已暂停' },
+  { id: 'done', label: '完成' },
+  { id: 'errors', label: '错误' },
 ];
 
 export const SORT_LABELS: Record<SortKey, string> = {
   name: 'Name',
-  progress: 'Progress',
-  downSpeed: 'Download speed',
-  upSpeed: 'Upload speed',
-  eta: 'ETA',
-  size: 'Size',
-  added: 'Date added',
-  recent: 'Recent activity',
-  ratio: 'Ratio',
+  progress: '进度',
+  downSpeed: '下载速度',
+  upSpeed: '上传速度',
+  eta: '剩余时间',
+  size: '大小',
+  added: '添加时间',
+  recent: '最近活动',
+  ratio: '分享率',
 };
 
 /** True when files were deleted outside Maglev: the health tag, the pause reason or a counted file says so. */
@@ -456,7 +456,7 @@ export function finishedTransfers(
 export function clearFinishedCopy(count: number): { title: string; body: string; confirm: string } {
   return {
     title: `Clear ${count} finished ${count === 1 ? 'transfer' : 'transfers'}?`,
-    body: 'Anything still seeding stops. They leave this list. The files stay on your device.',
+    body: '仍在做种的任务会停止，并从列表移除。设备上的文件会保留。',
     confirm: 'Clear',
   };
 }
@@ -471,7 +471,7 @@ export function canResumeAnyway(pausedBy: string | null | undefined, ctx: BlockC
 
 /** Wi-Fi only is the one with a different name: it means "use mobile data now". */
 export function resumeAnywayLabel(pausedBy: string | null | undefined): string {
-  return pausedBy === 'wifi_only' ? 'Download now on mobile data' : 'Resume anyway';
+  return pausedBy === 'wifi_only' ? '使用移动数据继续下载' : '仍要继续';
 }
 
 // ---- Torrent card button ----
@@ -528,14 +528,14 @@ function stateCardAction(t: CardActionInput, ctx: BlockContext): TorrentCardActi
     case 'PAUSED': {
       const by = t.pausedBy;
       // Nothing to resume: the page is where a file is ticked again.
-      if (t.allSkipped) return { icon: 'checkbox-empty', label: 'Choose files', kind: 'choose' };
+      if (t.allSkipped) return { icon: 'checkbox-empty', label: '选择文件', kind: 'choose' };
       // Deleted files, or files from an earlier install: the button opens the torrent's page, where the choice is.
       // Files that were there and match nothing: the choice is Skip them or Replace, not a folder.
-      if (t.health === 'files_mismatch' || by === 'files_mismatch') return { icon: 'folder', label: 'Choose', kind: 'choose' };
-      if (needsChoice(t)) return { icon: 'folder', label: 'Choose folder', kind: 'choose' };
+      if (t.health === 'files_mismatch' || by === 'files_mismatch') return { icon: 'folder', label: '选择', kind: 'choose' };
+      if (needsChoice(t)) return { icon: 'folder', label: '选择文件夹', kind: 'choose' };
       // Changed files need Recheck on the page, never Resume, even when the user paused it first.
       if (isHeldByFiles(t)) return null;
-      if (by === 'no_peers') return { icon: 'retry', label: 'Keep trying', kind: 'keepTrying' };
+      if (by === 'no_peers') return { icon: 'retry', label: '继续尝试', kind: 'keepTrying' };
       // Finished by the seed limit: the button opens the file. Seed again lives in the detail screen.
       if (seedStopDone(t)) return { icon: 'external', label: 'Open', kind: 'open' };
       // Storage full: Resume stays on the card so room freed elsewhere can be used at once. If the room still isn't
@@ -560,7 +560,7 @@ function stateCardAction(t: CardActionInput, ctx: BlockContext): TorrentCardActi
       if (t.health === 'storage_unavailable' || t.pausedBy === 'storage_unavailable') return null;
       return { icon: 'external', label: 'Open', kind: 'open' };
     case 'ERROR':
-      return { icon: 'retry', label: 'Retry', kind: 'resume' };
+      return { icon: 'retry', label: '重试', kind: 'resume' };
     default:
       return null;
   }

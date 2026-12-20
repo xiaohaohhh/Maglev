@@ -557,7 +557,7 @@ export interface CategorySlice {
 
 /** Search categories with a name of their own. Anything else ('other', 'all', none) is Unsorted. */
 export const CATEGORY_LABELS: Record<string, string> = {
-  movies: 'Movies', tv: 'TV', anime: 'Anime', music: 'Music', apps: 'Apps', games: 'Games', books: 'Books', adult: 'Adult',
+  movies: '电影', tv: '剧集', anime: '动漫', music: '音乐', apps: '应用', games: '游戏', books: 'Books', adult: '成人内容',
 };
 const UNSORTED = 'unsorted';
 
@@ -578,11 +578,11 @@ export function categoryRollup(records: readonly StatsRecord[]): { top: Category
   const top = named.slice(0, 3);
   const otherBytes = named.slice(3).reduce((a, [, b]) => a + b, 0) + unsorted;
   const rows = [...top.map(([k, b]) => ({ key: k, label: CATEGORY_LABELS[k], bytes: b }))];
-  if (otherBytes > 0) rows.push({ key: 'other', label: 'Other', bytes: otherBytes });
+  if (otherBytes > 0) rows.push({ key: 'other', label: '其他', bytes: otherBytes });
   const pcts = largestRemainder(rows.map((x) => x.bytes), 100);
   const slices = rows.map((x, i) => ({ ...x, pct: pcts[i] }));
   const allRows = [...named.map(([k, b]) => ({ key: k, label: CATEGORY_LABELS[k], bytes: b }))];
-  if (unsorted > 0) allRows.push({ key: UNSORTED, label: 'Unsorted', bytes: unsorted });
+  if (unsorted > 0) allRows.push({ key: UNSORTED, label: '未排序', bytes: unsorted });
   const allPcts = largestRemainder(allRows.map((x) => x.bytes), 100);
   return {
     top: slices.filter((x) => x.key !== 'other'),

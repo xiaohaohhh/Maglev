@@ -28,8 +28,8 @@ export function AddTrackerSheet({ visible, onClose, busy, text, onTextChange, er
     <Sheet
       visible={visible}
       onClose={() => !busy && onClose()}
-      title="Add tracker"
-      subtitle="One address per line. Use http://, https:// or udp://."
+      title="添加追踪器"
+      subtitle="每行一个地址。使用 http://、https:// 或 udp://。"
     >
       <TextField
         onSurface
@@ -44,11 +44,11 @@ export function AddTrackerSheet({ visible, onClose, busy, text, onTextChange, er
         editable={!busy}
         placeholder={'udp://tracker.example.org:1337/announce\nhttps://tracker.example.org/announce'}
         error={error ?? undefined}
-        accessibilityLabel="Tracker addresses, one per line"
+        accessibilityLabel="追踪器地址，每行一个"
       />
       <View style={s.actions}>
         <ButtonPair>
-          <Button label={count > 1 ? `Add ${count}` : 'Add'} fullWidth loading={busy} disabled={busy} onPress={onSubmit} />
+          <Button label={count > 1 ? `添加 ${count}` : '添加'} fullWidth loading={busy} disabled={busy} onPress={onSubmit} />
           <Button label="Cancel" variant="ghost" fullWidth disabled={busy} onPress={onClose} />
         </ButtonPair>
       </View>
@@ -71,17 +71,17 @@ export function RemoveTrackerSheet({ url, last, busy, onClose, onRemove }: Remov
   const { colors } = useTheme();
   const s = useMemo(() => makeStyles(colors), [colors]);
   return (
-    <Sheet visible={url !== null} onClose={() => !busy && onClose()} title="Remove this tracker?">
+    <Sheet visible={url !== null} onClose={() => !busy && onClose()} title="移除此追踪器？">
       <Text style={s.body}>{url ?? ''}</Text>
       <Text style={s.body}>
         {last
-          ? 'This is the last tracker. Peers can still be found without it, but it may take longer.'
-          : 'Maglev stops asking this tracker for peers. The other trackers keep working.'}
+          ? '这是最后一个追踪器，移除后仍可发现节点，但可能需要更长时间。'
+          : 'Maglev 将停止向此追踪器请求节点，其他追踪器会继续工作。'}
       </Text>
       <View style={s.stack}>
         <ButtonPair>
-          <Button label="Remove" variant="danger" fullWidth loading={busy} onPress={onRemove} />
-          <Button label="Cancel" variant="ghost" fullWidth disabled={busy} onPress={onClose} />
+          <Button label="移除" variant="danger" fullWidth loading={busy} onPress={onRemove} />
+          <Button label="取消" variant="ghost" fullWidth disabled={busy} onPress={onClose} />
         </ButtonPair>
       </View>
     </Sheet>

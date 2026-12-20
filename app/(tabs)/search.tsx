@@ -321,7 +321,7 @@ export default function SearchScreen() {
       }
       if (r.directUrl && !r.magnet) {
         // A plain file over http (a mirror override): the link flow only takes https, and it is not a torrent.
-        show({ tone: 'danger', title: "This link isn't secure, so Maglev won't download it" });
+        show({ tone: 'danger', title: "此链接不安全，Maglev 已停止下载" });
         return;
       }
       const busyKey = r.infoHash;
@@ -389,7 +389,7 @@ export default function SearchScreen() {
       setFollowing(null);
       show({
         tone: 'success',
-        title: status === 'already' ? `Already following ${target.title}` : `Following ${target.title}`,
+        title: status === 'already' ? `已在追更：${target.title}` : `已开始追更：${target.title}`,
         actionLabel: 'Open Feeds',
         onAction: openFeeds,
       });
@@ -534,9 +534,9 @@ export default function SearchScreen() {
           </View>
           <View style={styles.fixText} accessible accessibilityLabel={fixLine}>
             <Text style={styles.fixTitle}>{fixTitleText}</Text>
-            <Text style={styles.fixBody}>They'll add more results.</Text>
+            <Text style={styles.fixBody}>验证后可获得更多结果。</Text>
           </View>
-          <Button label="Fix" variant="ghost" buttonRef={fixBtnRef} onPress={startFix} accessibilityLabel="Fix sources that need a quick check" />
+          <Button label="修复" variant="ghost" buttonRef={fixBtnRef} onPress={startFix} accessibilityLabel="修复需要快速检查的来源" />
           <IconButton icon="close" size={16} onPress={dismissFix} accessibilityLabel="Dismiss" />
         </View>
       </Reveal>
@@ -623,7 +623,7 @@ export default function SearchScreen() {
           icon="search"
           title={(enabledCount === 0 ? empty.search.noneOn : empty.search.noSource).title}
           body={(enabledCount === 0 ? empty.search.noneOn : empty.search.noSource).body}
-          primary={{ label: 'Change sources', onPress: openProviders }}
+          primary={{ label: '更换来源', onPress: openProviders }}
         />
       ) : (
         <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={styles.idle}>
@@ -635,7 +635,7 @@ export default function SearchScreen() {
           />
           <View style={styles.disclaimerRow}>
             <PixelIcon name="shield" size={16} color={colors.textMuted} />
-            <Text style={styles.disclaimer}>Maglev doesn't host or index anything. You're responsible for what you download.</Text>
+            <Text style={styles.disclaimer}>Maglev 不托管内容，也不建立索引。请只下载你有权获取的内容。</Text>
           </View>
         </ScrollView>
       );
@@ -646,7 +646,7 @@ export default function SearchScreen() {
         error
         title={empty.search.unavailable.title}
         body={empty.search.unavailable.body}
-        primary={{ label: 'Retry', icon: 'retry', onPress: () => setRetryTick((n) => n + 1) }}
+        primary={{ label: '重试', icon: 'retry', onPress: () => setRetryTick((n) => n + 1) }}
       />
     );
   } else if (eligible.length === 0) {
@@ -655,7 +655,7 @@ export default function SearchScreen() {
         icon="search"
         title={(enabledCount === 0 ? empty.search.noneOn : empty.search.noSource).title}
         body={(enabledCount === 0 ? empty.search.noneOn : empty.search.noSource).body}
-        primary={{ label: 'Change sources', onPress: openProviders }}
+        primary={{ label: '更换来源', onPress: openProviders }}
       />
     );
   } else {
@@ -666,7 +666,7 @@ export default function SearchScreen() {
           error
           title={empty.search.noAnswer.title}
           body={empty.search.noAnswer.body}
-          primary={{ label: 'Retry', icon: 'retry', onPress: () => setRetryTick((n) => n + 1) }}
+          primary={{ label: '重试', icon: 'retry', onPress: () => setRetryTick((n) => n + 1) }}
         />
       ) : (
         // Sources that are off could have answered. Changing them restarts the search through `searchKey`.
@@ -712,8 +712,8 @@ export default function SearchScreen() {
           {searching ? (
             <>
               <View style={styles.summaryRow}>
-                <Text style={styles.summary}>{`Searching… ${answered} of ${total || eligible.length} sources`}</Text>
-                <Button label="Stop" variant="ghost" onPress={stop} accessibilityLabel="Stop searching" />
+                <Text style={styles.summary}>{`正在搜索… 已响应 ${answered}/${total || eligible.length} 个来源`}</Text>
+                <Button label="停止" variant="ghost" onPress={stop} accessibilityLabel="停止搜索" />
               </View>
               <View style={styles.track} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
                 <View style={[styles.trackFill, { width: `${Math.min(100, Math.round((answered / Math.max(1, total || eligible.length)) * 100))}%` }]} />
@@ -732,7 +732,7 @@ export default function SearchScreen() {
                       style={styles.noteBtn}
                       hitSlop={{ top: 12, bottom: 12, left: 8, right: 8 }}
                       accessibilityRole="button"
-                      accessibilityLabel={`${resultsSummary(shown.length, tally, stopped)}. Show which sources did not respond`}
+                      accessibilityLabel={`${resultsSummary(shown.length, tally, stopped)}。查看哪些来源未响应`}
                     >
                       <Text style={[styles.note, srcLine.bad && styles.noteBad]} numberOfLines={1}>
                         {srcLine.text}
@@ -776,7 +776,7 @@ export default function SearchScreen() {
 
   return (
     <Screen
-      title="Search"
+      title="搜索"
       edges={EDGES_NO_BOTTOM}
       actions={
         <>
@@ -786,10 +786,10 @@ export default function SearchScreen() {
               onPress={() => openBrowser(router)}
               style={styles.browserBtn}
               accessibilityRole="button"
-              accessibilityLabel="Open the browser"
+              accessibilityLabel="打开浏览器"
             >
               <PixelIcon name="network" size={16} color={colors.text} />
-              <Text style={styles.browserText}>Browser</Text>
+              <Text style={styles.browserText}>浏览器</Text>
             </PressableScale>
           ) : null}
           <IconButton
@@ -805,7 +805,7 @@ export default function SearchScreen() {
         <TextField
           leadingIcon="search"
           clearable
-          clearLabel="Clear search"
+          clearLabel="清除搜索"
           size="lg"
           value={query}
           onChangeText={setQuery}
@@ -813,11 +813,11 @@ export default function SearchScreen() {
             remember(query);
             setRetryTick((n) => n + 1);
           }}
-          placeholder="Name, show, file…"
+          placeholder="名称、剧集、文件…"
           autoCapitalize="none"
           autoCorrect={false}
           returnKeyType="search"
-          accessibilityLabel="Search torrents"
+          accessibilityLabel="搜索种子"
           ref={inputRef}
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}
@@ -825,12 +825,12 @@ export default function SearchScreen() {
         <Reveal visible={showRecents}>
           {/* A scroll view with handled taps: a tap on a row registers before the field loses focus. */}
           <ScrollView keyboardShouldPersistTaps="handled" scrollEnabled={false} style={styles.recentsWrap}>
-            <View style={styles.recentsCard} accessibilityLabel="Recent searches">
+            <View style={styles.recentsCard} accessibilityLabel="最近搜索">
               <View style={styles.recentsHead}>
                 <Text style={styles.sectionLabel} accessibilityRole="header">
-                  Recent
+                  最近
                 </Text>
-                <Button label="Clear" variant="ghost" onPress={clearRecents} accessibilityLabel="Clear recent searches" />
+                <Button label="清除" variant="ghost" onPress={clearRecents} accessibilityLabel="清除最近搜索" />
               </View>
               {recents.map((r) => (
                 <View key={r} style={styles.recentRow}>
@@ -847,21 +847,21 @@ export default function SearchScreen() {
                       inputRef.current?.blur();
                     }}
                     accessibilityRole="button"
-                    accessibilityLabel={`Search ${r}`}
+                    accessibilityLabel={`搜索 ${r}`}
                   >
                     <PixelIcon name="clock" size={16} color={colors.textMuted} />
                     <Text style={styles.recentText} numberOfLines={1}>
                       {r}
                     </Text>
                   </PressableScale>
-                  <IconButton icon="close" size={16} onPress={() => removeRecent(r)} accessibilityLabel={`Remove ${r} from recent searches`} />
+                  <IconButton icon="close" size={16} onPress={() => removeRecent(r)} accessibilityLabel={`从最近搜索中移除 ${r}`} />
                 </View>
               ))}
             </View>
           </ScrollView>
         </Reveal>
       </View>
-      <View accessibilityRole="radiogroup" accessibilityLabel="Category">
+      <View accessibilityRole="radiogroup" accessibilityLabel="分类">
       <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.catScroll} contentContainerStyle={styles.chips}>
         {categories.map((c) => (
           <Chip key={c} role="radio" label={CATEGORY_LABEL[c]} selected={c === category} onPress={() => updatePrefs({ lastCategory: c })} />
@@ -940,11 +940,11 @@ export default function SearchScreen() {
           if (url) openBrowser(router, { url });
         }}
       />
-      <Sheet visible={!!confirm} onClose={() => setConfirm(null)} title="Add from a risky source?" subtitle={confirm?.reason}>
+      <Sheet visible={!!confirm} onClose={() => setConfirm(null)} title="从风险来源添加？" subtitle={confirm?.reason}>
         <View style={styles.confirmActions}>
           <ButtonPair>
             <Button
-              label="Add anyway"
+              label="仍要添加"
               fullWidth
               onPress={() => {
                 const r = confirm?.result;
@@ -952,7 +952,7 @@ export default function SearchScreen() {
                 if (r) void handleAdd(r);
               }}
             />
-            <Button label="Cancel" variant="secondary" fullWidth onPress={() => setConfirm(null)} />
+            <Button label="取消" variant="secondary" fullWidth onPress={() => setConfirm(null)} />
           </ButtonPair>
         </View>
       </Sheet>

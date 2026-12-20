@@ -496,7 +496,7 @@ export function SubtitleSheet({ target, onClose, initial = 'results' }: Props) {
               />
             ))}
           </ScrollView>
-          <Button label="Back" variant="ghost" fullWidth onPress={() => setPicker(false)} />
+          <Button label="返回" variant="ghost" fullWidth onPress={() => setPicker(false)} />
         </View>
       );
     }

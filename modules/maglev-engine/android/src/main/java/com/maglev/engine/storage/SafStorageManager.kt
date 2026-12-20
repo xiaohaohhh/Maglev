@@ -514,10 +514,10 @@ object SafStorageManager {
     }
 
     fun displayName(context: Context, treeUri: Uri): String =
-        DocumentFile.fromTreeUri(context, treeUri)?.name ?: treeUri.lastPathSegment ?: "Selected folder"
+        DocumentFile.fromTreeUri(context, treeUri)?.name ?: treeUri.lastPathSegment ?: "所选文件夹"
 
     /** Shown when the picked folder can't be opened at all. The export maps this one to "pick the folder again". */
-    const val FOLDER_GONE = "Folder is no longer available"
+    const val FOLDER_GONE = "所选文件夹已不可用，请重新选择文件夹。"
 
     /** True when the tree root itself can be read/created under [treeUri]. */
     fun isRootWritable(context: Context, treeUri: Uri): Boolean {
@@ -553,13 +553,13 @@ object SafStorageManager {
      * A missing source is a failure.
      */
     fun copyFileIntoTree(context: Context, treeUri: Uri, relativePath: String, source: File, replace: Boolean = false): String? {
-        if (!source.exists()) return "Missing file: $relativePath"
+        if (!source.exists()) return "找不到文件：$relativePath"
         val root = DocumentFile.fromTreeUri(context, treeUri) ?: return FOLDER_GONE
         val parts = relativePath.split('/').filter { it.isNotEmpty() }
         if (parts.isEmpty()) return null
         var dir: DocumentFile = root
         for (seg in parts.dropLast(1)) {
-            dir = findOrCreateSubdir(context, treeUri, dir, seg)?.node ?: return "Could not create folder $seg"
+            dir = findOrCreateSubdir(context, treeUri, dir, seg)?.node ?: return "无法创建文件夹：$seg"
         }
         val name = parts.last()
         val existing = findChildIgnoreCase(context, dir, name)
@@ -605,7 +605,7 @@ object SafStorageManager {
         cache: SafDocumentCache?,
     ): Pair<FileCopy, Boolean> {
         fun done(c: FileCopy) = c to false
-        if (!source.exists()) return done(FileCopy("Missing file: $relativePath", null))
+        if (!source.exists()) return done(FileCopy("找不到文件：$relativePath", null))
         val root = cache?.root(context, treeUri) ?: DocumentFile.fromTreeUri(context, treeUri) ?: return done(FileCopy(FOLDER_GONE, null))
         val parts = relativePath.split('/').filter { it.isNotEmpty() }
         if (parts.isEmpty()) return done(FileCopy(null, null))
@@ -615,7 +615,7 @@ object SafStorageManager {
         for (seg in parts.dropLast(1)) {
             val next = findOrCreateSubdir(context, treeUri, dir, seg, cache, dirKey)
                 // A cached parent folder that is gone fails here too, so it gets the same second walk.
-                ?: return FileCopy("Could not create folder $seg", null) to true
+                ?: return FileCopy("无法创建文件夹：$seg", null) to true
             dir = next.node
             dirKey = next.canonicalKey
             dirNames.add(next.actualName)
@@ -694,7 +694,7 @@ object SafStorageManager {
         pendingKey: String? = null,
         subfolder: String? = null,
     ): CopyOutcome {
-        if (!source.exists()) return CopyOutcome("Missing file: $name", null, null)
+        if (!source.exists()) return CopyOutcome("找不到文件：$name", null, null)
         val root = DocumentFile.fromTreeUri(context, treeUri) ?: return CopyOutcome(FOLDER_GONE, null, null)
         val cleanSub = subfolder?.trim().orEmpty()
         var fellBack = false
@@ -761,7 +761,7 @@ object SafStorageManager {
                 source.inputStream().use { it.copyTo(out, 256 * 1024) }
                 out.flush()
                 syncOut(out)
-            } ?: return Written("Couldn't write $label in your folder.")
+            } ?: return Written("无法在所选文件夹中写入 $label。")
             val found = landed(context, doc.uri, source.length())
             if (found != Landed.WHOLE) android.util.Log.w(LOG_TAG, "copy check after the write: $found")
             when (found) {
@@ -907,7 +907,7 @@ object SafStorageManager {
         dirKey: String = "",
         pendingKey: String? = null,
     ): CopyOutcome {
-        val target = dir.createFile(mimeFor(name), name) ?: return CopyOutcome("Couldn't create $name in your folder.", null, null, createFailed = true)
+        val target = dir.createFile(mimeFor(name), name) ?: return CopyOutcome("无法在所选文件夹中创建 $name。", null, null, createFailed = true)
         val actualName = target.name ?: name
         cache?.putChild(dirKey, actualName, target)
         // Marked as Maglev's own before any byte goes in, so a run after process death checks this exact document.
@@ -965,7 +965,7 @@ object SafStorageManager {
                 cache?.removeChild(dirKey, oldEntry.name)
                 null
             } else {
-                "Couldn't replace $target in your folder."
+                "无法在所选文件夹中替换 $target。"
             }
         }
 
@@ -979,7 +979,7 @@ object SafStorageManager {
         val tag = java.util.UUID.randomUUID().toString().take(8)
         val tmpName = SafCopyTemp.tempName(first, tag)
         val tmp = dir.createFile(mimeFor(first), tmpName)
-            ?: return CopyOutcome("Couldn't create $first in your folder.", null, null, createFailed = true)
+            ?: return CopyOutcome("无法在所选文件夹中创建 $first。", null, null, createFailed = true)
         val actualTmpName = tmp.name ?: tmpName
         cache?.putChild(dirKey, actualTmpName, tmp)
         val tmpKey = tmp.uri.toString()

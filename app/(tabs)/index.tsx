@@ -874,15 +874,15 @@ export default function TransfersScreen() {
         }
         actions={
           <>
-            <IconButton icon="sort" accessibilityLabel="Sort transfers" pressableRef={sortRef} onPress={() => setSortOpen(true)} />
+            <IconButton icon="sort" accessibilityLabel="排序传输" pressableRef={sortRef} onPress={() => setSortOpen(true)} />
             <IconButton
               icon="search"
-              accessibilityLabel={searchOpen ? 'Close filter' : 'Filter transfers by name'}
+              accessibilityLabel={searchOpen ? '关闭筛选' : '按名称筛选传输'}
               selected={searchOpen}
               color={searchOpen ? colors.accentText : undefined}
               onPress={toggleSearch}
             />
-            <IconButton icon="more" accessibilityLabel="More options" pressableRef={moreRef} onPress={() => setMoreOpen(true)} />
+            <IconButton icon="more" accessibilityLabel="更多选项" pressableRef={moreRef} onPress={() => setMoreOpen(true)} />
           </>
         }
       />
@@ -892,15 +892,15 @@ export default function TransfersScreen() {
           <TextField
             leadingIcon="search"
             clearable
-            clearLabel="Clear filter text"
+            clearLabel="清除筛选文字"
             size="lg"
             mono
-            placeholder="Filter by name"
+            placeholder="按名称筛选"
             value={query}
             onChangeText={setQuery}
             autoFocus
             returnKeyType="search"
-            accessibilityLabel="Filter transfers by name"
+            accessibilityLabel="按名称筛选传输"
           />
         </View>
       ) : null}
@@ -927,7 +927,7 @@ export default function TransfersScreen() {
           {filter === 'done' && finishedCount > 0 && !selectionMode ? (
             <View style={[styles.clearRow, stackClearRow && styles.clearRowStacked]}>
               <Text style={styles.clearCount}>{transfersMenuCopy.finishedCount(finishedCount)}</Text>
-              <Button label="Clear finished" icon="trash" variant="secondary" fullWidth={stackClearRow} onPress={() => setClearOpen(true)} />
+              <Button label="清除已完成任务" icon="trash" variant="secondary" fullWidth={stackClearRow} onPress={() => setClearOpen(true)} />
             </View>
           ) : null}
           {visible.length === 0 && shownDownloads.length === 0 && shownDebrid.length === 0 && workRows.length === 0 ? (
@@ -939,7 +939,7 @@ export default function TransfersScreen() {
                 primary={
                   filtering
                     ? {
-                        label: 'Clear filters',
+                        label: '清除筛选',
                         onPress: () => {
                           setFilter('all');
                           setQuery('');

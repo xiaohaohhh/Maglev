@@ -165,8 +165,8 @@ export default function OnboardingScreen() {
         detail={copy.welcome.detail}
         actions={
           <>
-            <Button label="Get started" size="lg" fullWidth onPress={next} />
-            <Button label="Skip setup" variant="ghost" fullWidth onPress={finish} />
+            <Button label="开始使用" size="lg" fullWidth onPress={next} />
+            <Button label="跳过设置" variant="ghost" fullWidth onPress={finish} />
           </>
         }
       />
@@ -179,8 +179,8 @@ export default function OnboardingScreen() {
         body={copy.notifications.body}
         actions={
           <>
-            <Button label="Allow" size="lg" fullWidth loading={busy} onPress={allowNotifications} />
-            <Button label="Not now" variant="ghost" fullWidth disabled={busy} onPress={next} />
+            <Button label="允许" size="lg" fullWidth loading={busy} onPress={allowNotifications} />
+            <Button label="稍后再说" variant="ghost" fullWidth disabled={busy} onPress={next} />
           </>
         }
       />
@@ -193,23 +193,23 @@ export default function OnboardingScreen() {
         body={copy.folder.body}
         extra={
           <View style={styles.folderWrap}>
-            <View style={styles.folderRow} accessible accessibilityLabel={`Current folder ${folderLabel}`}>
+            <View style={styles.folderRow} accessible accessibilityLabel={`当前文件夹 ${folderLabel}`}>
               <PixelIcon name="folder" size={20} color={colors.textMuted} />
               <Text style={styles.folderText} numberOfLines={1} ellipsizeMode="middle">
                 {folderLabel}
               </Text>
             </View>
             {folder?.mode === 'staging' ? (
-              <Text style={styles.caption}>Files are copied there when they finish.</Text>
+              <Text style={styles.caption}>完成后复制到那里。</Text>
             ) : null}
             {folderNote ? <Banner tone="warning" title={folderNote} /> : null}
           </View>
         }
         actions={
           <>
-            <Button label="Use this folder" size="lg" fullWidth loading={busy} onPress={useFolder} />
-            <Button label="Choose another…" variant="secondary" fullWidth disabled={busy} onPress={chooseFolder} />
-            <Button label="Skip" variant="ghost" fullWidth disabled={busy} onPress={next} />
+            <Button label="使用此文件夹" size="lg" fullWidth loading={busy} onPress={useFolder} />
+            <Button label="换一个…" variant="secondary" fullWidth disabled={busy} onPress={chooseFolder} />
+            <Button label="跳过" variant="ghost" fullWidth disabled={busy} onPress={next} />
           </>
         }
       />
@@ -222,8 +222,8 @@ export default function OnboardingScreen() {
         body={copy.background.body}
         actions={
           <>
-            <Button label="Allow" size="lg" fullWidth loading={busy} onPress={allowBackground} />
-            <Button label="Skip" variant="ghost" fullWidth disabled={busy} onPress={next} />
+            <Button label="允许" size="lg" fullWidth loading={busy} onPress={allowBackground} />
+            <Button label="跳过" variant="ghost" fullWidth disabled={busy} onPress={next} />
           </>
         }
       />
@@ -237,8 +237,8 @@ export default function OnboardingScreen() {
         extra={
           <View style={styles.optionWrap}>
             <ListRow
-              title="Wi-Fi only"
-              subtitle="Downloads wait until you are on Wi-Fi"
+              title="仅 Wi-Fi"
+              subtitle="连接 Wi-Fi 后才开始下载"
               selected={wifiOnly}
               onPress={() => {
                 if (!wifiOnly) haptic('select');
@@ -246,8 +246,8 @@ export default function OnboardingScreen() {
               }}
             />
             <ListRow
-              title="Wi-Fi and mobile data"
-              subtitle="Downloads also run on mobile data"
+              title="Wi-Fi 与移动数据"
+              subtitle="移动数据下也会下载"
               selected={!wifiOnly}
               onPress={() => {
                 if (wifiOnly) haptic('select');
@@ -256,7 +256,7 @@ export default function OnboardingScreen() {
             />
           </View>
         }
-        actions={<Button label="Continue" size="lg" fullWidth onPress={saveNetwork} />}
+        actions={<Button label="继续" size="lg" fullWidth onPress={saveNetwork} />}
       />
     );
   }

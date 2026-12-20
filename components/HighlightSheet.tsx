@@ -209,7 +209,7 @@ export function HighlightPreview({ version = '1.0' }: { version?: string }) {
     <Body key={run} highlight={highlight} version={version} open={open} onExited={exited} onTry={close} onNotNow={close} onNotes={close} />
   ) : (
     <View style={{ padding: spacing.lg, backgroundColor: colors.bg }}>
-      <Button label="Show again" onPress={() => { setRun((n) => n + 1); setOpen(true); setGone(false); }} />
+      <Button label="再次显示" onPress={() => { setRun((n) => n + 1); setOpen(true); setGone(false); }} />
     </View>
   );
 }

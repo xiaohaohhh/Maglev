@@ -68,7 +68,7 @@ function DebridCardImpl({ row, onPress, onAction, selectionMode = false, selecte
         accessibilityRole="button"
         accessibilityLabel={`${job.name}, ${status.text}, ${pct} percent${selectionMode && selected ? ', selected' : ''}`}
         accessibilityActions={[
-          { name: 'activate', label: selectionMode ? (selected ? 'Deselect' : 'Select') : 'Open' },
+          { name: 'activate', label: selectionMode ? (selected ? '取消选择' : '选择') : '打开' },
           ...(action && !selectionMode ? [{ name: action.kind, label: action.label }] : []),
           ...(onRemove && !selectionMode ? [{ name: 'remove', label: debridActionLabel('remove', job.service) }] : []),
         ]}
@@ -92,7 +92,7 @@ function DebridCardImpl({ row, onPress, onAction, selectionMode = false, selecte
         ) : null}
         <View style={styles.body}>
           <Text style={[styles.name, { minHeight: heights.name }]} numberOfLines={nameLines === 0 ? undefined : nameLines} ellipsizeMode="tail">
-            {job.name || 'Torrent'}
+            {job.name || '种子任务'}
           </Text>
           <ProgressBar progress={bar.progress} tone={bar.tone} indeterminate={bar.indeterminate} decorative resetKey={job.id} flow={serving ? 'debrid' : null} />
           <StatusLine status={status} />

@@ -33,7 +33,7 @@ const RESULT_NAME_LINES = [
   { value: 1, label: '1' },
   { value: 2, label: '2' },
   { value: 3, label: '3' },
-  { value: 0, label: 'Full name' },
+  { value: 0, label: '完整名称' },
 ] as const;
 
 /** Torznab entries default to every category except adult; the user narrows it per source. */
@@ -195,7 +195,7 @@ export default function SearchProvidersSettings() {
   const note = (p: ProviderInfo): { text: string; tone: 'normal' | 'warning' | 'danger' } => {
     if (p.turnedOff) return { text: p.turnedOff.note ? listsCopy.providers.turnedOffWithNote(p.turnedOff.note) : listsCopy.providers.turnedOff, tone: 'warning' };
     const t = tests[p.id];
-    if (t && !t.ok) return { text: `${coverage(p)} · not responding`, tone: 'danger' };
+    if (t && !t.ok) return { text: `${coverage(p)} · 无响应`, tone: 'danger' };
     if (p.unsafeReason) return { text: p.unsafeReason, tone: 'warning' };
     return { text: t?.ok ? `${coverage(p)} · ${formatSeconds(t.ms)}` : coverage(p), tone: 'normal' };
   };
@@ -205,13 +205,13 @@ export default function SearchProvidersSettings() {
   const openPos = open ? prefs.enabled.indexOf(open.id) : -1;
 
   return (
-    <SettingsPage title="Search sources">
+    <SettingsPage title="搜索来源">
       <Stack.Screen options={{ headerShown: false }} />
-      <Caption>Maglev asks every source you turn on at the same time. Open a source to set which one wins when two return the same torrent.</Caption>
+      <Caption>Maglev 同时询问你开启的所有来源。打开来源可设置两个返回同一种子时谁优先。</Caption>
 
       {checkList.length > 0 ? (
         <View style={styles.section}>
-          <SectionHeader title="Needs a quick check" />
+          <SectionHeader title="需要快速检查" />
           <Card>
             {checkList.map((p, i) => (
               <ProviderRow
@@ -232,29 +232,29 @@ export default function SearchProvidersSettings() {
       ) : null}
 
       <View style={styles.section}>
-        <SectionHeader title="What sources to show" />
+        <SectionHeader title="显示哪些来源" />
         <Card>
           <ListRow
-            title="Show adult sources"
-            subtitle={prefs.adult ? 'Adult sources are listed under Off' : 'Hidden until you turn this on'}
-            accessory={<Toggle value={prefs.adult} onValueChange={(adult) => update({ adult })} accessibilityLabel="Show adult sources" />}
+            title="显示成人来源"
+            subtitle={prefs.adult ? '成人内容来源列在已关闭分组中' : '开启后才显示'}
+            accessory={<Toggle value={prefs.adult} onValueChange={(adult) => update({ adult })} accessibilityLabel="显示成人来源" />}
           />
           {prefs.adult ? (
             <ListRow
-              title="Include adult results in All"
-              subtitle="Off keeps adult results under the Adult chip only."
-              accessory={<Toggle value={prefs.adultInAll} onValueChange={(adultInAll) => update({ adultInAll })} accessibilityLabel="Include adult results in All" />}
+              title="在全部中包含成人结果"
+              subtitle="关闭时成人结果仅在「成人」标签下。"
+              accessory={<Toggle value={prefs.adultInAll} onValueChange={(adultInAll) => update({ adultInAll })} accessibilityLabel="在全部中包含成人结果" />}
             />
           ) : null}
           <ListRow
-            title="Warn about risky sources"
-            subtitle="Mark results from sources known for fake or harmful uploads."
-            accessory={<Toggle value={prefs.warnUnsafe} onValueChange={(warnUnsafe) => update({ warnUnsafe })} accessibilityLabel="Warn about risky sources" />}
+            title="警示风险来源"
+            subtitle="标记以虚假或有害上传著称的来源的结果。"
+            accessory={<Toggle value={prefs.warnUnsafe} onValueChange={(warnUnsafe) => update({ warnUnsafe })} accessibilityLabel="警示风险来源" />}
           />
           {prefs.clearances.length > 0 ? (
             <ListRow
               icon="trash"
-              title="Clear robot-check passes"
+              title="清除机器人验证记录"
               subtitle={`Forget the checks you passed on ${prefs.clearances.length} ${prefs.clearances.length === 1 ? 'site' : 'sites'}. You'll be asked again.`}
               onPress={() => {
                 const hosts = clearSiteChecks();
@@ -266,44 +266,44 @@ export default function SearchProvidersSettings() {
       </View>
 
       <View style={styles.section}>
-        <SectionHeader title="How search behaves" />
+        <SectionHeader title="搜索行为" />
         <Card>
           <ChipGroup
-            label="Wait for slow sources"
+            label="等待慢速来源"
             options={WAITS}
             value={prefs.waitSeconds}
             onChange={(waitSeconds) => update({ waitSeconds })}
           />
-          <ChipGroup label="Results per source" options={LIMITS} value={prefs.limit} onChange={(limit) => update({ limit })} />
+          <ChipGroup label="每个来源的结果数" options={LIMITS} value={prefs.limit} onChange={(limit) => update({ limit })} />
           <ListRow
-            title="Hide dead torrents"
-            subtitle="Results no one is sharing"
-            accessory={<Toggle value={prefs.hideDead} onValueChange={(hideDead) => update({ hideDead })} accessibilityLabel="Hide dead torrents" />}
+            title="隐藏无效种子"
+            subtitle="无人分享的结果"
+            accessory={<Toggle value={prefs.hideDead} onValueChange={(hideDead) => update({ hideDead })} accessibilityLabel="隐藏无效种子" />}
           />
           <ListRow
-            title="Trusted uploaders only"
-            subtitle="Hide Pirate Bay uploads from ordinary members"
-            accessory={<Toggle value={prefs.trustedUploadersOnly} onValueChange={(trustedUploadersOnly) => update({ trustedUploadersOnly })} accessibilityLabel="Trusted uploaders only" />}
+            title="仅可信上传者"
+            subtitle="对普通会员隐藏 Pirate Bay 上传"
+            accessory={<Toggle value={prefs.trustedUploadersOnly} onValueChange={(trustedUploadersOnly) => update({ trustedUploadersOnly })} accessibilityLabel="仅可信上传者" />}
           />
         </Card>
       </View>
 
       <View style={styles.section}>
-        <SectionHeader title="Results" />
+        <SectionHeader title="结果" />
         <Card>
           <ChipGroup
-            label="Result name lines"
+            label="结果名称行数"
             options={RESULT_NAME_LINES}
             value={prefs.resultNameLines}
             onChange={(resultNameLines) => update({ resultNameLines })}
           />
         </Card>
-        <Caption>How many lines a long result name can use in Search.</Caption>
+        <Caption>搜索结果长名称可用的行数。</Caption>
       </View>
 
       <View style={styles.section}>
-        <SectionHeader title="Show sources for" />
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.filterRow} accessibilityRole="radiogroup" accessibilityLabel="Show sources for">
+        <SectionHeader title="显示来源" />
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.filterRow} accessibilityRole="radiogroup" accessibilityLabel="显示来源">
           {CATEGORY_ORDER.filter((c) => c !== 'adult' || prefs.adult).map((c) => (
             <Chip key={c} label={CATEGORY_LABEL[c]} role="radio" selected={category === c} onPress={() => setCategory(c)} />
           ))}
@@ -311,7 +311,7 @@ export default function SearchProvidersSettings() {
       </View>
 
       <View style={styles.section}>
-        <SectionHeader title={`On · ${onList.length + checkList.length}`} />
+        <SectionHeader title={`已启用 · ${onList.length + checkList.length}`} />
         <Card>
           {onList.length === 0 ? (
             <EmptyBlock icon="search" title={empty.settingsSourcesNoneOn.title} body={empty.settingsSourcesNoneOn.body} />
@@ -340,7 +340,7 @@ export default function SearchProvidersSettings() {
 
       {shownOff.length > 0 ? (
         <View style={styles.section}>
-          <SectionHeader title="Off" />
+          <SectionHeader title="未启用" />
           <Card>
             {shownOff.map((p, i) => {
               const n = note(p);
@@ -363,18 +363,18 @@ export default function SearchProvidersSettings() {
       ) : null}
 
       <View style={styles.section}>
-        <SectionHeader title="Your own indexer" />
+        <SectionHeader title="你自己的搜索站" />
         <Card>
           <ListRow
             icon="plus"
-            title="Connect Jackett or Prowlarr"
-            subtitle="Search any tracker your server supports, including private ones"
+            title="连接 Jackett 或 Prowlarr"
+            subtitle="搜索你服务器支持的任何追踪器（包括私有追踪器）"
             onPress={() => setTorznabOpen(true)}
           />
         </Card>
       </View>
 
-      <Caption>Maglev doesn't host or index anything. Sources are third-party websites; you're responsible for what you download.</Caption>
+      <Caption>Maglev 不托管或索引资源，来源均为第三方网站。请对下载内容负责。</Caption>
 
       <ProviderSheet
         provider={open}

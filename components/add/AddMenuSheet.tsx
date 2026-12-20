@@ -50,12 +50,12 @@ export function AddMenuSheet({ visible, onClose, clipboard, onPaste, onType, onA
   return (
     <Sheet visible={visible} onClose={onClose} title={addMenu.title} testID="add-menu-sheet" returnFocusRef={returnFocusRef}>
       <View style={styles.stack}>
-        <ListRow icon="clipboard" title="Paste link" subtitle={hint ?? addMenu.pasteHint} onPress={pick(onPaste)} />
-        <ListRow icon="link" title="Type a link" subtitle={addMenu.typeHint} onPress={pick(onType)} />
+        <ListRow icon="clipboard" title="粘贴链接" subtitle={hint ?? addMenu.pasteHint} onPress={pick(onPaste)} />
+        <ListRow icon="link" title="输入链接" subtitle={addMenu.typeHint} onPress={pick(onType)} />
         <ListRow icon="queue" title={addMenu.multipleTitle} subtitle={addMenu.multipleHint} onPress={pick(onAddMultiple)} />
-        <ListRow icon="file" title="Open a .torrent file" subtitle={addMenu.fileHint} onPress={pick(onOpenFile)} />
-        <ListRow icon="search" title="Find on Search" subtitle={addMenu.searchHint} onPress={pick(onSearch)} />
-        <ListRow icon="network" title="Open the browser" subtitle={addMenu.browseHint} onPress={pick(onBrowse)} />
+        <ListRow icon="file" title="打开 .torrent 文件" subtitle={addMenu.fileHint} onPress={pick(onOpenFile)} />
+        <ListRow icon="search" title="在搜索中查找" subtitle={addMenu.searchHint} onPress={pick(onSearch)} />
+        <ListRow icon="network" title="打开浏览器" subtitle={addMenu.browseHint} onPress={pick(onBrowse)} />
       </View>
     </Sheet>
   );

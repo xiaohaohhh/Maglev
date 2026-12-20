@@ -19,8 +19,8 @@ export function ProviderPicker({
   const s = useMemo(() => makeStyles(colors), [colors]);
   const current = presets.find((p) => p.id === value);
   return (
-    <View style={s.wrap} accessibilityRole="radiogroup" accessibilityLabel="Provider">
-      <Text style={s.label}>Provider</Text>
+    <View style={s.wrap} accessibilityRole="radiogroup" accessibilityLabel="提供商">
+      <Text style={s.label}>提供商</Text>
       <View style={s.chips}>
         {presets.map((p) => (
           <Chip key={p.id} role="radio" label={p.label} selected={p.id === value} onPress={() => onChange(p.id)} />

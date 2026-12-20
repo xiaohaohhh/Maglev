@@ -103,7 +103,7 @@ export default function BrowserBookmarksScreen() {
           <TextField
             leadingIcon="search"
             clearable
-            clearLabel="Clear search"
+            clearLabel="清除搜索"
             value={text}
             onChangeText={setText}
             placeholder={bookmarkCopy.searchPlaceholder}

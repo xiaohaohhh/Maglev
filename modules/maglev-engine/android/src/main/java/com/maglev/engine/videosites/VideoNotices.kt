@@ -117,7 +117,7 @@ object VideoNotices {
                 .setSilent(true)
                 .setCategory(NotificationCompat.CATEGORY_PROGRESS)
                 .setContentIntent(open(c, queueRoute(queueId), idFor(queueId)))
-                .addAction(0, "Stop adding", stopQueue(c, queueId))
+                .addAction(0, "停止添加", stopQueue(c, queueId))
                 .build(),
         )
     }
@@ -150,7 +150,7 @@ object VideoNotices {
             .setAutoCancel(true)
             .setCategory(if (allAdded) NotificationCompat.CATEGORY_STATUS else NotificationCompat.CATEGORY_ERROR)
             .setContentIntent(open(c, queueRoute(id), nid))
-            .addAction(0, "Show details", open(c, queueRoute(id), nid + 1))
+            .addAction(0, "查看详情", open(c, queueRoute(id), nid + 1))
         // A confirmation is not work: it goes by itself, quietly, and a later batch's takes its place.
         if (allAdded) b.setSilent(true).setTimeoutAfter(ADDED_TIMEOUT_MS)
         post(c, nid, b.build())
@@ -215,7 +215,7 @@ object QueueText {
     /** [added]: what the queue added; [already]: entries that were in Maglev before (not added, not missing either). */
     data class Counts(val total: Int, val added: Int, val notAdded: Int, val already: Int = 0)
 
-    fun progress(at: Int, total: Int) = "Adding $at of $total…"
+    fun progress(at: Int, total: Int) = "正在添加 $at/$total 项…"
 
     fun counts(q: JSONObject): Counts {
         val arr = q.optJSONArray("entries") ?: return Counts(0, 0, 0)

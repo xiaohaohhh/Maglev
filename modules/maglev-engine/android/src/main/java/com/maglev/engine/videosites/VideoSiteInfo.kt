@@ -587,7 +587,7 @@ object VideoSiteInfo {
         val chosenLead = phoneLead ?: pool0.firstOrNull { !description(it) } ?: pool0.firstOrNull()
         val soundName = if (trackGroups.size > 1 && chosenLead != null) {
             val first = trackGroups[trackKey(chosenLead)]?.minByOrNull { it.index }
-            first?.let { languageName(str(it.f, "language")?.trim()).ifEmpty { "Track ${it.index + 1}" } }
+            first?.let { languageName(str(it.f, "language")?.trim()).ifEmpty { "第 ${it.index + 1} 条" } }
         } else {
             null
         }
@@ -893,12 +893,12 @@ object VideoSiteInfo {
 
     /** Names for the codes sites use, as `LANGUAGE_NAMES` in utils/videoSites.ts (the app has no Intl.DisplayNames). */
     private val LANGUAGE_NAMES = mapOf(
-        "ar" to "Arabic", "bn" to "Bengali", "cs" to "Czech", "da" to "Danish", "de" to "German", "el" to "Greek", "en" to "English", "es" to "Spanish",
-        "fa" to "Persian", "fi" to "Finnish", "fil" to "Filipino", "fr" to "French", "he" to "Hebrew", "hi" to "Hindi", "hu" to "Hungarian",
-        "id" to "Indonesian", "it" to "Italian", "ja" to "Japanese", "kn" to "Kannada", "ko" to "Korean", "ml" to "Malayalam", "mr" to "Marathi",
-        "ms" to "Malay", "nl" to "Dutch", "no" to "Norwegian", "pa" to "Punjabi", "pl" to "Polish", "pt" to "Portuguese", "ro" to "Romanian",
-        "ru" to "Russian", "sv" to "Swedish", "ta" to "Tamil", "te" to "Telugu", "th" to "Thai", "tr" to "Turkish", "uk" to "Ukrainian", "ur" to "Urdu",
-        "vi" to "Vietnamese", "zh" to "Chinese",
+        "ar" to "阿拉伯语", "bn" to "孟加拉语", "cs" to "捷克语", "da" to "丹麦语", "de" to "德语", "el" to "希腊语", "en" to "英语", "es" to "西班牙语",
+        "fa" to "波斯语", "fi" to "芬兰语", "fil" to "菲律宾语", "fr" to "法语", "he" to "希伯来语", "hi" to "印地语", "hu" to "匈牙利语",
+        "id" to "印度尼西亚语", "it" to "意大利语", "ja" to "日语", "kn" to "卡纳达语", "ko" to "韩语", "ml" to "马拉雅拉姆语", "mr" to "马拉地语",
+        "ms" to "马来语", "nl" to "荷兰语", "no" to "挪威语", "pa" to "旁遮普语", "pl" to "波兰语", "pt" to "葡萄牙语", "ro" to "罗马尼亚语",
+        "ru" to "俄语", "sv" to "瑞典语", "ta" to "泰米尔语", "te" to "泰卢固语", "th" to "泰语", "tr" to "土耳其语", "uk" to "乌克兰语", "ur" to "乌尔都语",
+        "vi" to "越南语", "zh" to "中文",
     )
 
     /** As `languageName` in utils/videoSites.ts: "es-419" is "Spanish (Latin America)", an unknown code stays as it is, nothing is "". */

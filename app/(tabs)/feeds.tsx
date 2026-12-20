@@ -264,7 +264,7 @@ export default function FeedsScreen() {
         await startTorrent(item.source);
         setSessionAdded((p) => new Set(p).add(key));
         markSeen([item]);
-        show({ tone: 'success', title: 'Added to Transfers', body: note ?? undefined, actionLabel: 'View', onAction: () => router.push('/' as never) });
+        show({ tone: 'success', title: '已添加到传输', body: note ?? undefined, actionLabel: '查看', onAction: () => router.push('/' as never) });
       } catch (e) {
         const { duplicate, notice: n } = addErrorNotice(e, () => {
           void restartEngine().then((ok) => {
@@ -300,10 +300,10 @@ export default function FeedsScreen() {
   const sheet = (
     <>
       <NewFeedSheet visible={sheetOpen} onClose={() => setSheetOpen(false)} onSubmit={addFeed} />
-      <Sheet visible={!!removing} onClose={() => setRemoving(null)} title={`Remove ${removing?.name ?? 'feed'}?`} subtitle="Torrents you already added stay in your list.">
+      <Sheet visible={!!removing} onClose={() => setRemoving(null)} title={`Remove ${removing?.name ?? 'feed'}?`} subtitle="已添加的种子会保留在传输列表中。">
         <View style={styles.stack}>
           <ButtonPair>
-            <Button label="Remove feed" variant="danger" fullWidth onPress={() => removing && removeFeed(removing)} />
+            <Button label="移除订阅源" variant="danger" fullWidth onPress={() => removing && removeFeed(removing)} />
             <Button label="Cancel" variant="ghost" fullWidth onPress={() => setRemoving(null)} />
           </ButtonPair>
         </View>
@@ -322,13 +322,13 @@ export default function FeedsScreen() {
 
   if (feeds.length === 0) {
     return (
-      <Screen title="Feeds" edges={EDGES_NO_BOTTOM}>
+      <Screen title="订阅" edges={EDGES_NO_BOTTOM}>
         <EmptyBlock
           icon="feeds"
           title={empty.feeds.none.title}
           body={empty.feeds.none.body}
-          primary={{ label: 'New feed', icon: 'plus', onPress: () => setSheetOpen(true) }}
-          secondary={{ label: 'Auto-download rules', onPress: () => router.push('/settings/feeds' as never) }}
+          primary={{ label: '新建订阅源', icon: 'plus', onPress: () => setSheetOpen(true) }}
+          secondary={{ label: '自动下载规则', onPress: () => router.push('/settings/feeds' as never) }}
         />
         {sheet}
       </Screen>
@@ -346,7 +346,7 @@ export default function FeedsScreen() {
             tone="danger"
             title={banners.feeds.loadFailed(f.name).title}
             body={states[f.id]?.error}
-            actionLabel="Retry"
+            actionLabel="重试"
             onAction={() => void loadOne(f)}
             actionBeside
           />
@@ -356,25 +356,25 @@ export default function FeedsScreen() {
   );
 
   return (
-    <Screen title="Feeds" edges={EDGES_NO_BOTTOM}>
+    <Screen title="订阅" edges={EDGES_NO_BOTTOM}>
       <View style={styles.sub}>
         <Text style={styles.subText} accessibilityLiveRegion="polite">
           {`${feeds.length} ${feeds.length === 1 ? 'feed' : 'feeds'} · ${newCount} new`}
         </Text>
-        <Button label="New feed" icon="plus" onPress={() => setSheetOpen(true)} />
+        <Button label="新建订阅源" icon="plus" onPress={() => setSheetOpen(true)} />
       </View>
       <View style={styles.autoRow}>
         {newCount > 0 ? (
           <Button
-            label="Mark all seen"
+            label="全部标为已读"
             variant="ghost"
             onPress={() => markSeen(feeds.flatMap((f) => (states[f.id]?.items ?? []).map((i) => ({ feedId: f.id, id: i.id }))))}
           />
         ) : null}
-        <Button label="Auto-download rules" icon="rule" variant="ghost" onPress={() => router.push('/settings/feeds' as never)} />
+        <Button label="自动下载规则" icon="rule" variant="ghost" onPress={() => router.push('/settings/feeds' as never)} />
       </View>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.chipScroll} contentContainerStyle={styles.chips} accessibilityRole="radiogroup" accessibilityLabel="Feed">
-        <Chip label="All" role="radio" selected={selected === ALL} onPress={() => setSelected(ALL)} />
+        <Chip label="全部" role="radio" selected={selected === ALL} onPress={() => setSelected(ALL)} />
         {feeds.map((f) => (
           <Chip key={f.id} label={f.name} role="radio" selected={selected === f.id} onPress={() => setSelected(f.id)} />
         ))}
@@ -384,7 +384,7 @@ export default function FeedsScreen() {
           <Text style={styles.feedHost} numberOfLines={1}>
             {hostOf(selectedFeed.url)}
           </Text>
-          <Button label="Remove feed" variant="danger" onPress={() => setRemoving(selectedFeed)} />
+          <Button label="移除订阅源" variant="danger" onPress={() => setRemoving(selectedFeed)} />
         </View>
       ) : null}
       <RefreshTrain onRefresh={onRefresh}>

@@ -207,7 +207,7 @@ export function PixelCity({ kind, buckets, busiest, selected, minIndex, peakHour
         const mid = ux(i) + L.bw / 2;
         const top = BASE - Math.max(heights[i], 3);
         if (i === busiest) {
-          out.push({ x: mid, y: top - 9, text: 'Busiest', fill: ink.hi });
+          out.push({ x: mid, y: top - 9, text: '最繁忙', fill: ink.hi });
           out.push({ x: mid, y: top - 3, text: fmtSize(b.downloaded), fill: ink.hi });
         } else out.push({ x: mid, y: top - 3, text: b.downloaded > 0 ? fmtSize(b.downloaded) : '0', fill: ink.muted });
       });
@@ -216,7 +216,7 @@ export function PixelCity({ kind, buckets, busiest, selected, minIndex, peakHour
     if (busiest < 0) return out;
     const bx = ux(busiest) + Math.floor(L.bw / 2);
     const bt = BASE - heights[busiest] - 1;
-    out.push({ x: Math.min(W - 20, Math.max(20, bx + 0.5)), y: bt - 6, text: busiestLabel ?? (kind === 'year' ? 'Busiest week' : 'Busiest day'), fill: ink.hi });
+    out.push({ x: Math.min(W - 20, Math.max(20, bx + 0.5)), y: bt - 6, text: busiestLabel ?? (kind === 'year' ? '最繁忙的一周' : '最繁忙的一天'), fill: ink.hi });
     return out;
   }, [t, kind, buckets, ux, L.bw, heights, busiest, ink, W, busiestLabel]);
   const tick = kind !== 'week' && busiest >= 0 && t == null ? rectD(ux(busiest) + Math.floor(L.bw / 2), BASE - heights[busiest] - 5, 1, 3) : '';

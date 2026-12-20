@@ -35,21 +35,21 @@ export function TimePickerSheet({ visible, title, value, onClose, onSubmit }: Ti
 
   return (
     <Sheet visible={visible} onClose={onClose} title={title}>
-      <Text style={styles.label}>Hour</Text>
-      <View style={styles.grid} accessibilityRole="radiogroup" accessibilityLabel="Hour">
+      <Text style={styles.label}>小时</Text>
+      <View style={styles.grid} accessibilityRole="radiogroup" accessibilityLabel="小时">
         {HOURS.map((h) => (
           <Chip key={h} label={h} role="radio" selected={h === hour} onPress={() => setHour(h)} />
         ))}
       </View>
-      <Text style={styles.label}>Minute</Text>
-      <View style={styles.grid} accessibilityRole="radiogroup" accessibilityLabel="Minute">
+      <Text style={styles.label}>分钟</Text>
+      <View style={styles.grid} accessibilityRole="radiogroup" accessibilityLabel="分钟">
         {minutes.map((m) => (
           <Chip key={m} label={m} role="radio" selected={m === minute} onPress={() => setMinute(m)} />
         ))}
       </View>
       <View style={styles.actions}>
         <ButtonPair>
-          <Button label={`Set ${hour}:${minute}`} fullWidth onPress={() => onSubmit(`${hour}:${minute}`)} />
+          <Button label={`设为 ${hour}:${minute}`} fullWidth onPress={() => onSubmit(`${hour}:${minute}`)} />
           <Button label="Cancel" variant="ghost" fullWidth onPress={onClose} />
         </ButtonPair>
       </View>

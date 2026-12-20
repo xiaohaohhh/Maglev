@@ -440,7 +440,7 @@ export async function testProvider(
   opts: TestOptions = {},
 ): Promise<{ ok: boolean; ms: number; count: number; message: string }> {
   const p = lookup(id, opts.extraProviders);
-  if (!p) return { ok: false, ms: 0, count: 0, message: 'Unknown source' };
+  if (!p) return { ok: false, ms: 0, count: 0, message: '未知来源' };
   const category: Category = p.categories.every((c) => c === 'adult') ? 'adult' : 'all';
   const out = await runProvider({
     provider: p,
@@ -456,6 +456,6 @@ export async function testProvider(
   });
   const { state, count, ms, message } = out.status;
   if (state === 'done') return { ok: true, ms, count, message: `Working. ${count} result${count === 1 ? '' : 's'}.` };
-  if (state === 'empty') return { ok: true, ms, count: 0, message: 'Reachable. No results for the test search.' };
+  if (state === 'empty') return { ok: true, ms, count: 0, message: '可连接。测试搜索没有结果。' };
   return { ok: false, ms, count: 0, message: message ?? 'Failed' };
 }

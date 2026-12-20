@@ -16,7 +16,7 @@ export function OpenRouterSignInButton({ onPress, primary = true }: { onPress: (
   const s = useMemo(() => makeStyles(colors), [colors]);
   return (
     <View style={s.wrap}>
-      <Button label="Sign in with OpenRouter" onPress={onPress} variant={primary ? 'primary' : 'secondary'} fullWidth testID="assistant-sign-in" />
+      <Button label="用 OpenRouter 登录" onPress={onPress} variant={primary ? 'primary' : 'secondary'} fullWidth testID="assistant-sign-in" />
       <Text style={s.caption}>One account works with many AI models. You sign in on openrouter.ai, then paste the code it shows you.</Text>
       <Text style={s.caption}>{TERMINAL_NOTE}</Text>
     </View>
@@ -68,14 +68,14 @@ export function OpenRouterCodeEntry({
   };
   return (
     <View style={s.wrap}>
-      <Text style={s.title}>{exchanging ? 'Getting your key' : 'Finish on OpenRouter'}</Text>
+      <Text style={s.title}>{exchanging ? '正在获取密钥' : '在 OpenRouter 完成授权'}</Text>
       {exchanging ? (
-        <Text style={s.caption}>Hang on a moment.</Text>
+        <Text style={s.caption}>请稍等片刻。</Text>
       ) : (
         <>
-          <Text style={s.caption}>Sign in and tap Allow. OpenRouter shows a code. Copy it, come back, and tap Paste code. The code works for 10 minutes.</Text>
+          <Text style={s.caption}>登录并点按允许。OpenRouter 显示一个代码。复制它，回来点按粘贴代码。代码 10 分钟内有效。</Text>
           <Text style={s.caption}>{TERMINAL_NOTE}</Text>
-          <Field label="Code from OpenRouter" value={code} onChangeText={setCode} placeholder="Paste the code" onSubmitEditing={() => onSubmit(code)} testID="assistant-code" />
+          <Field label="OpenRouter 发来的代码" value={code} onChangeText={setCode} placeholder="粘贴代码" onSubmitEditing={() => onSubmit(code)} testID="assistant-code" />
           {error ? (
             <Text style={s.error} accessibilityLiveRegion="polite">
               {error}
@@ -84,9 +84,9 @@ export function OpenRouterCodeEntry({
         </>
       )}
       <View style={s.actions}>
-        {exchanging ? null : <Button label="Paste code" variant="secondary" onPress={paste} testID="assistant-code-paste" />}
-        {exchanging ? null : <Button label="Continue" onPress={() => onSubmit(code)} disabled={!code.trim()} testID="assistant-code-continue" />}
-        <Button label="Cancel" variant="ghost" onPress={onCancel} testID="assistant-sign-in-cancel" />
+        {exchanging ? null : <Button label="粘贴代码" variant="secondary" onPress={paste} testID="assistant-code-paste" />}
+        {exchanging ? null : <Button label="继续" onPress={() => onSubmit(code)} disabled={!code.trim()} testID="assistant-code-continue" />}
+        <Button label="取消" variant="ghost" onPress={onCancel} testID="assistant-sign-in-cancel" />
       </View>
     </View>
   );

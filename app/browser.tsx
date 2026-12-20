@@ -1265,7 +1265,7 @@ function BrowserScreen({ inTab = false }: { inTab?: boolean }) {
       showNotice(
         {
           message: notices.browser.batchDone(result.added, result.duplicate, result.failed.length, queued),
-          ...(result.failed.length > 0 ? { actionLabel: 'Retry', onAction: () => void runBatchFor(result.failed, queued) } : {}),
+          ...(result.failed.length > 0 ? { actionLabel: '重试', onAction: () => void runBatchFor(result.failed, queued) } : {}),
         },
         result.failed.length > 0 ? 8000 : 5000,
       );
@@ -1599,7 +1599,7 @@ function BrowserScreen({ inTab = false }: { inTab?: boolean }) {
             <Pressable
               onPress={() => setMenuOpen(true)}
               accessibilityRole="button"
-              accessibilityLabel="More"
+              accessibilityLabel="更多"
               disabled={!ready}
               style={styles.tabButton}
             >
@@ -1660,7 +1660,7 @@ function BrowserScreen({ inTab = false }: { inTab?: boolean }) {
               accessible
               accessibilityRole="button"
               accessibilityLabel={idleText ? `Address, ${idleText}` : 'Address, search or type an address'}
-              accessibilityHint="Double tap to type an address"
+              accessibilityHint="双击输入地址"
               accessibilityActions={[{ name: 'activate' }]}
               onAccessibilityAction={(e) => {
                 if (e.nativeEvent.actionName === 'activate' && ready) startEditing();
@@ -1793,7 +1793,7 @@ function BrowserScreen({ inTab = false }: { inTab?: boolean }) {
               title={empty.browser.crashed.title}
               body={empty.browser.crashed.body}
               primary={{
-                label: 'Reload',
+                label: '重新加载',
                 onPress: () => {
                   haptic('tap');
                   patch(activeId, (d) => void (d.crashed = false));
@@ -2075,7 +2075,7 @@ function BrowserScreen({ inTab = false }: { inTab?: boolean }) {
         actions={
           <ButtonPair>
             <Button label={browserTabs.thisPage.clearSiteAction} variant="danger" fullWidth onPress={() => void clearSiteData()} />
-            <Button label="Cancel" variant="secondary" fullWidth onPress={() => setClearSiteOpen(false)} />
+            <Button label="取消" variant="secondary" fullWidth onPress={() => setClearSiteOpen(false)} />
           </ButtonPair>
         }
       >

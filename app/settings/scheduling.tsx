@@ -106,18 +106,18 @@ export default function SchedulingSettings() {
   };
 
   return (
-    <SettingsPage title="Scheduling">
+    <SettingsPage title="计划任务">
       <Stack.Screen options={{ headerShown: false }} />
       <Card>
         <ListRow
           icon="schedule"
-          title="Use a schedule"
-          subtitle="Pause or slow downloads at set times."
+          title="使用计划"
+          subtitle="在设定时间暂停或减速下载。"
           accessory={
             <Toggle
               value={schedule.enabled}
               onValueChange={(enabled) => updateSchedule({ enabled })}
-              accessibilityLabel="Use a schedule"
+              accessibilityLabel="使用计划"
             />
           }
         />
@@ -128,7 +128,7 @@ export default function SchedulingSettings() {
 
       {hasNightRule ? null : (
         <Button
-          label={`Only download at night (${NIGHT_PRESET.start}–${NIGHT_PRESET.end})`}
+          label={`仅在夜间下载（${NIGHT_PRESET.start}–${NIGHT_PRESET.end}）`}
           variant="secondary"
           icon="moon"
           onPress={() => {
@@ -139,7 +139,7 @@ export default function SchedulingSettings() {
       )}
 
       <View style={styles.section}>
-        <SectionHeader title="Rules" />
+        <SectionHeader title="规则" />
         {schedule.rules.length === 0 ? (
           <EmptyBlock icon="schedule" title={empty.settingsScheduleRules.title} body={empty.settingsScheduleRules.body} />
         ) : (
@@ -155,7 +155,7 @@ export default function SchedulingSettings() {
           </Card>
         )}
         <Button
-          label="Add rule"
+          label="添加规则"
           icon="plus"
           variant="secondary"
           onPress={() => setEditing({ rule: pauseRule('09:00', '17:00'), isNew: true })}

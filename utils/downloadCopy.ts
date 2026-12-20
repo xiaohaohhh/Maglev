@@ -194,9 +194,9 @@ export function downloadProgressLabel(d: DownloadSnapshot): string {
   // A finished file is known by its size, or by the bytes it has when the server never said.
   if (d.state === 'finished') {
     const known = d.size && d.size > 0 ? d.size : d.downloaded;
-    return known > 0 ? `done, ${formatBytes(known)}` : 'done';
+    return known > 0 ? `已完成，${formatBytes(known)}` : '已完成';
   }
-  if (audioConvertFraction(d) === null && isSizeUnknown(d)) return d.downloaded > 0 ? `${formatBytes(d.downloaded)} so far` : 'size unknown';
+  if (audioConvertFraction(d) === null && isSizeUnknown(d)) return d.downloaded > 0 ? `已下载 ${formatBytes(d.downloaded)}` : '大小未知';
   return `${Math.round(downloadProgress(d) * 100)} percent`;
 }
 
@@ -461,26 +461,26 @@ export function downloadCaption(d: DownloadSnapshot, ctx: BlockContext = {}): st
 }
 
 const A = {
-  pause: { kind: 'pause', icon: 'pause', label: 'Pause' },
-  resume: { kind: 'resume', icon: 'play', label: 'Resume' },
-  resumeAnyway: { kind: 'resumeAnyway', icon: 'play', label: 'Resume anyway' },
-  resumeMobile: { kind: 'resumeAnyway', icon: 'play', label: 'Download now on mobile data' },
-  retry: { kind: 'retry', icon: 'retry', label: 'Retry' },
-  restart: { kind: 'restart', icon: 'retry', label: 'Start over' },
-  downloadAgain: { kind: 'downloadAgain', icon: 'retry', label: 'Download again' },
-  removeFromList: { kind: 'remove', icon: 'trash', label: 'Remove from list' },
-  allowDevice: { kind: 'allowDevice', icon: 'link', label: 'Allow this device' },
-  open: { kind: 'open', icon: 'external', label: 'Open' },
-  install: { kind: 'open', icon: 'file-app', label: 'Install' },
-  newLink: { kind: 'newLink', icon: 'link', label: 'Paste new link' },
+  pause: { kind: 'pause', icon: 'pause', label: '暂停' },
+  resume: { kind: 'resume', icon: 'play', label: '继续' },
+  resumeAnyway: { kind: 'resumeAnyway', icon: 'play', label: '仍要继续' },
+  resumeMobile: { kind: 'resumeAnyway', icon: 'play', label: '使用移动数据继续下载' },
+  retry: { kind: 'retry', icon: 'retry', label: '重试' },
+  restart: { kind: 'restart', icon: 'retry', label: '重新开始' },
+  downloadAgain: { kind: 'downloadAgain', icon: 'retry', label: '重新下载' },
+  removeFromList: { kind: 'remove', icon: 'trash', label: '从列表移除' },
+  allowDevice: { kind: 'allowDevice', icon: 'link', label: '允许此设备' },
+  open: { kind: 'open', icon: 'external', label: '打开' },
+  install: { kind: 'open', icon: 'file-app', label: '安装' },
+  newLink: { kind: 'newLink', icon: 'link', label: '粘贴新链接' },
   // A share link with no file behind it can't take a new link (that keeps the bytes of the same file): Add a link opens.
-  pasteAnother: { kind: 'pasteAnother', icon: 'link', label: 'Paste another link' },
-  freshLink: { kind: 'freshLink', icon: 'retry', label: 'Update' },
-  debridFresh: { kind: 'freshLink', icon: 'retry', label: 'Get a fresh link' },
-  remove: { kind: 'remove', icon: 'trash', label: 'Remove' },
-  pickFolder: { kind: 'pickFolder', icon: 'folder', label: 'Pick folder again' },
-  openSettings: { kind: 'openNetworkSettings', icon: 'settings', label: 'Open settings' },
-  freeSpace: { kind: 'freeSpace', icon: 'trash', label: 'Free up space' },
+  pasteAnother: { kind: 'pasteAnother', icon: 'link', label: '粘贴其他链接' },
+  freshLink: { kind: 'freshLink', icon: 'retry', label: '更新' },
+  debridFresh: { kind: 'freshLink', icon: 'retry', label: '获取新链接' },
+  remove: { kind: 'remove', icon: 'trash', label: '移除' },
+  pickFolder: { kind: 'pickFolder', icon: 'folder', label: '重新选择文件夹' },
+  openSettings: { kind: 'openNetworkSettings', icon: 'settings', label: '打开设置' },
+  freeSpace: { kind: 'freeSpace', icon: 'trash', label: '腾出空间' },
   chooseExisting: { kind: 'chooseExisting', icon: 'folder', label: existingFile.choose },
 } as const satisfies Record<string, DownloadAction>;
 
@@ -513,7 +513,7 @@ export function downloadActions(d: DownloadSnapshot, ctx: BlockContext = {}): Do
         const reason = reasonFor(d.pausedBy, ctx);
         const out: DownloadAction[] = [];
         if (reason?.override && (d.pausedBy !== 'wifi_only' || wifiOverrideAllowed(ctx?.blocks))) out.push(d.pausedBy === 'wifi_only' ? A.resumeMobile : A.resumeAnyway);
-        if (reason?.setting) out.push({ kind: 'openNetworkSettings', icon: 'settings', label: 'Change in Settings', route: reason.setting.route });
+        if (reason?.setting) out.push({ kind: 'openNetworkSettings', icon: 'settings', label: '在设置中修改', route: reason.setting.route });
         return out;
       }
       return [A.resume];
@@ -629,8 +629,8 @@ export function probeErrorView(
   // No connection says nothing is wrong with the link, so the page must not blame it.
   if (k === 'NETWORK') return { title: NO_CONNECTION_TITLE, body: NO_CONNECTION_BODY, primary: 'retry' };
   if (where !== 'add') {
-    if (k === 'NOT_A_FILE') return { body: 'This is a web page, not a file. Open the page and use its own download button.', primary: 'pasteAnother' };
-    if (k === 'AUTH_REQUIRED') return { body: 'This site wants you to sign in. Sign in on the site, then use its download button again.', primary: 'pasteAnother' };
+    if (k === 'NOT_A_FILE') return { body: '这是网页，不是文件。打开页面用它自己的下载按钮。', primary: 'pasteAnother' };
+    if (k === 'AUTH_REQUIRED') return { body: '此站点要求登录。在站点登录，再使用它的下载按钮。', primary: 'pasteAnother' };
     if (k === 'LINK_REFUSED') return { body: where === 'file' ? BROWSER_FILE_REFUSED : BROWSER_LINK_REFUSED, primary: 'pasteAnother' };
   }
   // Trying again fails the same way; the user can change the setting or add it now and let it wait.
@@ -652,24 +652,24 @@ export function removeCopy(d: DownloadSnapshot): { keepLabel: string; deleteLabe
   // The file is already gone, so there is nothing to keep or delete: the row just leaves the list.
   if (d.state === 'finished' && d.fileMissing) {
     return {
-      keepLabel: 'Remove from list',
-      deleteLabel: 'Remove from list',
-      subtitle: 'The file is already gone from your device.',
+      keepLabel: '从列表移除',
+      deleteLabel: '从列表移除',
+      subtitle: '文件已从你的设备消失。',
       canDelete: false,
     };
   }
   if (d.state === 'finished') {
     return {
-      keepLabel: 'Remove (keep file)',
-      deleteLabel: 'Remove and delete file',
-      subtitle: 'The file can stay on your device or be deleted too.',
+      keepLabel: '移除（保留文件）',
+      deleteLabel: '移除并删除文件',
+      subtitle: '文件可保留在设备上，也可删除。',
       canDelete: true,
     };
   }
   return {
-    keepLabel: 'Remove (keep partial file)',
-    deleteLabel: 'Remove and delete partial file',
-    subtitle: 'The part that was downloaded can stay on your device or be deleted too.',
+    keepLabel: '移除（保留部分文件）',
+    deleteLabel: '移除并删除部分文件',
+    subtitle: '已下载的部分可保留在设备上，也可删除。',
     canDelete: true,
   };
 }
@@ -693,9 +693,9 @@ export const CANT_RESUME_HINT = "This server can't resume. Pausing starts over."
  */
 export function linkProblem(d: DownloadSnapshot): { title: string; body: string } {
   if (d.linkNotKept === true) return { title: keptLinkCopy.title, body: keptLinkCopy.body };
-  if (d.error?.code === 'AUTH_REQUIRED') return { title: 'Needs sign-in', body: AUTH_BODY };
-  if (d.error?.code === 'LINK_REFUSED') return { title: 'Site refused', body: LINK_REFUSED_TEXT };
-  return { title: 'Link expired', body: d.error?.message || 'The server no longer accepts this link.' };
+  if (d.error?.code === 'AUTH_REQUIRED') return { title: '需要登录', body: AUTH_BODY };
+  if (d.error?.code === 'LINK_REFUSED') return { title: '站点拒绝', body: LINK_REFUSED_TEXT };
+  return { title: '链接已失效', body: d.error?.message || 'The server no longer accepts this link.' };
 }
 
 /**
@@ -719,29 +719,29 @@ export function sourceHost(urlDisplay: string): string {
 // ---- "Why it hasn't started" and "Why it stopped" ----
 
 export const whyCopy = {
-  connectingTitle: "Why it hasn't started",
-  waitingTitle: 'Why it stopped',
-  torrentConnecting: 'Maglev knows who has this and is connecting to them. Popular torrents usually start within a minute.',
-  torrentNoPeers: 'No one sharing this has been found yet. Maglev keeps asking trackers and other peers.',
+  connectingTitle: "尚未开始的原因",
+  waitingTitle: '停止原因',
+  torrentConnecting: 'Maglev 知道谁有它，正在连接它们。热门种子通常一分钟内开始。',
+  torrentNoPeers: '暂未找到分享者。Maglev 会继续询问追踪器与其他节点。',
   /** Peers are known but none has answered yet. */
   torrentNoneReached: (found: number) =>
     `Maglev found ${found.toLocaleString('en-US')} ${found === 1 ? 'peer' : 'peers'} but none has answered yet. Many are behind home or mobile networks that can't take a connection. Maglev keeps trying the rest.`,
   /** Peers are connected but none has sent anything yet. */
   torrentConnectedNoData: (n: number) =>
     `Connected to ${n} ${n === 1 ? 'peer' : 'peers'}, waiting for one to send data. Peers often make a newcomer wait a little.`,
-  torrentWaiting: (quiet: string) => `No data for ${quiet}. The peers it had stopped sending. Maglev keeps looking.`,
-  stopsWaiting: (limit: string) => ` After ${limit} with no one sharing, it stops waiting.`,
+  torrentWaiting: (quiet: string) => `${quiet} 没有数据。它原有的节点停止了传输。Maglev 继续寻找。`,
+  stopsWaiting: (limit: string) => `无人分享超过 ${limit} 后停止等待。`,
   /** A torrent that has no file list yet. */
-  resolvingSentence: "Maglev needs this torrent's file list from someone who has it.",
-  resolvingNoPeers: ' No one sharing it has been found yet.',
+  resolvingSentence: "Maglev 需要从拥有此种子的节点获取文件列表。",
+  resolvingNoPeers: ' 暂未找到分享者。',
   // Addresses the network returned: nothing says they have this torrent, so they are not called peers.
   resolvingAsking: (n: number) => ` Trying ${n.toLocaleString('en-US')} ${n === 1 ? 'address' : 'addresses'} the network returned.`,
-  askTrackers: 'Ask trackers again',
-  askedWait: (secs: number) => `Asked · try again in ${secs} s`,
-  linkConnecting: (host: string) => `Waiting for ${host} to send the file.`,
-  linkWaiting: (host: string) => `${host} stopped sending. Maglev retries by itself.`,
-  none: ', none sending',
-  labels: { found: 'Peers found', addresses: 'Addresses found', connected: 'Connected', trackers: 'Trackers replied', trying: 'Trying for', lastData: 'Last data', server: 'Server' },
+  askTrackers: '再次询问追踪器',
+  askedWait: (secs: number) => `已询问 · ${secs} 秒后重试`,
+  linkConnecting: (host: string) => `等待 ${host} 发送文件。`,
+  linkWaiting: (host: string) => `${host} 停止了传输。Maglev 会自动重试。`,
+  none: '，无人传输',
+  labels: { found: '已发现节点', addresses: '已发现地址', connected: '已连接', trackers: '追踪器已响应', trying: '尝试中', lastData: '最后收到数据', server: '服务器' },
 } as const;
 
 /** The block's content. The screen draws it; `askTrackers` says whether the "Ask trackers again" button belongs. */

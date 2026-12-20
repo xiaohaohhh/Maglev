@@ -46,8 +46,8 @@ export const BANNER_ORDER: readonly ActiveBlockTag[] = [
   'seed_metered',
 ];
 
-const NETWORK: ReasonSetting = { label: 'Network', route: '/settings/network' };
-const POWER: ReasonSetting = { label: 'Power', route: '/settings/power' };
+const NETWORK: ReasonSetting = { label: '网络', route: '/settings/network' };
+const POWER: ReasonSetting = { label: '电源', route: '/settings/power' };
 
 function clock(epochMs: number): string {
   const d = new Date(epochMs);
@@ -65,7 +65,7 @@ export function reasonFor(key: string | null | undefined, ctx: BlockContext = {}
   switch (key) {
     case 'wifi_only': {
       // Metered is not always mobile data (hotspot, metered Wi-Fi). The short form stays short.
-      return fixed(key, 'Waiting for Wi-Fi', 'Waiting for Wi-Fi', 'Wi-Fi only is on, and this connection is metered.', { label: 'Wi-Fi only', route: '/settings/network' }, true);
+      return fixed(key, 'Waiting for Wi-Fi', 'Waiting for Wi-Fi', 'Wi-Fi only is on, and this connection is metered.', { label: '仅 Wi-Fi', route: '/settings/network' }, true);
     }
     case 'battery': {
       const th = block?.thresholdPct;
@@ -75,27 +75,27 @@ export function reasonFor(key: string | null | undefined, ctx: BlockContext = {}
         th != null
           ? `Transfers pause when the battery is under ${th}% and not charging.${lv != null ? ` It's at ${lv}%.` : ''}`
           : 'Transfers pause when the battery is low and not charging.';
-      return fixed(key, title, title, body, { label: 'Battery cut-off', route: '/settings/power' }, true);
+      return fixed(key, title, title, body, { label: '低电量暂停', route: '/settings/power' }, true);
     }
     case 'charging_only':
-      return fixed(key, 'Waiting for the charger', 'Waiting for the charger', 'Charging only is on.', { label: 'Charging only', route: '/settings/power' }, true);
+      return fixed(key, 'Waiting for the charger', 'Waiting for the charger', 'Charging only is on.', { label: '仅充电时下载', route: '/settings/power' }, true);
     case 'network_unvalidated':
       // Also fires when the router has no internet; a sign-in page is only a possibility.
       return fixed(key, 'Waiting for internet', 'Waiting for internet', "This network can't reach the internet. If it has a sign-in page, open it.", null, false);
     case 'vpn_required':
-      return fixed(key, 'Waiting for VPN', 'Waiting for VPN', 'VPN only is on, and no VPN is connected.', { label: 'VPN only', route: '/settings/network' }, false);
+      return fixed(key, 'Waiting for VPN', 'Waiting for VPN', 'VPN only is on, and no VPN is connected.', { label: '仅通过 VPN 下载', route: '/settings/network' }, false);
     case 'offline':
       return fixed(key, 'No internet connection', 'No internet connection', "Transfers go on when the connection is back.", null, false);
     case 'schedule': {
       // A time that has already passed is stale: say the generic line instead of a past clock time.
       const at = block?.resumesAtMs != null && block.resumesAtMs > (ctx.nowMs ?? Date.now()) ? block.resumesAtMs : null;
       const body = at != null ? `Resumes at ${clock(at)}.` : "Your schedule doesn't allow transfers now.";
-      return fixed(key, 'Paused by your schedule', 'Paused by your schedule', body, { label: 'Schedule', route: '/settings/scheduling' }, true);
+      return fixed(key, 'Paused by your schedule', 'Paused by your schedule', body, { label: '计划', route: '/settings/scheduling' }, true);
     }
     case 'storage_full':
-      return fixed(key, 'Storage full', 'Storage almost full', 'Maglev keeps some space free on your phone. Free up space to continue.', { label: 'Storage', route: '/settings/storage' }, false);
+      return fixed(key, 'Storage full', 'Storage almost full', 'Maglev keeps some space free on your phone. Free up space to continue.', { label: '存储', route: '/settings/storage' }, false);
     case 'seed_metered':
-      return fixed(key, 'Sharing waits for Wi-Fi', 'Sharing waits for Wi-Fi', 'Seeding on mobile data is off.', { label: 'Seeding on mobile data', route: '/settings/network' }, false);
+      return fixed(key, 'Sharing waits for Wi-Fi', 'Sharing waits for Wi-Fi', 'Seeding on mobile data is off.', { label: '移动数据下做种', route: '/settings/network' }, false);
     case 'fgs_timeout':
       return fixed(key, 'Stopped in the background', 'Stopped in the background', 'Android stopped Maglev after running a long time in the background. Tap Resume.', null, false);
     case 'queued': {
@@ -106,7 +106,7 @@ export function reasonFor(key: string | null | undefined, ctx: BlockContext = {}
         has ? `Queued · ${n} at a time` : 'Queued',
         'Queued',
         has ? `${n} downloads run at a time. This one starts when one finishes.` : 'Only some downloads run at a time. This one starts when one finishes.',
-        { label: 'Active downloads', route: '/settings/speed' },
+        { label: '进行中的下载', route: '/settings/speed' },
         false,
       );
     }
@@ -128,9 +128,9 @@ export function reasonFor(key: string | null | undefined, ctx: BlockContext = {}
     case 'files_changed':
       return fixed(key, 'Files changed', 'Files changed', 'The files on your phone changed since Maglev last checked.', null, false);
     case 'storage_unavailable':
-      return fixed(key, 'SD card removed', 'Storage not available', "The folder isn't available. Is the SD card in?", { label: 'Storage', route: '/settings/storage' }, false);
+      return fixed(key, 'SD card removed', 'Storage not available', "The folder isn't available. Is the SD card in?", { label: '存储', route: '/settings/storage' }, false);
     case 'no_peers':
-      return fixed(key, 'No one sharing', 'No one sharing', 'No one has shared this for a while.', { label: 'Stop waiting for peers', route: '/settings/speed' }, false);
+      return fixed(key, 'No one sharing', 'No one sharing', 'No one has shared this for a while.', { label: '不再等待节点', route: '/settings/speed' }, false);
     default:
       return null;
   }

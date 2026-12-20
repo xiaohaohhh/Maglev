@@ -3087,7 +3087,7 @@ object EngineHost {
         return try {
             // Needs the <queries> entry in the module manifest to see other apps on API 30+.
             if (c.packageManager.queryIntentActivities(view, 0).isEmpty()) return noPlayer
-            c.startActivity(Intent.createChooser(view, "Play with").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            c.startActivity(Intent.createChooser(view, "选择播放器").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
             linkedMapOf("ok" to true)
         } catch (e: android.content.ActivityNotFoundException) {
             noPlayer

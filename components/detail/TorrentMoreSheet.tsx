@@ -54,15 +54,15 @@ export function TorrentMoreSheet({
   const busy = state === 'CHECKING' || state === 'INITIALIZING' || state === 'MOVING';
   const styles = useMemo(() => makeStyles(), []);
   return (
-    <Sheet visible={visible} onClose={onClose} title="Torrent options" returnFocusRef={returnFocusRef}>
+    <Sheet visible={visible} onClose={onClose} title="种子选项" returnFocusRef={returnFocusRef}>
       <IconActionRow
         actions={[
-          { key: 'share', icon: 'share', label: 'Share magnet', onPress: onShareMagnet },
+          { key: 'share', icon: 'share', label: '分享磁力链接', onPress: onShareMagnet },
           { key: 'copy', icon: 'magnet', label: 'Copy magnet', onPress: onCopyMagnet },
-          { key: 'delete', icon: 'trash', label: 'Delete', destructive: true, onPress: onDelete },
+          { key: 'delete', icon: 'trash', label: '删除', destructive: true, onPress: onDelete },
         ]}
       />
-      <ListRow title="Speed limit" value={limitSummary ?? 'No limit'} icon="speed-limit" onPress={onSpeedLimit} />
+      <ListRow title="速度限制" value={limitSummary ?? 'No limit'} icon="speed-limit" onPress={onSpeedLimit} />
       {follow ? (
         <ListRow
           title={notificationsCopy.followTitle}
@@ -73,15 +73,15 @@ export function TorrentMoreSheet({
       ) : null}
       {stopWhenDone ? (
         <ListRow
-          title="Stop when done"
-          subtitle={stopWhenDone.own ? 'Only this torrent' : 'Same as in Settings'}
+          title="完成后停止"
+          subtitle={stopWhenDone.own ? '仅此种子' : '与设置相同'}
           icon="upload"
-          accessory={<Toggle value={stopWhenDone.on} onValueChange={stopWhenDone.onChange} accessibilityLabel="Stop when done" />}
+          accessory={<Toggle value={stopWhenDone.on} onValueChange={stopWhenDone.onChange} accessibilityLabel="完成后停止" />}
         />
       ) : null}
       <ListRow
-        title="Move to…"
-        subtitle={state === 'MOVING' ? 'Moving now' : busy ? 'Wait for the current step to finish' : undefined}
+        title="移动到…"
+        subtitle={state === 'MOVING' ? '正在移动' : busy ? '等待当前步骤完成' : undefined}
         icon="move"
         disabled={busy}
         onPress={onMove}
@@ -96,14 +96,14 @@ export function TorrentMoreSheet({
         />
       ) : null}
       <ListRow
-        title="Save .torrent file"
-        subtitle={state === 'INITIALIZING' ? 'Available once the torrent details load' : undefined}
+        title="保存 .torrent 文件"
+        subtitle={state === 'INITIALIZING' ? '加载种子详情后可用' : undefined}
         icon="file"
         disabled={state === 'INITIALIZING' || state === 'MOVING'}
         onPress={onSaveTorrent}
       />
       <View style={styles.gap} />
-      <ListRow title="Fix problems…" icon="recheck" onPress={onFixProblems} />
+      <ListRow title="修复问题…" icon="recheck" onPress={onFixProblems} />
     </Sheet>
   );
 }
@@ -132,15 +132,15 @@ export function FixProblemsSheet({ visible, onClose, state, retryInSecs, onReche
       ? 'Asks trackers again now'
       : 'Available while downloading or seeding';
   return (
-    <Sheet visible={visible} onClose={onClose} title="Fix problems" subtitle="Use these when a download is stuck or a file looks wrong.">
+    <Sheet visible={visible} onClose={onClose} title="修复问题" subtitle="下载卡住或文件异常时用这些。">
       <ListRow
-        title="Recheck files"
-        subtitle={storageGone ? "The SD card isn't there." : filesMissing ? filesMissingCopy.recheckHint : 'Checks every piece against the torrent'}
+        title="重新检查文件"
+        subtitle={storageGone ? "SD 卡未连接。" : filesMissing ? filesMissingCopy.recheckHint : '根据种子校验每个分块'}
         icon="recheck"
         disabled={state === 'INITIALIZING' || state === 'CHECKING' || state === 'MOVING' || storageGone}
         onPress={onRecheck}
       />
-      <ListRow title="Find more peers" subtitle={peersSubtitle} icon="reannounce" disabled={!canReannounce || waiting} onPress={onReannounce} />
+      <ListRow title="寻找更多节点" subtitle={peersSubtitle} icon="reannounce" disabled={!canReannounce || waiting} onPress={onReannounce} />
     </Sheet>
   );
 }

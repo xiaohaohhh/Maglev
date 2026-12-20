@@ -92,12 +92,12 @@ export function VideoSiteUpdates() {
           }
         />
         <ListRow
-          title="Update on mobile data"
+          title="移动数据下更新"
           accessory={
             <Toggle
               value={prefs.videoSitesMobile}
               onValueChange={(videoSitesMobile) => setPrefs({ videoSitesMobile })}
-              accessibilityLabel="Update on mobile data"
+              accessibilityLabel="移动数据下更新"
             />
           }
         />

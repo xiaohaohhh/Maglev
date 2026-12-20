@@ -98,7 +98,7 @@ function Row({
         disabled={unavailable}
         accessibilityRole="button"
         accessibilityLabel={`${shownName}, ${meta}${small ? `, ${foundTray.smallTag}` : ''}${inTransfers ? `, ${foundTray.inTransfers}` : ''}`}
-        accessibilityHint={selecting ? undefined : 'Long-press to select several files'}
+        accessibilityHint={selecting ? undefined : '长按选择多个文件'}
         accessibilityState={selecting ? (unavailable ? { disabled: true } : { checked }) : undefined}
         style={[styles.row, unavailable && styles.rowUnavailable]}
         containerStyle={styles.rowMain}

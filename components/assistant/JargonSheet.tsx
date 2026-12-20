@@ -37,7 +37,7 @@ export function JargonSheet({ termKey, onClose }: JargonSheetProps) {
           {entry.tradeoff ? <Text style={styles.copy}>{entry.tradeoff}</Text> : null}
           {entry.phoneNote ? (
             <Text style={styles.copy}>
-              <Text style={styles.phoneLabel}>On your phone: </Text>
+              <Text style={styles.phoneLabel}>手机上： </Text>
               {entry.phoneNote}
             </Text>
           ) : null}

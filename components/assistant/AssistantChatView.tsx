@@ -137,7 +137,7 @@ export function AssistantChatView({ chat, onOpenSettings, onChooseFiles, onOpenT
         feedback="sink"
         style={styles.iconBtn}
         accessibilityRole="button"
-        accessibilityLabel="What the Assistant can do"
+        accessibilityLabel="助手能做什么"
       >
         <PixelIcon name="about" size={20} color={colors.textMuted} />
       </PressableScale>
@@ -149,7 +149,7 @@ export function AssistantChatView({ chat, onOpenSettings, onChooseFiles, onOpenT
           }}
           style={styles.clear}
           accessibilityRole="button"
-          accessibilityLabel="Clear chat"
+          accessibilityLabel="清空对话"
         >
           <Text style={styles.clearText}>Clear</Text>
         </PressableScale>
@@ -167,17 +167,17 @@ export function AssistantChatView({ chat, onOpenSettings, onChooseFiles, onOpenT
       <EmptyBlock
         icon="assistant"
         title={gateLine}
-        primary={{ label: 'Open settings', onPress: onOpenSettings }}
+        primary={{ label: '打开设置', onPress: onOpenSettings }}
       />
     );
   } else if (items.length === 0) {
     body = (
       <ScrollView contentContainerStyle={styles.empty} keyboardShouldPersistTaps="handled">
         <Suggestions onPick={send} />
-        <Text style={styles.privacy}>Your messages and the names of your downloads go to {chat.providerName}.</Text>
-        <Text style={styles.privacy}>This chat is saved on your phone until you tap Clear.</Text>
+        <Text style={styles.privacy}>你的消息和下载名称会发送给 {chat.providerName}.</Text>
+        <Text style={styles.privacy}>对话保存在手机上，直到你点按清空。</Text>
         <View style={styles.link}>
-          <Button label="What can it do?" variant="ghost" onPress={() => setCapsOpen(true)} />
+          <Button label="它能做什么？" variant="ghost" onPress={() => setCapsOpen(true)} />
         </View>
       </ScrollView>
     );
@@ -200,7 +200,7 @@ export function AssistantChatView({ chat, onOpenSettings, onChooseFiles, onOpenT
   }
 
   return (
-    <Screen title="ASSISTANT" edges={EDGES_NO_BOTTOM} actions={clearAction}>
+    <Screen title="助手" edges={EDGES_NO_BOTTOM} actions={clearAction}>
       <View ref={kb.ref} style={[styles.fill, { paddingBottom: kb.inset }]} collapsable={false}>
         {body}
         {ready ? (
@@ -215,15 +215,15 @@ export function AssistantChatView({ chat, onOpenSettings, onChooseFiles, onOpenT
         ) : items.length > 0 ? (
           <View style={styles.gate}>
             <Text style={styles.gateText}>{gateLine}</Text>
-            <Button label="Open settings" variant="secondary" onPress={onOpenSettings} />
+            <Button label="打开设置" variant="secondary" onPress={onOpenSettings} />
           </View>
         ) : null}
       </View>
-      <Sheet visible={confirmClear} onClose={() => setConfirmClear(false)} title="Clear this chat?" subtitle="Messages and cards go. Downloads stay.">
+      <Sheet visible={confirmClear} onClose={() => setConfirmClear(false)} title="清空此对话？" subtitle="消息和卡片会清空，下载保留。">
         <View style={styles.sheetActions}>
           <ButtonPair>
             <Button
-              label="Clear"
+              label="清空"
               variant="danger"
               fullWidth
               onPress={() => {
@@ -231,7 +231,7 @@ export function AssistantChatView({ chat, onOpenSettings, onChooseFiles, onOpenT
                 chat.clear();
               }}
             />
-            <Button label="Cancel" variant="secondary" fullWidth onPress={() => setConfirmClear(false)} />
+            <Button label="取消" variant="secondary" fullWidth onPress={() => setConfirmClear(false)} />
           </ButtonPair>
         </View>
       </Sheet>

@@ -53,14 +53,14 @@ function FileListRowBase({ file, label = file.path, selecting, selected, hasActi
       onLongPress={() => onLongPress(file)}
       accessibilityRole={selecting ? 'checkbox' : 'button'}
       accessibilityLabel={`${label}, ${formatBytes(file.length)}, ${skipped ? 'skipped' : missing ? 'missing' : `${pct} percent`}, ${priorityWord}`}
-      accessibilityHint={selecting ? undefined : done && !skipped && !missing ? 'Show file options' : 'Change priority'}
+      accessibilityHint={selecting ? undefined : done && !skipped && !missing ? 'Show file options' : '更改优先级'}
       accessibilityState={selecting ? { checked: selected } : undefined}
       scaleTo={0.99}
       style={[styles.card, skipped && styles.cardSkipped, selected && styles.cardSelected]}
     >
       <View style={styles.top}>
         {selecting ? (
-          <Checkbox checked={selected} onChange={() => onPress(file)} accessibilityLabel={`Select ${label}`} />
+          <Checkbox checked={selected} onChange={() => onPress(file)} accessibilityLabel={`选择 ${label}`} />
         ) : (
           <View style={styles.glyph}>
             <PixelIcon name={done && !skipped ? 'check' : fileGlyph(file.path)} size={20} color={iconColor} />
@@ -74,14 +74,14 @@ function FileListRowBase({ file, label = file.path, selecting, selected, hasActi
             {file.priority === 'first' ? (
               <View style={styles.chipFirst}>
                 <PixelIcon name="priority-first" size={16} color={colors.firstFg} />
-                <Text style={styles.chipFirstText}>First</Text>
+                <Text style={styles.chipFirstText}>首次</Text>
               </View>
             ) : null}
             <Text style={styles.meta} numberOfLines={largeText ? undefined : 1}>
               {skipped ? (
-                `Skipped · ${size}`
+                `已跳过 · ${size}`
               ) : missing ? (
-                `Missing · ${size}`
+                `缺失 · ${size}`
               ) : done ? (
                 <>
                   <Text style={styles.metaDone}>Done</Text>
@@ -103,7 +103,7 @@ function FileListRowBase({ file, label = file.path, selecting, selected, hasActi
           <PressableScale
             onPress={() => onOpenActions(file)}
             accessibilityRole="button"
-            accessibilityLabel={`File options for ${label}`}
+            accessibilityLabel={`${label}的文件选项`}
             style={styles.kebab}
           >
             <PixelIcon name="more" size={20} color={colors.textMuted} />

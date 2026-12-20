@@ -287,7 +287,7 @@ export function TabSwitcher({ state, entries, activeId, onSelect, onClose, onNew
     // importantForAccessibility, and the list hides its own header and tabs while a group page is open.
     <View style={[styles.root, { paddingTop: insets.top, paddingBottom: insets.bottom }]} accessibilityViewIsModal>
       <View style={styles.header} {...underGroup}>
-        <IconButton icon="back" accessibilityLabel="Close" onPress={onDismiss} />
+        <IconButton icon="back" accessibilityLabel="关闭" onPress={onDismiss} />
         <Text style={styles.heading} numberOfLines={1} accessibilityRole="header">
           {browserTabs.switcher.title}
         </Text>

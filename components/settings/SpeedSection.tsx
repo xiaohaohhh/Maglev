@@ -22,7 +22,7 @@ export function SpeedSection() {
     mb === Infinity ? setSpeedPreset(dir, 'UNLIMITED') : setSpeedPreset(dir, 'CUSTOM', Math.round(mb * BYTES_PER_MB));
   const typing = (title: string) => ({
     title,
-    subtitle: 'Enter a speed from 0.1 to 1000 MB/s. Drag the slider to the right end for No limit.',
+    subtitle: '输入 0.1 至 1000 MB/s 的速度，将滑块拖至最右端可取消限速。',
     unit: 'MB/s',
     decimal: true,
     toText: (mb: number) => (mb === Infinity ? '' : String(parseFloat(mb.toFixed(2)))),
@@ -34,7 +34,7 @@ export function SpeedSection() {
     <>
       <Card>
         <SliderSetting
-          label="Download limit"
+          label="下载限制"
           stops={SPEED_STOPS}
           value={toMb(b.downloadPreset, b.downloadLimitBytesPerSec)}
           format={formatMb}
@@ -43,7 +43,7 @@ export function SpeedSection() {
           typing={typing('Download limit')}
         />
         <SliderSetting
-          label="Upload limit"
+          label="上传限制"
           stops={SPEED_STOPS}
           value={toMb(b.uploadPreset, b.uploadLimitBytesPerSec)}
           format={formatMb}
@@ -53,13 +53,13 @@ export function SpeedSection() {
         />
       </Card>
       <Card>
-        <ListRow title="Connections per torrent" value={String(b.maxConnectionsPerTorrent)} onPress={() => setConns(true)} />
+        <ListRow title="每个种子的连接数" value={String(b.maxConnectionsPerTorrent)} onPress={() => setConns(true)} />
       </Card>
 
       <InputSheet
         visible={conns}
-        title="Connections per torrent"
-        subtitle="Enter a number from 10 to 500."
+        title="每个种子的连接数"
+        subtitle="输入 10 到 500 的数字。"
         initial={String(b.maxConnectionsPerTorrent)}
         numeric
         validate={(raw) => (parseIntIn(raw, 10, 500) === null ? 'Enter a whole number from 10 to 500.' : null)}

@@ -261,7 +261,7 @@ export function StreamSheet({ item, pageTitle, userAgent = '', pageUrl = '', all
                 <RadioCard
                   key={v.id}
                   title={qualityLabel(v, probe.variants)}
-                  description={v.audio === 'none' ? 'No sound' : `${(v.bandwidth / 1_000_000).toFixed(1)} Mbps`}
+                  description={v.audio === 'none' ? '无音轨' : `${(v.bandwidth / 1_000_000).toFixed(1)} Mbps`}
                   icon="file"
                   selected={v.id === variantId}
                   onPress={() => {
@@ -304,7 +304,7 @@ export function StreamSheet({ item, pageTitle, userAgent = '', pageUrl = '', all
               minLines={1}
               size="lg"
               editable={!adding}
-              accessibilityLabel="File name"
+              accessibilityLabel="文件名"
             />
             <SaveToCard save={save} disabled={adding} />
           </>
@@ -329,7 +329,7 @@ export function StreamSheet({ item, pageTitle, userAgent = '', pageUrl = '', all
           )}
           <View style={styles.actions}>
             <Button
-              label="Copy link"
+              label="复制链接"
               icon={copiedNow ? 'check' : 'copy'}
               variant="ghost"
               onPress={() => {

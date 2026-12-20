@@ -171,9 +171,9 @@ export function CloudflareSolverSheet({
       <View style={[styles.root, { paddingTop: insets.top, paddingBottom: Math.max(insets.bottom, spacing.md) }]} accessibilityViewIsModal>
         <View style={styles.head}>
           <Text ref={titleRef} style={styles.title} accessibilityRole="header">
-            {`Check ${providerName}`}
+            {`验证 ${providerName}`}
           </Text>
-          {hasWebView ? <Text style={styles.caption}>Cloudflare is checking that you're a person. If a box appears, tick it.</Text> : null}
+          {hasWebView ? <Text style={styles.caption}>Cloudflare 正在确认你是真人。如果出现复选框，请勾选。</Text> : null}
         </View>
         <View style={styles.web}>
           {!hasWebView ? (
@@ -196,10 +196,10 @@ export function CloudflareSolverSheet({
           ) : null}
         </View>
         <View style={styles.foot}>
-          {timedOut && hasWebView ? <Text style={styles.error}>Didn't finish. Try again or close.</Text> : null}
+          {timedOut && hasWebView ? <Text style={styles.error}>验证未完成，请重试或关闭。</Text> : null}
           <View style={styles.actions}>
-            {timedOut && hasWebView ? <Button label="Try again" variant="secondary" onPress={() => setAttempt((n) => n + 1)} /> : null}
-            <Button label="Close" variant={!hasWebView ? 'primary' : timedOut ? 'ghost' : 'secondary'} onPress={onClose} />
+            {timedOut && hasWebView ? <Button label="重试" variant="secondary" onPress={() => setAttempt((n) => n + 1)} /> : null}
+            <Button label="关闭" variant={!hasWebView ? 'primary' : timedOut ? 'ghost' : 'secondary'} onPress={onClose} />
           </View>
         </View>
       </View>

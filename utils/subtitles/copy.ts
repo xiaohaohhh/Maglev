@@ -28,15 +28,15 @@ export const DOWNLOAD_WAIT = 'Download';
 /** The Download bar's label once every source has answered and nothing is chosen. */
 export const DOWNLOAD_PICK = 'Pick a subtitle';
 // The "Searching for" row: the name the search uses. The pencil turns on the edit mode.
-export const SEARCHING_FOR_LABEL = 'Searching for';
-export const CHANGE_NAME_LABEL = 'Change the name to search for';
+export const SEARCHING_FOR_LABEL = '搜索名称';
+export const CHANGE_NAME_LABEL = '更改搜索名称';
 // The edit mode.
-export const SEARCH_FOR_LABEL = 'Search for';
+export const SEARCH_FOR_LABEL = '搜索名称';
 export const USE_FILE_NAME = 'Use the file name instead';
 export const TYPE_A_TITLE = 'Type a title';
 export const SEARCH_BUTTON = 'Search';
 export const CANCEL_EDIT_BUTTON = 'Cancel';
-export const CLEAR_NAME_LABEL = 'Clear the name';
+export const CLEAR_NAME_LABEL = '清空名称';
 /** The one status line under the chips while sources are still being asked. */
 export const searchingSources = (asked: number, total: number): string => `Searching\u2026 ${asked} of ${total} ${total === 1 ? 'source' : 'sources'}`;
 const sourcesWord = (n: number): string => `${n} ${n === 1 ? 'source' : 'sources'}`;
@@ -77,7 +77,7 @@ export const NOTICE_NOT_NOW = 'Not now';
 
 /** Shown instead of "No English subtitles found." when a subtitle in that language already sits next to the video. */
 export function alreadyHasCopy(language: string): string {
-  return `This video already has ${languageName(language)} subtitles.`;
+  return `此视频已有${languageName(language)}字幕。`;
 }
 
 /** One-time notice before the first lookup. `names` are the sources that are on. */
@@ -108,30 +108,30 @@ export function errorCopy(code: SubtitleErrorCode, a: CopyArgs = {}): ErrorCopy 
   const source = a.source ?? 'This source';
   switch (code) {
     case 'offline':
-      return { message: "You're offline.", action: 'Retry' };
+      return { message: "未连接网络。", action: 'Retry' };
     case 'timeout':
     case 'error':
     case 'challenge':
-      return { message: `${source} isn't responding.`, action: 'Try again' };
+      return { message: `${source}未响应。`, action: 'Try again' };
     case 'limit':
-      return { message: `${source} says you've reached today's limit.`, action: 'Use another source' };
+      return { message: `${source}的今日额度已用完。`, action: 'Use another source' };
     case 'nothing':
-      return { message: a.language ? `No ${languageName(a.language)} subtitles found.` : 'No subtitles found.', action: 'Other language' };
+      return { message: a.language ? `No ${languageName(a.language)} subtitles found.` : '未找到字幕。', action: 'Other language' };
     case 'missing':
-      return { message: "The video isn't there any more.", action: 'Close' };
+      return { message: "视频文件已不存在。", action: 'Close' };
     case 'CANT_WRITE':
-      return { message: "Maglev can't write to this folder.", action: 'Open folder' };
+      return { message: "Maglev 无法写入此文件夹。", action: 'Open folder' };
     case 'NO_SPACE':
-      return { message: 'Not enough space.', action: 'Close' };
+      return { message: '空间不足。', action: 'Close' };
     case 'VERIFY_FAILED':
-      return { message: "The subtitle didn't save correctly.", action: 'Try again' };
+      return { message: "未能正确保存字幕。", action: 'Try again' };
     case 'unreadable_text':
       return { message: UNREADABLE_TEXT, action: 'Pick another' };
     case 'ambiguous_pack':
       return { message: AMBIGUOUS_PACK, action: 'Pick another' };
     case 'REPLACE_DENIED':
       // Replace failed because another app (or an earlier install) owns the file. Never say "can't write to this folder" here.
-      return { message: 'That file belongs to another app. Save a second copy instead?', action: NAME_TAKEN_ACTIONS.keepBoth };
+      return { message: '该文件属于另一个应用。改为保存一份副本？', action: NAME_TAKEN_ACTIONS.keepBoth };
     case 'NAME_TAKEN':
       return { message: NAME_TAKEN_TITLE, action: NAME_TAKEN_ACTIONS.replace };
     case 'unsupported_archive':

@@ -20,10 +20,10 @@ import { AppIconSection } from '../../components/settings/AppIconSection';
 import type { PixelIconName } from '../../components/PixelIcon';
 
 const MODES = [
-  { value: 'oled', label: 'OLED' },
-  { value: 'dim', label: 'Dim' },
-  { value: 'light', label: 'Light' },
-  { value: 'system', label: 'System' },
+  { value: 'oled', label: '深黑' },
+  { value: 'dim', label: '变暗' },
+  { value: 'light', label: '浅色' },
+  { value: 'system', label: '系统' },
 ] as const;
 // The row's second line and its spoken label, one pair per layout.
 const DENSITY_ROW: Record<TelemetryDensity, { line: string; spoken: string }> = {
@@ -31,14 +31,14 @@ const DENSITY_ROW: Record<TelemetryDensity, { line: string; spoken: string }> = 
   VERBOSE: { line: 'Detailed: adds amounts, connections and timing', spoken: 'Download page look, Detailed, adds amounts, connections and timing' },
 };
 const ACCENTS: { name: AccentName; label: string }[] = [
-  { name: 'lime', label: 'Lime' },
-  { name: 'cyan', label: 'Cyan' },
-  { name: 'pink', label: 'Pink' },
-  { name: 'orange', label: 'Orange' },
-  { name: 'violet', label: 'Violet' },
-  { name: 'blue', label: 'Blue' },
-  { name: 'amber', label: 'Amber' },
-  { name: 'mint', label: 'Mint' },
+  { name: 'lime', label: '黄绿' },
+  { name: 'cyan', label: '青色' },
+  { name: 'pink', label: '粉色' },
+  { name: 'orange', label: '橙色' },
+  { name: 'violet', label: '紫色' },
+  { name: 'blue', label: '蓝色' },
+  { name: 'amber', label: '琥珀' },
+  { name: 'mint', label: '薄荷' },
 ];
 
 // UI only: the cards read it directly and it never reaches the engine.
@@ -46,7 +46,7 @@ const TRANSFER_LINE_CHOICES: readonly { value: NameLines; label: string }[] = [
   { value: 1, label: '1' },
   { value: 2, label: '2' },
   { value: 3, label: '3' },
-  { value: 0, label: 'Full name' },
+  { value: 0, label: '完整名称' },
 ];
 
 const FONT_ICONS: Record<FontStyle, PixelIconName> = { clean: 'interface', retro: 'grid', mono: 'file' };
@@ -63,22 +63,22 @@ export default function InterfaceSettings() {
   const set = (patch: Partial<typeof a>) => updateSettings((prev) => ({ appearance: { ...prev.appearance, ...patch } }));
 
   return (
-    <SettingsPage title="Appearance">
+    <SettingsPage title="外观">
       <Stack.Screen options={{ headerShown: false }} />
       <Card>
         <View style={s.block}>
-          <Text style={s.label}>Mode</Text>
+          <Text style={s.label}>模式</Text>
           <SegmentedControl<AppearanceMode>
             options={MODES}
             value={a.mode}
             onChange={(mode) => set({ mode })}
-            accessibilityLabel="Mode"
+            accessibilityLabel="模式"
           />
           <Caption>System follows your phone.</Caption>
         </View>
         <View style={s.block}>
-          <Text style={s.label}>Accent</Text>
-          <View style={s.swatches} accessibilityRole="radiogroup" accessibilityLabel="Accent">
+          <Text style={s.label}>主题色</Text>
+          <View style={s.swatches} accessibilityRole="radiogroup" accessibilityLabel="主题色">
             {ACCENTS.map(({ name, label }) => {
               const selected = a.accent === name;
               const fill = dark ? accents[name].bright : accents[name].deep;
@@ -129,10 +129,10 @@ export default function InterfaceSettings() {
         </View>
         {/* The "Transfers" heading, then the Download page look row (the old Transfer details control is gone). */}
         <Text style={s.sectionLabel} accessibilityRole="header">
-          Transfers
+          传输
         </Text>
         <ListRow
-          title="Download page look"
+          title="下载页样式"
           subtitle={DENSITY_ROW[a.telemetryDensity].line}
           accessory={
             <View style={s.thumbWrap}>
@@ -142,11 +142,11 @@ export default function InterfaceSettings() {
           }
           onPress={() => setDensityOpen(true)}
           accessibilityLabel={DENSITY_ROW[a.telemetryDensity].spoken}
-          accessibilityHint="Opens the choice with previews"
+          accessibilityHint="打开带预览的选择"
           testID="download-page-row"
         />
         <ChipGroup
-          label="Transfer name lines"
+          label="传输名称行数"
           caption="For long names in Transfers."
           options={TRANSFER_LINE_CHOICES}
           value={transferNameLines}
@@ -162,29 +162,29 @@ export default function InterfaceSettings() {
           minChipWidth={touch.min}
         />
         <ListRow
-          title="Speed totals"
+          title="速度合计"
           subtitle="Total speed and Pause all, above Transfers."
           accessory={
             <Toggle
               value={a.showSpeedTotals}
               onValueChange={(showSpeedTotals) => set({ showSpeedTotals })}
-              accessibilityLabel="Speed totals"
+              accessibilityLabel="速度合计"
             />
           }
         />
         <ListRow
-          title="Swipe to pause or remove"
+          title="滑动暂停或移除"
           subtitle="In Transfers. Files are kept."
           accessory={
             <Toggle
               value={a.swipeActions}
               onValueChange={(swipeActions) => set({ swipeActions })}
-              accessibilityLabel="Swipe to pause or remove"
+              accessibilityLabel="滑动暂停或移除"
             />
           }
         />
         <ListRow
-          title="Vibration"
+          title="振动"
           accessory={
             <Toggle
               value={a.vibration}
@@ -195,17 +195,17 @@ export default function InterfaceSettings() {
                 setHapticsEnabled(vibration);
                 if (vibration) haptic('select');
               }}
-              accessibilityLabel="Vibration"
+              accessibilityLabel="振动"
             />
           }
         />
         <ListRow
-          title="Show file type icons in Transfers"
+          title="在传输中显示文件类型图标"
           accessory={
             <Toggle
               value={a.showFileIcons}
               onValueChange={(showFileIcons) => set({ showFileIcons })}
-              accessibilityLabel="Show file type icons in Transfers"
+              accessibilityLabel="在传输中显示文件类型图标"
             />
           }
         />

@@ -27,10 +27,10 @@ export const Trace = memo(function Trace({ steps }: { steps: ProgressStep[] }) {
       <Collapsible
         open={open}
         onToggle={() => setChoice(!open)}
-        accessibilityLabel={`Steps. ${summary}`}
+        accessibilityLabel={`步骤。${summary}`}
         header={
           <>
-            <Text style={styles.title}>Steps</Text>
+            <Text style={styles.title}>步骤</Text>
             {running ? (
               <Shimmer text={summary} style={styles.summary} />
             ) : (

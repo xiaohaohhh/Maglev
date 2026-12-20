@@ -56,7 +56,7 @@ export function BatchSheet({ items, onClose, onStart }: { items: FoundItem[] | n
   return (
     <FloatingSheet visible={items != null} onClose={onClose} title={foundTray.batchTitle(list.length)}>
       <View style={styles.body}>
-        <Text style={styles.meta}>{totals.knownCount > 0 ? foundTray.batchKnown(formatBytes(totals.knownBytes)) : 'Size unknown'}</Text>
+        <Text style={styles.meta}>{totals.knownCount > 0 ? foundTray.batchKnown(formatBytes(totals.knownBytes)) : '大小未知'}</Text>
         {settings.storage.sortByType.enabled ? <NoteRow text={sortByTypeCopy.preview.batchSaveTo(rootLeaf)} /> : null}
         {totals.unknownCount > 0 && totals.knownCount > 0 ? <NoteRow text={foundTray.unknownSizes(totals.unknownCount)} /> : null}
         {mobileNote ? <NoteRow text={mobileNote} /> : null}

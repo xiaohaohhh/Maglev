@@ -25,7 +25,7 @@ import { DEFAULT_NAME_LINES, type NameLines } from "../utils/prefs/transfers";
 import { useSettings } from "../context/SettingsContext";
 import { friendlySavePath, rootFolderLeaf } from "../utils/sortDestination";
 
-const PAUSE_ACTION: TorrentCardAction = { icon: "pause", label: "Pause", kind: "pause" };
+const PAUSE_ACTION: TorrentCardAction = { icon: "pause", label: "暂停", kind: "pause" };
 
 /**
  * Name (two lines by default), one bar, one status line. At the default font size the height never changes
@@ -179,10 +179,10 @@ function TransferCardImpl({
   const playRight = spacing.sm + (action ? touch.min : 0);
   const a11yActions = [
     // "Open" belongs to the file when the card has that button, so the two actions never read the same.
-    { name: "activate", label: selectionMode ? (selected ? "Deselect" : "Select") : action?.kind === "open" ? "Details" : "Open" },
+    { name: "activate", label: selectionMode ? (selected ? "取消选择" : "选择") : action?.kind === "open" ? "详情" : "Open" },
     ...(canAct && action ? [{ name: action.kind, label: action.label }] : []),
     // Remove from the list (files kept, Undo) is always offered to screen readers, whatever the swipe setting says.
-    ...(onRemove && !selectionMode && !actionBusy && !moving ? [{ name: "remove", label: "Remove" }] : []),
+    ...(onRemove && !selectionMode && !actionBusy && !moving ? [{ name: "remove", label: "移除" }] : []),
   ];
   const swipe = swipePlan({ action, busy: actionBusy, moving, selectionMode, enabled: swipeEnabled });
   const onSwipeRight = useCallback((kind: "pause" | "resume") => (kind === "pause" ? onPause(t.id) : onResume(t.id)), [onPause, onResume, t.id]);

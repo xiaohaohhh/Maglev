@@ -40,7 +40,7 @@ function AddFileRowBase({ file, label = file.path, checked, first, onToggle, onL
       <Checkbox
         checked={checked}
         onChange={(next) => onToggle(file.index, next)}
-        accessibilityLabel={`Include ${label}, ${formatBytes(file.length)}`}
+        accessibilityLabel={`包含 ${label}，${formatBytes(file.length)}`}
       />
       <PressableScale
         style={styles.press}
@@ -49,20 +49,20 @@ function AddFileRowBase({ file, label = file.path, checked, first, onToggle, onL
         onLongPress={onLongPress ? () => onLongPress(file.index) : undefined}
         accessibilityRole="button"
         accessibilityLabel={`${label}, ${formatBytes(file.length)}`}
-        accessibilityHint={onLongPress ? 'Press and hold to change priority' : undefined}
+        accessibilityHint={onLongPress ? '长按更改优先级' : undefined}
       >
         <PixelIcon name={fileGlyph(file.path)} size={20} color={checked ? colors.textMuted : colors.textFaint} />
         <View style={styles.body}>
           <Text style={[styles.name, !checked && styles.off]} {...fileNameTextProps(nameLines)}>
             {label}
           </Text>
-          <Text style={styles.size}>{checked ? formatBytes(file.length) : `Skipped · ${formatBytes(file.length)}`}</Text>
+          <Text style={styles.size}>{checked ? formatBytes(file.length) : `已跳过 · ${formatBytes(file.length)}`}</Text>
           {checked && fitsIfUnticked ? <Text style={styles.hint}>{addTorrentSpaceCopy.skipToFit}</Text> : null}
         </View>
         {first && checked ? (
           <View style={styles.chip}>
             <PixelIcon name="priority-first" size={16} color={colors.firstFg} />
-            <Text style={styles.chipText}>First</Text>
+            <Text style={styles.chipText}>首次</Text>
           </View>
         ) : null}
       </PressableScale>
