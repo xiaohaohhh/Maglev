@@ -17,28 +17,28 @@ class CompletionPolicyTest {
     @Test fun quietEdgeNeverNotifies() = assertFalse(CompletionPolicy.shouldNotify(false, true, true, quiet = true))
     @Test fun notQuietStillNotifies() = assertTrue(CompletionPolicy.shouldNotify(false, true, true, quiet = false))
 
-    @Test fun bodyWithSize() = assertEquals("Downloaded · 1.5 GB", CompletionPolicy.body(1_610_612_736L))
-    @Test fun bodyMegabytes() = assertEquals("Downloaded · 700.0 MB", CompletionPolicy.body(700L * 1024 * 1024))
-    @Test fun bodyKilobytes() = assertEquals("Downloaded · 2 KB", CompletionPolicy.body(2048))
-    @Test fun bodyBytes() = assertEquals("Downloaded · 12 B", CompletionPolicy.body(12))
-    @Test fun bodyUnknownSize() = assertEquals("Downloaded", CompletionPolicy.body(0))
-    @Test fun summaryTitle() = assertEquals("3 downloads finished", CompletionPolicy.summaryTitle(3))
-    @Test fun summaryTitleOne() = assertEquals("1 download finished", CompletionPolicy.summaryTitle(1))
+    @Test fun bodyWithSize() = assertEquals("已下载 · 1.5 GB", CompletionPolicy.body(1_610_612_736L))
+    @Test fun bodyMegabytes() = assertEquals("已下载 · 700.0 MB", CompletionPolicy.body(700L * 1024 * 1024))
+    @Test fun bodyKilobytes() = assertEquals("已下载 · 2 KB", CompletionPolicy.body(2048))
+    @Test fun bodyBytes() = assertEquals("已下载 · 12 B", CompletionPolicy.body(12))
+    @Test fun bodyUnknownSize() = assertEquals("已下载", CompletionPolicy.body(0))
+    @Test fun summaryTitle() = assertEquals("3 个下载已完成", CompletionPolicy.summaryTitle(3))
+    @Test fun summaryTitleOne() = assertEquals("1 个下载已完成", CompletionPolicy.summaryTitle(1))
 }
 
 class DownloadNoticeTextTest {
     private val sep = DownloadNoticeText.SEP
 
     @Test fun etaWords() {
-        assertEquals("under 1 min", DownloadNoticeText.eta(30))
-        assertEquals("4 min", DownloadNoticeText.eta(200))
-        assertEquals("2 h 5 min", DownloadNoticeText.eta(7500))
+        assertEquals("不到 1 分钟", DownloadNoticeText.eta(30))
+        assertEquals("4 分钟", DownloadNoticeText.eta(200))
+        assertEquals("2 小时 5 分钟", DownloadNoticeText.eta(7500))
         assertNull(DownloadNoticeText.eta(-1))
     }
 
     @Test fun etaAboutKeepsUnderOneMinuteWithoutAbout() {
-        assertEquals("about 4 min left", DownloadNoticeText.etaAbout(200))
-        assertEquals("under 1 min left", DownloadNoticeText.etaAbout(10))
+        assertEquals("约剩 4 分钟", DownloadNoticeText.etaAbout(200))
+        assertEquals("剩余 不到 1 分钟", DownloadNoticeText.etaAbout(10))
         assertNull(DownloadNoticeText.etaAbout(-1))
     }
 
@@ -59,72 +59,72 @@ class DownloadNoticeTextTest {
         assertFalse(Character.isLowSurrogate(cut[cut.indexOf('…') + 1]))
     }
 
-    @Test fun oneText() = assertEquals("45%${sep}2.00 MB/s${sep}3 min left", DownloadNoticeText.oneText(45, 2L * 1024 * 1024, 180))
+    @Test fun oneText() = assertEquals("45%${sep}2.00 MB/s${sep}剩余 3 分钟", DownloadNoticeText.oneText(45, 2L * 1024 * 1024, 180))
     @Test fun oneTextWithoutPercentOrEta() = assertEquals("2.00 MB/s", DownloadNoticeText.oneText(-1, 2L * 1024 * 1024, -1))
 
     @Test fun severalTitle() = assertEquals(
-        "3 on the way${sep}2.00 MB/s${sep}about 4 min left", DownloadNoticeText.severalTitle(3, 2L * 1024 * 1024, 200),
+        "3 个下载任务进行中${sep}2.00 MB/s${sep}约剩 4 分钟", DownloadNoticeText.severalTitle(3, 2L * 1024 * 1024, 200),
     )
 
-    @Test fun severalTitleWithoutEta() = assertEquals("3 on the way${sep}2.00 MB/s", DownloadNoticeText.severalTitle(3, 2L * 1024 * 1024, -1))
-    @Test fun savedLine() = assertEquals("2 on the way${sep}1 saved", DownloadNoticeText.savedTitle(2, 1))
-    @Test fun mixedTitle() = assertEquals("1 on the way${sep}1 seeding${sep}1 reading", DownloadNoticeText.mixedTitle(1, 1, 1, 0))
-    @Test fun mixedTitleLeavesOutZeros() = assertEquals("1 seeding${sep}2 reading", DownloadNoticeText.mixedTitle(0, 1, 2, 0))
-    @Test fun mixedText() = assertEquals("2.00 MB/s down${sep}180 KB/s up", DownloadNoticeText.mixedText(2L * 1024 * 1024, 180L * 1024))
+    @Test fun severalTitleWithoutEta() = assertEquals("3 个下载任务进行中${sep}2.00 MB/s", DownloadNoticeText.severalTitle(3, 2L * 1024 * 1024, -1))
+    @Test fun savedLine() = assertEquals("2 个下载任务进行中${sep}已保存 1 个", DownloadNoticeText.savedTitle(2, 1))
+    @Test fun mixedTitle() = assertEquals("1 个下载任务进行中${sep}1 个正在做种${sep}1 个正在读取", DownloadNoticeText.mixedTitle(1, 1, 1, 0))
+    @Test fun mixedTitleLeavesOutZeros() = assertEquals("1 个正在做种${sep}2 个正在读取", DownloadNoticeText.mixedTitle(0, 1, 2, 0))
+    @Test fun mixedText() = assertEquals("下载 2.00 MB/s${sep}上传 180 KB/s", DownloadNoticeText.mixedText(2L * 1024 * 1024, 180L * 1024))
     @Test fun mixedTextEmptyWhenNothingMoves() = assertEquals("", DownloadNoticeText.mixedText(0, 0))
 
     @Test fun rows() {
         assertEquals("Ubuntu.iso${sep}45%", DownloadNoticeText.rowDownloading("Ubuntu.iso", 45, 0))
         assertEquals("Ubuntu.iso${sep}120.0 MB", DownloadNoticeText.rowDownloading("Ubuntu.iso", -1, 120L * 1024 * 1024))
-        assertEquals("Mint.iso${sep}Seeding ↑ 180 KB/s", DownloadNoticeText.rowSeeding("Mint.iso", 180L * 1024))
-        assertEquals("youtube.com${sep}Reading…", DownloadNoticeText.rowReading("youtube.com"))
-        assertEquals("Album.zip${sep}Waiting", DownloadNoticeText.rowQueued("Album.zip"))
-        assertEquals("+2 more", DownloadNoticeText.moreRow(2))
+        assertEquals("Mint.iso${sep}做种 ↑ 180 KB/s", DownloadNoticeText.rowSeeding("Mint.iso", 180L * 1024))
+        assertEquals("youtube.com${sep}正在读取…", DownloadNoticeText.rowReading("youtube.com"))
+        assertEquals("Album.zip${sep}等待中", DownloadNoticeText.rowQueued("Album.zip"))
+        assertEquals("另有 2 个", DownloadNoticeText.moreRow(2))
     }
 
     @Test fun waitingStates() {
-        assertEquals("3 downloads will go on by themselves", DownloadNoticeText.goOnByThemselves(3))
-        assertEquals("1 download will go on by itself", DownloadNoticeText.goOnByThemselves(1))
+        assertEquals("3 个下载任务将自动继续", DownloadNoticeText.goOnByThemselves(3))
+        assertEquals("1 个下载任务将自动继续", DownloadNoticeText.goOnByThemselves(1))
         val wifi = TransferSummary(pausedByRules = 3, ruleReason = "wifi_only")
-        assertEquals("Paused: waiting for Wi-Fi", DownloadNoticeText.stateTitle(wifi))
-        assertEquals("3 downloads will go on by themselves", DownloadNoticeText.stateText(wifi))
+        assertEquals("已暂停，等待 Wi-Fi", DownloadNoticeText.stateTitle(wifi))
+        assertEquals("3 个下载任务将自动继续", DownloadNoticeText.stateText(wifi))
         val vpn = TransferSummary(pausedByRules = 2, ruleReason = "vpn_required")
-        assertEquals("Paused: waiting for VPN", DownloadNoticeText.stateTitle(vpn))
-        assertEquals("Turn on your VPN to go on", DownloadNoticeText.stateText(vpn))
+        assertEquals("已暂停，等待 VPN", DownloadNoticeText.stateTitle(vpn))
+        assertEquals("连接 VPN 后继续", DownloadNoticeText.stateText(vpn))
     }
 
     @Test fun pausedByYouAndSeedingOnlyKeepTheirWords() {
         val paused = TransferSummary(pausedByUser = 3, pausedByAll = 3)
-        assertEquals("Paused · 3 downloads", DownloadNoticeText.stateTitle(paused))
-        assertEquals("Tap Resume all to continue", DownloadNoticeText.stateText(paused))
+        assertEquals("已暂停 · 3 个下载任务", DownloadNoticeText.stateTitle(paused))
+        assertEquals("点按“全部继续”继续", DownloadNoticeText.stateText(paused))
         // Paused by hand only: Resume all wouldn't start them, so the text doesn't name it.
         val byHand = TransferSummary(pausedByUser = 1)
-        assertEquals("Paused · 1 download", DownloadNoticeText.stateTitle(byHand))
+        assertEquals("已暂停 · 1 个下载任务", DownloadNoticeText.stateTitle(byHand))
         assertEquals("", DownloadNoticeText.stateText(byHand))
         val seeding = TransferSummary(seeding = 2, upBps = 180L * 1024)
-        assertEquals("Seeding 2 torrents", DownloadNoticeText.stateTitle(seeding))
+        assertEquals("2 个种子正在做种", DownloadNoticeText.stateTitle(seeding))
         assertEquals("↑ 180 KB/s", DownloadNoticeText.stateText(seeding))
     }
 
     @Test fun publicVersions() {
-        assertEquals("3 on the way${sep}2.00 MB/s", DownloadNoticeText.publicOnWay(3, 2L * 1024 * 1024))
-        assertEquals("1 download${sep}45%", DownloadNoticeText.publicChild(45))
-        assertEquals("All saved${sep}3 files", DownloadNoticeText.batchPublic(3, true))
-        assertEquals("1 file saved", DownloadNoticeText.batchPublic(1, true))
-        assertEquals("2 files saved", DownloadNoticeText.batchPublic(2, false))
+        assertEquals("3 个下载任务进行中${sep}2.00 MB/s", DownloadNoticeText.publicOnWay(3, 2L * 1024 * 1024))
+        assertEquals("1 个下载任务${sep}45%", DownloadNoticeText.publicChild(45))
+        assertEquals("全部保存${sep}3 个文件", DownloadNoticeText.batchPublic(3, true))
+        assertEquals("已保存 1 个文件", DownloadNoticeText.batchPublic(1, true))
+        assertEquals("已保存 2 个文件", DownloadNoticeText.batchPublic(2, false))
     }
 
     @Test fun batchTitles() {
         assertEquals("Ubuntu.iso", DownloadNoticeText.batchTitle(listOf("Ubuntu.iso"), 0, 0))
-        assertEquals("All saved${sep}3 files", DownloadNoticeText.batchTitle(listOf("a", "b", "c"), 0, 0))
-        assertEquals("2 saved${sep}1 stopped", DownloadNoticeText.batchTitle(listOf("a", "b"), 1, 0))
-        assertEquals("2 saved${sep}1 paused", DownloadNoticeText.batchTitle(listOf("a", "b"), 0, 1))
-        assertEquals("1 saved${sep}1 stopped", DownloadNoticeText.batchTitle(listOf("a"), 1, 0))
+        assertEquals("全部保存${sep}3 个文件", DownloadNoticeText.batchTitle(listOf("a", "b", "c"), 0, 0))
+        assertEquals("已保存 2 个${sep}已停止 1 个", DownloadNoticeText.batchTitle(listOf("a", "b"), 1, 0))
+        assertEquals("已保存 2 个${sep}已暂停 1 个", DownloadNoticeText.batchTitle(listOf("a", "b"), 0, 1))
+        assertEquals("已保存 1 个${sep}已停止 1 个", DownloadNoticeText.batchTitle(listOf("a"), 1, 0))
     }
 
     @Test fun batchTexts() {
-        assertEquals("Saved${sep}1.5 GB", DownloadNoticeText.batchText(listOf("a"), 1_610_612_736L, true))
-        assertEquals("Saved", DownloadNoticeText.batchText(listOf("a"), 0, true))
+        assertEquals("已保存${sep}1.5 GB", DownloadNoticeText.batchText(listOf("a"), 1_610_612_736L, true))
+        assertEquals("已保存", DownloadNoticeText.batchText(listOf("a"), 0, true))
         assertEquals("a, b", DownloadNoticeText.batchText(listOf("a", "b"), 0, false))
     }
 }
@@ -177,7 +177,7 @@ class DownloadNoticeModelTest {
     @Test fun threeDownloadsHaveOneLineWithEta() {
         val n = build(three(), summary(downloading = 3))
         // 300 MiB left at 3 MiB/s is 100 s.
-        assertEquals("3 on the way${sep}3.00 MB/s${sep}about 2 min left", n.title)
+        assertEquals("3 个下载任务进行中${sep}3.00 MB/s${sep}约剩 2 分钟", n.title)
         assertEquals("", n.text)
         assertTrue(n.promote)
         assertTrue(n.pauseAll)
@@ -187,18 +187,18 @@ class DownloadNoticeModelTest {
     @Test fun oneDownloadKeepsItsNameAndTheEnginesEta() {
         val n = build(listOf(item("a", done = 45 * mib, bps = 2 * mib, eta = 180, name = "Ubuntu-24.04.iso")), summary(downloading = 1))
         assertEquals("Ubuntu-24.04.iso", n.title)
-        assertEquals("45%${sep}2.00 MB/s${sep}3 min left", n.text)
+        assertEquals("45%${sep}2.00 MB/s${sep}剩余 3 分钟", n.text)
         assertEquals("45%", n.chip)
         assertEquals("a", n.tapKey)
         assertTrue(n.rows.isEmpty())
-        assertEquals("1 on the way${sep}2.00 MB/s", n.publicTitle)
-        assertEquals("Unlock to see more", n.publicText)
+        assertEquals("1 个下载任务进行中${sep}2.00 MB/s", n.publicTitle)
+        assertEquals("解锁后查看更多", n.publicText)
     }
 
     @Test fun severalPublicVersionHasNoNames() {
         val n = build(three(), summary(downloading = 3))
-        assertEquals("3 on the way${sep}3.00 MB/s", n.publicTitle)
-        assertEquals("Unlock to see more", n.publicText)
+        assertEquals("3 个下载任务进行中${sep}3.00 MB/s", n.publicTitle)
+        assertEquals("解锁后查看更多", n.publicText)
         assertNull(n.tapKey)
     }
 
@@ -222,7 +222,7 @@ class DownloadNoticeModelTest {
 
     @Test fun titleWithoutEtaWhenQueued() {
         val n = build(three() + item("q", phase = DownloadNoticeModel.Phase.QUEUED), summary(downloading = 3, queued = 1))
-        assertEquals("4 on the way${sep}3.00 MB/s", n.title)
+        assertEquals("4 个下载任务进行中${sep}3.00 MB/s", n.title)
     }
 
     @Test fun chipIsSummedDoneOverSummedTotal() {
@@ -246,16 +246,16 @@ class DownloadNoticeModelTest {
             DownloadNoticeModel.Item("v:1", "youtube.com", DownloadNoticeModel.Kind.VIDEO, DownloadNoticeModel.Phase.READING),
         )
         val n = build(items, summary(downloading = 1, seeding = 1, up = 180L * 1024, down = 2 * mib))
-        assertEquals("1 on the way${sep}1 seeding${sep}1 reading", n.title)
-        assertEquals("2.00 MB/s down${sep}180 KB/s up", n.text)
+        assertEquals("1 个下载任务进行中${sep}1 个正在做种${sep}1 个正在读取", n.title)
+        assertEquals("下载 2.00 MB/s${sep}上传 180 KB/s", n.text)
         assertEquals(
-            listOf("Ubuntu.iso${sep}45%", "youtube.com${sep}Reading…", "Mint.iso${sep}Seeding ↑ 180 KB/s"), n.rows,
+            listOf("Ubuntu.iso${sep}45%", "youtube.com${sep}正在读取…", "Mint.iso${sep}做种 ↑ 180 KB/s"), n.rows,
         )
     }
 
     @Test fun readingOnlyIsAnIndeterminateBar() {
         val n = build(listOf(DownloadNoticeModel.Item("v:1", "youtube.com", DownloadNoticeModel.Kind.VIDEO, DownloadNoticeModel.Phase.READING)), summary())
-        assertEquals("1 reading", n.title)
+        assertEquals("1 个正在读取", n.title)
         assertTrue(n.indeterminate)
         assertFalse(n.promote)
         assertNull(n.chip)
@@ -264,9 +264,9 @@ class DownloadNoticeModelTest {
     @Test fun finishedInTheBatchShowInTheLine() {
         val saved = listOf(DownloadNoticeModel.Saved("t:z", "z.iso", 10, DownloadNoticeModel.Kind.TORRENT, 0))
         val n = build(listOf(item("a", done = 10 * mib), item("b", done = 20 * mib)), summary(downloading = 2), saved = saved)
-        assertEquals("2 on the way${sep}1 saved", n.title)
+        assertEquals("2 个下载任务进行中${sep}已保存 1 个", n.title)
         // 170 MiB left at 2 MiB/s is 85 s.
-        assertEquals("2.00 MB/s${sep}about 2 min left", n.text)
+        assertEquals("2.00 MB/s${sep}约剩 2 分钟", n.text)
         // The finished slot comes first and is full.
         assertEquals(3, n.slots.size)
         assertEquals(listOf(DownloadNoticeModel.Seg(100, m.TORRENT_DONE)), n.slots[0].segs)
@@ -274,8 +274,8 @@ class DownloadNoticeModelTest {
 
     @Test fun everythingOnTheWayHasItsOwnNotification() {
         val n = build(listOf(item("a"), item("b")), summary(downloading = 2), followed = setOf("a", "b"))
-        assertEquals("2 on the way", n.title)
-        assertEquals("Each has its own notification", n.text)
+        assertEquals("2 个下载任务进行中", n.title)
+        assertEquals("每个任务单独显示通知", n.text)
         assertFalse(n.showBar)
         assertTrue(n.pauseAll)
     }
@@ -286,18 +286,18 @@ class DownloadNoticeModelTest {
         val n = build(items, s, followed = setOf("a"))
         assertFalse(n.title.contains("a.iso"))
         assertFalse(n.publicTitle.contains("a.iso"))
-        assertEquals("Waiting for a free slot", n.text)
+        assertEquals("正在排队", n.text)
     }
 
     @Test fun aFollowedItemLeavesTheCount() {
         val n = build(three(), summary(downloading = 3), followed = setOf("a"))
-        assertTrue(n.title.startsWith("2 on the way"))
+        assertTrue(n.title.startsWith("2 个下载任务进行中"))
         assertEquals(2, n.slots.size)
     }
 
     @Test fun seedingOnlyHasNoBar() {
         val n = build(listOf(item("s", phase = DownloadNoticeModel.Phase.SEEDING, up = 180L * 1024)), summary(seeding = 1, up = 180L * 1024))
-        assertEquals("Seeding 1 torrent", n.title)
+        assertEquals("1 个种子正在做种", n.title)
         assertFalse(n.showBar)
         // One seeding torrent: a tap opens its page.
         assertEquals("s", n.tapKey)
@@ -318,7 +318,7 @@ class DownloadNoticeModelTest {
 
     @Test fun pausedByYouOffersResumeAll() {
         val n = build(listOf(item("a", phase = DownloadNoticeModel.Phase.PAUSED)), summary(paused = 1, byAll = 1))
-        assertEquals("Paused · 1 download", n.title)
+        assertEquals("已暂停 · 1 个下载任务", n.title)
         assertTrue(n.resumeAll)
         assertFalse(n.pauseAll)
     }
@@ -349,8 +349,8 @@ class DownloadNoticeModelTest {
             item("p", phase = DownloadNoticeModel.Phase.PAUSED),
         )
         val n = build(items, summary(paused = 1, rules = 2, reason = "wifi_only"))
-        assertEquals("Paused: waiting for Wi-Fi", n.title)
-        assertEquals("2 downloads will go on by themselves", n.text)
+        assertEquals("已暂停，等待 Wi-Fi", n.title)
+        assertEquals("2 个下载任务将自动继续", n.text)
         assertFalse(n.pauseAll)
         assertFalse(n.resumeAll)
         // After Pause all, its downloads can still be started from here.
@@ -359,8 +359,8 @@ class DownloadNoticeModelTest {
 
     @Test fun waitingForWifiOffersOnlyOpen() {
         val n = build(listOf(item("a", phase = DownloadNoticeModel.Phase.PAUSED_RULE)), summary(rules = 3, reason = "wifi_only"))
-        assertEquals("Paused: waiting for Wi-Fi", n.title)
-        assertEquals("3 downloads will go on by themselves", n.text)
+        assertEquals("已暂停，等待 Wi-Fi", n.title)
+        assertEquals("3 个下载任务将自动继续", n.text)
         assertFalse(n.pauseAll)
         assertFalse(n.resumeAll)
         assertFalse(n.showBar)
@@ -373,7 +373,7 @@ class DownloadNoticeModelTest {
 
     @Test fun lookingForInfoCountsUntilTheGiveUp() {
         val a = item("a", phase = DownloadNoticeModel.Phase.INITIALIZING, total = 0, bps = 0)
-        assertEquals("Looking for torrent info…", build(listOf(a), summary(init = 1)).text)
+        assertEquals("正在获取种子信息…", build(listOf(a), summary(init = 1)).text)
         // The summary gave up (init 0): the item no longer counts as on the way.
         val gone = build(listOf(a), summary(init = 0))
         assertFalse(gone.showBar)
@@ -390,7 +390,7 @@ class DownloadNoticeModelTest {
         assertEquals(4, n.rows.size)
         // Fastest first.
         assertEquals("file5.iso${sep}50%", n.rows[0])
-        assertEquals("+2 more", n.rows[3])
+        assertEquals("另有 2 个", n.rows[3])
     }
 
     @Test fun rowOrderIsDownloadingReadingQueuedSeeding() {
@@ -402,10 +402,10 @@ class DownloadNoticeModelTest {
         )
         val n = build(items, summary(downloading = 1, queued = 1, seeding = 1))
         assertEquals(
-            listOf("down.iso${sep}10%", "site.com${sep}Reading…", "queued.iso${sep}Waiting"),
+            listOf("down.iso${sep}10%", "site.com${sep}正在读取…", "queued.iso${sep}等待中"),
             n.rows.take(3),
         )
-        assertEquals("+1 more", n.rows[3])
+        assertEquals("另有 1 个", n.rows[3])
     }
 
     @Test fun aTieInSpeedGoesToTheNewest() {
@@ -863,41 +863,41 @@ class NoticeFollowTest {
         val m = DownloadNoticeModel
         val down = m.childOf(item("d:a").copy(downBps = 2 * 1024 * 1024, etaSecs = 180))
         assertEquals("d:a.iso", down.title)
-        assertEquals("50% · 2.00 MB/s · 3 min left", down.text)
+        assertEquals("50% · 2.00 MB/s · 剩余 3 分钟", down.text)
         assertEquals(DownloadNoticeModel.ChildAction.PAUSE, down.action)
-        assertEquals("1 download · 50%", down.publicText)
+        assertEquals("1 个下载任务 · 50%", down.publicText)
 
         val paused = m.childOf(item("d:a", DownloadNoticeModel.Phase.PAUSED))
-        assertEquals("Paused · 50%", paused.text)
+        assertEquals("已暂停 · 50%", paused.text)
         assertEquals(DownloadNoticeModel.ChildAction.RESUME, paused.action)
 
         val rule = m.childOf(item("d:a", DownloadNoticeModel.Phase.PAUSED_RULE, by = "wifi_only"))
-        assertEquals("Waiting for Wi-Fi · 50%", rule.text)
+        assertEquals("等待 Wi-Fi · 50%", rule.text)
         assertEquals(DownloadNoticeModel.ChildAction.PAUSE, rule.action)
 
-        assertEquals("Waiting for a free slot", m.childOf(item("d:a", DownloadNoticeModel.Phase.QUEUED)).text)
+        assertEquals("正在排队", m.childOf(item("d:a", DownloadNoticeModel.Phase.QUEUED)).text)
 
         // The engine ignores Pause while a file is being checked or converted, so the notice offers none.
         val verifying = m.childOf(item("d:a").copy(verifying = true))
         assertEquals(DownloadNoticeModel.ChildAction.NONE, verifying.action)
-        assertEquals("Finishing the file…", verifying.text)
+        assertEquals("正在完成文件保存…", verifying.text)
         assertEquals(-1, verifying.pct)
     }
 
     @Test fun anUnknownSizeShowsNoPercent() {
         val c = DownloadNoticeModel.childOf(item("d:a", DownloadNoticeModel.Phase.PAUSED, total = 0))
-        assertEquals("Paused", c.text)
+        assertEquals("已暂停", c.text)
         assertEquals(-1, c.pct)
-        assertEquals("1 download", c.publicText)
+        assertEquals("1 个下载任务", c.publicText)
     }
 
     @Test fun theSummaryLeavesFollowedItemsOutOfItsCount() {
         val items = listOf(item("d:a"), item("d:b"), item("d:c"))
         val s = TransferSummary(downloading = 3, downBps = 1)
         val n = DownloadNoticeModel.build(items, setOf("d:a"), s, emptyList())
-        assertTrue(n.title.startsWith("2 on the way"))
+        assertTrue(n.title.startsWith("2 个下载任务进行中"))
         val all = DownloadNoticeModel.build(items, setOf("d:a", "d:b", "d:c"), s, emptyList())
-        assertEquals("3 on the way", all.title)
-        assertEquals("Each has its own notification", all.text)
+        assertEquals("3 个下载任务进行中", all.title)
+        assertEquals("每个任务单独显示通知", all.text)
     }
 }

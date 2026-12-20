@@ -114,7 +114,7 @@ async function main() {
     check('propose_change: remove_files needs file_indices', isBad(validateArgs('propose_change', { transfer_id: T, action: 'remove_files', reason: REASON }, reg)));
     check('propose_change: pause with file_indices is refused', isBad(validateArgs('propose_change', { transfer_id: T, action: 'pause', file_indices: [0], reason: REASON }, reg)));
     check('propose_change: delete_files only with delete', isBad(validateArgs('propose_change', { transfer_id: T, action: 'pause', delete_files: true, reason: REASON }, reg)) && ok('propose_change', { transfer_id: T, action: 'delete', delete_files: true, reason: REASON }));
-    check('propose_change: bad action lists the choices', /pause, resume, select_files, remove_files, delete/.test(validateArgs('propose_change', { transfer_id: T, action: 'wipe', reason: REASON }, reg).error.message));
+    check('propose_change: bad action lists the choices', /必须是以下值之一：pause、resume、select_files、remove_files、delete/.test(validateArgs('propose_change', { transfer_id: T, action: 'wipe', reason: REASON }, reg).error.message));
     const resolved = validateArgs('propose_change', { transfer_id: T, action: 'resume', reason: REASON }, reg);
     check('propose_change resolves the transfer handle', resolved.ok && resolved.args.transfer_id === 42, resolved);
     check('propose_change rejects an unknown handle', isBad(validateArgs('propose_change', { transfer_id: 't77', action: 'pause', reason: REASON }, reg)));
@@ -177,10 +177,10 @@ async function main() {
   console.log('tools: unknown keys are dropped and noted');
   for (const name of Object.keys(S)) {
     const r = bad(name, { ...S[name], not_a_field: 1 });
-    check(`${name}: unknown key is dropped with a note`, r.ok && !('not_a_field' in r.args) && r.notes?.[0] === 'Ignored unknown field not_a_field.', r.ok ? r.notes : r.error.message);
+    check(`${name}: unknown key is dropped with a note`, r.ok && !('not_a_field' in r.args) && r.notes?.[0] === '已忽略未知字段：not_a_field。', r.ok ? r.notes : r.error.message);
   }
   const multi = bad('search_torrents', { query: 'abc', year: 2020, foo: 1 });
-  check('several unknown keys share one note', multi.ok && multi.notes?.[0] === 'Ignored unknown fields year, foo.', multi);
+  check('several unknown keys share one note', multi.ok && multi.notes?.[0] === '已忽略未知字段：year、foo。', multi);
   const planStepExtra = bad('propose_plan', {
     reason: REASON,
     steps: [{ tool: 'propose_pause_resume', args: { transfer_id: T, action: 'pause', reason: REASON, file_indices: [1] } }],
@@ -218,7 +218,7 @@ async function main() {
     beq('kind alone is enough (defaults stay to the runner)', { kind: 'movies' }, ['movies', undefined, undefined, undefined]);
     beq('every field', { kind: 'tv', order: 'popular', period: 'month', limit: 10 }, ['tv', 'popular', 'month', 10]);
     check('kind is required', isBad(br({ order: 'new' })) && /kind/.test(br({ order: 'new' }).error.message));
-    check('an unknown kind lists the choices', isBad(br({ kind: 'podcasts' })) && /movies, tv, anime, books, games, music, apps/.test(br({ kind: 'podcasts' }).error.message));
+    check('an unknown kind lists the choices', isBad(br({ kind: 'podcasts' })) && /必须是以下值之一：movies、tv、anime、books、games、music、apps/.test(br({ kind: 'podcasts' }).error.message));
     check('adult is not a kind', isBad(br({ kind: 'adult' })));
     check('limit 1 to 10', isBad(br({ kind: 'movies', limit: 11 })) && isBad(br({ kind: 'movies', limit: 0 })) && br({ kind: 'movies', limit: '10' }).ok);
     for (const [from, to] of [['Movies', 'movies'], ['film', 'movies'], ['films', 'movies'], ['movie', 'movies'], ['show', 'tv'], ['shows', 'tv'], ['series', 'tv'], ['TV shows', 'tv'], ['episodes', 'tv'], ['Anime', 'anime'], ['ebooks', 'books'], ['audiobooks', 'books'], ['game', 'games'], ['songs', 'music'], ['albums', 'music'], ['software', 'apps'], ['programs', 'apps']]) {
@@ -234,7 +234,7 @@ async function main() {
     beq('the real field wins over an alias', { kind: 'tv', category: 'movies' }, ['tv', undefined, undefined, undefined]);
     const q = br({ kind: 'movies', query: 'latest movies' });
     check('a query is dropped with a note, not an error', q.ok && !('query' in q.args) && q.notes.some((n) => /query/.test(n)), q);
-    check('a nonsense period is refused with the choices', isBad(br({ kind: 'movies', period: 'decade' })) && /day, week, month, year/.test(br({ kind: 'movies', period: 'decade' }).error.message));
+    check('a nonsense period is refused with the choices', isBad(br({ kind: 'movies', period: 'decade' })) && /必须是以下值之一：day、week、month、year/.test(br({ kind: 'movies', period: 'decade' }).error.message));
     const def = TOOLS.find((t) => t.function.name === 'browse_torrents').function;
     check('browse description says when to use it', /new or popular/.test(def.description) && /latest/.test(def.description) && /no title/.test(def.description), def.description);
     const { toolsOverview } = await import('../utils/assistant/tools.ts');
@@ -260,7 +260,7 @@ async function main() {
   const hashMsg = bad('propose_add', { result_id: HASH, reason: REASON });
   check('error message never echoes the hash', !hashMsg.ok && !hashMsg.error.message.includes(HASH));
   const unknownMsg = bad('explain_error', { transfer_id: 't99' });
-  check('handle error is plain English', !unknownMsg.ok && unknownMsg.error.message.length > 10);
+  check('handle error is clear and localized', !unknownMsg.ok && /本次对话/.test(unknownMsg.error.message));
 
   console.log('tools: types, enums and ranges');
   check('non-numeric text where number expected gives bad_args', isBad(bad('search_torrents', { query: 'abc', max_size_gb: 'big' })));

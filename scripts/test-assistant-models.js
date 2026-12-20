@@ -93,10 +93,10 @@ async function main() {
   check('an empty list is not cached over a good one', empty.source === 'static');
 
   console.log('Auto and display names');
-  check('Auto is first and labelled', M.AUTO_MODEL.id === 'openrouter/free' && M.AUTO_MODEL.name === 'Auto (any free model)');
+  check('Auto is first and labelled', M.AUTO_MODEL.id === 'openrouter/free' && M.AUTO_MODEL.name === '自动（任意免费模型）');
   check('Auto matches the preset default', PRESETS.find((p) => p.id === 'openrouter').defaultModel === M.AUTO_MODEL.id);
   const P = (o) => ({ presetId: 'openrouter', model: 'openrouter/free', ...o });
-  check('Auto shows its label', M.modelDisplayName(P({})) === 'Auto (any free model)');
+  check('Auto shows its label', M.modelDisplayName(P({})) === '自动（任意免费模型）');
   check('saved modelName wins', M.modelDisplayName(P({ model: 'b/big:free', modelName: 'B: Big' })) === 'B: Big');
   check('static list name without modelName', M.modelDisplayName(P({ model: 'openai/gpt-5-nano' })) === 'GPT-5 Nano');
   check('unknown id is tidied', M.modelDisplayName(P({ model: 'google/gemma-9-it:free' })) === 'gemma-9-it');

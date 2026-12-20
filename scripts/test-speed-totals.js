@@ -35,7 +35,7 @@ function check(name, cond, extra) {
 
   console.log('[settings screen]');
   const ui = read('app/settings/interface.tsx');
-  check('Appearance has a "Speed totals" toggle', /Speed totals/.test(ui) && /showSpeedTotals/.test(ui) && /<Toggle/.test(ui));
+  check('Appearance has a 速度合计 toggle', /title="速度合计"/.test(ui) && /showSpeedTotals/.test(ui) && /<Toggle/.test(ui));
 
   console.log('[notification keeps Pause all]');
   const notif = read('modules/maglev-engine/android/src/main/java/com/maglev/engine/service/Notifications.kt');

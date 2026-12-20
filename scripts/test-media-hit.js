@@ -64,24 +64,24 @@ const read = (rel) => fs.readFileSync(path.join(__dirname, '..', rel), 'utf8');
   // ---- menus
   const imgMenu = M.buildMediaMenu(img);
   check('image rows', JSON.stringify(ids(imgMenu)) === JSON.stringify(['save-image', 'open-tab', 'copy', 'share']), ids(imgMenu));
-  check('image titles', imgMenu.items.map((i) => i.title).join('|') === 'Save image|Open image in new tab|Copy image address|Share image link');
+  check('image titles', imgMenu.items.map((i) => i.title).join('|') === '保存图片|在新标签页打开图片|复制图片地址|分享图片链接');
   check('image rows carry the address', imgMenu.items.every((i) => i.url === 'https://example.com/i/cat.jpg') && imgMenu.note === null);
 
   const mp4 = M.buildMediaMenu(M.parseMediaHit(payload({ kind: 'video', src: 'https://a.test/v.mp4' })));
   check('direct video rows', JSON.stringify(ids(mp4)) === JSON.stringify(['download-video', 'open-tab', 'copy']), ids(mp4));
-  check('direct video titles', mp4.items.map((i) => i.title).join('|') === 'Download video|Open video in new tab|Copy video address');
+  check('direct video titles', mp4.items.map((i) => i.title).join('|') === '下载视频|在新标签页打开视频|复制视频地址');
 
   const hls = M.buildMediaMenu(M.parseMediaHit(payload({ kind: 'video', src: 'https://a.test/m.m3u8' })));
-  check('hls goes to the stream path', ids(hls)[0] === 'download-stream' && hls.items[0].title === 'Download video', ids(hls));
+  check('hls goes to the stream path', ids(hls)[0] === 'download-stream' && hls.items[0].title === '下载视频', ids(hls));
 
   const blob = M.buildMediaMenu(M.parseMediaHit(payload({ kind: 'video', src: 'blob:https://example.com/u', poster: '/p.jpg' })));
-  check('blob video: plain note, found tray, no download, no copy', !!blob.note && /can't save/.test(blob.note) && ids(blob).includes('show-found') && !ids(blob).includes('download-video') && !ids(blob).includes('copy'), ids(blob));
+  check('blob video: localized note, found tray, no download, no copy', !!blob.note && /暂不支持直接保存/.test(blob.note) && ids(blob).includes('show-found') && !ids(blob).includes('download-video') && !ids(blob).includes('copy'), ids(blob));
   check('blob video with poster offers the poster', ids(blob)[0] === 'save-poster' && blob.items[0].url === 'https://example.com/p.jpg');
   const noPoster = M.buildMediaMenu(M.parseMediaHit(payload({ kind: 'video', src: 'blob:https://example.com/u' })));
   check('blob video without poster is just the tray row', JSON.stringify(ids(noPoster)) === JSON.stringify(['show-found']));
 
   const dataImg = M.buildMediaMenu(M.parseMediaHit(payload({ kind: 'image', src: 'data:image/png;base64,AAAA' })));
-  check('data image: not supported, said plainly, no rows', dataImg.items.length === 0 && /can't save/.test(dataImg.note));
+  check('data image: not supported, said plainly, no rows', dataImg.items.length === 0 && /无法从这里保存/.test(dataImg.note));
 
   const combo = M.buildMediaMenu(M.parseMediaHit(payload({ kind: 'image', src: 'https://a.test/t.jpg', linkHref: '/post/1' })));
   check('image in a link adds Link options last', ids(combo).at(-1) === 'link-options' && combo.items.at(-1).url === 'https://example.com/post/1', ids(combo));

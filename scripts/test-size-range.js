@@ -23,13 +23,13 @@ check('stops strictly increase', r.SIZE_STOPS.every((v, i) => i === 0 || v > r.S
 check('stops are binary', r.SIZE_STOPS[1] === 50 * MB && r.SIZE_STOPS[3] === 250 * MB && r.SIZE_STOPS[5] === GB && r.SIZE_STOPS[11] === 64 * GB);
 
 const both = (a, b) => r.sizeLabel({ minBytes: a, maxBytes: b });
-check('sizeLabel both open', r.sizeLabel({}) === 'Any size');
-check('sizeLabel min only', r.sizeLabel({ minBytes: GB }) === 'Over 1 GB');
-check('sizeLabel max only', r.sizeLabel({ maxBytes: 8 * GB }) === 'Under 8 GB');
+check('sizeLabel both open', r.sizeLabel({}) === '任意大小');
+check('sizeLabel min only', r.sizeLabel({ minBytes: GB }) === '大于 1 GB');
+check('sizeLabel max only', r.sizeLabel({ maxBytes: 8 * GB }) === '小于 8 GB');
 check('sizeLabel both in one unit', both(1.5 * GB, 4 * GB) === '1.5–4 GB', both(1.5 * GB, 4 * GB));
 check('sizeLabel both in two units', both(700 * MB, 1.5 * 1024 * GB) === '700 MB–1.5 TB', both(700 * MB, 1.5 * 1024 * GB));
-check('sizeLabel MB', r.sizeLabel({ minBytes: 50 * MB }) === 'Over 50 MB');
-check('stopLabel ends are Any', r.stopLabel(0) === 'Any' && r.stopLabel(last) === 'Any');
+check('sizeLabel MB', r.sizeLabel({ minBytes: 50 * MB }) === '大于 50 MB');
+check('stopLabel ends are unlimited', r.stopLabel(0) === '不限' && r.stopLabel(last) === '不限');
 check('stopLabel sizes', r.stopLabel(1) === '50 MB' && r.stopLabel(5) === '1 GB' && r.stopLabel(11) === '64 GB');
 
 const c = r.clampRange;
@@ -54,7 +54,7 @@ const sheet = read('components/search/SortFilterSheet.tsx');
 const slider = read('components/ui/RangeSlider.tsx');
 check('sheet has no size chips', !sheet.includes('Over 100 MB') && !sheet.includes('MIN_SIZES'));
 check('sheet uses RangeSlider', /<RangeSlider\b/.test(sheet));
-check('sheet unknown-size caption', sheet.includes('Files of unknown size always show.'));
+check('sheet unknown-size caption', sheet.includes('未知大小的文件始终显示。'));
 check('slider is adjustable', slider.includes('accessibilityRole="adjustable"'));
 check('slider has increment and decrement', slider.includes("'increment'") && slider.includes("'decrement'"));
 check('slider thumb hit area uses touch.min', /touch\.min/.test(slider));

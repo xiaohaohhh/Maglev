@@ -216,7 +216,7 @@ async function main() {
     await settle(2);
     c2.getSnapshot().stop();
     const snap = c2.getSnapshot();
-    check('controller: Stop while connecting is instant: not busy, "Stopped." shown', !snap.busy && snap.items.at(-1).kind === 'note' && snap.items.at(-1).text === 'Stopped.', snap.items);
+    check('controller: Stop while connecting is instant: not busy, localized note shown', !snap.busy && snap.items.at(-1).kind === 'note' && snap.items.at(-1).text === '已停止。', snap.items);
   }
   {
     // A tool that answers after Stop leaves no card and no step change.
@@ -228,7 +228,7 @@ async function main() {
     await settle();
     s.chat().stop();
     const stoppedNow = s.chat();
-    check('Stop during tools is instant: not busy, "Stopped." note', !stoppedNow.busy && stoppedNow.items.at(-1).text === 'Stopped.');
+    check('Stop during tools is instant: not busy, localized note', !stoppedNow.busy && stoppedNow.items.at(-1).text === '已停止。');
     release();
     await settle();
     check('a late tool result after Stop is dropped (no results card, still idle)', !s.chat().items.some((i) => i.kind === 'results') && !s.chat().busy, s.chat().items.map((i) => i.kind));
@@ -308,13 +308,14 @@ async function main() {
   // ---- 6. view helpers ----------------------------------------------------------------------------------
   {
     const { stepDetail, traceOpen, workingLabel } = await import('../utils/assistant/chatView.ts');
-    const running = { callId: 'k', text: 'Searching: harbor', state: 'running', tool: 'search_torrents', detail: 'Knaben answered \u00b7 2 of 5 sources' };
-    check('stepDetail: a running step shows its live detail', stepDetail(running) === 'Knaben answered \u00b7 2 of 5 sources');
-    check('stepDetail: without live detail a running step shows its query', stepDetail({ ...running, detail: undefined }) === 'Searching: harbor');
+    const running = { callId: 'k', text: 'Searching: harbor', state: 'running', tool: 'search_torrents', detail: 'Knaben 已响应 · 2/5 个来源' };
+    check('stepDetail: a running step shows its live detail', stepDetail(running) === 'Knaben 已响应 · 2/5 个来源');
+    check('stepDetail: without live detail a running step shows its query in Chinese', stepDetail({ ...running, detail: undefined }) === '搜索内容：harbor');
+    check('stepDetail: localized search text also keeps its query', stepDetail({ ...running, text: '正在搜索：harbor', detail: undefined }) === '搜索内容：harbor');
     check('traceOpen: opens by itself while a step runs', traceOpen(null, [running]) === true);
     check('traceOpen: stays closed once everything is done', traceOpen(null, [{ ...running, state: 'done' }]) === false);
     check('traceOpen: the user choice wins both ways', traceOpen(false, [running]) === false && traceOpen(true, [{ ...running, state: 'done' }]) === true);
-    check('workingLabel: thinking says Thinking…, others say nothing', workingLabel('thinking') === 'Thinking\u2026' && workingLabel('writing') === null && workingLabel('idle') === null);
+    check('workingLabel: thinking says 思考中…, others say nothing', workingLabel('thinking') === '思考中\u2026' && workingLabel('writing') === null && workingLabel('idle') === null);
   }
 
   // ---- 7. file check: glued or split title words ----------------------------------------------------------

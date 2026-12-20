@@ -55,7 +55,7 @@ check('governance sends seed_metered', /send\("seed_metered"/.test(host));
 check('seed_metered reuses the Wi-Fi only link check (unmeteredLink)', /seedMeteredBlocked[\s\S]{0,300}unmeteredLink/.test(host));
 check('summarize treats seed_metered as rule-paused', /"seed_metered" -> \{ byRules\+\+/.test(host));
 check('rule reason can be seed_metered', /"seed_metered"/.test((/val reason = when \{[\s\S]*?\n        \}/.exec(host) || [''])[0]));
-check('notification copy: seeding waits for Wi-Fi', /Paused: seeding waits for Wi-Fi/.test(notif + host));
+check('notification copy: seeding waits for Wi-Fi', /做种已暂停，等待 Wi-Fi/.test(notif + host));
 
 check('planner skips exempt items for the exemptable tags', /pub const EXEMPTABLE_TAGS/.test(sched) && /exempt/.test(sched));
 check('exemptable set is exactly the five rule tags', /EXEMPTABLE_TAGS: \[&str; 5\] = \["wifi_only", "battery", "charging_only", "schedule", "seed_metered"\]/.test(sched));

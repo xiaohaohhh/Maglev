@@ -48,7 +48,7 @@ async function main() {
     ['software AV1 may stutter', NAMES.av1, SOFT_AV1, 'may_stutter'],
     ['no codec in name is unknown', NAMES.nocodec, FLAGSHIP, 'unknown'],
   ];
-  const labels = { smooth: 'Plays smoothly', may_stutter: 'May stutter', needs_other_player: 'Needs another player' };
+  const labels = { smooth: '播放顺畅', may_stutter: '可能卡顿', needs_other_player: '需要其他播放器' };
   for (const [name, rel, sup, want] of cases) {
     const out = v(rel, sup);
     check(name, out.verdict === want, `got ${out.verdict}: ${out.reason}`);

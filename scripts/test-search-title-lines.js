@@ -54,14 +54,15 @@ function check(name, cond, extra) {
   console.log('\n[settings screen]');
   const sp = read('app/settings/search-providers.tsx');
   const itf = read('app/settings/interface.tsx');
-  check('Search sources offers "Result name lines" in a Results section', /SectionHeader title="Results"/.test(sp) && /Result name lines/.test(sp) && /resultNameLines/.test(sp));
-  check('options 1, 2, 3 and Full name', /value: 1, label: '1'/.test(sp) && /value: 2, label: '2'/.test(sp) && /value: 3, label: '3'/.test(sp) && /value: 0, label: 'Full name'/.test(sp));
+  check('Search sources offers 结果名称行数 in the 结果 section', /SectionHeader title="结果"/.test(sp) && /结果名称行数/.test(sp) && /resultNameLines/.test(sp));
+  check('options 1, 2, 3 and 完整名称', /value: 1, label: '1'/.test(sp) && /value: 2, label: '2'/.test(sp) && /value: 3, label: '3'/.test(sp) && /value: 0, label: '完整名称'/.test(sp));
   check('Appearance no longer has it', !/Result name lines|resultNameLines/.test(itf));
 
   console.log('\n[full name]');
   const sheet = read('components/search/ResultPreviewSheet.tsx');
   const ui = read('components/ui/Sheet.tsx');
   check('preview sheet title is the full name', /title=\{result\?\.name/.test(sheet) && !/numberOfLines/.test(ui.slice(ui.indexOf('styles.title'), ui.indexOf('styles.title') + 200)));
+  check('preview labels the source publication time and browser action correctly', /\['发布时间', result\.age \? `\$\{result\.age\}前` : '未知'\]/.test(sheet) && /accessibilityLabel="在浏览器中打开来源页面"/.test(sheet));
 
   console.log(`\n${passed} passed, ${failed} failed`);
   process.exit(failed ? 1 : 0);

@@ -55,7 +55,7 @@ const q = (o) => ({ fileName: 'x.mkv', videoBytes: 1, title: 'Cowboy Bebop', epi
   check('an ASS body is read as ass', kk.toPayload(Uint8Array.from(Buffer.from('[Script Info]\nTitle: x\n')), { language: 'ja' }).format === 'ass');
   check('a zip is a zip', kk.toPayload(Uint8Array.from([0x50, 0x4b, 3, 4, 0, 0])).kind === 'zip');
   const refuses = (b) => { try { kk.toPayload(b); return null; } catch (e) { return `${e.kind}:${e.message}`; } };
-  check('rar and 7z are refused in plain words', refuses(Uint8Array.from([0x52, 0x61, 0x72, 0x21, 0x1a, 0x07, 0])) === "parse:This subtitle's file type isn't supported" && refuses(Uint8Array.from([0x37, 0x7a, 0xbc, 0xaf, 0x27, 0x1c])) === "parse:This subtitle's file type isn't supported");
+  check('rar and 7z are refused in plain words', refuses(Uint8Array.from([0x52, 0x61, 0x72, 0x21, 0x1a, 0x07, 0])) === 'parse:不支持此字幕文件的格式' && refuses(Uint8Array.from([0x37, 0x7a, 0xbc, 0xaf, 0x27, 0x1c])) === 'parse:不支持此字幕文件的格式');
   check('an HTML page where a file should be is refused', refuses(Uint8Array.from(Buffer.from('<!DOCTYPE html><html>'))) === 'parse:Unexpected response' && refuses(new Uint8Array(0)) === 'parse:Empty subtitle');
 
   // The provider and the registry.

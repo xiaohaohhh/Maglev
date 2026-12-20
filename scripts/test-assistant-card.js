@@ -66,7 +66,7 @@ async function main() {
   // Extra tests from the spec.
   // A card for a removed torrent expires (the caller sends EXPIRE when the torrent is gone).
   const gone = m.cardStep(at('proposed'), { type: 'EXPIRE' }).state;
-  check('card for a removed torrent expires and shows the fixed caption', gone.kind === 'expired' && gone.caption === 'Expired. Ask again for a fresh plan.', JSON.stringify(gone));
+  check('card for a removed torrent expires and shows the fixed caption', gone.kind === 'expired' && gone.caption === '已过期，请重新获取方案。', JSON.stringify(gone));
 
   // Admission failure keeps the card proposed with the reason.
   const refused = m.cardStep(at('confirming'), { type: 'REVALIDATED', ok: false, reason: 'needs 4.1 GB, 2.2 GB free' }).state;
@@ -75,8 +75,8 @@ async function main() {
   // EXEC_OK keeps the summary, EXEC_ERR keeps the message.
   const ok = m.cardStep(at('executing'), { type: 'EXEC_OK', summary: 'Freed 1.9 GB.' }).state;
   check('done card carries the summary', ok.summary === 'Freed 1.9 GB.', JSON.stringify(ok));
-  const err = m.cardStep(at('executing'), { type: 'EXEC_ERR', code: 'x', message: 'Storage full.' }).state;
-  check('failed card carries the message', err.error === 'Storage full.', JSON.stringify(err));
+  const err = m.cardStep(at('executing'), { type: 'EXEC_ERR', code: 'x', message: '存储空间已满。' }).state;
+  check('failed card carries the message', err.error === '存储空间已满。', JSON.stringify(err));
 
   // A card stays confirmable after a failed revalidation: the turn machine keeps it pending and the
   // card shows a live Confirm button, so CONFIRM must work again.
@@ -102,8 +102,8 @@ async function main() {
 
   // The card text keeps a stranger's name apart from the facts Maglev computed (source check; no RN renderer in Node).
   const src = (await import('node:fs')).readFileSync(new URL('../components/assistant/ProposalCard.tsx', import.meta.url), 'utf8');
-  check('card shows sourceName under the label "Name from the source"', /view\.sourceName/.test(src) && src.includes('Name from the source'));
-  check('card footer separates checked facts from the source name', src.includes('Sizes and space are checked by Maglev. The name comes from the source.') && !src.includes('Facts above come from Maglev.'));
+  check('card shows the source name separately from checked facts', /view\.sourceName/.test(src) && src.includes('沿用来源名称'));
+  check('card footer explains which facts Maglev checked', src.includes('大小与空间由 Maglev 检查。名称来自来源。'));
 
   console.log(`\n${passed} passed, ${failed} failed`);
   process.exit(failed ? 1 : 0);

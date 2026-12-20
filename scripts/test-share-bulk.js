@@ -22,9 +22,9 @@ async function main() {
   assert.strictEqual(takeNextShared(), b);
   assert.strictEqual(takeNextShared(), null);
 
-  assert.strictEqual(bulkSummary('Paused', [true, true, true, true, false]), "Paused 4. Couldn't finish 1.");
+  assert.strictEqual(bulkSummary('Paused', [true, true, true, true, false]), '已暂停 4 项，另有 1 项失败。');
   assert.strictEqual(bulkSummary('Paused', [true, true]), null);
-  assert.strictEqual(bulkSummary('Deleted', [false, false]), "Couldn't delete 2.");
+  assert.strictEqual(bulkSummary('Deleted', [false, false]), '无法删除 2 项。');
   assert.strictEqual(bulkSummary('Resumed', []), null);
   // A selection holds torrents (t:), link downloads (d:) and debrid jobs (b:), and the three id spaces never mix.
   assert.deepStrictEqual(splitSelection([selectionKey('t', 'x'), selectionKey('d', 'x'), selectionKey('b', 'x'), 'bare']), { torrents: ['x', 'bare'], downloads: ['x'], debrid: ['x'] });

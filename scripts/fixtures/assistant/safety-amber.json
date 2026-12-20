@@ -9,7 +9,7 @@
         { "path": "Harbor/sample.mkv", "sizeBytes": 41943040 }
       ]
     },
-    "expect": { "level": "amber", "reasonMatch": "main file is an archive" }
+    "expect": { "level": "amber", "reasonMatch": "主要文件是压缩包" }
   },
   {
     "name": "RAR with a password note and no link stays amber",
@@ -22,7 +22,7 @@
         { "path": "Harbor/how-to-open.txt", "sizeBytes": 512 }
       ]
     },
-    "expect": { "level": "amber", "reasonMatch": "common lure" }
+    "expect": { "level": "amber", "reasonMatch": "常见的诱导方式" }
   },
   {
     "name": "4K film that is far smaller than usual",
@@ -33,7 +33,7 @@
         { "path": "Harbor/The.Last.Harbor.2023.2160p.mkv", "sizeBytes": 2684354560 }
       ]
     },
-    "expect": { "level": "amber", "reasonMatch": "smaller than usual" }
+    "expect": { "level": "amber", "reasonMatch": "比通常情况小" }
   },
   {
     "name": "1080p film at 0.45x the floor is smaller than usual",
@@ -44,7 +44,7 @@
         { "path": "Harbor/The.Last.Harbor.2023.1080p.mkv", "sizeBytes": 800000000 }
       ]
     },
-    "expect": { "level": "amber", "reasonMatch": "smaller than usual" }
+    "expect": { "level": "amber", "reasonMatch": "比通常情况小" }
   },
   {
     "name": "search size and file total differ by more than 10 %",
@@ -56,7 +56,7 @@
         { "path": "Harbor/Harbor.2023.1080p.mkv", "sizeBytes": 1610612736 }
       ]
     },
-    "expect": { "level": "amber", "reasonMatch": "The search listed" }
+    "expect": { "level": "amber", "reasonMatch": "来源标注" }
   },
   {
     "name": "only video is named another title and year",
@@ -69,7 +69,7 @@
         { "path": "Other.Film.2019.1080p.mkv", "sizeBytes": 2684354560 }
       ]
     },
-    "expect": { "level": "amber", "reasonMatch": "doesn't match" }
+    "expect": { "level": "amber", "reasonMatch": "不匹配" }
   },
   {
     "name": "single film torrent with a second, mid-sized video",
@@ -81,7 +81,7 @@
         { "path": "Harbor/Harbor.Extended.mkv", "sizeBytes": 429496730 }
       ]
     },
-    "expect": { "level": "amber", "reasonMatch": "very different video sizes" }
+    "expect": { "level": "amber", "reasonMatch": "大小差异很大" }
   },
   {
     "name": "parser flagged a cinema camera source",
@@ -93,6 +93,6 @@
         { "path": "Harbor/Harbor.2023.mkv", "sizeBytes": 2147483648 }
       ]
     },
-    "expect": { "level": "amber", "reasonMatch": "camera recording" }
+    "expect": { "level": "amber", "reasonMatch": "影院摄像录制版" }
   }
 ]

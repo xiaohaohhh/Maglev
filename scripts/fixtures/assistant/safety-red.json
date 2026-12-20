@@ -9,7 +9,7 @@
         { "path": "The.Last.Harbor.2023/The.Last.Harbor.2023.1080p.mkv", "sizeBytes": 2147483648 }
       ]
     },
-    "expect": { "level": "red", "reasonMatch": "program or script" }
+    "expect": { "level": "red", "reasonMatch": "程序或脚本" }
   },
   {
     "name": "lnk launcher hidden with a subtitle in a TV torrent",
@@ -34,7 +34,7 @@
         { "path": "Harbor/The.Last.Harbor.2023.1080p.mkv", "sizeBytes": 2147483648 }
       ]
     },
-    "expect": { "level": "red", "reasonMatch": "Android app" }
+    "expect": { "level": "red", "reasonMatch": "Android 应用" }
   },
   {
     "name": "double extension hides a program (any category)",
@@ -45,7 +45,7 @@
         { "path": "Harbor/Harbor.Lights.mp4.exe", "sizeBytes": 1048576 }
       ]
     },
-    "expect": { "level": "red", "reasonMatch": "hides a program" }
+    "expect": { "level": "red", "reasonMatch": "伪装成媒体文件" }
   },
   {
     "name": "TV torrent with no video file",
@@ -57,7 +57,7 @@
         { "path": "Harbor.Lights.S02/info.nfo", "sizeBytes": 4096 }
       ]
     },
-    "expect": { "level": "red", "reasonMatch": "No video file" }
+    "expect": { "level": "red", "reasonMatch": "没有视频文件" }
   },
   {
     "name": "note telling you to install a codec",
@@ -69,7 +69,7 @@
         { "path": "Harbor/The.Last.Harbor.2023.1080p.mkv", "sizeBytes": 2147483648 }
       ]
     },
-    "expect": { "level": "red", "reasonMatch": "tells you to install" }
+    "expect": { "level": "red", "reasonMatch": "要求安装" }
   },
   {
     "name": "RAR with password note and a download-site name is red",
@@ -83,7 +83,7 @@
         { "path": "Harbor/get-movies-here.com.txt", "sizeBytes": 128 }
       ]
     },
-    "expect": { "level": "red", "reasonMatch": "download-site name" }
+    "expect": { "level": "red", "reasonMatch": "下载站名称" }
   },
   {
     "name": "1080p film of 38 MB is not what the name says",
@@ -94,7 +94,7 @@
         { "path": "Harbor/The.Last.Harbor.2023.1080p.mkv", "sizeBytes": 39845888 }
       ]
     },
-    "expect": { "level": "red", "reasonMatch": "not what the name says" }
+    "expect": { "level": "red", "reasonMatch": "名称不符" }
   },
   {
     "name": "4K film that is only 200 KB",
@@ -105,6 +105,6 @@
         { "path": "Harbor/The.Last.Harbor.2023.2160p.mkv", "sizeBytes": 204800 }
       ]
     },
-    "expect": { "level": "red", "reasonMatch": "not what the name says" }
+    "expect": { "level": "red", "reasonMatch": "名称不符" }
   }
 ]

@@ -3,6 +3,8 @@
 // Each step is revalidate(i), then execute(i) only after STEP_REVALIDATED ok. RETRY rechecks before it re-runs.
 // Needs Node 22.18+ (runs the TypeScript sources directly via type stripping).
 process.removeAllListeners('warning');
+const fs = require('node:fs');
+const path = require('node:path');
 
 let passed = 0;
 let failed = 0;
@@ -19,6 +21,13 @@ function check(name, cond, extra) {
 
 async function main() {
   const m = await import('../utils/assistant/planMachine.ts');
+  const chatController = fs.readFileSync(path.join(__dirname, '../utils/assistantApp/chatController.ts'), 'utf8');
+  check(
+    'halted plan messages are localized',
+    chatController.includes('第 ${step + 1}/${total} 步已停止：') &&
+      chatController.includes('第 ${notRun[0] + 1} 步未执行。') &&
+      chatController.includes('第 ${notRun[0] + 1} 至第 ${notRun[notRun.length - 1] + 1} 步未执行。'),
+  );
   const ok3 = { ok: true };
   // Compare only {kind, effects}, as the spec's tests require.
   const snap = (state, event) => {
@@ -44,6 +53,7 @@ async function main() {
   expectStep('running(0, revalidating) + STEP_REVALIDATED ok executes step 0', at(0, 'revalidating'), { type: 'STEP_REVALIDATED', ok: true }, 'running', [
     { type: 'execute', step: 0 },
   ]);
+  check('invalid step without a reason uses Chinese copy', m.planStep(at(0, 'revalidating'), { type: 'STEP_REVALIDATED', ok: false }).state.reason === '此步骤已失效。');
   {
     const reason = "Doesn't fit any more.";
     const r = m.planStep(at(1, 'revalidating'), { type: 'STEP_REVALIDATED', ok: false, reason });
@@ -58,7 +68,7 @@ async function main() {
     { type: 'revalidate', step: 1 },
   ]);
   expectStep('running(last, executing) + STEP_OK is done with the summary', at(2, 'executing'), { type: 'STEP_OK' }, 'done', [
-    { type: 'summary', text: 'Done: 3 steps.' },
+    { type: 'summary', text: '已完成 3 个步骤。' },
   ]);
   expectStep('running(1, executing) + STEP_ERR halts', at(1, 'executing'), { type: 'STEP_ERR', message: 'Storage full.' }, 'halted', [
     { type: 'halt', step: 1, message: 'Storage full.', notRun: [2] },
@@ -73,7 +83,7 @@ async function main() {
     { type: 'revalidate', step: 2 },
   ]);
   expectStep('rechecking(last) + STEP_STATE already done finishes the plan', at(2, 'rechecking'), { type: 'STEP_STATE', alreadyDone: true }, 'done', [
-    { type: 'summary', text: 'Done: 3 steps.' },
+    { type: 'summary', text: '已完成 3 个步骤。' },
   ]);
   expectStep('proposed + DISMISS dismisses', proposed3, { type: 'DISMISS' }, 'dismissed', []);
   expectStep('halted + DISMISS dismisses', halted1, { type: 'DISMISS' }, 'dismissed', []);

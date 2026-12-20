@@ -3,6 +3,7 @@
 // Needs Node 22.18+ (runs the TypeScript source directly).
 process.removeAllListeners('warning');
 const path = require('path');
+const { pathToFileURL } = require('node:url');
 const { DatabaseSync } = require('node:sqlite');
 let failed = 0;
 function check(name, cond, extra) {
@@ -536,7 +537,7 @@ async function main() {
   check('non-array allow hosts becomes []', eq(normalizeBrowserPrefs({ popupAllowHosts: 'a.com' }).popupAllowHosts, []));
 
   console.log('Referrer for a tab opened from a page');
-  const { referrerFor } = await import(path.join(__dirname, '..', 'utils/browser/referrer.ts'));
+  const { referrerFor } = await import(pathToFileURL(path.join(__dirname, '..', 'utils/browser/referrer.ts')).href);
   check('same origin sends the full address, fragment dropped', referrerFor('https://a.com/watch?v=1#t=5', 'https://a.com/e/1') === 'https://a.com/watch?v=1');
   check('another origin sends the origin only', referrerFor('https://a.com/watch?v=1#t=5', 'https://player.b.com/e/1') === 'https://a.com/');
   check('a subdomain is another origin', referrerFor('https://a.com/x', 'https://www.a.com/y') === 'https://a.com/');
