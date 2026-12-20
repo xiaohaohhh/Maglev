@@ -21,17 +21,17 @@ export function SpeedTelemetryHeader({ downloadBytes, uploadBytes, canPause, can
   return (
     <View style={styles.strip}>
       <View style={styles.speeds}>
-        <Text style={[styles.speed, { color: colors.download }]} accessibilityLabel={`Download ${formatSpeed(downloadBytes)}`}>
+        <Text style={[styles.speed, { color: colors.download }]} accessibilityLabel={`下载 ${formatSpeed(downloadBytes)}`}>
           {`↓ ${formatSpeed(downloadBytes)}`}
         </Text>
-        <Text style={[styles.speed, { color: colors.upload }]} accessibilityLabel={`Upload ${formatSpeed(uploadBytes)}`}>
+        <Text style={[styles.speed, { color: colors.upload }]} accessibilityLabel={`上传 ${formatSpeed(uploadBytes)}`}>
           {`↑ ${formatSpeed(uploadBytes)}`}
         </Text>
       </View>
       {canPause ? (
-        <Button label="Pause all" variant="secondary" icon="pause" onPress={onPauseAll} />
+        <Button label="暂停全部" variant="secondary" icon="pause" onPress={onPauseAll} />
       ) : canResume ? (
-        <Button label="Resume all" variant="secondary" icon="play" onPress={onResumeAll} />
+        <Button label="继续全部" variant="secondary" icon="play" onPress={onResumeAll} />
       ) : null}
     </View>
   );

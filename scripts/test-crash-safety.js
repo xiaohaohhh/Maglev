@@ -72,7 +72,7 @@ const check = (name, ok) => {
   const about = read('app/settings/about.tsx');
   check('About shows copy and clear only when the log has entries', /crashCount > 0/.test(about) && /clearCrashLog/.test(about) && /copyCrashReport/.test(about));
   const copy = read('constants/copy.ts');
-  check('copy: title and reload text', /Something went wrong/.test(copy) && /reload: 'Reload'/.test(copy));
+check('copy: title and reload text are Chinese', /title: '出了点问题'/.test(copy) && /reload: "重新加载"/.test(copy));
   check('nothing is sent anywhere', !/fetch\(|XMLHttpRequest/.test(read('utils/crashLog.ts')));
 
   console.log(failed ? `\n${failed} failed` : '\ncrash safety: all passed');

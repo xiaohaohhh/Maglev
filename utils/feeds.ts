@@ -142,16 +142,16 @@ export function infoHashFromMagnet(magnet: string): string | null {
 export function relativeTime(ts: number | null, now: number = Date.now()): string {
   if (ts === null) return '';
   const s = Math.max(0, Math.round((now - ts) / 1000));
-  if (s < 60) return 'just now';
+  if (s < 60) return '刚刚';
   const m = Math.floor(s / 60);
-  if (m < 60) return `${m} min ago`;
+  if (m < 60) return `${m} 分钟前`;
   const h = Math.floor(m / 60);
-  if (h < 24) return `${h} h ago`;
+  if (h < 24) return `${h} 小时前`;
   const d = Math.floor(h / 24);
-  if (d < 30) return `${d} d ago`;
+  if (d < 30) return `${d} 天前`;
   const mo = Math.floor(d / 30);
-  if (mo < 12) return `${mo} mo ago`;
-  return `${Math.floor(mo / 12)} y ago`;
+  if (mo < 12) return `${mo} 个月前`;
+  return `${Math.floor(mo / 12)} 年前`;
 }
 
 function decode(s: string): string {

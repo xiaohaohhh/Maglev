@@ -8,11 +8,11 @@ import { Sheet } from '../ui';
 const KB = 1024;
 const CUSTOM = -1;
 const PRESETS = [
-  { value: 0, label: 'No limit' },
+  { value: 0, label: '无限制' },
   { value: 512 * KB, label: '512 KB/s' },
   { value: BYTES_PER_MB, label: '1 MB/s' },
   { value: 5 * BYTES_PER_MB, label: '5 MB/s' },
-  { value: CUSTOM, label: 'Custom' },
+  { value: CUSTOM, label: '自定义' },
 ] as const;
 
 type Dir = 'down' | 'up';
@@ -65,15 +65,15 @@ export function SpeedLimitSheet({ visible, onClose, limits, onChange, mode = 'bo
   const caption = (dir: Dir) => {
     const own = bps(dir);
     if (own <= 0) return undefined;
-    const base = `${mode === 'download' ? 'This download' : 'This torrent'}: ${formatLimit(own)}.`;
-    return globalOf(dir) > 0 ? `${base} The overall limit still applies.` : base;
+    const base = `${mode === 'download' ? '此下载' : '此种子'}：${formatLimit(own)}`;
+    return globalOf(dir) > 0 ? `${base}。全局限速仍然生效。` : `${base}。`;
   };
 
   return (
     <>
-      <Sheet visible={visible && custom === null} onClose={onClose} title="Speed limit" subtitle={mode === 'download' ? 'Only for this download' : 'Only for this torrent'}>
+      <Sheet visible={visible && custom === null} onClose={onClose} title="速度限制" subtitle={mode === 'download' ? "仅用于此下载" : "仅用于此种子"}>
         <ChipGroup
-          label="Download"
+          label="下载"
           caption={caption('down')}
           options={PRESETS}
           value={groupValue(limits.downBps, customPicked.down)}
@@ -81,7 +81,7 @@ export function SpeedLimitSheet({ visible, onClose, limits, onChange, mode = 'bo
         />
         {mode !== 'download' ? (
         <ChipGroup
-          label="Upload"
+          label="上传"
           caption={caption('up')}
           options={PRESETS}
           value={groupValue(limits.upBps, customPicked.up)}
@@ -89,20 +89,20 @@ export function SpeedLimitSheet({ visible, onClose, limits, onChange, mode = 'bo
         />
         ) : null}
         {(mode === 'download' ? globalDown > 0 : globalDown > 0 || globalUp > 0) ? (
-          <Caption>The overall limit in Settings still applies. The lower of the two wins.</Caption>
+          <Caption>设置中的总限制仍生效。两者取更低。</Caption>
         ) : null}
       </Sheet>
       <InputSheet
         visible={visible && custom !== null}
-        title={custom === 'up' ? 'Custom upload limit' : 'Custom download limit'}
-        subtitle="Enter a speed from 0.1 to 1000 MB/s."
+        title={custom === 'up' ? "自定义上传限制" : "自定义下载限制"}
+        subtitle="输入 0.1 到 1000 MB/s 的速度。"
         initial={custom && bps(custom) > 0 ? String(Math.round((bps(custom) / BYTES_PER_MB) * 10) / 10) : ''}
         unit="MB/s"
         numeric
         decimal
         validate={(raw) => {
           const n = Number(raw);
-          return raw !== '' && Number.isFinite(n) && n >= 0.1 && n <= 1000 ? null : 'Enter a number from 0.1 to 1000.';
+          return raw !== '' && Number.isFinite(n) && n >= 0.1 && n <= 1000 ? null : "请输入 0.1 至 1000 的数字。";
         }}
         onClose={() => setCustom(null)}
         onSubmit={(raw) => {

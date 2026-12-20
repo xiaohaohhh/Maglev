@@ -68,7 +68,7 @@ export default function FilterListsSettings() {
     return (
       <FilterListRow
         key={l.id}
-        name={name}
+        name={filterListName(l.id, undefined, name)}
         line={codes.length ? c.regions.codes(codes) : undefined}
         meta={metaOf(l.id, isOn(l.id), states.get(l.id))}
         on={isOn(l.id)}
@@ -203,7 +203,7 @@ export default function FilterListsSettings() {
                 haptic('select');
                 setRegionsOpen((o) => !o);
               }}
-              accessibilityHint={regionsOpen ? undefined : 'Shows the lists for languages and countries'}
+              accessibilityHint={regionsOpen ? undefined : "显示各语言和地区的过滤列表"}
             />
             {regionsOpen ? regions.map(catalogRow) : null}
           </Card>
@@ -232,7 +232,7 @@ export default function FilterListsSettings() {
         subtitle={c.addListSubtitle}
         initial="https://"
         placeholder="https://"
-        submitLabel="Add"
+        submitLabel="添加"
         validate={(raw) => (isHttpsUrl(raw) ? null : c.addListInvalid)}
         onClose={() => setAddOpen(false)}
         onSubmit={(raw) => {

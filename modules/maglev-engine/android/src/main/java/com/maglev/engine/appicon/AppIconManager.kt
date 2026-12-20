@@ -63,7 +63,7 @@ object AppIconManager {
 
     /** Remembers [id] to apply when the app leaves the foreground. Returns an error message, or null. */
     fun request(id: String): String? {
-        if (!isValid(id)) return "Unknown app icon \"$id\"."
+        if (!isValid(id)) return "未知的应用图标“$id”。"
         pending = id
         return null
     }
@@ -81,7 +81,7 @@ object AppIconManager {
 
     /** Enables [id], then disables every other alias. Skips calls that would not change anything. */
     fun apply(context: Context, id: String): Boolean {
-        require(isValid(id)) { "Unknown app icon \"$id\"." }
+        require(isValid(id)) { "未知的应用图标“$id”。" }
         val pm = context.packageManager
         var changed = false
         val target = component(context, id)

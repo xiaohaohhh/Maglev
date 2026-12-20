@@ -23,16 +23,16 @@ check('about keeps Report a bug via updateCopy.report', about.includes('updateCo
 check('about keeps REPO_URL', about.includes('REPO_URL'));
 check('about keeps the crash log', about.includes('copyCrashReport') && about.includes('clearCrashLog'));
 check('about links to /settings/updates', about.includes("'/settings/updates'"));
-check('about has a version footer with a11y label', /Opens Updates/.test(about));
+check('about has a version footer with a Chinese accessibility label', /accessibilityLabel=\{`版本 \$\{appVersion\}。打开更新。`\}/.test(about));
 
 check('updates declares checkNow', up.includes('checkNow'));
 check('updates declares useUpdatePrefs', up.includes('useUpdatePrefs'));
 check('updates declares checkListsNow', up.includes('checkListsNow'));
-check("updates has 'When an update is found'", up.includes('When an update is found'));
-check("updates has SectionHeader 'App'", /<SectionHeader title="App"/.test(up));
-check("updates has SectionHeader 'Lists'", /<SectionHeader title="Lists"/.test(up));
+check("updates has 'When an update is found'", up.includes("发现更新时"));
+check("updates has SectionHeader '应用'", /<SectionHeader title="应用"/.test(up));
+check("updates has SectionHeader '列表'", /<SectionHeader title="列表"/.test(up));
 check('updates has UpdateCard', up.includes('function UpdateCard'));
-check('updates title is Updates', up.includes('<SettingsPage title="Updates">'));
+check('updates title is 更新', up.includes('<SettingsPage title="更新">'));
 
 check('layout declares settings/updates', layout.includes('<Stack.Screen name="settings/updates" />'));
 process.exit(failed ? 1 : 0);

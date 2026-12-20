@@ -47,12 +47,12 @@ export function ModelField({
   if (preset.models.length === 0) {
     return (
       <Field
-        label="Model"
+        label="模型"
         value={value}
         onChangeText={onChange}
         editable={editable}
         placeholder="llama3.1"
-        caption="The model name from your server, like llama3.1"
+        caption="你服务器上的模型名，例如 llama3.1"
         testID="assistant-model"
       />
     );
@@ -60,12 +60,12 @@ export function ModelField({
 
   return (
     <View style={s.wrap}>
-      <Text style={s.label}>Model</Text>
-      <View style={s.chips} accessibilityRole="radiogroup" accessibilityLabel="Model">
+      <Text style={s.label}>模型</Text>
+      <View style={s.chips} accessibilityRole="radiogroup" accessibilityLabel="模型">
         {preset.models.map((m) => (
           <Chip
             key={m.id}
-            label={`${m.label} · ${m.free ? 'Free' : 'Paid'}`}
+            label={`${m.label} · ${m.free ? '免费' : '付费'}`}
             selected={!other && m.id === value}
             disabled={!editable}
             onPress={() => {
@@ -75,12 +75,12 @@ export function ModelField({
             testID={`assistant-model-${m.id}`}
           />
         ))}
-        <Chip label="Other…" selected={other} disabled={!editable} onPress={() => setOtherOpen(true)} testID="assistant-model-other" />
+        <Chip label="其他…" selected={other} disabled={!editable} onPress={() => setOtherOpen(true)} testID="assistant-model-other" />
       </View>
       {other ? (
-        <Field label="Model name" value={value} onChangeText={onChange} editable={editable} placeholder="Model name" testID="assistant-model" />
+        <Field label="模型名称" value={value} onChangeText={onChange} editable={editable} placeholder="模型名称" testID="assistant-model" />
       ) : null}
-      <Text style={s.caption}>Not sure? Pick the first one.</Text>
+      <Text style={s.caption}>不确定？选第一个。</Text>
     </View>
   );
 }

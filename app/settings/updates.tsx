@@ -46,8 +46,8 @@ import { adBusy, sourcesBusy, type AdState, type SourcesState } from '../../util
 import { relativeTime } from '../../utils/feeds';
 import type { PixelIconName } from '../../components/PixelIcon';
 
-const WHEN_FOUND = 'When an update is found';
-const LISTS_CAPTION = 'Ad block list, search sources and trackers. Updated without an app update.';
+const WHEN_FOUND = "发现更新时";
+const LISTS_CAPTION = '广告过滤列表、搜索来源和追踪器可单独更新，无需更新应用。';
 
 const MODE_ICONS: Record<'ask' | 'download' | 'auto', PixelIconName> = { ask: 'bell', download: 'download', auto: 'retry' };
 
@@ -203,12 +203,12 @@ export default function UpdatesSettings() {
   };
 
   return (
-    <SettingsPage title="Updates">
+    <SettingsPage title="更新">
       <Stack.Screen options={{ headerShown: false }} />
-      <SectionHeader title="App" />
+      <SectionHeader title="应用" />
       <Card>
         <ListRow
-          title="App version"
+          title="应用版本"
           value={hasUpdate ? undefined : appVersion}
           accessory={
             hasUpdate ? (
@@ -307,7 +307,7 @@ export default function UpdatesSettings() {
           }
         />
       </Card>
-      <SectionHeader title="Lists" />
+      <SectionHeader title="列表" />
       <Caption>{LISTS_CAPTION}</Caption>
       <Card>
         <ListRow

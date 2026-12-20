@@ -99,7 +99,7 @@ export function isSeasonPack(name: string): boolean {
 export function buildAsk(i: { infoHash: string; name: string; sizeBytes?: number; sourceName?: string; videoCount?: number; key?: string }): SubtitleAsk {
   const { display } = readName(i.name);
   const pack = isSeasonPack(i.name);
-  const title = pack && i.videoCount && i.videoCount > 1 ? `${display} · ${i.videoCount} episodes` : display;
+  const title = pack && i.videoCount && i.videoCount > 1 ? `${display} · ${i.videoCount} 集` : display;
   const resolution = parseRelease(i.name).resolution;
   const detail = [resolution, i.sourceName, i.sizeBytes && i.sizeBytes > 0 ? formatBytes(i.sizeBytes) : null].filter(Boolean).join(' · ');
   return { key: i.key ?? `t:${i.infoHash.toLowerCase()}`, title, detail };
@@ -212,15 +212,15 @@ export const askedAsks = (s: TrayState): SubtitleAsk[] => s.items.filter((x) => 
 
 // ---------------------------------------------------------------- words
 
-/** "{A}", "{A}, {B}", "{A}, {B} and {k} more". */
+/** "{A}", "{A}、{B}" or "{A}、{B}等{k}项". */
 function nameList(names: readonly string[]): string {
-  if (names.length <= 2) return names.join(', ');
-  return `${names[0]}, ${names[1]} and ${names.length - 2} more`;
+  if (names.length <= 2) return names.join('、');
+  return `${names[0]}、${names[1]}等${names.length - 2}项`;
 }
 
 /**
  * The names the message shows. Two adds that would read the same each get their distinguishing part in
- * parentheses: "Big Buck Bunny (2160p), Big Buck Bunny (BDRip)". Names that already differ are left alone.
+ * parentheses: "Big Buck Bunny (2160p)、Big Buck Bunny (BDRip)". Names that already differ are left alone.
  */
 function itemNames(items: readonly TrayItem[]): string[] {
   const count = new Map<string, number>();
@@ -238,22 +238,22 @@ function autoTitle(s: TrayState, c: TrayCounts): boolean {
 
 export function trayTitle(s: TrayState): string {
   const c = trayCounts(s);
-  if (isAlreadyOnly(s)) return 'Already in Transfers';
-  if (autoTitle(s, c)) return c.n === 1 ? 'Added · Getting subtitles' : `Added ${c.n} · Getting subtitles for ${c.asked}`;
-  return c.n === 1 ? 'Added to Transfers' : `Added ${c.n} to Transfers`;
+  if (isAlreadyOnly(s)) return '已在传输列表中';
+  if (autoTitle(s, c)) return c.n === 1 ? '已添加 · 正在获取字幕' : `已添加 ${c.n} 项 · 正在获取 ${c.asked} 个字幕`;
+  return c.n === 1 ? '已添加到传输' : `已添加 ${c.n} 项到传输`;
 }
 
 export function trayLine(s: TrayState): string {
   if (isAlreadyOnly(s)) return nameList(s.already.map((x) => x.display));
   let line = nameList(itemNames(s.items));
   if (s.items.length === 1 && s.items[0].note) line = `${line} · ${s.items[0].note}`;
-  if (s.already.length === 1) line = `${line} · ${s.already[0].short} was already there`;
-  else if (s.already.length > 1) line = `${line} · ${s.already.length} were already there`;
+  if (s.already.length === 1) line = `${line} · ${s.already[0].short}已在列表中`;
+  else if (s.already.length > 1) line = `${line} · 另有 ${s.already.length} 项已在列表中`;
   return line;
 }
 
 /** The message read out in one go, for screen readers. */
-export const trayAnnouncement = (s: TrayState): string => `${trayTitle(s)}. ${trayLine(s)}`;
+export const trayAnnouncement = (s: TrayState): string => `${trayTitle(s)}。${trayLine(s)}`;
 
 // ---------------------------------------------------------------- actions
 
@@ -270,7 +270,7 @@ export interface TrayAction {
   skip: boolean;
 }
 
-const gettingLabel = (asked: number) => (asked === 1 ? 'Getting subtitles' : `Getting subtitles for ${asked}`);
+const gettingLabel = (asked: number) => (asked === 1 ? '正在获取字幕' : `正在获取 ${asked} 个字幕`);
 
 /** The action row's words for the videos asked for, from their live phases. */
 export function liveLabel(askedKeys: readonly string[], phases: Record<string, RequestPhase | undefined>): string {
@@ -280,15 +280,15 @@ export function liveLabel(askedKeys: readonly string[], phases: Record<string, R
   const waiting = count((p) => p === undefined || p === 'queued' || p === 'searching' || p === 'offline' || p === 'limited');
   if (waiting > 0) return gettingLabel(n);
   const needYou = count((p) => p === 'needs-pick');
-  if (needYou > 0) return `${needYou} ${needYou === 1 ? 'needs' : 'need'} you`;
+  if (needYou > 0) return `${needYou} 项需要你选择`;
   const saved = count((p) => p === 'saved');
-  if (saved === n) return 'Subtitles saved';
-  if (saved > 0) return `${saved} saved`;
-  if (count((p) => p === 'failed') > 0) return "Sources didn't answer";
-  if (count((p) => p === 'unavailable') > 0) return "Can't save here";
-  if (count((p) => p === 'has-already') === n) return 'Already has subtitles';
-  if (count((p) => p === 'skipped') === n) return 'Skipped';
-  return 'No subtitles found';
+  if (saved === n) return '字幕已保存';
+  if (saved > 0) return `已保存 ${saved} 个`;
+  if (count((p) => p === 'failed') > 0) return '字幕来源无响应';
+  if (count((p) => p === 'unavailable') > 0) return '无法保存到此处';
+  if (count((p) => p === 'has-already') === n) return '已有字幕';
+  if (count((p) => p === 'skipped') === n) return '已跳过';
+  return '未找到字幕';
 }
 
 export function trayAction(s: TrayState, phases?: Record<string, RequestPhase | undefined>): TrayAction {
@@ -297,14 +297,14 @@ export function trayAction(s: TrayState, phases?: Record<string, RequestPhase | 
   if (autoTitle(s, c) && c.v === 0) return { main: null, see: c.asked >= 2, skip: s.items.some((x) => x.sub === 'asked' && x.via === 'auto') };
   if (c.asked === 0) {
     if (c.v === 0) return { main: null, see: false, skip: false };
-    return { main: { kind: 'ask', label: c.v === 1 ? 'Get subtitles' : `Get subtitles for ${c.v}`, count: c.v }, see: false, skip: false };
+    return { main: { kind: 'ask', label: c.v === 1 ? '获取字幕' : `获取 ${c.v} 个字幕`, count: c.v }, see: false, skip: false };
   }
   const askedKeys = s.items.filter((x) => x.ask && x.sub === 'asked').map((x) => x.ask!.key);
   return {
     main: {
       kind: 'getting',
       label: phases ? liveLabel(askedKeys, phases) : gettingLabel(c.asked),
-      more: c.v > 0 ? { label: `${c.v} more`, a11y: `Get subtitles for ${c.v} more`, count: c.v } : null,
+      more: c.v > 0 ? { label: `另有 ${c.v} 个`, a11y: `获取另外 ${c.v} 个字幕`, count: c.v } : null,
       opensStatus: c.asked >= 2,
     },
     see: false,

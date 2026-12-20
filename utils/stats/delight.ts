@@ -30,16 +30,16 @@ export const hourReady = (hours: readonly number[]): boolean => hours.reduce((a,
 export interface Summary {
   /** The size, shown big ("575 MB"). */
   lead: string;
-  /** The rest of the sentence, starting with a space (" this week. Today is the busiest day so far."). */
+  /** The rest of the sentence, starting with a space. */
   rest: string;
 }
 
 /** One plain sentence about the selected range, or null when nothing was downloaded. */
 export function summarySentence(stats: RangeStats, range: StatsRange, today: number): Summary | null {
   if (stats.empty) return null;
-  let rest = ` ${periodPhrase(range, today)}.`;
-  if (stats.includesToday && stats.busiestDay?.day === today && stats.knownDays.length >= 2) rest += ' Today is the busiest day so far.';
-  else if (stats.finished > 0) rest += ` ${stats.finished} ${stats.finished === 1 ? 'download' : 'downloads'} finished.`;
+  let rest = ` ${periodPhrase(range, today)}。`;
+  if (stats.includesToday && stats.busiestDay?.day === today && stats.knownDays.length >= 2) rest += ' 今天是本时段下载最多的一天。';
+  else if (stats.finished > 0) rest += ` 已完成 ${stats.finished} 个下载。`;
   return { lead: fmtSize(stats.downloaded), rest };
 }
 
@@ -60,7 +60,7 @@ const sumDays = (daily: readonly DailyRow[], from: number, to: number): number =
 };
 
 /**
- * This week against the one before. While the week is open it compares the same days of last week ("so far"), never a partial week
+ * This week against the one before. While the week is open it compares the same days of last week, never a partial week
  * against a whole one. Null unless a previous week with data exists, and only for week ranges.
  */
 export function vsLastWeek(daily: readonly DailyRow[], range: StatsRange, today: number): VsLast | null {
@@ -71,18 +71,16 @@ export function vsLastWeek(daily: readonly DailyRow[], range: StatsRange, today:
   const span = open ? today - range.start : 6;
   const now = sumDays(daily, range.start, range.start + span);
   const before = sumDays(daily, prevStart, prevStart + span);
-  const tail = open ? 'last week so far' : 'the week before';
+  const tail = open ? '上周同期' : '上周';
   const diff = now - before;
-  if (diff === 0) return { dir: 'same', bytes: 0, text: `Same as ${tail}` };
+  if (diff === 0) return { dir: 'same', bytes: 0, text: `与${tail}持平` };
   const bytes = Math.abs(diff);
-  return { dir: diff > 0 ? 'up' : 'down', bytes, text: `${fmtSize(bytes)} ${diff > 0 ? 'more' : 'less'} than ${tail}` };
+  return { dir: diff > 0 ? 'up' : 'down', bytes, text: `比${tail}${diff > 0 ? '多' : '少'} ${fmtSize(bytes)}` };
 }
-
-const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
 /**
  * Month and year ranges against the one before, the same rule as the week. While the range is open it compares the same number of
- * days ("so far"). Null when the previous range has no bytes. `all` never compares; it says "Since <first day>" in the screen.
+ * days so far. Null when the previous range has no bytes. `all` never compares.
  */
 export function vsPrevious(daily: readonly DailyRow[], range: StatsRange, today: number): VsLast | null {
   if (range.kind === 'week') return vsLastWeek(daily, range, today);
@@ -93,11 +91,12 @@ export function vsPrevious(daily: readonly DailyRow[], range: StatsRange, today:
   const now = sumDays(daily, range.start, range.start + span);
   const before = sumDays(daily, prev.start, Math.min(prev.end, prev.start + span));
   const p = partsOfDay(prev.start);
-  const what = range.kind === 'month' ? MONTH_NAMES[p.m] : String(p.y);
+  const what = range.kind === 'month' ? `${p.y}年${p.m + 1}月` : `${p.y}年`;
+  const period = open ? `${what}同期` : what;
   const diff = now - before;
-  if (diff === 0) return { dir: 'same', bytes: 0, text: `Same as ${what}${open ? ' so far' : ''}` };
+  if (diff === 0) return { dir: 'same', bytes: 0, text: `与${period}持平` };
   const bytes = Math.abs(diff);
-  return { dir: diff > 0 ? 'up' : 'down', bytes, text: `${fmtSize(bytes)} ${diff > 0 ? 'more' : 'less'} than ${what}${open ? ' so far' : ''}` };
+  return { dir: diff > 0 ? 'up' : 'down', bytes, text: `比${period}${diff > 0 ? '多' : '少'} ${fmtSize(bytes)}` };
 }
 
 /** Adds what the recorder has counted but not written yet to the stored rows, so today moves while a download runs. */

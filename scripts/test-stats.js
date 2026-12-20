@@ -676,12 +676,12 @@ async function main() {
     check('all buckets: one per month', Sl.allBuckets(all, T).length >= 1);
     const Dl = await import('../utils/stats/delight.ts');
     const dmonth = Dl.vsPrevious(all.dailyAll, { kind: 'month', start: DN(2026, 11, 1), end: DN(2026, 11, 30) }, T);
-    check('vs month: open range says so far', dmonth === null || /so far/.test(dmonth.text));
+    check('vs month: open range names the matching period in Chinese', dmonth === null || /同期/.test(dmonth.text));
     const dd = [{ day: '2026-10-03', downloaded: 100 }, { day: '2026-11-03', downloaded: 50 }];
     const vm = Dl.vsPrevious(dd, { kind: 'month', start: DN(2026, 11, 1), end: DN(2026, 11, 30) }, DN(2026, 11, 10));
-    check('vs month text', vm.dir === 'down' && vm.text === '50 B less than October so far');
+    check('vs month text', vm.dir === 'down' && vm.text === '比2026年10月同期少 50 B');
     const vy = Dl.vsPrevious([{ day: '2025-05-03', downloaded: 10 }, { day: '2026-02-01', downloaded: 30 }], { kind: 'year', start: DN(2026, 1, 1), end: DN(2026, 12, 31) }, DN(2026, 11, 10));
-    check('vs year text', vy.dir === 'up' && /than 2025 so far$/.test(vy.text));
+    check('vs year text', vy.dir === 'up' && vy.text === '比2025年同期多 20 B');
     check('vs hidden without a previous range', Dl.vsPrevious([{ day: '2026-11-03', downloaded: 5 }], { kind: 'month', start: DN(2026, 11, 1), end: DN(2026, 11, 30) }, T) === null);
   }
 

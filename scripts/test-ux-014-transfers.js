@@ -24,28 +24,28 @@ async function main() {
 
   // Done while seeding
   const seeding = m.torrentStatus(t('a', 'SEEDING'), '—');
-  check('seeding reads "Done · Seeding"', seeding.lead === 'Done · Seeding', seeding.lead);
+  check('seeding has the localized done and seeding status', seeding.lead === '已完成 · 正在做种', seeding.lead);
   check('seeding keeps the upload speed slot', seeding.slot === 'upload' && /↑/.test(seeding.value || ''), String(seeding.value));
   const metered = m.torrentStatus(t('a', 'PAUSED', 'seed_metered'), '—');
-  check('seed_metered reads "Done · Sharing waits for Wi-Fi"', metered.lead === 'Done · Sharing waits for Wi-Fi', metered.lead);
+  check('seed_metered keeps the Wi-Fi hold alongside Done', metered.lead === '已完成 · 等待 Wi-Fi 后做种', metered.lead);
   check('seeding counts in Done', m.matchesFilter(t('a', 'SEEDING'), 'done'));
   check('seeding still counts in Seeding', m.matchesFilter(t('a', 'SEEDING'), 'seeding'));
   check('seed_metered counts in Done, not Paused', m.matchesFilter(t('a', 'PAUSED', 'seed_metered'), 'done') && !m.matchesFilter(t('a', 'PAUSED', 'seed_metered'), 'paused'));
   const r = m.finishedTransfers([t('a', 'COMPLETED'), t('b', 'SEEDING'), t('c', 'PAUSED', 'seed_limit'), t('d', 'PAUSED', 'user'), t('e', 'DOWNLOADING')], [d('x', 'finished'), d('y', 'paused')]);
   check('finishedTransfers includes seeding torrents', JSON.stringify(r.torrents) === '["a","b","c"]', JSON.stringify(r.torrents));
   const cf = m.clearFinishedCopy(2);
-  check('Clear finished says seeding stops and files stay', /seeding/i.test(cf.body) && /files stay/i.test(cf.body), cf.body);
+  check('Clear finished says seeding stops and files stay', cf.title === '清除 2 个已完成任务？' && cf.confirm === '清除' && /做种的任务会停止/.test(cf.body) && /文件会保留/.test(cf.body), cf.body);
 
   // Resume anyway
   for (const by of ['wifi_only', 'battery', 'charging_only', 'schedule']) check(`${by} can resume anyway`, m.canResumeAnyway(by));
   for (const by of ['user', 'seed_limit', 'storage_full', 'no_peers', null]) check(`${by} cannot resume anyway`, !m.canResumeAnyway(by));
-  check('wifi_only label is "Download now on mobile data"', m.resumeAnywayLabel('wifi_only') === 'Download now on mobile data');
-  check('battery label is "Resume anyway"', m.resumeAnywayLabel('battery') === 'Resume anyway');
-  check('explainer line exists', copy.WIFI_ANYWAY_NOTE === 'Just this one. Wi-Fi only stays on.');
+  check('wifi_only label uses mobile data in Chinese', m.resumeAnywayLabel('wifi_only') === '使用移动数据继续下载');
+  check('battery label is Chinese', m.resumeAnywayLabel('battery') === '仍要继续');
+  check('explainer line exists in Chinese', copy.WIFI_ANYWAY_NOTE === '仅对本任务生效。仅 Wi-Fi 设置仍会保留。');
   const dl = copy.downloadActions(d('x', 'paused', { pausedBy: 'wifi_only' }));
-  check('link paused for Wi-Fi offers resumeAnyway', dl.some((a) => a.kind === 'resumeAnyway' && a.label === 'Download now on mobile data'), JSON.stringify(dl));
+  check('link paused for Wi-Fi offers resumeAnyway', dl.some((a) => a.kind === 'resumeAnyway' && a.label === '使用移动数据继续下载'), JSON.stringify(dl));
   const dl2 = copy.downloadActions(d('x', 'paused', { pausedBy: 'battery' }));
-  check('link paused for battery offers Resume anyway', dl2.some((a) => a.kind === 'resumeAnyway' && a.label === 'Resume anyway'));
+  check('link paused for battery offers Resume anyway', dl2.some((a) => a.kind === 'resumeAnyway' && a.label === '仍要继续'));
 
   // Open on finished cards
   check('seed_limit card action is Open', m.torrentCardAction(t('a', 'PAUSED', 'seed_limit'))?.kind === 'open');
@@ -79,7 +79,7 @@ async function main() {
   check('link page no longer hides Pause and Resume', !/a\.kind !== 'resume'/.test(dsheet));
   const empty = read('components/transfers/TeachingEmptyState.tsx');
   // 0.15: one primary "Add a link" (the add screen has Paste); the separate Paste link button is gone.
-  check('empty state primary is Add a link', /label="Add a link"/.test(empty) && /onAdd/.test(empty));
+  check('empty state primary is Add a link', /label="添加链接"/.test(empty) && /onAdd/.test(empty));
   check('empty state has no separate Paste link button', !/Paste link/.test(empty));
   const pills = read('components/FilterPills.tsx');
   check('filter pills have a fade edge', /fade/i.test(pills));

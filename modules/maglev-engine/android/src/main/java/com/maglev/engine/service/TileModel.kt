@@ -9,31 +9,31 @@ data class TileModel(val state: TileUiState, val subtitle: String, val tapAction
     companion object {
         /** A null summary means the engine is not running. */
         fun from(s: TransferSummary?): TileModel {
-            if (s == null) return TileModel(TileUiState.INACTIVE, "No transfers", TileTap.OPEN_APP)
+            if (s == null) return TileModel(TileUiState.INACTIVE, "暂无传输", TileTap.OPEN_APP)
             if (s.busy > 0) {
                 val subtitle = when {
-                    s.downloading > 0 -> "${s.downloading} downloading · ${Notifications.speed(s.downBps)}"
-                    s.seeding > 0 -> "Seeding ${s.seeding}"
-                    s.streaming && s.initializing == 0 && s.checking == 0 && s.queued == 0 -> "Streaming"
-                    s.lookingForInfo -> "Looking for info"
-                    s.checking > 0 -> "Checking files"
-                    else -> "Waiting for a free slot"
+                    s.downloading > 0 -> "${s.downloading} 项正在下载 · ${Notifications.speed(s.downBps)}"
+                    s.seeding > 0 -> "正在做种 ${s.seeding} 项"
+                    s.streaming && s.initializing == 0 && s.checking == 0 && s.queued == 0 -> "正在流式播放"
+                    s.lookingForInfo -> "正在获取信息"
+                    s.checking > 0 -> "正在检查文件"
+                    else -> "正在排队"
                 }
                 return TileModel(TileUiState.ACTIVE, subtitle, TileTap.PAUSE_ALL)
             }
             val paused = s.pausedByUser + s.pausedByRules + s.pausedBySchedule
-            if (paused == 0) return TileModel(TileUiState.INACTIVE, "No transfers", TileTap.OPEN_APP)
+            if (paused == 0) return TileModel(TileUiState.INACTIVE, "暂无传输", TileTap.OPEN_APP)
             val subtitle = when {
                 s.pausedByUser == 0 && s.pausedByRules > 0 -> when (s.ruleReason) {
-                    "battery" -> "Battery low"
-                    "charging_only" -> "Waiting for charger"
-                    "network_unvalidated" -> "Waiting for internet"
-                    "vpn_required" -> "Waiting for VPN"
-                    "seed_metered" -> "Seeding waits for Wi-Fi"
-                    else -> "Waiting for Wi-Fi"
+                    "battery" -> "电量不足"
+                    "charging_only" -> "等待充电"
+                    "network_unvalidated" -> "等待网络连接"
+                    "vpn_required" -> "等待 VPN"
+                    "seed_metered" -> "等待 Wi-Fi 后做种"
+                    else -> "等待 Wi-Fi"
                 }
-                s.pausedByUser == 0 && s.pausedBySchedule > 0 -> "Scheduled pause"
-                else -> "Paused"
+                s.pausedByUser == 0 && s.pausedBySchedule > 0 -> "按计划暂停"
+                else -> "已暂停"
             }
             return TileModel(TileUiState.INACTIVE, subtitle, TileTap.RESUME_ALL)
         }

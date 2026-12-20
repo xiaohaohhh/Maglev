@@ -102,7 +102,7 @@ async function main() {
   check('credentials refused', m.checkBaseUrl('https://user:pw@api.openai.com/v1').ok === false);
   check('refusal copy exact', (() => {
     const r = m.checkBaseUrl('http://example.com');
-    return !r.ok && r.reason === 'That address must start with https://';
+    return !r.ok && r.reason === '地址必须使用 HTTPS。';
   })());
   check('trims whitespace and keeps the URL', (() => {
     const r = m.checkBaseUrl('  https://api.groq.com/openai/v1  ');

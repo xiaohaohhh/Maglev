@@ -5,6 +5,7 @@ import { fileKind } from '../../utils/fileKind';
 import { buildMagnet } from './magnet';
 import { resolvingLine } from './fileHealthMachine';
 import { reasonFor, type BlockContext } from '../../utils/blocks/reasons';
+import { engineErrorBody } from '../../utils/addErrorNotice.ts';
 
 export { buildMagnet };
 
@@ -16,28 +17,28 @@ export function stateLabel(
 ): string {
   switch (state) {
     case 'MOVING':
-      return extra?.moveProgress != null ? `Moving files… ${Math.round(extra.moveProgress * 100)}%` : 'Moving files…';
+      return extra?.moveProgress != null ? `正在移动文件… ${Math.round(extra.moveProgress * 100)}%` : '正在移动文件…';
     case 'INITIALIZING':
-      return extra?.resolving ? resolvingLine(extra.resolving.peersSeen, extra.resolving.secs) : 'Getting info';
+      return extra?.resolving ? resolvingLine(extra.resolving.peersSeen, extra.resolving.secs) : '正在获取信息';
     case 'QUEUED':
       return reasonFor('queued', extra?.blocks)!.short;
     case 'DOWNLOADING':
       // Torrents never carry `offline`; the engine's block list says why one is stalled.
-      return extra?.blocks?.blocks?.some((b) => b.tag === 'offline') ? reasonFor('offline')!.short : 'Downloading';
+      return extra?.blocks?.blocks?.some((b) => b.tag === 'offline') ? reasonFor('offline')!.short : '正在下载';
     case 'SEEDING':
-      return 'Done · Seeding';
+      return '已完成 · 正在做种';
     case 'CHECKING':
-      return 'Checking';
+      return '正在校验';
     case 'ERROR':
-      return 'Error';
+      return '出错';
     case 'COMPLETED':
-      return 'Done';
+      return '已完成';
     case 'PAUSED': {
       // A seed-limit stop with files ticked since it finished is paused, not done.
       const key = pausedBy === 'seed_limit' && extra?.finished === false ? 'seed_limit_more' : pausedBy;
-      const short = reasonFor(key, extra?.blocks)?.short ?? 'Paused';
-      if (pausedBy === 'seed_metered') return `Done · ${short}`;
-      if (pausedBy === 'schedule' && extra?.resumesAt) return `${short} · resumes ${extra.resumesAt}`;
+      const short = reasonFor(key, extra?.blocks)?.short ?? '已暂停';
+      if (pausedBy === 'seed_metered') return `已完成 · ${short}`;
+      if (pausedBy === 'schedule' && extra?.resumesAt) return `${short} · ${extra.resumesAt} 继续`;
       return short;
     }
   }
@@ -80,15 +81,15 @@ export interface MoveFailure {
 export function moveFailure(code: string, message?: string): MoveFailure {
   switch (code) {
     case 'PERMISSION':
-      return { text: "Maglev can't write to that folder. Pick another one.", pickAgain: true };
+      return { text: 'Maglev 无法写入此文件夹，请选择其他文件夹。', pickAgain: true };
     case 'DISK_FULL':
-      return { text: 'Not enough free storage there. Free some space or pick another folder.', pickAgain: true };
+      return { text: '那里可用空间不足。腾点空间或换文件夹。', pickAgain: true };
     case 'NOT_FOUND':
-      return { text: 'This torrent is no longer in your list.', pickAgain: false };
+      return { text: '此种子已不在你的列表中。', pickAgain: false };
     case 'UNSUPPORTED':
-      return { text: message || "Can't move this torrent right now. Try again in a moment.", pickAgain: true };
+      return { text: engineErrorBody(code, message, '暂时无法移动此种子，请稍后重试。'), pickAgain: true };
     default:
-      return { text: message || "Couldn't move the files. Try again.", pickAgain: false };
+      return { text: engineErrorBody(code, message, '无法移动文件，请重试。'), pickAgain: false };
   }
 }
 

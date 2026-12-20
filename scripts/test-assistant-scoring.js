@@ -44,9 +44,9 @@ function baseCtx(over = {}) {
 
 const LABELS = ['best-fit', 'smaller', 'best-quality'];
 const REASON_RE = new RegExp(
-  '^([A-Za-z0-9.\\- ]+, )?'
-  + '(\\d+(\\.\\d)? [KMGT]?B|size unknown), (\\d+ sharing|no sharing count), '
-  + "(fits with .+ to spare|fits, leaves .+ free|doesn't fit by .+|fit unknown)$",
+  '^([A-Za-z0-9.\\- ]+，)?'
+  + '(\\d+(\\.\\d)? [KMGT]?B|大小未知)，(\\d+ 人分享|分享人数未知)，'
+  + '(可以放下，完成后剩余 .+|空间紧张，完成后剩余 .+|空间不足 .+|无法判断是否放得下)$',
 );
 
 async function main() {
@@ -135,7 +135,7 @@ async function main() {
   const r4b = scoreResults([onlyTpb, cleanLess], baseCtx());
   check('risky row stays below a weaker clean row', r4b.ranked[0].result === cleanLess, r4b.ranked.map((r) => r.id).join(','));
   check('risky row is never best-fit when a clean one fits', !r4b.shortlist.some((r) => r.result === onlyTpb && r.label === 'best-fit'));
-  check('risky row carries a plain reason', rTpb.reasons.some((x) => /unsafe/.test(x) && /Pirate Bay/.test(x)), rTpb.reasons.join(' | '));
+  check('risky row carries a plain reason', rTpb.reasons.some((x) => /风险/.test(x) && /Pirate Bay/.test(x)), rTpb.reasons.join(' | '));
   const r4c = scoreResults([onlyTpb], baseCtx({ warnUnsafe: false }));
   check('warnUnsafe off: no risk flag', !r4c.ranked[0].flags.includes('risky_source'));
   const r4d = scoreResults([onlyTpb], baseCtx());
@@ -155,7 +155,7 @@ async function main() {
   check('pack: flagged partial_fits', rp.flags.includes('partial_fits'), rp.flags.join(','));
   check('pack: 4 of 10 episodes fit', rp.partialEpisodes === 4, String(rp.partialEpisodes));
   check('pack: still not recommended', rp.tier === 'avoid');
-  check('pack: reason says how many fit', rp.reasons.some((x) => /4 episodes would/.test(x)), rp.reasons.join(' | '));
+  check('pack: reason says how many fit', rp.reasons.some((x) => /可以下载其中 4 集/.test(x)), rp.reasons.join(' | '));
   const small = scoreResults([pack], baseCtx({ ...pctx, freeBytes: 2 * GB })).ranked[0];
   check('pack: no partial flag when not even one episode fits', !small.flags.includes('partial_fits'));
   const noCount = scoreResults([pack], baseCtx({ query: { title: 'Harbor Light', season: 1 } })).ranked[0];
@@ -168,15 +168,15 @@ async function main() {
   for (const r of out.ranked) {
     check(`reasons[0] matches template (${r.id})`, REASON_RE.test(r.reasons[0]), r.reasons[0]);
   }
-  check('example: WEB-DL 1080p x265 row text', out.ranked[0].reasons[0].startsWith('WEB-DL 1080p x265, 2.1 GB, 340 sharing, fits with '), out.ranked[0].reasons[0]);
+  check('example: WEB-DL 1080p x265 row text', out.ranked[0].reasons[0].startsWith('WEB-DL 1080p x265，2.1 GB，340 人分享，可以放下，完成后剩余 '), out.ranked[0].reasons[0]);
   const ns = out.ranked.find((r) => r.id === idOf('noSize'));
-  check('no sharing count wording', /no sharing count/.test(ns.reasons[0]), ns.reasons[0]);
+  check('no sharing count wording', /分享人数未知/.test(ns.reasons[0]), ns.reasons[0]);
   const doesnt = out.ranked.find((r) => r.id === idOf('uhd'));
-  check("doesn't fit wording", /, doesn't fit by [\d.]+ GB$/.test(doesnt.reasons[0]), doesnt.reasons[0]);
+  check('does not fit wording', /，空间不足 [\d.]+ GB$/.test(doesnt.reasons[0]), doesnt.reasons[0]);
   const tight = scoreResults([row('The.Last.Harbor.2023.1080p.WEB-DL.x265-GRP', 19 * GB, 50)], baseCtx()).ranked[0];
-  check('tight wording', tight.admission.result === 'Tight' && /fits, leaves [\d.]+ [MG]B free$/.test(tight.reasons[0]), tight.reasons[0]);
+  check('tight wording', tight.admission.result === 'Tight' && /空间紧张，完成后剩余 [\d.]+ [MG]B$/.test(tight.reasons[0]), tight.reasons[0]);
   const ten = scoreResults([row('The.Last.Harbor.2023.1080p.BluRay.10bit.x265-GRP', 3 * GB, 50)], baseCtx()).ranked[0];
-  check('10-bit wording', /^BluRay 1080p x265 10-bit, /.test(ten.reasons[0]), ten.reasons[0]);
+  check('10-bit wording', /^BluRay 1080p x265 10-bit，/.test(ten.reasons[0]), ten.reasons[0]);
 
   // ---------------------------------------------------------------- unknown size
   check('size_unknown flagged', ns.flags.includes('size_unknown') && ns.admission === null);
@@ -294,7 +294,7 @@ async function main() {
   const partial = one('The Last Harbor Light', 'Last.Harbor.2023.1080p.WEB-DL.x265-GRP', { year: 2023 });
   check('one missing title token: kept with title_partial, tier ok', kept(partial) && partial.ranked[0].flags.includes('title_partial') && partial.ranked[0].tier === 'ok', JSON.stringify(partial.ranked[0] && partial.ranked[0].flags));
   check('title_partial is never recommended', partial.ranked.every((r) => r.tier !== 'recommended') && partial.shortlist.every((r) => r.tier !== 'recommended'));
-  check('title_partial explains itself', partial.ranked[0].reasons.some((x) => /one word you searched for is missing/.test(x)));
+  check('title_partial explains itself', partial.ranked[0].reasons.some((x) => /缺少一个搜索关键词/.test(x)));
   check('most tokens missing: excluded', one('Alpha Beta Gamma', 'Alpha.2023.1080p.WEB-DL.x265-GRP').excluded.length === 1);
   check('two missing of four: excluded', one('Alpha Beta Gamma Delta', 'Alpha.Beta.2023.1080p.WEB-DL.x265-GRP').excluded.length === 1);
   check('a one-word title that is missing: excluded', one('Alpha', 'Beta.2023.1080p.WEB-DL.x265-GRP').excluded.length === 1);
@@ -319,7 +319,7 @@ async function main() {
   const dead = row('The.Last.Harbor.2023.1080p.WEB-DL.x265-DEAD', 2.1 * GB, 0);
   const deadOnly = scoreResults([dead], baseCtx());
   check('0 sharing: never recommended', deadOnly.ranked[0].tier !== 'recommended' && deadOnly.ranked[0].tier === 'avoid');
-  check('0 sharing: flagged and explained', deadOnly.ranked[0].flags.includes('no_sharing') && deadOnly.ranked[0].reasons.some((x) => /Nobody is sharing/.test(x)));
+  check('0 sharing: flagged and explained', deadOnly.ranked[0].flags.includes('no_sharing') && deadOnly.ranked[0].reasons.some((x) => /没有人分享/.test(x)));
   check('0 sharing: never best-fit or on the shortlist', deadOnly.shortlist.length === 0 && deadOnly.ranked[0].labels.length === 0);
   const liveAndDead = scoreResults([dead, rows.bluray264], baseCtx());
   check('0 sharing never takes best-fit from a live copy', liveAndDead.shortlist.length === 1 && liveAndDead.shortlist[0].result === rows.bluray264);
@@ -352,12 +352,12 @@ async function main() {
   check('the out-of-date note is list-level and appears once', out.notes.length === 1 && out.notes[0] === SEEDER_NOTE && !/seed/i.test(SEEDER_NOTE));
   check('the note is not repeated on any row', out.ranked.every((r) => !r.reasons.some((x) => /out of date/.test(x))));
   check('no sharing counts: no list note', scoreResults([rows.noSize], baseCtx()).notes.length === 0);
-  check('REMUX label', out.ranked.find((r) => r.id === idOf('remux')).reasons[0].startsWith('REMUX 1080p H.264, '), out.ranked.find((r) => r.id === idOf('remux')).reasons[0]);
+  check('REMUX label', out.ranked.find((r) => r.id === idOf('remux')).reasons[0].startsWith('REMUX 1080p H.264，'), out.ranked.find((r) => r.id === idOf('remux')).reasons[0]);
   const mp2 = scoreResults([row('The.Last.Harbor.2023.DVDRip.MPEG2-GRP', 1.2 * GB, 40), row('The.Last.Harbor.2023.1080p.BluRay.VC1-GRP', 6 * GB, 40)], baseCtx());
   const heads = mp2.ranked.map((r) => r.reasons[0]).join(' | ');
   check('glossary labels MPEG-2 and VC-1', /MPEG-2/.test(heads) && /VC-1/.test(heads) && !/MPEG2|VC1/.test(heads), heads);
   const noSource = scoreResults([row('The.Last.Harbor.2023.1080p.x265-GRP', 2 * GB, 40)], baseCtx()).ranked[0];
-  check('unknown source is left out of the headline', !/unknown/i.test(noSource.reasons[0]) && noSource.reasons[0].startsWith('1080p x265, '), noSource.reasons[0]);
+  check('unknown source is left out of the headline', !/未知/.test(noSource.reasons[0]) && noSource.reasons[0].startsWith('1080p x265，'), noSource.reasons[0]);
   const copyRows = scoreResults([
     row('The.Last.Harbor.2023.1080p.WEB-DL.x264-GRP', 12 * GB, 50, ['knaben'], {}),
     row('The.Last.Harbor.2023.2160p.WEB-DL.DV.x265-GRP', 10 * GB, 50),
@@ -365,10 +365,10 @@ async function main() {
     row('The.Last.Harbor.2023.1080p.WEBRip.x265-GRP', 1.8 * GB, 50, ['tpb']),
   ], baseCtx({ freeBytes: 80 * GB })).ranked.flatMap((r) => r.reasons);
   const has = (re) => copyRows.some((x) => re.test(x));
-  check('bigger-than-needed copy', has(/would likely look the same on a phone/));
-  check('lossless-only audio copy', has(/^The sound track is disc-quality and adds gigabytes a phone can't use\.$/));
-  check('Dolby Vision copy', has(/^Dolby Vision only\. On phones without it, colors can look green or purple\.$/));
-  check('risky source names Maglev', has(/^Maglev flags The Pirate Bay as unsafe, and only The Pirate Bay lists this one\.$/), copyRows.filter((x) => /Maglev|unsafe/.test(x)).join('|'));
+  check('bigger-than-needed copy', has(/较小的版本可能看起来一样清晰/));
+  check('lossless-only audio copy', has(/光盘级音质，会增加数 GB 体积/));
+  check('Dolby Vision copy', has(/仅有 Dolby Vision/));
+  check('risky source names Maglev', has(/Maglev 已将 The Pirate Bay 标记为风险来源/), copyRows.filter((x) => /Maglev|风险/.test(x)).join('|'));
 
   // ---------------------------------------------------------------- non-Latin titles
   {
@@ -423,9 +423,9 @@ async function main() {
     const lastExact = ids.indexOf(exact.infoHash);
     check('all packs rank below the exact match', ['s1to5', 'season13', 's1s3c', 'series'].every((k) => ids.indexOf(packs[k].infoHash) > lastExact));
     const reasonsOf = (k) => o.ranked.find((r) => r.id === packs[k].infoHash).reasons;
-    check('range pack reason', reasonsOf('s1to5').includes('Pack: seasons 1\u20135 (bigger download)'), reasonsOf('s1to5').join('|'));
-    check('season 1-3 reason', reasonsOf('season13').includes('Pack: seasons 1\u20133 (bigger download)'));
-    check('complete series reason', reasonsOf('series').includes('Pack: complete series (bigger download)'), reasonsOf('series').join('|'));
+    check('range pack reason', reasonsOf('s1to5').includes('合集：第 1–5 季（下载体积较大）'), reasonsOf('s1to5').join('|'));
+    check('season 1-3 reason', reasonsOf('season13').includes('合集：第 1–3 季（下载体积较大）'));
+    check('complete series reason', reasonsOf('series').includes('合集：完整剧集（下载体积较大）'), reasonsOf('series').join('|'));
     check('pack flagged', o.ranked.find((r) => r.id === packs.s1to5.infoHash).flags.includes('multi_season_pack'));
     check('exact match has no pack reason', !o.ranked[0].reasons.some((x) => /^Pack:/.test(x)));
     // an even-better-scoring pack still sits under a weaker exact match
@@ -449,7 +449,7 @@ async function main() {
     const ok = row('The.Last.Harbor.2023.1080p.BluRay.x264-GRP', 3 * GB, 50);
     const o = ex([tiny, ok]);
     check('a 22 KB movie is excluded as a broken size', o.excluded.length === 1 && o.excluded[0].reason === 'broken_size' && o.excluded[0].id === tiny.infoHash, o.excluded);
-    check('the exclusion has a plain reason', /too small/i.test(o.excluded[0].detail), o.excluded[0].detail);
+    check('the exclusion has a plain reason', /视频文件大小异常/.test(o.excluded[0].detail), o.excluded[0].detail);
     check('the broken row is not ranked or shortlisted', !o.ranked.some((r) => r.id === tiny.infoHash) && !o.shortlist.some((r) => r.id === tiny.infoHash));
     check('a 30 MB movie is excluded too', ex([row('The.Last.Harbor.2023.720p.WEB-DL.x264-GRP', 30 * MB, 10)]).excluded[0]?.reason === 'broken_size');
     check('a 49 MB movie is excluded, a 60 MB one is kept for the normal checks', ex([row('The.Last.Harbor.2023.480p.WEB-DL.x264-GRP', 49 * MB, 10)]).excluded.length === 1 && ex([row('The.Last.Harbor.2023.480p.WEB-DL.x264-GRP', 60 * MB, 10)]).excluded.length === 0);
@@ -562,25 +562,25 @@ async function main() {
     const asked = scoreResults([plain, hindi, dualRow], rq({ audioLanguage: 'hindi' }));
     check('hindi asked: a Hindi copy leads', [hindi.infoHash, dualRow.infoHash].includes(asked.ranked[0].id), asked.ranked.map((r) => r.result.name).join(' | '));
     check('hindi asked: the plain copy stays in the list, ranked last', asked.ranked.length === 3 && asked.ranked[2].id === plain.infoHash && asked.excluded.length === 0);
-    check('hindi asked: reason on the match', asked.ranked[0].reasons.includes('Has Hindi audio') && asked.ranked[0].reasons.indexOf('Has Hindi audio') === 1, asked.ranked[0].reasons.join(' / '));
-    check('hindi asked: reason on the miss', asked.ranked[2].reasons.includes('No sign of Hindi audio in the name') && asked.ranked[2].preference.audio === 'no', asked.ranked[2].reasons.join(' / '));
-    check('hindi asked: best-fit on the shortlist has Hindi', asked.shortlist[0].reasons.includes('Has Hindi audio'), asked.shortlist.map((r) => r.result.name).join(' | '));
+    check('hindi asked: reason on the match', asked.ranked[0].reasons.includes('包含 印地语 音轨') && asked.ranked[0].reasons.indexOf('包含 印地语 音轨') === 1, asked.ranked[0].reasons.join(' / '));
+    check('hindi asked: reason on the miss', asked.ranked[2].reasons.includes('名称中没有 印地语 音轨信息') && asked.ranked[2].preference.audio === 'no', asked.ranked[2].reasons.join(' / '));
+    check('hindi asked: best-fit on the shortlist has Hindi', asked.shortlist[0].reasons.includes('包含 印地语 音轨'), asked.shortlist.map((r) => r.result.name).join(' | '));
     const eng = scoreResults([plain, dualRow], rq({ audioLanguage: 'english' }));
-    check('dual audio [Hin-Eng] counts for English too', eng.ranked[0].id === dualRow.infoHash && eng.ranked[0].reasons.includes('Has English audio'), eng.ranked[0].reasons.join(' / '));
+    check('dual audio [Hin-Eng] counts for English too', eng.ranked[0].id === dualRow.infoHash && eng.ranked[0].reasons.includes('包含 英语 音轨'), eng.ranked[0].reasons.join(' / '));
     const multi = scoreResults([plain, dualRow], rq({ audioLanguage: 'multi' }));
-    check('"dual audio" asked: the dual copy leads', multi.ranked[0].id === dualRow.infoHash && multi.ranked[0].reasons.includes('Has Hindi and English audio'), multi.ranked[0].reasons.join(' / '));
+    check('"dual audio" asked: the dual copy leads', multi.ranked[0].id === dualRow.infoHash && multi.ranked[0].reasons.includes('包含 印地语、英语 音轨'), multi.ranked[0].reasons.join(' / '));
     const mal = row('RRR.2022.1080p.WEB-DL.Malayalam.x264-GRP', 2.4 * GB, 10);
     const unk = scoreResults([plain, mal], rq({ audioLanguage: 'malayalam' }));
-    check('unknown language passes through as a word', unk.ranked[0].id === mal.infoHash && unk.ranked[0].reasons.includes('Has Malayalam audio'), unk.ranked[0].reasons.join(' / '));
+    check('unknown language passes through as a word', unk.ranked[0].id === mal.infoHash && unk.ranked[0].reasons.includes('包含 马拉雅拉姆语 音轨'), unk.ranked[0].reasons.join(' / '));
     const multiOnly = row('RRR.2022.1080p.WEB-DL.MULTi.x264-GRP', 2.4 * GB, 10);
     const mo = scoreResults([plain, multiOnly], rq({ audioLanguage: 'hindi' }));
-    check('MULTi with no named language ranks above none, and says it is unsure', mo.ranked[0].id === multiOnly.infoHash && mo.ranked[0].preference.audio === 'maybe' && /doesn't say if Hindi/.test(mo.ranked[0].reasons.join(' ')), mo.ranked[0].reasons.join(' / '));
+    check('MULTi with no named language ranks above none, and says it is unsure', mo.ranked[0].id === multiOnly.infoHash && mo.ranked[0].preference.audio === 'maybe' && /没有说明是否包含 印地语/.test(mo.ranked[0].reasons.join(' ')), mo.ranked[0].reasons.join(' / '));
 
     const jobQ = baseCtx({ query: { title: 'The Italian Job', year: 2003 }, audioLanguage: 'italian' });
     const job = row('The.Italian.Job.2003.1080p.BluRay.x264-GRP', 2 * GB, 100);
     const jobIta = row('The.Italian.Job.2003.1080p.BluRay.iTA.ENG.x264-GRP', 2.2 * GB, 5);
     const jo = scoreResults([job, jobIta], jobQ);
-    check('"The Italian Job" title is no false positive', jo.ranked[0].id === jobIta.infoHash && jo.ranked[1].reasons.includes('No sign of Italian audio in the name'), jo.ranked.map((r) => r.reasons.join(' / ')).join(' || '));
+    check('"The Italian Job" title is no false positive', jo.ranked[0].id === jobIta.infoHash && jo.ranked[1].reasons.includes('名称中没有 意大利语 音轨信息'), jo.ranked.map((r) => r.reasons.join(' / ')).join(' || '));
 
     const iq = (over = {}) => baseCtx({ query: { title: 'Interstellar', year: 2014 }, ...over });
     const iPlain = row('Interstellar.2014.1080p.BluRay.x265-GRP', 2.4 * GB, 900);
@@ -588,9 +588,9 @@ async function main() {
     const iMsub = row('Interstellar 2014 1080p BluRay x265 Multi-Sub', 2.5 * GB, 30);
     const se = scoreResults([iPlain, iMsub, iEsub], iq({ subtitles: 'english' }));
     check('english subtitles asked: ESub leads, Multi-Sub next, plain last', se.ranked.map((r) => r.id).join() === [iEsub, iMsub, iPlain].map((r) => r.infoHash).join(), se.ranked.map((r) => r.result.name).join(' | '));
-    check('english subtitles asked: plain reasons', se.ranked[0].reasons.includes('Has English subtitles') && /several languages/.test(se.ranked[1].reasons.join(' ')) && se.ranked[2].reasons.includes('No sign of English subtitles in the name'), se.ranked.map((r) => r.reasons.join(' / ')).join(' || '));
+    check('english subtitles asked: plain reasons', se.ranked[0].reasons.includes('包含 英语 字幕') && /多种语言字幕/.test(se.ranked[1].reasons.join(' ')) && se.ranked[2].reasons.includes('名称中没有 英语 字幕信息'), se.ranked.map((r) => r.reasons.join(' / ')).join(' || '));
     const sa = scoreResults([iPlain, iMsub], iq({ subtitles: 'any' }));
-    check('any subtitles asked: Multi-Sub leads', sa.ranked[0].id === iMsub.infoHash && sa.ranked[0].reasons.includes('Has subtitles'), sa.ranked[0].reasons.join(' / '));
+    check('any subtitles asked: Multi-Sub leads', sa.ranked[0].id === iMsub.infoHash && sa.ranked[0].reasons.includes('包含字幕'), sa.ranked[0].reasons.join(' / '));
   }
 
   // ---------------------------------------------------------------- 0.17: joined words, strict two-word titles, filler words

@@ -74,7 +74,7 @@ export function ExistingFilesSheet({ sheet, onClose, onButton, error, busy }: Pr
         </View>
       ))}
       {sheet?.details ? (
-        <Collapsible open={detailsOpen} onToggle={() => setDetailsOpen((o) => !o)} accessibilityLabel="Details" header={<Text style={styles.detailsHead}>Details</Text>}>
+        <Collapsible open={detailsOpen} onToggle={() => setDetailsOpen((o) => !o)} accessibilityLabel="详情" header={<Text style={styles.detailsHead}>详情</Text>}>
           <Text style={styles.details}>{sheet.details}</Text>
         </Collapsible>
       ) : null}

@@ -13,7 +13,7 @@ import { SPEED_LABELS } from '../../utils/stats/slice';
 import { fmtCount, fmtHour, fmtSize, fmtSpeed, shortDate, sourceLabel } from '../../utils/stats/format';
 import { dayKey, dayNumber } from '../../utils/stats/time';
 
-const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+const DAYS = ["星期一", "星期二", "星期三", "星期四", "星期五", "星期六", "星期日"];
 const SHORT_DAYS = DAYS.map((d) => d.slice(0, 3));
 const HOUR_LABELS = ['00', '06', '12', '18', '23'];
 const MB = 1024 * 1024;

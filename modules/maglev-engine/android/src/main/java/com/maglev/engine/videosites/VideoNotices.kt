@@ -117,7 +117,7 @@ object VideoNotices {
                 .setSilent(true)
                 .setCategory(NotificationCompat.CATEGORY_PROGRESS)
                 .setContentIntent(open(c, queueRoute(queueId), idFor(queueId)))
-                .addAction(0, "Stop adding", stopQueue(c, queueId))
+                .addAction(0, "停止添加", stopQueue(c, queueId))
                 .build(),
         )
     }
@@ -150,7 +150,7 @@ object VideoNotices {
             .setAutoCancel(true)
             .setCategory(if (allAdded) NotificationCompat.CATEGORY_STATUS else NotificationCompat.CATEGORY_ERROR)
             .setContentIntent(open(c, queueRoute(id), nid))
-            .addAction(0, "Show details", open(c, queueRoute(id), nid + 1))
+            .addAction(0, "查看详情", open(c, queueRoute(id), nid + 1))
         // A confirmation is not work: it goes by itself, quietly, and a later batch's takes its place.
         if (allAdded) b.setSilent(true).setTimeoutAfter(ADDED_TIMEOUT_MS)
         post(c, nid, b.build())
@@ -214,7 +214,7 @@ object VideoNotices {
 object QueueText {
     data class Counts(val total: Int, val added: Int, val notAdded: Int)
 
-    fun progress(at: Int, total: Int) = "Adding $at of $total…"
+    fun progress(at: Int, total: Int) = "正在添加 $at/$total 项…"
 
     fun counts(q: JSONObject): Counts {
         val arr = q.optJSONArray("entries") ?: return Counts(0, 0, 0)
@@ -228,20 +228,20 @@ object QueueText {
 
     /** "Already in Maglev" counts as added: the video is there. */
     fun result(state: String, n: Counts, batch: Boolean = false, songs: Boolean = false): String = when {
-        state == "full" -> "Storage full. Added ${n.added} of ${n.total}."
-        state == "stopped" -> "Stopped. Added ${n.added} of ${n.total}."
+        state == "full" -> "存储空间已满，已添加 ${n.added}/${n.total} 项。"
+        state == "stopped" -> "已停止，已添加 ${n.added}/${n.total} 项。"
         batch -> if (n.notAdded == 0) {
-            if (n.total == 1) "Added 1 link." else "Added all ${n.total} links."
+            "已添加全部 ${n.total} 个链接。"
         } else {
-            val couldnt = if (n.notAdded == 1) "1 couldn't be added." else "${n.notAdded} couldn't be added."
-            "Added ${n.added} of ${n.total}. $couldnt"
+            val couldnt = "${n.notAdded} 项无法添加。"
+            "已添加 ${n.added}/${n.total} 项。$couldnt"
         }
         else -> if (n.notAdded == 0) {
-            val what = if (songs) "song" else "video"
-            if (n.total == 1) "Added 1 $what." else "Added all ${n.total} ${what}s."
+            val what = if (songs) "首歌曲" else "个视频"
+            "已添加全部 ${n.total} $what。"
         } else {
-            val couldnt = if (n.notAdded == 1) "1 couldn't be downloaded." else "${n.notAdded} couldn't be downloaded."
-            "Added ${n.added} of ${n.total}. $couldnt"
+            val couldnt = "${n.notAdded} 项无法下载。"
+            "已添加 ${n.added}/${n.total} 项。$couldnt"
         }
     }
 

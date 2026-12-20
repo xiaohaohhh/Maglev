@@ -7,7 +7,7 @@ import { useTheme } from '../context/ThemeContext';
 import { ThemeColors } from '../constants/theme';
 import { empty } from '../constants/copy';
 import { maglevEngine } from 'maglev-engine';
-import { START_ENGINE_LABEL, engineFailureAction } from '../utils/addErrorNotice';
+import { START_ENGINE_LABEL, engineErrorBody, engineFailureAction } from '../utils/addErrorNotice';
 
 export default function EngineErrorScreen() {
   const { colors } = useTheme();
@@ -15,14 +15,14 @@ export default function EngineErrorScreen() {
   const { engineStatus, retryEngine } = useMaglevEngine();
   const failure = engineFailureAction(engineStatus.kind === 'unavailable' ? engineStatus.code : undefined);
   const message = engineStatus.kind === 'starting'
-    ? 'The downloader took too long to start.'
-    : engineStatus.message || "The downloader didn't say why.";
+    ? "下载器启动超时。"
+    : engineErrorBody(engineStatus.kind === 'unavailable' ? engineStatus.code : undefined, engineStatus.message, '下载器未提供原因。');
 
   const copyDetails = useCallback(async () => {
     const details = [
       empty.engineError.title,
       message,
-      `Platform: ${Platform.OS} ${String(Platform.Version)}`,
+      `系统平台：${Platform.OS} ${String(Platform.Version)}`,
     ].join('\n');
     try {
       await Clipboard.setStringAsync(details);
@@ -31,7 +31,7 @@ export default function EngineErrorScreen() {
     }
   }, [message]);
 
-  // Pick folder again: choose a folder (it is persisted as the target), then start the engine.
+  // Choose a folder: it is persisted as the target, then the engine starts.
   const primaryPress = useCallback(async () => {
     if (failure.action === 'pickFolder') {
       try {
@@ -55,7 +55,7 @@ export default function EngineErrorScreen() {
           secondary={
             failure.action === 'pickFolder'
               ? { label: START_ENGINE_LABEL, onPress: () => void retryEngine() }
-              : { label: 'Copy details', onPress: copyDetails }
+              : { label: '复制详情', onPress: copyDetails }
           }
         />
       </View>

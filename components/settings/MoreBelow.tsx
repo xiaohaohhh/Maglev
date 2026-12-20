@@ -7,7 +7,7 @@ import { PixelIcon } from '../PixelIcon';
 import { PressableScale } from '../ui';
 import { useReduceMotion } from '../motion';
 
-const MORE_BELOW_LABEL = 'More below';
+const MORE_BELOW_LABEL = '下方还有内容';
 const FADE_HEIGHT = 72;
 // Eased stops (0 = clear top, 1 = solid bottom) so the fade starts gently instead of showing a hard edge.
 const FADE_STOPS = [0, 0.08, 0.2, 0.36, 0.55, 0.75, 0.9, 1];
@@ -63,7 +63,7 @@ export function MoreBelowPill({ onPress }: { onPress: () => void }) {
       <PressableScale
         onPress={onPress}
         accessibilityRole="button"
-        accessibilityLabel="Scroll down for more settings"
+        accessibilityLabel="下拉查看更多设置"
         style={s.pill}
       >
         <Text style={s.text}>{MORE_BELOW_LABEL}</Text>

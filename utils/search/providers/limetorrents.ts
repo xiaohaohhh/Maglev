@@ -91,7 +91,7 @@ export const limetorrents: SearchProvider = {
   mirrors: ['https://limetorrents.fun', 'https://www.limetorrents.lol'],
   categories: ['movies', 'tv', 'anime', 'music', 'apps', 'games', 'other'],
   nsfw: false,
-  unsafeReason: 'Many uploads are fake or carry malware. Check the file list before opening anything.',
+  unsafeReason: '很多上传内容可能是伪造文件或含有恶意软件。打开前请检查文件列表。',
   enabledByDefault: false,
   method: 'html',
   canPage: true,

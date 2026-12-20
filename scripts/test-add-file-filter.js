@@ -143,7 +143,7 @@ async function main() {
   }
   check('Add torrent: FlatList shows the browser rows and keeps taps while the keyboard is open', /data=\{browser\.view\.rows\}/.test(addTorrent) && /keyboardShouldPersistTaps="handled"/.test(addTorrent));
   check('Add torrent: search and filter reset when the torrent changes', (addTorrent.match(/resetBrowser\(\)/g) || []).length >= 3);
-  check('Add torrent: the empty state offers Clear filter', /empty\.addTorrent\.noMatchingFiles/.test(addTorrent) && /noMatchingFiles:\s*\{\s*title:\s*'No files match'/.test(copy));
+  check('Add torrent: the empty state offers 清除筛选', /empty\.addTorrent\.noMatchingFiles/.test(addTorrent) && /noMatchingFiles:\s*\{\s*title:\s*'没有匹配的文件'/.test(copy));
   check('the old filter box and extension chips are gone from Add torrent', !/<Chip\b/.test(addTorrent) && !/leadingIcon="search"[\s\S]{0,200}placeholder=\{fileFilterCopy/.test(addTorrent));
   check('the bar has the box, search field, sort button and the Clear line', /<Checkbox/.test(bar) && /leadingIcon="search"/.test(bar) && /icon="sort"/.test(bar) && /dot=\{browser\.active\}/.test(bar) && /browser\.clearFilter/.test(bar));
   check('the checkbox has a mixed state a screen reader hears', /'mixed'/.test(checkbox) && /name="minus"/.test(checkbox));

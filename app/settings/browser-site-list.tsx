@@ -42,7 +42,7 @@ export default function BrowserConfiguredSites() {
         subtitle={copy.addHint}
         initial=""
         placeholder="example.com"
-        submitLabel="Add"
+        submitLabel="添加"
         validate={(raw) => (hostFromAddress(raw) ? null : copy.invalidSite)}
         onClose={() => setAddOpen(false)}
         onSubmit={(raw) => {

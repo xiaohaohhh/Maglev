@@ -8,7 +8,7 @@ import { isCloudflareChallenge } from '../search/challenge.ts';
 import { archiveKind, decodeSubtitleText, decodeUtf8Strict, detectFormat, hasSubtitleCues } from './payload.ts';
 import type { SubFormat, SubtitlePayload } from './types.ts';
 
-export const UNSUPPORTED_TYPE = "This subtitle's file type isn't supported";
+export const UNSUPPORTED_TYPE = '不支持此字幕文件的格式';
 
 export interface BytesOptions {
   signal: AbortSignal;
@@ -78,7 +78,7 @@ export async function httpBytes(url: string, opts: BytesOptions): Promise<BytesR
   } catch (e) {
     if (e instanceof ProviderError) throw e;
     if (opts.signal.aborted) throw new ProviderError('cancelled', 'Canceled');
-    throw new ProviderError('network', e instanceof Error ? e.message : 'Network error');
+    throw new ProviderError('network', e instanceof Error ? e.message : '网络错误');
   }
   const contentType = res.headers.get('content-type') ?? '';
   if (opts.okStatuses?.includes(res.status)) return { status: res.status, bytes, contentType };

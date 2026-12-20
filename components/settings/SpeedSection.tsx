@@ -13,7 +13,7 @@ const SPEED_STOPS = [0.25, 0.5, 1, 2, 3, 5, 7.5, 10, 15, 20, 30, 50, 75, 100, In
 const MIN_MB = 0.1;
 const MAX_MB = 1000;
 
-const formatMb = (mb: number) => (mb === Infinity ? 'No limit' : `${parseFloat(mb.toFixed(2))} MB/s`);
+const formatMb = (mb: number) => (mb === Infinity ? "不限速" : `${parseFloat(mb.toFixed(2))} MB/s`);
 
 /** Typed MB/s in [0.1, 1000], or null. A comma works as the decimal mark. */
 function parseMb(raw: string): number | null {
@@ -39,45 +39,45 @@ export function SpeedSection() {
     mb === Infinity ? setSpeedPreset(dir, 'UNLIMITED') : setSpeedPreset(dir, 'CUSTOM', Math.round(mb * BYTES_PER_MB));
   const typing = (title: string) => ({
     title,
-    subtitle: 'Enter a speed from 0.1 to 1000 MB/s. Drag the slider to the right end for No limit.',
+    subtitle: "输入 0.1 至 1000 MB/s 的速度，将滑块拖至最右端可取消限速。",
     unit: 'MB/s',
     decimal: true,
     toText: (mb: number) => (mb === Infinity ? '' : String(parseFloat(mb.toFixed(2)))),
     parse: parseMb,
-    error: 'Enter a number from 0.1 to 1000.',
+    error: "请输入 0.1 至 1000 的数字。",
   });
 
   return (
     <>
       <Card>
         <SliderSetting
-          label="Download limit"
+          label="下载限制"
           stops={SPEED_STOPS}
           value={toMb(b.downloadPreset, b.downloadLimitBytesPerSec)}
           format={formatMb}
           onChange={save('download')}
-          typing={typing('Download limit')}
+          typing={typing("下载限制")}
         />
         <SliderSetting
-          label="Upload limit"
+          label="上传限制"
           stops={SPEED_STOPS}
           value={toMb(b.uploadPreset, b.uploadLimitBytesPerSec)}
           format={formatMb}
           onChange={save('upload')}
-          typing={typing('Upload limit')}
+          typing={typing("上传限制")}
         />
       </Card>
       <Card>
-        <ListRow title="Connections per torrent" value={String(b.maxConnectionsPerTorrent)} onPress={() => setConns(true)} />
+        <ListRow title="每个种子的连接数" value={String(b.maxConnectionsPerTorrent)} onPress={() => setConns(true)} />
       </Card>
 
       <InputSheet
         visible={conns}
-        title="Connections per torrent"
-        subtitle="Enter a number from 10 to 500."
+        title="每个种子的连接数"
+        subtitle="输入 10 到 500 的数字。"
         initial={String(b.maxConnectionsPerTorrent)}
         numeric
-        validate={(raw) => (parseIntIn(raw, 10, 500) === null ? 'Enter a whole number from 10 to 500.' : null)}
+        validate={(raw) => (parseIntIn(raw, 10, 500) === null ? "请输入 10 至 500 的整数。" : null)}
         onClose={() => setConns(false)}
         onSubmit={(raw) => {
           const n = parseIntIn(raw, 10, 500);

@@ -112,7 +112,7 @@ export function StatCard({ title, onPress, value, pre, sub, picture, box = 'half
       style={[s.card, full ? s.stretchFull : s.stretch]}
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}
-      accessibilityHint="Opens details"
+      accessibilityHint="打开详情"
     >
       {body}
     </PressableScale>

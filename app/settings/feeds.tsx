@@ -10,6 +10,7 @@ import { Caption, Card, ChipGroup, SettingsPage } from '../../components/setting
 import { RuleEditorSheet } from '../../components/feeds/RuleEditorSheet';
 import { sameFields } from '../../components/transfers/snapshots';
 import { Feed, FeedItem, fetchFeed, loadFeeds, relativeTime } from '../../utils/feeds';
+import { feedBackgroundErrorCopy } from '../../utils/feedErrorCopy';
 import { INTERVALS, newFeedRule, updateFeedAutomation, useFeedAutomation } from '../../utils/prefs/feedAutomation';
 import { useForegroundPoll } from '../../utils/useForegroundPoll';
 import { useOpenFeeds } from '../../components/tabs/useOpenFeeds';
@@ -18,8 +19,8 @@ const STATUS_REFRESH_MS = 20_000;
 const SETTLE_MS = 250;
 
 function ruleSubtitle(r: FeedRule, feeds: Feed[]): string {
-  const where = r.feedIds.length === 0 ? 'All feeds' : feeds.filter((f) => r.feedIds.includes(f.id)).map((f) => f.name).join(', ') || 'Feed removed';
-  return `${r.include.trim() || 'Anything'} · ${where}`;
+  const where = r.feedIds.length === 0 ? '所有订阅源' : feeds.filter((f) => r.feedIds.includes(f.id)).map((f) => f.name).join('、') || '订阅源已移除';
+  return `${r.include.trim() || '任意内容'} · ${where}`;
 }
 
 export default function AutoDownloadSettings() {
@@ -126,70 +127,70 @@ export default function AutoDownloadSettings() {
   };
 
   return (
-    <SettingsPage title="Auto-download">
+    <SettingsPage title="自动下载">
       <Stack.Screen options={{ headerShown: false }} />
       <Card>
         <ListRow
           icon="feeds"
-          title="Download new items automatically"
-          subtitle="Checks your feeds in the background and adds matching torrents."
+          title="自动下载新条目"
+          subtitle="在后台检查你的订阅源并添加匹配的种子。"
           accessory={
             <Toggle
               value={auto.enabled}
               onValueChange={(enabled) => updateFeedAutomation({ enabled })}
-              accessibilityLabel="Download new items automatically"
+              accessibilityLabel="自动下载新条目"
             />
           }
         />
       </Card>
 
       <ChipGroup
-        label="Check every"
-        options={INTERVALS.map((m) => ({ value: m, label: `${m} min` }))}
+        label="检查间隔"
+        options={INTERVALS.map((m) => ({ value: m, label: `${m} 分钟` }))}
         value={auto.intervalMins}
         onChange={(intervalMins) => updateFeedAutomation({ intervalMins })}
       />
 
       <View style={styles.section}>
-        <SectionHeader title="Rules" />
+        <SectionHeader title="规则" />
         {loadedFeeds !== null && feeds.length === 0 ? (
-          <Caption>You do not follow any feeds yet. Add a feed in Feeds first, then make a rule here.</Caption>
+          <Caption>你尚未添加订阅源，请先在订阅页面添加，再到这里创建规则。</Caption>
         ) : null}
         {auto.rules.length === 0 ? (
-          feeds.length > 0 ? <Caption>No rules yet. A rule picks which new items to download.</Caption> : null
+          feeds.length > 0 ? <Caption>还没有规则。规则决定下载哪些新条目。</Caption> : null
         ) : (
           <Card>
             {auto.rules.map((r) => (
               <ListRow
                 key={r.id}
-                title={r.name || 'Untitled rule'}
+                title={r.name || '未命名规则'}
                 subtitle={ruleSubtitle(r, feeds)}
-                value={r.enabled ? undefined : 'Off'}
+                value={r.enabled ? undefined : "关闭"}
                 onPress={() => setEditing({ rule: r, isNew: false })}
               />
             ))}
           </Card>
         )}
         {feeds.length > 0 ? (
-          <Button label="Add rule" icon="plus" variant="secondary" onPress={() => setEditing({ rule: newFeedRule(), isNew: true })} />
+          <Button label="添加规则" icon="plus" variant="secondary" onPress={() => setEditing({ rule: newFeedRule(), isNew: true })} />
         ) : (
-          <Button label="Open Feeds" icon="feeds" variant="secondary" onPress={openFeeds} />
+          <Button label="打开订阅源" icon="feeds" variant="secondary" onPress={openFeeds} />
         )}
       </View>
 
       <View style={styles.section}>
-        <SectionHeader title="Status" />
+        <SectionHeader title="状态" />
         <Card>
-          <ListRow title="Last checked" value={status?.lastRunAt ? relativeTime(status.lastRunAt) : 'Not yet'} />
-          <ListRow title="Added so far" value={String(status?.addedTotal ?? 0)} />
-          <ListRow title="Waiting to be added" value={String(status?.pending ?? 0)} />
+          <ListRow title="上次检查" value={status?.lastRunAt ? relativeTime(status.lastRunAt) : "尚无记录"} />
+          <ListRow title="已添加" value={String(status?.addedTotal ?? 0)} />
+          <ListRow title="等待添加" value={String(status?.pending ?? 0)} />
         </Card>
         {status?.lastError ? (
           <Text style={styles.error} accessibilityRole="alert">
-            {status.lastError}
+            {feedBackgroundErrorCopy(status.lastError)}
           </Text>
         ) : null}
-        <Button label="Check now" icon="recheck" variant="secondary" loading={checking} onPress={checkNow} />
+        <Button label="立即检查" icon="recheck" variant="secondary" loading={checking} onPress={checkNow} />
       </View>
 
       {editing ? (

@@ -62,7 +62,7 @@ function TabButton({
   const hasGlyph = icon in TAB_GLYPHS;
   const badgeText = badgeLabel(badge ?? 0);
   // The library sets aria-label from tabBarAccessibilityLabel; add the count for screen readers.
-  const a11yLabel = badgeText ? `${rest['aria-label'] ?? title}, ${badge} new` : dot ? `${rest['aria-label'] ?? title}, new reply` : rest['aria-label'];
+  const a11yLabel = badgeText ? `${rest['aria-label'] ?? title}，${badge} 条新内容` : dot ? `${rest['aria-label'] ?? title}，有新回复` : rest['aria-label'];
 
   const focus = useRef(new Animated.Value(focused ? 1 : 0)).current;
   const sink = useRef(new Animated.Value(0)).current;
@@ -166,12 +166,12 @@ export default function TabLayout() {
   // is off, or the Assistant while Settings > Assistant is off, has href null and no button.
   const shown = visibleTabs(prefs, { assistantEnabled: assistant.enabled });
   const screens: Record<TabId, React.ReactElement> = {
-    index: tab('index', 'Transfers', 'tab-transfers', !shown.includes('index')),
-    search: tab('search', 'Search', 'tab-search', !shown.includes('search')),
-    feeds: tab('feeds', 'Feeds', 'tab-feeds', !shown.includes('feeds'), true, feedsNew),
-    settings: tab('settings', 'Settings', 'tab-settings', !shown.includes('settings'), true),
-    assistant: tab('assistant', 'Assistant', 'tab-assistant', !shown.includes('assistant'), false, 0, unseenReply),
-    browse: tab('browse', 'Browser', 'tab-browse', !shown.includes('browse')),
+    index: tab('index', '传输', 'tab-transfers', !shown.includes('index')),
+    search: tab('search', '搜索', 'tab-search', !shown.includes('search')),
+    feeds: tab('feeds', '订阅', 'tab-feeds', !shown.includes('feeds'), true, feedsNew),
+    settings: tab('settings', '设置', 'tab-settings', !shown.includes('settings'), true),
+    assistant: tab('assistant', '助手', 'tab-assistant', !shown.includes('assistant'), false, 0, unseenReply),
+    browse: tab('browse', '浏览器', 'tab-browse', !shown.includes('browse')),
   };
 
   // If the tab being shown is turned off, go to Transfers. Only a change of the bar triggers this,

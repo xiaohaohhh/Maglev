@@ -14,26 +14,26 @@ const comp = read('components/search/SortFilterSheet.tsx');
 const search = read('app/(tabs)/search.tsx');
 
 for (const [t, c] of [
-  ['Most shared', 'Most people sharing first. Usually the fastest.'],
-  ['Newest', 'Most recently added first.'],
-  ['Largest', 'Biggest files first.'],
-  ['Name', 'A to Z.'],
+  ['分享人数最多', '优先显示分享人数较多的结果，通常下载更快。'],
+  ['最新添加', '优先显示最近添加的结果。'],
+  ['最大', '优先显示体积较大的文件。'],
+  ['名称', '按名称从前到后排列。'],
 ]) {
   check(`sort title "${t}"`, comp.includes(`'${t}'`));
   check(`sort caption "${c}"`, comp.includes(c));
 }
-for (const s of ['Sort by', 'Source', 'Size']) check(`section label "${s}"`, comp.includes(`title="${s}"`) || comp.includes(`'${s}'`));
-check('source caption', comp.includes('Show results from one source.'));
-check('size caption', comp.includes('Files of unknown size always show.'));
+for (const s of ['排序方式', '来源', '大小']) check(`分区标题“${s}”`, comp.includes(`title="${s}"`) || comp.includes(`'${s}'`));
+check('来源说明已中文化', comp.includes('显示单一来源的结果。'));
+check('size caption', comp.includes('未知大小的文件始终显示。'));
 check('size section uses the range slider', /<RangeSlider\b/.test(comp) && comp.includes('sizeLabel('));
 check('size chips are gone', !comp.includes('Over 100 MB') && !comp.includes('MIN_SIZES'));
 check('dirty covers the size filter and a changed no-one-sharing switch', /hasSizeFilter\(sizeFilter\)/.test(comp) && /!hideNoShare/.test(comp) && !/\|\| hideNoShare;/.test(comp));
-check('toggle title', comp.includes('Hide torrents no one is sharing'));
-check('toggle subtitle', comp.includes('They rarely finish.'));
+check('隐藏无人分享的种子开关', comp.includes('隐藏无人分享的种子'));
+check('隐藏无人分享种子的说明', comp.includes('这类任务很少能完成。'));
 check('Toggle used', /<Toggle\b/.test(comp));
-check('footer count line', comp.includes('Showing ') && comp.includes(' results'));
-check('Done button', comp.includes('label="Done"'));
-check('Reset button', comp.includes('label="Reset"') && comp.includes('ghost'));
+check('底部结果数量', comp.includes('显示 ${shownCount} / ${totalCount} 个结果'));
+check('完成按钮', comp.includes('label="完成"'));
+check('重置按钮', comp.includes('label="重置"') && comp.includes('ghost'));
 check('Reset only when not default', /showReset|isDirty|dirty/.test(comp));
 check('search.tsx resets the size filter to none', /setSizeFilter\(\{\}\)/.test(search));
 check('radiogroup roles', (comp.match(/accessibilityRole="radiogroup"/g) || []).length >= 2);

@@ -122,7 +122,7 @@ export function newFeedRule(): FeedRule {
 
 /** Short value for the Settings list. */
 export function feedAutomationSummary(p: FeedAutomationPrefs): string {
-  if (!p.enabled) return 'Off';
+  if (!p.enabled) return '已关闭';
   const n = p.rules.length;
-  return `Every ${p.intervalMins} min · ${n} ${n === 1 ? 'rule' : 'rules'}`;
+  return `每 ${p.intervalMins} 分钟 · ${n} 条规则`;
 }

@@ -125,7 +125,7 @@ export function extractYouTubePlaylistUrl(url: string): string | null {
 export function buildVideoPlaylistInfo(raw: unknown): VideoPlaylistInfo {
   const r = (raw ?? {}) as Record<string, unknown>;
   const id = typeof r.id === 'string' || typeof r.id === 'number' ? String(r.id).trim() : '';
-  const title = cleanTitle(typeof r.title === 'string' ? r.title.trim() : '') || (id ? `Playlist ${id}` : 'Playlist');
+  const title = cleanTitle(typeof r.title === 'string' ? r.title.trim() : '') || (id ? `播放列表 ${id}` : '播放列表');
   const url = typeof r.webpage_url === 'string' ? r.webpage_url.trim() : '';
   const truncated = r.truncated === true;
   const next = typeof r.next === 'number' && Number.isInteger(r.next) && r.next > 0 ? r.next : null;

@@ -51,9 +51,9 @@ function ResultRowImpl({ name, category, sizeBytes, seeders, leechers, age, via,
   const [{ resultNameLines }] = useSearchPrefs();
   const size = sizeBytes ? formatBytes(sizeBytes) : '—';
   const kind = mediaKind({ name, category });
-  const seedWords = seeders === undefined ? 'seeders unknown' : `${seeders.toLocaleString('en-US')} seeding`;
-  const leechWords = leechers === undefined ? 'downloaders unknown' : `${leechers.toLocaleString('en-US')} downloading`;
-  const label = `${MEDIA_WORD[kind]}, ${size}, ${seedWords}, ${leechWords}${age ? `, uploaded ${age}` : ''}, via ${via}`;
+  const seedWords = seeders === undefined ? '分享人数未知' : `${seeders.toLocaleString('zh-CN')} 人分享`;
+  const leechWords = leechers === undefined ? '下载人数未知' : `${leechers.toLocaleString('zh-CN')} 人下载`;
+  const label = `${MEDIA_WORD[kind]}，${size}，${seedWords}，${leechWords}${age ? `，上传于 ${age}` : ''}，来源：${via}`;
   const badge = sharingBadge(seeders);
   // The whole card lights up while a finger is on it (same colour as a pressed ListRow), and stays lit while held.
   const [pressed, setPressed] = useState(false);
@@ -66,11 +66,11 @@ function ResultRowImpl({ name, category, sizeBytes, seeders, leechers, age, via,
           haptic('select');
           onOpen();
         }}
-        accessibilityHint="Press and hold for the same details"
+        accessibilityHint="长按查看详情"
         onPressIn={() => setPressed(true)}
         onPressOut={() => setPressed(false)}
         accessibilityRole="button"
-        accessibilityLabel={`${name}. ${label}. Show details`}
+        accessibilityLabel={`${name}。${label}。显示详情`}
       >
         <View style={styles.tile} importantForAccessibility="no-hide-descendants">
           <PixelIcon name={KIND_ICON[kind]} size={20} color={colors.text} />
@@ -108,25 +108,25 @@ function ResultRowImpl({ name, category, sizeBytes, seeders, leechers, age, via,
             </View>
           ) : null}
           {risky ? (
-            <View style={styles.risk} accessible accessibilityLabel={`Risky source: ${risky.join(', ')}`}>
+            <View style={styles.risk} accessible accessibilityLabel={`风险来源：${risky.join('、')}`}>
               <PixelIcon name="warning" size={16} color={colors.warning} />
               <Text style={styles.riskText} numberOfLines={1}>
-                Risky source: {risky.join(', ')}
+                风险来源：{risky.join('、')}
               </Text>
             </View>
           ) : null}
         </View>
       </Pressable>
-      {onFollow ? <IconButton icon="bell" color={colors.textMuted} accessibilityLabel={`Follow ${name}`} onPress={onFollow} /> : null}
+      {onFollow ? <IconButton icon="bell" color={colors.textMuted} accessibilityLabel={`追更 ${name}`} onPress={onFollow} /> : null}
       {added ? (
-        <IconButton icon="check" color={colors.accentText} accessibilityLabel={`${name}, added`} disabled />
+        <IconButton icon="check" color={colors.accentText} accessibilityLabel={`已添加：${name}`} disabled />
       ) : busy ? (
         // The add is in flight. Same 44 dp slot as the button, so the row does not shift.
-        <View style={styles.adding} accessible accessibilityRole="progressbar" accessibilityLabel={`Adding ${name}`} accessibilityState={{ busy: true }}>
+        <View style={styles.adding} accessible accessibilityRole="progressbar" accessibilityLabel={`正在添加 ${name}`} accessibilityState={{ busy: true }}>
           <LoadingDots color={colors.download} />
         </View>
       ) : (
-        <IconButton icon="download" color={colors.accentText} accessibilityLabel={`Add ${name}`} onPress={onAdd} />
+        <IconButton icon="download" color={colors.accentText} accessibilityLabel={`添加 ${name}`} onPress={onAdd} />
       )}
     </View>
   );

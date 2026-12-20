@@ -2,6 +2,7 @@ import { useCallback, useMemo, useRef } from 'react';
 import { useRouter } from 'expo-router';
 import { maglevEngine, type DownloadOptions, type DownloadSnapshot, type EngineResult } from 'maglev-engine';
 import { useEngineActions } from '../../context/EngineContext';
+import { engineErrorBody } from '../../utils/addErrorNotice';
 import { notices } from '../../constants/copy';
 import {
   FRESH_LINK_FAILED_TEXT,
@@ -63,7 +64,7 @@ export function useDownloadActions(): DownloadActions {
   const openFolder = useCallback(
     (id: string) => {
       void maglevEngine.openDownloadFolder(id).then((res) => {
-        if (!res.ok) showNotice({ message: res.debugMessage || OPEN_FOLDER_FAILED_TEXT });
+        if (!res.ok) showNotice({ message: engineErrorBody(res.code, res.debugMessage, OPEN_FOLDER_FAILED_TEXT) });
       });
     },
     [showNotice],
@@ -71,7 +72,7 @@ export function useDownloadActions(): DownloadActions {
   const share = useCallback(
     (id: string) => {
       void maglevEngine.shareDownload(id).then((res) => {
-        if (!res.ok) showNotice({ message: res.debugMessage || SHARE_FAILED_TEXT });
+        if (!res.ok) showNotice({ message: engineErrorBody(res.code, res.debugMessage, SHARE_FAILED_TEXT) });
       });
     },
     [showNotice],
@@ -89,7 +90,7 @@ export function useDownloadActions(): DownloadActions {
   const resumeAnyway = useCallback(
     (id: string) => {
       void maglevEngine.resumeDownloadAnyway(id).then((res) => {
-        if (!res.ok) showNotice({ message: res.debugMessage || notices.common.retryFailed });
+        if (!res.ok) showNotice({ message: engineErrorBody(res.code, res.debugMessage, notices.common.retryFailed) });
         else if (res.held) resumeHeldNotice(res.forOthers);
       });
     },
@@ -136,7 +137,7 @@ export function useDownloadActions(): DownloadActions {
             void maglevEngine
               .debridRefreshLink(d.debridJobId)
               .then((res) => {
-                if (!res.ok) showNotice({ message: res.debugMessage || FRESH_LINK_FAILED_TEXT });
+                if (!res.ok) showNotice({ message: engineErrorBody(res.code, res.debugMessage, FRESH_LINK_FAILED_TEXT) });
               })
               .finally(() => {
                 inFlightRef.current.delete(d.id);

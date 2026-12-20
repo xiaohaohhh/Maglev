@@ -17,8 +17,8 @@ export interface ResultCardProps {
   onChip: (key: TokenKey) => void;
 }
 
-const LABELS = { 'best-fit': 'Best fit', smaller: 'Smaller', 'best-quality': 'Best quality' } as const;
-const FIT_TEXT = { fits: 'Fits', tight: 'Tight', too_big: 'Too big' } as const;
+const LABELS = { 'best-fit': "最合适", smaller: "更小", 'best-quality': "最佳画质" } as const;
+const FIT_TEXT = { fits: "空间足够", tight: "空间紧张", too_big: "文件过大" } as const;
 
 /** One shortlisted result. Every value is app-computed. */
 export const ResultCard = memo(function ResultCard({ view, canChoose, onChooseFiles, onAskAbout, onChip }: ResultCardProps) {
@@ -46,7 +46,7 @@ export const ResultCard = memo(function ResultCard({ view, canChoose, onChooseFi
                 onPress={() => onChip(chip.key)}
                 hitSlop={{ top: 12, bottom: 12, left: 6, right: 6 }}
                 accessibilityRole="button"
-                accessibilityLabel={`${chip.label}, what is this?`}
+                accessibilityLabel={`${chip.label}，这是什么？`}
               >
                 <Text style={styles.chipText}>{chip.label}</Text>
               </Pressable>
@@ -101,8 +101,8 @@ export const ResultCard = memo(function ResultCard({ view, canChoose, onChooseFi
 
       <View style={styles.actions}>
         {/* R1-8: a red result can't be added, from a card or from here. */}
-        <Button label="Choose files" variant="secondary" disabled={!canChoose || !!view.expired || view.safety?.level === 'red'} onPress={onChooseFiles} />
-        <Button label="Ask about this" variant="ghost" disabled={!!view.expired} onPress={onAskAbout} />
+        <Button label="选择文件" variant="secondary" disabled={!canChoose || !!view.expired || view.safety?.level === 'red'} onPress={onChooseFiles} />
+        <Button label="就此提问" variant="ghost" disabled={!!view.expired} onPress={onAskAbout} />
       </View>
     </View>
   );

@@ -62,7 +62,7 @@ const PAGE_READ_MS = 20_000;
 /** The read failures that prove a video is on an unlisted page, so they show their own message instead of "no video here". */
 const PAGE_READ_KEEPS: ReadonlySet<string> = new Set(['SITE_NEEDS_LOGIN', 'SITE_PROTECTED', 'VIDEO_SITES_OUTDATED', 'SITE_STREAM_ONLY', 'STREAM_LIVE', 'SITE_UPCOMING']);
 
-const INVALID_TEXT = "That isn't a link. Use a link that starts with http or https.";
+const INVALID_TEXT = "链接无效，请使用以 http 或 https 开头的链接。";
 
 const PART_OPTIONS: { value: DownloadParts; label: string }[] = PART_CHOICES.map((n) => ({ value: n, label: String(n) }));
 
@@ -453,7 +453,7 @@ export default function AddDownloadScreen() {
   const sortFolders = settings.storage.sortByType.folders;
   const previewInputName =
     site && picked
-      ? `${sanitizeFileName(baseName.trim()) || 'video'}.${picked.extractAudio ? (picked.ext === 'mp3' ? 'mp3' : 'm4a') : picked.ext}`
+      ? `${sanitizeFileName(baseName.trim()) || '视频'}.${picked.extractAudio ? (picked.ext === 'mp3' ? 'mp3' : 'm4a') : picked.ext}`
       : probe
         ? (baseName.trim() ? baseName.trim() + splitName(probe.name).ext : '') || probe.name
         : null;
@@ -535,7 +535,7 @@ export default function AddDownloadScreen() {
 
   const nameProblem = baseNameProblem(baseName);
   const nameInvalid = nameProblem !== null;
-  const nameError = nameProblem === 'empty' ? 'Enter a file name.' : nameProblem === 'slash' ? "A file name can't contain a slash." : null;
+  const nameError = nameProblem === 'empty' ? "请输入文件名。" : nameProblem === 'slash' ? "文件名不能包含斜杠。" : null;
   // The same link was downloaded before: say so, and still allow another copy.
   const already = phase === 'ready' || phase === 'adding' ? findFinishedDownload(urlRef.current, downloads) : null;
   const alreadyNote = already ? <Banner tone="info" title={notices.addDownload.alreadyDownloaded} body={already.name} /> : null;
@@ -632,7 +632,7 @@ export default function AddDownloadScreen() {
           durationSec: site.durationSec ?? undefined,
           ...(privateOpen ? { noSite: true } : {}),
         }),
-        name: `${sanitizeFileName(baseName.trim()) || 'Video'}.${picked.ext}`,
+        name: `${sanitizeFileName(baseName.trim()) || '视频'}.${picked.ext}`,
         ...(folderPath ? { folder: folderPath } : {}),
         sort: !folderPath && sortEnabled,
       };
@@ -699,7 +699,7 @@ export default function AddDownloadScreen() {
   // ---------- Reading a video page ----------
   if (phase === 'reading') {
     return (
-      <Screen title="Add a link" onBack={close}>
+      <Screen title="添加链接" onBack={close}>
         <View style={styles.centered}>
           {peek ? (
             <View style={styles.peek}>
@@ -710,11 +710,11 @@ export default function AddDownloadScreen() {
               {peek.channel ? <Text style={styles.peekChannel} numberOfLines={1}>{peek.channel}</Text> : null}
             </View>
           ) : null}
-          <Text style={peek ? styles.caption : styles.heading} accessibilityLiveRegion="polite">{pageRead ? 'Looking for a video on this page…' : 'Reading the video…'}</Text>
+          <Text style={peek ? styles.caption : styles.heading} accessibilityLiveRegion="polite">{pageRead ? "正在此页面中查找视频…" : "正在读取视频…"}</Text>
           <View style={styles.loadingBar}>
             <ProgressBar indeterminate decorative />
           </View>
-          <Button label="Cancel" variant="ghost" onPress={() => { token.current++; cancelRead(); setPhase('input'); }} />
+          <Button label="取消" variant="ghost" onPress={() => { token.current++; cancelRead(); setPhase('input'); }} />
         </View>
       </Screen>
     );
@@ -723,13 +723,13 @@ export default function AddDownloadScreen() {
   // ---------- Probing ----------
   if (phase === 'probing') {
     return (
-      <Screen title="Add a link" onBack={close}>
+      <Screen title="添加链接" onBack={close}>
         <View style={styles.centered}>
-          <Text style={styles.heading} accessibilityLiveRegion="polite">Checking the link…</Text>
+          <Text style={styles.heading} accessibilityLiveRegion="polite">正在检查链接…</Text>
           <View style={styles.loadingBar}>
             <ProgressBar indeterminate decorative />
           </View>
-          <Button label="Cancel" variant="ghost" onPress={() => { token.current++; setPhase('input'); }} />
+          <Button label="取消" variant="ghost" onPress={() => { token.current++; setPhase('input'); }} />
         </View>
       </Screen>
     );
@@ -738,36 +738,36 @@ export default function AddDownloadScreen() {
   // ---------- Error ----------
   if (phase === 'error' && errorView?.primary === 'blocked') {
     return (
-      <Screen title="Add a link" onBack={close}>
+      <Screen title="添加链接" onBack={close}>
         <EmptyBlock
           icon="warning"
           error
           // BLOCKED comes from Wi-Fi only or from the VPN rule; only the first is "waiting for Wi-Fi".
-          title={settings.network.wifiOnly ? empty.addDownload.waitingForNetwork.title : 'Blocked by your network settings'}
+          title={settings.network.wifiOnly ? empty.addDownload.waitingForNetwork.title : '被你的网络设置拦截'}
           body={errorView.body}
-          primary={{ label: 'Open settings', onPress: () => router.push(actionRoute('openNetworkSettings') ?? '/settings/network') }}
-          secondary={{ label: 'Add anyway', onPress: () => void start(true) }}
+          primary={{ label: '打开设置', onPress: () => router.push(actionRoute('openNetworkSettings') ?? '/settings/network') }}
+          secondary={{ label: '仍要添加', onPress: () => void start(true) }}
         />
       </Screen>
     );
   }
   if (phase === 'error' && errorView?.primary === 'allowDevice') {
     return (
-      <Screen title="Add a link" onBack={close}>
+      <Screen title="添加链接" onBack={close}>
         <EmptyBlock
           icon="warning"
           error
           title={empty.addDownload.deviceOnNetwork.title}
           body={errorView.body}
-          primary={{ label: 'Allow this device', onPress: () => void submit(urlRef.current, true) }}
-          secondary={{ label: 'Back', onPress: () => setPhase('input') }}
+          primary={{ label: '允许此设备', onPress: () => void submit(urlRef.current, true) }}
+          secondary={{ label: '返回', onPress: () => setPhase('input') }}
         />
       </Screen>
     );
   }
   if (phase === 'error' && siteCode && isSignInCode(siteCode)) {
     return (
-      <Screen title="Add a link" onBack={close} scroll>
+      <Screen title="添加链接" onBack={close} scroll>
         <SignInErrorBlock
           code={siteCode}
           details={siteDetails}
@@ -775,37 +775,37 @@ export default function AddDownloadScreen() {
           onTryWithAccount={() => void submit(urlRef.current, false, true, 'on')}
           onRetry={() => void submit(urlRef.current, false, true, 'auto')}
           onClose={() => setPhase('input')}
-          below={<Button label="Paste another link" variant="ghost" fullWidth onPress={() => { setText(''); void handlePaste(); }} />}
+          below={<Button label="粘贴另一个链接" variant="ghost" fullWidth onPress={() => { setText(''); void handlePaste(); }} />}
         />
       </Screen>
     );
   }
   if (phase === 'error' && readerOld) {
     return (
-      <Screen title="Add a link" onBack={close}>
+      <Screen title="添加链接" onBack={close}>
         <EmptyBlock
           icon="warning"
           error
           title={empty.addDownload.badLink.title}
           body={errorView?.body}
           primary={{ label: videoSitesCopy.add.updateNow, onPress: () => void updateReaderAndRetry() }}
-          secondary={{ label: 'Back', onPress: () => setPhase('input') }}
+          secondary={{ label: '返回', onPress: () => setPhase('input') }}
         />
       </Screen>
     );
   }
   if (phase === 'error' && noVideo) {
     return (
-      <Screen title="Add a link" onBack={close}>
+      <Screen title="添加链接" onBack={close}>
         <EmptyBlock
           icon="warning"
           error
           title={empty.addDownload.badLink.title}
           body={errorView?.body}
-          primary={{ label: 'Back', onPress: () => setPhase('input') }}
+          primary={{ label: '返回', onPress: () => setPhase('input') }}
           secondary={
             videoSiteErrorAction(siteCode ?? undefined).secondary === 'browser'
-              ? { label: "Open in Maglev's browser", onPress: () => openBrowser(router, { url: urlRef.current }, 'replace') }
+              ? { label: "在 Maglev 浏览器中打开", onPress: () => openBrowser(router, { url: urlRef.current }, 'replace') }
               : undefined
           }
         />
@@ -814,7 +814,7 @@ export default function AddDownloadScreen() {
   }
   if (phase === 'error') {
     return (
-      <Screen title="Add a link" onBack={close}>
+      <Screen title="添加链接" onBack={close}>
         <EmptyBlock
           icon="warning"
           error
@@ -822,17 +822,17 @@ export default function AddDownloadScreen() {
           body={errorView?.body}
           primary={
             notAFile
-              ? { label: 'Open in browser', onPress: () => openBrowser(router, { url: urlRef.current }, 'replace') }
+              ? { label: '在浏览器中打开', onPress: () => openBrowser(router, { url: urlRef.current }, 'replace') }
               : errorView?.primary === 'pasteAnother'
-                ? { label: 'Paste another link', onPress: () => { setText(''); void handlePaste(); } }
-                : { label: 'Try again', onPress: () => void submit(urlRef.current, false, true) }
+                ? { label: '粘贴另一个链接', onPress: () => { setText(''); void handlePaste(); } }
+                : { label: '重试', onPress: () => void submit(urlRef.current, false, true) }
           }
           secondary={
             notAFile
-              ? { label: 'Paste another link', onPress: () => { setText(''); void handlePaste(); } }
+              ? { label: '粘贴另一个链接', onPress: () => { setText(''); void handlePaste(); } }
               : siteCode && videoSiteErrorAction(siteCode).secondary === 'browser'
-                ? { label: "Open in Maglev's browser", onPress: () => openBrowser(router, { url: urlRef.current }, 'replace') }
-                : { label: 'Back', onPress: () => setPhase('input') }
+                ? { label: "在 Maglev 浏览器中打开", onPress: () => openBrowser(router, { url: urlRef.current }, 'replace') }
+                : { label: '返回', onPress: () => setPhase('input') }
           }
         />
       </Screen>
@@ -846,7 +846,7 @@ export default function AddDownloadScreen() {
     const fullPlaylistUrl = extractYouTubePlaylistUrl(urlRef.current);
     const mobileNote = mobileDataLine(onMeteredNetwork, settings.network.wifiOnly, picked.estBytes, picked.sizeExact);
     return (
-      <Screen title="Add a link" onBack={close} scroll contentStyle={styles.content}>
+      <Screen title="添加链接" onBack={close} scroll contentStyle={styles.content}>
         {alreadyNote}
         <TextField
           value={baseName}
@@ -858,12 +858,12 @@ export default function AddDownloadScreen() {
           size="lg"
           trailing={<Text style={styles.ext}>{`.${picked.ext}`}</Text>}
           error={nameError ?? undefined}
-          accessibilityLabel="File name"
+          accessibilityLabel="文件名"
         />
         {fullPlaylistUrl ? (
           <View style={styles.actions}>
             <Button
-              label="Open full playlist"
+              label="打开完整播放列表"
               variant="secondary"
               disabled={adding}
               onPress={() => router.replace({ pathname: '/choose-videos', params: { url: fullPlaylistUrl } })}
@@ -872,7 +872,7 @@ export default function AddDownloadScreen() {
         ) : null}
         {nextTime.site ? <NextTimeQuestion site={nextTime.site} onAnswer={nextTime.answer} /> : null}
         <View style={styles.labelRow}>
-          <Text style={styles.meta}>Quality</Text>
+          <Text style={styles.meta}>清晰度</Text>
           <ExperimentalTag />
         </View>
         <View style={styles.cards} accessibilityRole="radiogroup">
@@ -893,7 +893,7 @@ export default function AddDownloadScreen() {
         </View>
         {site.audioOptions.length > 1 && !!picked && (picked.audio !== null || picked.audioOnly) ? (
           <ChipGroup
-            label="Sound"
+            label="声音"
             options={site.audioOptions.map((a) => ({ value: a.tier, label: a.label }))}
             value={activeSoundTier}
             onChange={(tier) => {
@@ -903,26 +903,26 @@ export default function AddDownloadScreen() {
           />
         ) : null}
         <View style={styles.captionRow}>
-          <Text style={styles.caption}>Video links are experimental. If this one fails,</Text>
+          <Text style={styles.caption}>视频链接是实验性的。如果此链接失败，</Text>
           <Pressable
             onPress={openBugReport}
             hitSlop={{ top: 14, bottom: 14, left: 8, right: 8 }}
             accessibilityRole="link"
-            accessibilityLabel="Report a bug"
+            accessibilityLabel="上报问题"
           >
-            <Text style={styles.captionLink}>report it</Text>
+            <Text style={styles.captionLink}>上报问题</Text>
           </Pressable>
           <Text style={styles.caption}>.</Text>
         </View>
         <View style={styles.destRow}>
           <View style={styles.destText}>
-            <Text style={styles.meta}>Save to</Text>
-            <Text style={styles.dest} numberOfLines={1} ellipsizeMode="middle" accessibilityLabel={`Save to ${savePreview.destination}`}>
+            <Text style={styles.meta}>保存到</Text>
+            <Text style={styles.dest} numberOfLines={1} ellipsizeMode="middle" accessibilityLabel={`保存到 ${savePreview.destination}`}>
               {savePreview.destination}
             </Text>
             {savePreview.note ? <Text style={styles.meta}>{savePreview.note}</Text> : null}
           </View>
-          <Button label="Change" variant="secondary" disabled={adding} onPress={() => void handleChangeFolder()} />
+          <Button label="更改" variant="secondary" disabled={adding} onPress={() => void handleChangeFolder()} />
         </View>
         {mobileNote ? <Banner tone="info" title={mobileNote} /> : null}
         <NoSpaceBanner admission={space} />
@@ -941,8 +941,8 @@ export default function AddDownloadScreen() {
           )
         ) : null}
         <View style={styles.gap}>
-          <MorphButton label="Start" morphed={adding} disabled={doesntFit || nameInvalid} onPress={() => void startSite()} />
-          <Button label="Cancel" variant="ghost" size="lg" fullWidth disabled={adding} onPress={close} />
+          <MorphButton label="开始" morphed={adding} disabled={doesntFit || nameInvalid} onPress={() => void startSite()} />
+          <Button label="取消" variant="ghost" size="lg" fullWidth disabled={adding} onPress={close} />
         </View>
       </Screen>
     );
@@ -954,7 +954,7 @@ export default function AddDownloadScreen() {
     const size = probe.size;
     const mobileNote = mobileDataLine(onMeteredNetwork, settings.network.wifiOnly, size);
     return (
-      <Screen title="Add a link" onBack={close} scroll contentStyle={styles.content}>
+      <Screen title="添加链接" onBack={close} scroll contentStyle={styles.content}>
         {alreadyNote}
         <TextField
           value={baseName}
@@ -966,26 +966,26 @@ export default function AddDownloadScreen() {
           size="lg"
           trailing={splitName(probe.name).ext ? <Text style={styles.ext}>{splitName(probe.name).ext}</Text> : null}
           error={nameError ?? undefined}
-          accessibilityLabel="File name"
+          accessibilityLabel="文件名"
         />
-        <Text style={styles.meta}>{size != null ? formatBytes(size) : 'Size unknown'}</Text>
+        <Text style={styles.meta}>{size != null ? formatBytes(size) : "大小未知"}</Text>
         <Text style={styles.meta} numberOfLines={2}>{probe.urlDisplay}</Text>
         <Text style={styles.meta}>
-          {probe.resumable ? 'You can pause and resume this one.' : "This server can't resume. It starts over if it stops."}
+          {probe.resumable ? "此下载支持暂停后继续。" : "此服务器不支持断点续传，中断后需要重新下载。"}
         </Text>
         <View style={styles.destRow}>
           <View style={styles.destText}>
-            <Text style={styles.meta}>Save to</Text>
-            <Text style={styles.dest} numberOfLines={1} ellipsizeMode="middle" accessibilityLabel={`Save to ${savePreview.destination}`}>
+            <Text style={styles.meta}>保存到</Text>
+            <Text style={styles.dest} numberOfLines={1} ellipsizeMode="middle" accessibilityLabel={`保存到 ${savePreview.destination}`}>
               {savePreview.destination}
             </Text>
             {savePreview.note ? <Text style={styles.meta}>{savePreview.note}</Text> : null}
           </View>
-          <Button label="Change" variant="secondary" disabled={adding} onPress={() => void handleChangeFolder()} />
+          <Button label="更改" variant="secondary" disabled={adding} onPress={() => void handleChangeFolder()} />
         </View>
         {subs.show ? <SubtitlesAutoRow on={subs.on} onChange={subs.setOn} disabled={adding} /> : null}
         {subs.node}
-        <ChipGroup label="Parts" options={PART_OPTIONS} value={parts} onChange={(v) => setPartsOverride(v)} />
+        <ChipGroup label="下载分段数" options={PART_OPTIONS} value={parts} onChange={(v) => setPartsOverride(v)} />
         {mobileNote ?<Banner tone="info" title={mobileNote} /> : null}
         <NoSpaceBanner admission={space} />
         {addError ? (
@@ -1003,8 +1003,8 @@ export default function AddDownloadScreen() {
           )
         ) : null}
         <View style={styles.gap}>
-          <MorphButton label="Start" morphed={adding} disabled={doesntFit || nameInvalid} onPress={() => void start()} />
-          <Button label="Cancel" variant="ghost" size="lg" fullWidth disabled={adding} onPress={close} />
+          <MorphButton label="开始" morphed={adding} disabled={doesntFit || nameInvalid} onPress={() => void start()} />
+          <Button label="取消" variant="ghost" size="lg" fullWidth disabled={adding} onPress={close} />
         </View>
       </Screen>
     );
@@ -1014,12 +1014,12 @@ export default function AddDownloadScreen() {
   const canSubmit = text.trim().length > 0;
   const recognised = recognisedLink(text);
   return (
-    <Screen title="Add a link" onBack={close} scroll contentStyle={styles.content}>
+    <Screen title="添加链接" onBack={close} scroll contentStyle={styles.content}>
       <TextField
-        label="Link"
+        label="链接"
         value={text}
         onChangeText={onChangeText}
-        placeholder="Paste a link"
+        placeholder="粘贴链接"
         mono
         multiline
         minLines={3}
@@ -1027,13 +1027,13 @@ export default function AddDownloadScreen() {
         onSubmitEditing={() => canSubmit && void submit(text)}
         error={message ?? undefined}
         help={recognised ? recognisedCopy.line(recognised) : undefined}
-        accessibilityLabel="Link"
+        accessibilityLabel="链接"
       />
       <View style={styles.actions}>
-        <Button label="Paste" icon="clipboard" variant="secondary" onPress={() => void handlePaste()} />
+        <Button label="粘贴" icon="clipboard" variant="secondary" onPress={() => void handlePaste()} />
       </View>
       <View style={styles.gap}>
-        <Button label="Get info" size="lg" fullWidth disabled={!canSubmit} onPress={() => void submit(text)} />
+        <Button label="获取详情" size="lg" fullWidth disabled={!canSubmit} onPress={() => void submit(text)} />
       </View>
       <StreamSheet item={streamItem} onClose={() => setStreamItem(null)} onStarted={() => { setStreamItem(null); close(); }} onCopyLink={(u) => Clipboard.setStringAsync(u).then(() => true, () => false)} />
     </Screen>

@@ -67,7 +67,7 @@ export function NotificationPreview({ kind, bigOwn = false }: { kind: Notificati
   const rowsShown = !(Platform.OS === 'android' && Number(Platform.Version) >= 36);
   const MAX_ROWS = 3;
   const rowsFor = (list: readonly { file: string; pct: number }[]) =>
-    !rowsShown ? [] : list.length > MAX_ROWS ? [...list.slice(0, MAX_ROWS), { file: `+${list.length - MAX_ROWS} more`, pct: -1 }] : list;
+    !rowsShown ? [] : list.length > MAX_ROWS ? [...list.slice(0, MAX_ROWS), { file: `另有 ${list.length - MAX_ROWS} 个`, pct: -1 }] : list;
 
   const bodyFor = (k: NotificationPreviewKind): React.ReactNode => {
     if (k === 'each') {

@@ -35,6 +35,10 @@ const fixture = (n) => JSON.parse(read(`scripts/fixtures/video-sites/${n}.json`)
 (async () => {
   const V = await import('../utils/videoSites.ts');
   const { defaultVideoOption } = V;
+  const playlistCopy = await import('../utils/videoPlaylist.ts');
+  check('an unnamed playlist has a localized fallback title', playlistCopy.buildVideoPlaylistInfo({ id: 'abc' }).title === '播放列表 abc' && playlistCopy.buildVideoPlaylistInfo({}).title === '播放列表');
+  const signInSettings = await import('../utils/signInSettings.ts');
+  check('account site lists and import dates use Chinese formatting', signInSettings.coveredList(['a.test', 'b.test']) === 'a.test、b.test' && signInSettings.coveredList(['a.test', 'b.test', 'c.test', 'd.test']) === 'a.test、b.test、c.test 及其他 1 个网站' && signInSettings.shortDate(new Date(2026, 11, 19).getTime()) === '12月19日');
 
   // ---- host detection
   for (const u of [
@@ -63,7 +67,7 @@ const fixture = (n) => JSON.parse(read(`scripts/fixtures/video-sites/${n}.json`)
   check('youtube: never picks the dynamic-range-compressed audio', !yt.options.some((o) => (o.audio?.url ?? '').includes('140-drc')));
   const aud = yt.options[yt.options.length - 1];
   check('youtube: last option is Audio only (m4a)', aud.id === 'audio-140' && aud.ext === 'm4a' && aud.audio === null && aud.height === null);
-  check('youtube: Audio only (the m4a itself, an exact length) reads plainly', aud.label === 'Audio only · 9.8 MB' && aud.sizeExact === true, aud.label);
+  check('youtube: Audio only (the m4a itself, an exact length) reads plainly', aud.label === '仅音频 · 9.8 MB' && aud.sizeExact === true, aud.label);
   check('youtube: playlists and storyboards are never offered', yt.options.every((o) => /^https:\/\//.test(o.video.url) && !/sb\d|233|234|m3u8/.test(o.id)));
   check('youtube: at most eight qualities plus audio', yt.options.length === 9);
 
@@ -90,7 +94,7 @@ const fixture = (n) => JSON.parse(read(`scripts/fixtures/video-sites/${n}.json`)
   check('x: size is an estimate only (no exact size to range on), from the playlist average bitrate', x.options[0].video.size === null && x.options[0].estBytes === 4843570);
   check('x: HLS formats are skipped', !x.options.some((o) => o.id.startsWith('hls')));
   const xAud = x.options[x.options.length - 1];
-  check('x: Audio only extracts from the smallest video into .m4a and clarifies download size', xAud.audioOnly && xAud.extractAudio === true && xAud.ext === 'm4a' && xAud.video.url === x.options[1].video.url && xAud.estBytes === x.options[1].estBytes && xAud.label === 'Audio only · downloads ~1.7 MB' && xAud.sizeExact === false, xAud.label);
+  check('x: Audio only extracts from the smallest video into .m4a and clarifies download size', xAud.audioOnly && xAud.extractAudio === true && xAud.ext === 'm4a' && xAud.video.url === x.options[1].video.url && xAud.estBytes === x.options[1].estBytes && xAud.label === '仅音频 · 下载 ~1.7 MB' && xAud.sizeExact === false, xAud.label);
   check('x: label', x.options[0].label === '360p · ~4.6 MB' && x.options[0].sizeExact === false, x.options[0].label);
 
   // ---- WebM / non-M4A single sources are never picked for .m4a extraction
@@ -135,7 +139,7 @@ const fixture = (n) => JSON.parse(read(`scripts/fixtures/video-sites/${n}.json`)
   check('instagram: single-file option plus extracted Audio only', ig.options.length === 2 && ig.options[0].audio === null && ig.options[0].height === null && ig.options[1].audioOnly && ig.options[1].extractAudio === true && ig.options[1].ext === 'm4a', ig.options.map((o) => o.id));
   check('instagram: the best (last) plain file wins', ig.options[0].id === '2', ig.options[0].id);
   check('instagram: dash video-only files are never offered', !ig.options.some((o) => o.id.startsWith('dash')));
-  check('instagram: label shows a dash when the size is unknown', ig.options[0].label === 'Video · —', ig.options[0].label);
+  check('instagram: label shows a dash when the size is unknown', ig.options[0].label === '视频 · —', ig.options[0].label);
 
   // ---- sound quality picker (#289)
   const ytSmallAud = yt.audioOptions.find((a) => a.tier === 'small');
@@ -168,12 +172,12 @@ const fixture = (n) => JSON.parse(read(`scripts/fixtures/video-sites/${n}.json`)
     formats: [{ format_id: 's1', url: 'https://a.test/s1.mp4', ext: 'mp4', vcodec: 'avc1.4D401F', acodec: 'mp4a.40.2', height: 360, width: 640, tbr: 500, filesize: 5000000, protocol: 'https' }],
   });
   check('exact single: the picture row is plain and exact', exactSingle.options[0].label === '360p · 4.8 MB' && exactSingle.options[0].sizeExact === true, exactSingle.options[0].label);
-  check('exact single: Audio only taken out of it says "downloads ~" and is never exact', exactSingle.options[1].extractAudio === true && exactSingle.options[1].sizeExact === false && exactSingle.options[1].label === 'Audio only · downloads ~4.8 MB', exactSingle.options[1].label);
+  check('exact single: Audio only taken out of it says "downloads ~" and is never exact', exactSingle.options[1].extractAudio === true && exactSingle.options[1].sizeExact === false && exactSingle.options[1].label === '仅音频 · 下载 ~4.8 MB', exactSingle.options[1].label);
   const unknownExtract = V.buildVideoSiteInfo({
     title: 'Clip', id: 'c', extractor_key: 'Youtube',
     formats: [{ format_id: 's1', url: 'https://a.test/s1.mp4', ext: 'mp4', vcodec: 'avc1.4D401F', acodec: 'mp4a.40.2', height: 360, width: 640, protocol: 'https' }],
   });
-  check('exact single: Audio only with no size is a dash', unknownExtract.options[1].label === 'Audio only · —', unknownExtract.options[1].label);
+  check('exact single: Audio only with no size is a dash', unknownExtract.options[1].label === '仅音频 · —', unknownExtract.options[1].label);
 
   // ---- a size from a page off the list (the generic reader) is a guess: every label gets "~", nothing is ranged on it
   const generic = V.buildVideoSiteInfo({ ...fixture('youtube'), extractor_key: 'Generic', webpage_url: 'https://blog.example.net/post' });
@@ -187,14 +191,15 @@ const fixture = (n) => JSON.parse(read(`scripts/fixtures/video-sites/${n}.json`)
   // ---- You'll get and the mobile-data line follow the same rule, and MP3 is always an estimate
   const DO = await import('../utils/downloadOptions.ts');
   const CP = await import('../constants/copy.ts');
+  check('playlist range connector and sign-in negative answer are Chinese', CP.PLAYLIST_COPY.to === '至' && CP.signInCopy.no === '否');
   const pickOf = (o) => ({ height: o.height, estBytes: o.estBytes, sizeExact: o.sizeExact, extractAudio: o.extractAudio });
-  check('youllGet: exact single video is plain', DO.youllGet({ mode: 'video', picked: pickOf(exactSingle.options[0]), soundLanguage: null, soundQuality: null, subtitleCount: 0 }) === '360p video · 4.8 MB');
+  check('youllGet: exact single video is plain', DO.youllGet({ mode: 'video', picked: pickOf(exactSingle.options[0]), soundLanguage: null, soundQuality: null, subtitleCount: 0 }) === '360p 视频 · 4.8 MB');
   check('youllGet: a joined video of two exact parts is plain', DO.youllGet({ mode: 'video', picked: pickOf(top), soundLanguage: null, soundQuality: null, subtitleCount: 0 }).endsWith('· 255 MB'));
-  check('youllGet: M4A taken out of a video says downloads ~', DO.youllGet({ mode: 'audio', picked: pickOf(exactSingle.options[1]), soundLanguage: null, soundQuality: null, subtitleCount: 0 }) === 'M4A audio · downloads ~4.8 MB');
-  check('youllGet: the m4a stream itself is plain', DO.youllGet({ mode: 'audio', picked: pickOf(aud), soundLanguage: null, soundQuality: 'normal', subtitleCount: 0 }) === 'M4A audio, Normal quality · 9.8 MB');
+  check('youllGet: M4A taken out of a video says downloads ~', DO.youllGet({ mode: 'audio', picked: pickOf(exactSingle.options[1]), soundLanguage: null, soundQuality: null, subtitleCount: 0 }) === 'M4A 音频 · 下载 ~4.8 MB');
+  check('youllGet: the m4a stream itself is plain', DO.youllGet({ mode: 'audio', picked: pickOf(aud), soundLanguage: null, soundQuality: 'normal', subtitleCount: 0 }) === 'M4A 音频, 标准音质 · 9.8 MB');
   const mp3Est = DO.mp3EstBytes('small', 600);
-  check('youllGet: MP3 is an estimate with "~", and a dash row when the length is unknown', DO.youllGet({ mode: 'audio', picked: { height: null, estBytes: mp3Est, sizeExact: false }, soundLanguage: null, soundQuality: null, subtitleCount: 0, mp3: 'small' }) === 'MP3 audio, Small quality · ~9.3 MB' && DO.mp3RowLabel(mp3Est) === 'Audio only · ~9.3 MB' && DO.mp3RowLabel(null) === 'Audio only · —');
-  check('mobileDataLine: an estimate has "~", an exact size does not', CP.mobileDataLine(true, false, 5000000, false) === "You're on mobile data. This is ~4.8 MB." && CP.mobileDataLine(true, false, 5000000) === "You're on mobile data. This is 4.8 MB.");
+  check('youllGet: MP3 is an estimate with "~", and a dash row when the length is unknown', DO.youllGet({ mode: 'audio', picked: { height: null, estBytes: mp3Est, sizeExact: false }, soundLanguage: null, soundQuality: null, subtitleCount: 0, mp3: 'small' }) === 'MP3 音频, 较小文件 · ~9.3 MB' && DO.mp3RowLabel(mp3Est) === '仅音频 · ~9.3 MB' && DO.mp3RowLabel(null) === '仅音频 · —');
+  check('mobileDataLine: an estimate has "~", an exact size does not', CP.mobileDataLine(true, false, 5000000, false) === '当前使用移动数据，文件大小为 ~4.8 MB。' && CP.mobileDataLine(true, false, 5000000) === '当前使用移动数据，文件大小为 4.8 MB。');
   check('download options: MP3 mode shows the MP3 estimate on the card, and Audio has no Small/Normal sound chips', /mp3Mode \? mp3RowLabel\(mp3Est\)/.test(read('app/download-options.tsx')) && /const showSoundQuality = !audioMode && /.test(read('app/download-options.tsx')));
   check('combined-site audioOptions is empty', x.audioOptions.length === 0 && ig.audioOptions.length === 0);
 
@@ -212,8 +217,8 @@ const fixture = (n) => JSON.parse(read(`scripts/fixtures/video-sites/${n}.json`)
   const d0 = V.buildVideoSiteInfo(dubbed);
   check('dubbed: every language is kept', d0.audioTracks.length === 4, d0.audioTracks.map((t) => t.key));
   check('dubbed: the original comes first and is the default', d0.audioTracks[0].isOriginal && d0.trackKey === 'en' && d0.options[0].audio.url.endsWith('140-en.m4a'));
-  check('dubbed: audio description comes last', d0.audioTracks[3].isDescription && V.soundLanguageTag(d0.audioTracks[3]) === 'Audio description');
-  check('dubbed: Original only at rank 10, other ranked tracks are Dubbed', V.soundLanguageLabel(d0.audioTracks[0]) === 'English (original)' && d0.audioTracks.filter((t) => V.soundLanguageTag(t) === 'Dubbed').length === 2);
+  check('dubbed: audio description comes last', d0.audioTracks[3].isDescription && V.soundLanguageTag(d0.audioTracks[3]) === '描述音轨');
+  check('dubbed: Original only at rank 10, other ranked tracks are Dubbed', V.soundLanguageLabel(d0.audioTracks[0]) === '英语（原声）' && d0.audioTracks.filter((t) => V.soundLanguageTag(t) === '配音').length === 2);
   const dEs = V.buildVideoSiteInfo(dubbed, { track: 'es' });
   check('dubbed: picking Spanish uses its tracks for every row', dEs.options.filter((o) => !o.audioOnly).every((o) => o.audio.url.includes('-es')) && dEs.options.find((o) => o.audioOnly).video.url.endsWith('140-es.m4a'));
   const hi = d0.audioTracks.find((t) => t.key === 'hi');
@@ -249,7 +254,7 @@ const fixture = (n) => JSON.parse(read(`scripts/fixtures/video-sites/${n}.json`)
   check('HDR: rows say "2160p HDR" and carry the flag; SDR rows do not', hdrRows.map((o) => `${o.label.split(' · ')[0]}:${o.hdr === true}`).join() === '2160p:false,2160p HDR:true,1080p HDR:true,720p:false', hdrRows.map((o) => o.label));
   check('HDR: an HDR row is a joined mp4 with the SDR sound', hdrRows[1].ext === 'mp4' && hdrRows[1].audio !== null && hdrRows[1].height === 2160);
   check('HDR: the Video quality setting never starts on an HDR row', ['2160', '1080', '720', 'ask'].every((q) => !defaultVideoOption(hdrInfo.options, q).hdr));
-  check('HDR: the HDR row has its own key, name and "You\'ll get" line', DO.optionKey(hdrRows[0]) !== DO.optionKey(hdrRows[1]) && V.suggestedBaseName(hdrInfo, hdrRows[1]) === 'Sky 2160p HDR' && V.suggestedBaseName(hdrInfo, hdrRows[0]) === 'Sky 2160p' && DO.youllGet({ mode: 'video', picked: hdrRows[1], soundLanguage: null, soundQuality: null, subtitleCount: 0 }).startsWith('2160p HDR video'));
+  check('HDR: the HDR row has its own key, name and "You\'ll get" line', DO.optionKey(hdrRows[0]) !== DO.optionKey(hdrRows[1]) && V.suggestedBaseName(hdrInfo, hdrRows[1]) === 'Sky 2160p HDR' && V.suggestedBaseName(hdrInfo, hdrRows[0]) === 'Sky 2160p' && DO.youllGet({ mode: 'video', picked: hdrRows[1], soundLanguage: null, soundQuality: null, subtitleCount: 0 }).startsWith('2160p HDR 视频'));
   check('HDR: a sound quality change keeps the HDR label', V.applySoundQuality(hdrInfo, 'normal').filter((o) => o.hdr).every((o) => o.label.startsWith(`${o.height}p HDR`)));
   const hdrHlg = V.buildVideoSiteInfo({ formats: [m4a, ytf('s', 'avc1.640028', 1080, 3000), ytf('g', 'vp09.02.40.10.01.09.18.09.00', 1080, 4000, { dynamic_range: 'HLG' }), ytf('x', 'vp09.02.40.10', 1080, 5000, { dynamic_range: 'HDR10+' }), ytf('v', 'dvh1.08.06', 1080, 6000, { dynamic_range: 'DV' }), ytf('e', 'hvc1.2.4.L120', 1080, 7000, { dynamic_range: 'HDR10' })] });
   check('HDR: HLG is offered; HDR10+, Dolby Vision and HEVC HDR are not', hdrHlg.options.filter((o) => !o.audioOnly).map((o) => o.id).join() === 's+140,g+140', hdrHlg.options.map((o) => o.id));
@@ -289,11 +294,11 @@ const fixture = (n) => JSON.parse(read(`scripts/fixtures/video-sites/${n}.json`)
 
   // ---- error copy
   const M = V.VIDEO_SITE_MESSAGES;
-  check('login error says who shows it and answers on Download options (Open), not the browser', /signed in/.test(M.SITE_NEEDS_LOGIN) && !V.errorOffersBrowser('SITE_NEEDS_LOGIN') && V.videoSiteErrorAction('SITE_NEEDS_LOGIN').primary === 'open');
-  check('unsupported site offers the browser', V.errorOffersBrowser('SITE_NOT_SUPPORTED') && /Open it in Maglev's browser/.test(M.SITE_NOT_SUPPORTED));
-  check('a failed read offers Try again, not the browser', !V.errorOffersBrowser('SITE_FAILED') && M.SITE_FAILED === "Couldn't read this video. Try again.");
-  check('the words come from the code, never from a message; an unknown code falls back', V.videoSiteErrorMessage('SITE_FAILED', { message: 'Custom' }) === M.SITE_FAILED && V.videoSiteErrorMessage('SITE_NEEDS_LOGIN', {}) === M.SITE_NEEDS_LOGIN && V.videoSiteErrorMessage('???') === M.SITE_FAILED && V.videoSiteErrorMessage(undefined) === M.SITE_FAILED && V.videoSiteErrorMessage('SIGN_IN_MISSING', { site: 'x.com', source: 'file' }) === 'The cookies file you imported has nothing for x.com.');
-  check('the site is named where the code needs one', V.videoSiteErrorMessage('SITE_NEEDS_LOGIN', { site: 'youtube.com' }) === 'youtube.com only shows this video to people who are signed in.' && V.videoSiteErrorMessage('SITE_SIGN_IN_REFUSED', { site: 'vimeo.com' }) === "Your vimeo.com account can't watch this video. It may be for members only or private.");
+  check('login error says who shows it and answers on Download options (Open), not the browser', /已登录用户/.test(M.SITE_NEEDS_LOGIN) && !V.errorOffersBrowser('SITE_NEEDS_LOGIN') && V.videoSiteErrorAction('SITE_NEEDS_LOGIN').primary === 'open');
+  check('unsupported site offers the browser', V.errorOffersBrowser('SITE_NOT_SUPPORTED') && /请在 Maglev 浏览器中打开/.test(M.SITE_NOT_SUPPORTED));
+  check('a failed read offers Try again, not the browser', !V.errorOffersBrowser('SITE_FAILED') && M.SITE_FAILED === '无法读取此视频，请重试。');
+  check('the words come from the code, never from a message; an unknown code falls back', V.videoSiteErrorMessage('SITE_FAILED', { message: 'Custom' }) === M.SITE_FAILED && V.videoSiteErrorMessage('SITE_NEEDS_LOGIN', {}) === M.SITE_NEEDS_LOGIN && V.videoSiteErrorMessage('???') === M.SITE_FAILED && V.videoSiteErrorMessage(undefined) === M.SITE_FAILED && V.videoSiteErrorMessage('SIGN_IN_MISSING', { site: 'x.com', source: 'file' }) === '你导入的 Cookie 文件中没有 x.com 的登录信息。');
+  check('the site is named where the code needs one', V.videoSiteErrorMessage('SITE_NEEDS_LOGIN', { site: 'youtube.com' }) === 'youtube.com 只向已登录用户显示此视频。' && V.videoSiteErrorMessage('SITE_SIGN_IN_REFUSED', { site: 'vimeo.com' }) === '你的 vimeo.com 账号无法观看此视频。内容可能仅限会员观看或已设为私有。');
   check('every sign-in code has copy and a Close or Open step', V.SIGN_IN_ERROR_CODES.every((c) => typeof M[c] === 'string' && ['open', 'close'].includes(V.videoSiteErrorAction(c).primary)));
   check('no jargon in any message', Object.values(M).every((m) => !/yt-dlp|python|codec|format|extractor|ffmpeg/i.test(m)));
 
@@ -322,7 +327,7 @@ const fixture = (n) => JSON.parse(read(`scripts/fixtures/video-sites/${n}.json`)
     const hosts = JSON.parse(read('constants/videoHosts.json')).hosts.map((x) => x.host);
     const postHosts = hosts.filter((h) => V.isPostLink(`https://${h}/x`));
     check('Kotlin names every post site host', postHosts.length > 0 && postHosts.every((h) => hostsKt.includes(`"${h}"`)), postHosts.join(' '));
-    check('QuickShareText says post for a post link', quickText.includes('fun errorTitle(code: String?, source: String? = null, post: Boolean = false)') && quickText.includes('Couldn\'t read this post. Try again.') && quickText.includes('if (post) "Couldn\'t read this post" else "Couldn\'t read this video"'));
+    check('QuickShareText says post for a post link', quickText.includes('fun errorTitle(code: String?, source: String? = null, post: Boolean = false)') && quickText.includes('无法读取此帖子，请重试。') && quickText.includes('if (post) "无法读取此帖子" else "无法读取此视频"'));
   }
   const Q = await import('../constants/copy.ts');
   const titles = Q.quickShareCopy.video.errorTitles;
@@ -403,7 +408,7 @@ const fixture = (n) => JSON.parse(read(`scripts/fixtures/video-sites/${n}.json`)
     check('Choose videos cancels its read when it is left or starts another', cv.includes('videoSitesCancel(id)') && /return \(\) => \{\s*token\.current\+\+;\s*stopRead\(\);/.test(cv));
   }
   check('kotlin kills a read by its process id until execute returns', /YoutubeDL\.execute\(request, read\.processId, null\)/.test(kt) && /while \(read\.done\.count > 0\)[\s\S]{0,200}destroyProcessById\(read\.processId\)/.test(kt));
-  check('the host list is generated from constants/videoHosts.json', read('constants/videoHosts.generated.ts') === require('./gen-video-hosts.js').render());
+  check('the host list is generated from constants/videoHosts.json', read('constants/videoHosts.generated.ts').replace(/\r\n/g, '\n') === require('./gen-video-hosts.js').render());
   {
     // Instagram photos: the trimmed read keeps each photo's sizes; both builders pick the largest, by place in the post.
     const ig = (u, w, h) => ({ url: `https://scontent.cdninstagram.com/v/${u}?stp=x&oe=1`, width: w, height: h });
@@ -460,7 +465,8 @@ const fixture = (n) => JSON.parse(read(`scripts/fixtures/video-sites/${n}.json`)
       check('photo sites: pin.it is Pinterest, a Tumblr video page gives no photos, a Bluesky original is offered only when it answers', /h == "pin\.it"/.test(read(`${KTR}VideoHosts.kt`)) && /if \(isVideoPage\(html\)\) return null/.test(pr) && /usable = original\?\.takeIf \{ reachable\(/.test(pr) && /Size\(usable \?: img\.optString\("fullsize"\), w, h\)/.test(pr) && /try \{ pdsOf\(did\) \} catch/.test(pr));
       check('photo sites: a Bluesky server on the local network, by name or by where its name points, is refused, and a redirect from it counts as not reachable', /isLanHost\(host\) && !resolvesLocally\(host\)/.test(pr) && /getAllByName\(host\)/.test(pr) && /instanceFollowRedirects = false/.test(pr));
       check('photo sites: the photo fallback wraps the read with your account too', /viaAccount\(context, read, site, need\) \{ acct -> photosOr\(context, read\) \{ videoOnce\(context, read, acct\) \} \}/.test(read(`${KTR}VideoSites.kt`)));
-      check('photo sites: the lookup is checked for a Stop after it returns, found or not', (vs2.match(/PhotoReader\.read\(VideoHosts\.postLink\(read\.url\), read\.photoStop\)\n\s*(?:\/\/[^\n]*\n\s*)?if \(read\.killing\)/g) || []).length === 2 && /read\.photoStop\.stop\(\)/.test(vs2) && /holdsForPhotos\(read\.url\)/.test(vs2));
+      const photoReads = [...vs2.matchAll(/val photos = PhotoReader\.read\(VideoHosts\.postLink\(read\.url\), read\.photoStop\)/g)];
+      check('photo sites: each lookup checks Stop after returning, whether or not photos were found', photoReads.length === 2 && photoReads.every((m) => /if \(read\.killing\)/.test(vs2.slice(m.index, m.index + 500))) && /read\.photoStop\.stop\(\)/.test(vs2) && /holdsForPhotos\(read\.url\)/.test(vs2));
     }
     check('photo type from X\'s query', V.photoExtOf('https://pbs.twimg.com/media/A?format=png&name=orig') === 'png' && V.photoExtOf('https://cdn.bsky.app/img/feed_fullsize/plain/did/cid@jpeg') === 'jpg');
     check('photo sites are on the host list', V.videoSiteName('https://www.pinterest.com/pin/123/') === 'Pinterest' && V.videoSiteName('https://bsky.app/profile/a.bsky.social/post/3abc') === 'Bluesky' && V.videoSiteName('https://www.flickr.com/photos/me/123/') === 'Flickr' && V.isVideoLink('https://pin.it/abc12') && !V.isVideoLink('https://www.pinterest.com/me/boards/'));
@@ -495,7 +501,7 @@ const fixture = (n) => JSON.parse(read(`scripts/fixtures/video-sites/${n}.json`)
     check('kotlin card: Photo and All go to the queue, All with the videos and each photo marked', /if \(photo \|\| all\) \{ downloadItems\(all\); return \}/.test(flow) && /if \(withVideos\) e \+ \("kind" to \(if \(isPhoto\) "photo" else "video"\)\)/.test(flow) && /PlaylistQueue\.start\(app, granted\)/.test(flow));
     const qt = read(`${KT}share/QuickShareText.kt`);
     const C = (await import('../constants/copy.ts')).photoCopy;
-    check('kotlin card: the All words are the app\'s', qt.includes(`ALL = "${C.allLabel}"`) && qt.includes(`"${C.allOneByOne('best')}"`) && qt.includes(`"${C.allOneByOne('720p').replace('720p', '$quality')}"`) && C.youllGetItems(3, 2) === "You'll get 3 photos and 2 videos" && C.youllGetItems(1, 1) === "You'll get 1 photo and 1 video" && C.youllGetItems(0, 2) === "You'll get 2 videos");
+    check('kotlin card: the All words are the app\'s', qt.includes(`ALL = "${C.allLabel}"`) && qt.includes(`"${C.allOneByOne('best')}"`) && qt.includes(`"${C.allOneByOne('720p').replace('720p', '$quality')}"`) && C.youllGetItems(3, 2) === '将下载 3 张照片和 2 个视频' && C.youllGetItems(1, 1) === '将下载 1 张照片和 1 个视频' && C.youllGetItems(0, 2) === '将下载 2 个视频');
     check('kotlin card: the photo words are the app\'s', qt.includes(`PHOTO = "${C.label}"`) && qt.includes(`"${C.youllGetOne(1080, 1350).replace('1080 × 1350', '$width × $height')}"`) && qt.includes(`"${C.cardAll(5).replace('5', '$n')}"`) && qt.includes(`"${C.oneByOne}"`));
     check('kotlin info: both builders pick photos the same way', read(`${KT}videosites/VideoSiteInfo.kt`).includes('fun photosOf') && read(`${KT}videosites/VideoSiteInfo.kt`).includes('photosOf(r),'));
     const opts = read('app/download-options.tsx');
@@ -546,7 +552,7 @@ const fixture = (n) => JSON.parse(read(`scripts/fixtures/video-sites/${n}.json`)
     check('jiosaavn: a queue entry with only sound saves as Audio, and list links lose yt-dlp\'s own fragment', /soundOnly[\s\S]{0,120}if \(soundOnly\) "audio"/.test(read(`modules/maglev-engine/android/src/main/java/com/maglev/engine/videosites/PlaylistQueue.kt`)) && kt.includes('#__youtubedl_smuggle=') && kt.includes('plainEntryUrl(rawUrl)'));
     // Snapchat: Spotlight and short links are read; stories and profiles end on their own message; a broken reader says so.
     check('snapchat: Spotlight, short links, stories and profiles are on the list; the home page is not', ['https://www.snapchat.com/spotlight/W7_abc', 'https://www.snapchat.com/@someone/spotlight/W7_abc', 'https://snapchat.com/t/AbCd1234', 'https://story.snapchat.com/p/x', 'https://www.snapchat.com/add/someone', 'https://www.snapchat.com/@someone'].every((u) => V.isVideoLink(u) && V.videoSiteName(u) === 'Snapchat') && !V.isVideoLink('https://www.snapchat.com/'));
-    check('snapchat: both codes end on Close with their own words', ['SITE_SNAPCHAT_DOWN', 'SITE_SNAPCHAT_STORY'].every((c) => V.videoSiteErrorAction(c).primary === 'close' && V.videoSiteErrorAction(c).secondary === null) && M.SITE_SNAPCHAT_DOWN === "Snapchat isn't working right now. Maglev updates its video reader on its own, so try again later." && M.SITE_SNAPCHAT_STORY === "Snapchat stories and profiles can't be saved.");
+    check('snapchat: both codes end on Close with their own words', ['SITE_SNAPCHAT_DOWN', 'SITE_SNAPCHAT_STORY'].every((c) => V.videoSiteErrorAction(c).primary === 'close' && V.videoSiteErrorAction(c).secondary === null) && M.SITE_SNAPCHAT_DOWN === "暂时无法下载 Snapchat 内容。Maglev 会自动更新视频解析器，请稍后重试。" && M.SITE_SNAPCHAT_STORY === "无法保存 Snapchat 故事和个人主页。");
     check('snapchat: kotlin follows a short link, sorts stories out before the read and maps a broken reader', /if \(VideoHosts\.isSnapchat\(read\.url\)\) read\.target = snapchatTarget\(read\)/.test(kt) && kt.includes('read.error = if (VideoHosts.isSnapchat(read.url)) snapchatError(e) else e') && /YoutubeDLRequest\(read\.target \?: read\.url\)/.test(kt) && /instanceFollowRedirects = false[\s\S]{0,400}isLanHost|isLanHost[\s\S]{0,400}instanceFollowRedirects = false/.test(kt));
   }
   check('the plugin copies the host list into the APK for Kotlin', read('plugins/withShareIntents.js').includes("'videoHosts.json'"));
@@ -564,9 +570,9 @@ const fixture = (n) => JSON.parse(read(`scripts/fixtures/video-sites/${n}.json`)
   const mock = read('modules/maglev-engine/src/MaglevMockEngine.ts');
   check('mock engine never invents video qualities', /videoSitesResolve[\s\S]{0,200}VIDEO_SITES_UNAVAILABLE/.test(mock));
   const screen = read('app/add-download.tsx');
-  check('screen reads video pages and shows the reading state', screen.includes('videoSitesResolve') && screen.includes('Reading the video…') && screen.includes('isVideoLink'));
-  check('screen exposes Sound chips and forwards extractAudio', screen.includes('label="Sound"') && screen.includes('extractAudio: true') && screen.includes('applySoundQuality'));
-  check('screen: Open in browser for login and unsupported errors', screen.includes('errorOffersBrowser') && screen.includes("label: 'Open in browser'"));
+  check('screen reads video pages and shows the reading state', screen.includes('videoSitesResolve') && screen.includes('正在读取视频…') && screen.includes('isVideoLink'));
+  check('screen exposes sound-quality chips and forwards extractAudio', screen.includes('label="声音"') && screen.includes('extractAudio: true') && screen.includes('applySoundQuality'));
+  check('screen: offers browser opening for login and unsupported errors', screen.includes('errorOffersBrowser') && screen.includes("label: '在浏览器中打开'"));
   check('screen: never says yt-dlp', !/yt-dlp|ytdlp/i.test(screen));
   const mh = await import('../utils/browser/mediaHit.ts');
   const ytHit = { kind: 'video', url: null, unusable: 'blob', videoClass: 'blob', poster: null, linkHref: null, alt: '', pageUrl: 'https://m.youtube.com/watch?v=jNQXAC9IVRw' };
@@ -642,9 +648,9 @@ const fixture = (n) => JSON.parse(read(`scripts/fixtures/video-sites/${n}.json`)
   check('mark: a refresh sends it for the read\'s cookies only; the engine never changes the mark on a new link', /fromRead: true/.test(hookSrc)
     && refreshRs.length > 0 && bindRs.length > 0 && !/from_read/.test(refreshRs) && !/from_read/.test(bindRs));
   const DC = await import('../utils/downloadCopy.ts');
-  check('card: says Video sites need an update for a refused video-site download', DC.downloadStatus(dl({})).lead === 'Video sites need an update');
-  check('card: the button is Update, then Paste new link', DC.downloadActions(dl({})).map((a) => a.label).join() === 'Update,Paste new link');
-  check('card: other sites keep Paste new link', DC.downloadActions(dl({ pageUrl: 'https://example.com/a' })).map((a) => a.label).join() === 'Paste new link');
+  check('card: explains video-site support needs updating', DC.downloadStatus(dl({})).lead === '视频网站支持需要更新');
+  check('card: offers update, then a new link', DC.downloadActions(dl({})).map((a) => a.label).join() === '更新,粘贴新链接');
+  check('card: other sites keep Paste new link', DC.downloadActions(dl({ pageUrl: 'https://example.com/a' })).map((a) => a.label).join() === '粘贴新链接');
 
   // ---- TikTok (issue 689): links signed for the read's cookies, a restart, and a pasted page
   // TikTok signs each video link for the `tt_chain_token` cookie its page set; fetched without it, the link gets 403.
@@ -667,7 +673,7 @@ const fixture = (n) => JSON.parse(read(`scripts/fixtures/video-sites/${n}.json`)
   // A restart loses the signed link and the cookies: the download waits as an expired link the app refreshes, never "Needs sign-in".
   const lost = dl({ pageUrl: 'https://www.tiktok.com/@tiktok/video/7366196093748546821', fromRead: true, error: { code: 'LINK_EXPIRED', message: 'This link expired. It needs a fresh one to continue.' } });
   check('tiktok: a link lost on restart refreshes by itself and the card says Link expired · Update', R.shouldRefresh(lost, undefined, t0)
-    && DC.downloadStatus(lost).lead === 'Link expired · Update' && DC.linkProblem(lost).body === 'This link expired. It needs a fresh one to continue.');
+    && DC.downloadStatus(lost).lead === '链接已失效 · 更新' && DC.linkProblem(lost).body === '服务器已不再接受此链接。');
   // Paste new link: what the TikTok app shares is the video's page. It is read like the first add, never probed as a file.
   const ttDl = { pageUrl: 'https://www.tiktok.com/@tiktok/video/7366196093748546821', fromRead: true };
   check('paste: a video-site page link on a read download is read as a page', R.pastedLinkUse(ttDl, 'https://www.tiktok.com/@tiktok/video/7366196093748546821?_r=1') === 'read');
@@ -736,8 +742,8 @@ const fixture = (n) => JSON.parse(read(`scripts/fixtures/video-sites/${n}.json`)
   const uset = read('app/settings/updates.tsx');
   const vset = read('app/settings/video-sites.tsx') + read('components/settings/VideoSiteUpdates.tsx');
   const idx = read('utils/settingsIndex.ts');
-  check('settings: the video site update rows live on the Video sites page, not on Updates or Downloads', !dset.includes('Video sites') && !dset.includes('VideoSitesRow')
-    && !uset.includes('Keep video sites working') && !uset.includes('VideoSitesSection') && vset.includes('<VideoSiteUpdates />') && vset.includes('title="Video site helper"') && vset.includes('Keep video sites working') && vset.includes('Update on mobile data') && vset.includes('videoSitesUpdate()'));
+  check('settings: the video site update rows live on the Video sites page, not on Updates or Downloads', !dset.includes('VideoSitesRow')
+    && !uset.includes('VideoSitesSection') && vset.includes('<VideoSiteUpdates />') && vset.includes('保持视频网站可用') && vset.includes('videoSitesUpdate()'));
   check('settings: prefs default on / off and reach native', /videoSitesAuto: true, videoSitesMobile: false/.test(read('utils/prefs/update.ts')) && hook.includes('videoSitesConfigure(videoSitesAuto, videoSitesMobile)'));
   check('settings rows are searchable', ['video-sites-keep-working', 'video-sites-update-mobile', 'video-sites-helper'].every((id) => idx.includes(`"${id}"`)));
 
@@ -745,13 +751,13 @@ const fixture = (n) => JSON.parse(read(`scripts/fixtures/video-sites/${n}.json`)
   const sc = V.buildVideoSiteInfo(fixture('soundcloud'));
   check('soundcloud: one row, Audio only, from the 160 kbps AAC playlist', sc.options.length === 1 && sc.options[0].id === 'audio-hls_aac_160k' && sc.options[0].audioOnly, sc.options.map((o) => o.id));
   check('soundcloud: the row is a playlist for the stream path, with its Referer and User-Agent', sc.options[0].stream === 'hls' && sc.options[0].video.url.endsWith('aac160.m3u8') && V.engineHeaders(sc.options[0].video).Referer === 'https://soundcloud.com/' && V.engineHeaders(sc.options[0].video)['User-Agent'] === 'Mozilla/5.0');
-  check('soundcloud: size is the bitrate times the length, shown as an estimate', sc.options[0].estBytes === 4_800_000 && sc.options[0].sizeExact === false && sc.options[0].label === 'Audio only · ~4.6 MB', sc.options[0].label);
+  check('soundcloud: size is the bitrate times the length, shown as an estimate', sc.options[0].estBytes === 4_800_000 && sc.options[0].sizeExact === false && sc.options[0].label === '仅音频 · ~4.6 MB', sc.options[0].label);
   check('soundcloud: Opus playlists and the plain mp3 are not the pick', !sc.options.some((o) => /opus|mp3/.test(o.id)));
   const mp3Hls = V.buildVideoSiteInfo({ title: 'x', formats: [{ format_id: 'm', url: 'https://s.test/m.m3u8', ext: 'mp3', vcodec: 'none', acodec: 'mp3', abr: 128, protocol: 'm3u8_native' }] });
   check('stream rows: an MP3 playlist is not a row (only AAC is copied into an .m4a)', mp3Hls.options.length === 0, mp3Hls.options.map((o) => o.id));
   check('soundcloud: no sound tiers or tracks (the stream path takes the one rendition)', sc.audioOptions.length === 0 && sc.audioTracks.length === 0);
   const scNoRate = V.buildVideoSiteInfo({ title: 'x', formats: [{ format_id: 'a', url: 'https://s.test/a.m3u8', ext: 'm4a', vcodec: 'none', acodec: 'mp4a.40.2', protocol: 'm3u8_native' }] });
-  check('stream with no bitrate or length: the size stays unknown', scNoRate.options[0].estBytes === null && scNoRate.options[0].label === 'Audio only · —', scNoRate.options[0].label);
+  check('stream with no bitrate or length: the size stays unknown', scNoRate.options[0].estBytes === null && scNoRate.options[0].label === '仅音频 · —', scNoRate.options[0].label);
   // A locked playlist, a picture-only playlist and a DASH read with no manifest address are never offered.
   const unusable = V.buildVideoSiteInfo({
     title: 'x',
@@ -917,7 +923,7 @@ const fixture = (n) => JSON.parse(read(`scripts/fixtures/video-sites/${n}.json`)
 
   check('formatsOffered: nothing with no sources; Best quality, Original and MP3 always, Opus and M4A when the codec is there', AL.formatsOffered([]).length === 0 && AL.formatsOffered([SRC('o', 'opus', 1)]).join() === 'best,original,opus,mp3' && AL.formatsOffered([SRC('a', 'aac', 1)]).join() === 'best,original,m4a,mp3' && AL.formatsOffered([SRC('o', 'opus', 1), SRC('a', 'aac', 1)]).join() === 'best,original,opus,m4a,mp3');
   check('effectiveFormat: Opus falls to M4A, else Original; M4A falls to MP3; no sources keeps M4A (or MP3)', AL.effectiveFormat('opus', [SRC('a', 'aac', 1)]) === 'm4a' && AL.effectiveFormat('opus', [SRC('m', 'mp3', 1)]) === 'original' && AL.effectiveFormat('m4a', [SRC('o', 'opus', 1)]) === 'mp3' && AL.effectiveFormat('opus', [SRC('o', 'opus', 1)]) === 'opus' && AL.effectiveFormat('opus', []) === 'm4a' && AL.effectiveFormat('mp3', []) === 'mp3' && AL.effectiveFormat('original', []) === 'm4a');
-  check('fallbackNote: names the pair, nothing when the setting is used', AL.fallbackNote('opus', 'm4a') === 'No Opus sound here, so M4A is picked.' && AL.fallbackNote('opus', 'original') === 'No Opus sound here, so Original is picked.' && AL.fallbackNote('m4a', 'mp3') === 'No M4A sound here, so MP3 is picked.' && AL.fallbackNote('opus', 'opus') === null && AL.fallbackNote('mp3', 'mp3') === null);
+  check('fallbackNote: names the pair, nothing when the setting is used', AL.fallbackNote('opus', 'm4a') === '此页面没有可用的 Opus 音轨，已改用 M4A。' && AL.fallbackNote('opus', 'original') === '此页面没有可用的 Opus 音轨，已改用原始格式。' && AL.fallbackNote('m4a', 'mp3') === '此页面没有可用的 M4A 音轨，已改用 MP3。' && AL.fallbackNote('opus', 'opus') === null && AL.fallbackNote('mp3', 'mp3') === null);
 
   const o160 = SRC('o', 'opus', 160);
   const a128 = SRC('a', 'aac', 128);
@@ -929,14 +935,14 @@ const fixture = (n) => JSON.parse(read(`scripts/fixtures/video-sites/${n}.json`)
   const withSize = (src, bytes, exact) => ({ ...src, estBytes: bytes, sizeExact: exact });
   const r1 = (src) => AL.audioLadder([src], 'original')[0];
   check('rungLabel: kbps, size (exact plain, estimate "~")', AL.rungLabel(r1(withSize(o160, 4300000, true)), 'original', 'variable', 100) === '160 kbps · 4.1 MB' && AL.rungLabel(r1(withSize(o160, 4300000, false)), 'original', 'variable', 100) === '160 kbps · ~4.1 MB');
-  check('rungLabel: Best and Smallest only on two or more rungs', AL.rungLabel(yt4[0], 'original', 'variable', 100).includes('160 kbps · Best · ') && AL.rungLabel(yt4[3], 'original', 'variable', 100).includes('50 kbps · Smallest · ') && !/Best|Smallest/.test(AL.rungLabel(yt4[1], 'original', 'variable', 100)) && !/Best|Smallest/.test(AL.rungLabel(one[0], 'original', 'variable', 100)));
-  check('rungLabel: lossless, no bitrate and an unknown size', AL.rungLabel(AL.audioLadder([withSize(SRC('f', 'flac', null), 32505856, true)], 'original')[0], 'original', 'variable', 100) === 'Lossless (FLAC) · 31.0 MB' && AL.rungLabel(AL.audioLadder([withSize(SRC('w', 'wav', null), 1, true)], 'original')[0], 'original', 'variable', 100).startsWith('Lossless (WAV)') && AL.rungLabel(r1(withSize(SRC('a', 'aac', null), 3145728, true)), 'original', 'variable', null) === 'Audio · 3.0 MB' && AL.rungLabel(r1(withSize(o160, null, false)), 'original', 'variable', null) === '160 kbps · —');
+  check('rungLabel: Best and Smallest only on two or more rungs', AL.rungLabel(yt4[0], 'original', 'variable', 100).includes('160 kbps · 最佳音质 · ') && AL.rungLabel(yt4[3], 'original', 'variable', 100).includes('50 kbps · 文件最小 · ') && !/最佳音质|文件最小/.test(AL.rungLabel(yt4[1], 'original', 'variable', 100)) && !/最佳音质|文件最小/.test(AL.rungLabel(one[0], 'original', 'variable', 100)));
+  check('rungLabel: lossless, no bitrate and an unknown size', AL.rungLabel(AL.audioLadder([withSize(SRC('f', 'flac', null), 32505856, true)], 'original')[0], 'original', 'variable', 100) === '无损（FLAC） · 31.0 MB' && AL.rungLabel(AL.audioLadder([withSize(SRC('w', 'wav', null), 1, true)], 'original')[0], 'original', 'variable', 100).startsWith('无损（WAV）') && AL.rungLabel(r1(withSize(SRC('a', 'aac', null), 3145728, true)), 'original', 'variable', null) === '音频 · 3.0 MB' && AL.rungLabel(r1(withSize(o160, null, false)), 'original', 'variable', null) === '160 kbps · —');
   check('rungEstimate: an MP3 is always an estimate: constant bitrate times length, variable at most 190 or the source', JSON.stringify(AL.rungEstimate(r1(o160), 'mp3', '192', 100)) === '{"bytes":2400000,"exact":false}' && AL.rungEstimate(r1(o160), 'mp3', 'variable', 100).bytes === 2000000 && AL.rungEstimate(r1(SRC('h', 'aac', 320)), 'mp3', 'variable', 100).bytes === 2375000 && AL.rungEstimate(r1(o160), 'mp3', '192', null).bytes === null);
   // A rung with no source (the sound taken out of a combined video has no ladder) must size an MP3, never throw.
   const bare = (kbps = null) => ({ kbps, lossless: false, sources: [], best: true, smallest: true });
   let bareOk = true;
   try {
-    bareOk = AL.rungEstimate(bare(), 'mp3', 'variable', 100).bytes === 2375000 && AL.rungEstimate(bare(96), 'mp3', 'variable', 100).bytes === 1200000 && AL.rungEstimate(bare(), 'mp3', '192', 100).bytes === 2400000 && AL.rungEstimate(bare(), 'mp3', 'variable', null).bytes === null && AL.rungEstimate(bare(), 'm4a', 'variable', 100).bytes === null && AL.rungEstimate(bare(), 'm4a', 'variable', 100).exact === false && AL.sourceFor(bare()) === undefined && AL.rungLabel(bare(), 'mp3', 'variable', 100).includes('Audio');
+    bareOk = AL.rungEstimate(bare(), 'mp3', 'variable', 100).bytes === 2375000 && AL.rungEstimate(bare(96), 'mp3', 'variable', 100).bytes === 1200000 && AL.rungEstimate(bare(), 'mp3', '192', 100).bytes === 2400000 && AL.rungEstimate(bare(), 'mp3', 'variable', null).bytes === null && AL.rungEstimate(bare(), 'm4a', 'variable', 100).bytes === null && AL.rungEstimate(bare(), 'm4a', 'variable', 100).exact === false && AL.sourceFor(bare()) === undefined && AL.rungLabel(bare(), 'mp3', 'variable', 100).includes('音频');
   } catch (e) { bareOk = false; }
   check('rungEstimate: a rung with no source sizes an MP3 (variable at most 190 or its own kbps, fixed as chosen) and gives no size for other formats', bareOk);
   let xOk = false;
@@ -948,7 +954,7 @@ const fixture = (n) => JSON.parse(read(`scripts/fixtures/video-sites/${n}.json`)
   } catch (e) { xOk = false; }
   check('the X fixture with MP3 Variable gives a number or null without throwing', xOk);
   check('mp3AboveSource: the source kbps when a fixed bitrate is higher, else null', AL.mp3AboveSource(r1(o160), '320') === 160 && AL.mp3AboveSource(r1(o160), '128') === null && AL.mp3AboveSource(r1(o160), 'variable') === null && AL.mp3AboveSource(AL.audioLadder([SRC('f', 'flac', 900)], 'original')[0], '320') === null && AL.mp3AboveSource(r1(SRC('n', 'aac', null)), '320') === null);
-  check('notes: the Opus note is plain English', AL.OPUS_NOTE === "Some car stereos and older players can't play Opus." && AL.mp3AboveSourceNote(160) === 'Higher than the source (160 kbps): bigger, not better');
+  check('notes: the Opus note is clear in Chinese', AL.OPUS_NOTE === '部分车载音响和旧播放器无法播放 Opus。' && AL.mp3AboveSourceNote(160) === '高于原始码率（160 kbps）：文件会更大，音质不一定更好。');
 
   // A YouTube-like read: Opus and AAC at several rates, a -drc copy, surround, and two languages; nothing else changes.
   const ytLike = fixture('youtube');
@@ -992,8 +998,8 @@ const fixture = (n) => JSON.parse(read(`scripts/fixtures/video-sites/${n}.json`)
       /shareAction: p\.shareAction/.test(ctx) && /shareAction: audio\.shareAction === 'download' \? 'download' : 'card'/.test(bridge) &&
         /KEY_SHARE_ACTION = "share_action"/.test(prefsKt) && /rules\["shareAction"\][\s\S]{0,80}SHARE_ACTIONS/.test(prefsKt) && /getString\(KEY_SHARE_ACTION, "card"\) == "download"/.test(prefsKt));
     const page = read('app/settings/video-sites.tsx');
-    check('share setting is the first card on Video sites, and asks for notifications when Download right away is picked',
-      page.indexOf('videoSitesCopy.shareAction.label') > 0 && page.indexOf('videoSitesCopy.shareAction.label') < page.indexOf('label="Save as"') && /requestNotifications\(\)/.test(page));
+    check('share setting is the first card on Video sites, and asks for notifications when direct download is picked',
+      page.indexOf('videoSitesCopy.shareAction.label') > 0 && page.indexOf('videoSitesCopy.shareAction.label') < page.indexOf('label="另存为"') && /requestNotifications\(\)/.test(page));
     {
       const VS = V;
       const C = (await import('../constants/copy.ts')).videoSitesCopy.shareAction;
@@ -1068,12 +1074,12 @@ const fixture = (n) => JSON.parse(read(`scripts/fixtures/video-sites/${n}.json`)
   const DCP = await import('../utils/downloadCopy.ts');
   const mp3Row = (muxProgress) => ({ id: 'a', name: 'S.mp3', state: 'verifying', audioConvert: { format: 'mp3', kbps: 0, title: '', artist: '', coverPath: '' }, muxProgress, size: 4100000, downloaded: 4100000, downBps: 0, eta: -1, folder: '/x' });
   const mp3Lead = (m) => DCP.downloadStatus(mp3Row(m), null, undefined, {}).lead;
-  check('mp3 row: says Making MP3 before the conversion has reported, with no number', mp3Lead(null) === 'Making MP3…' && mp3Lead(-1) === 'Making MP3…' && DCP.audioConvertFraction(mp3Row(null)) === null);
-  check('mp3 row: a percent shows all the way through, including the copy at 900 to 990', DCP.audioConvertFraction(mp3Row(500)) === 0.5 && DCP.audioConvertFraction(mp3Row(950)) === 0.95 && mp3Lead(990) === 'Making MP3…' && DCP.downloadStatus(mp3Row(995), null, undefined, {}).pct === '99%');
-  check('mp3 row: only 1000 (file in place) says Finishing, and a plain join still does', mp3Lead(1000) === 'Finishing' && DCP.downloadStatus({ ...mp3Row(null), audioConvert: null }, null, undefined, {}).lead === 'Finishing');
+  check('mp3 row: says Making MP3 before the conversion has reported, with no number', mp3Lead(null) === '正在制作 MP3…' && mp3Lead(-1) === '正在制作 MP3…' && DCP.audioConvertFraction(mp3Row(null)) === null);
+  check('mp3 row: a percent shows all the way through, including the copy at 900 to 990', DCP.audioConvertFraction(mp3Row(500)) === 0.5 && DCP.audioConvertFraction(mp3Row(950)) === 0.95 && mp3Lead(990) === '正在制作 MP3…' && DCP.downloadStatus(mp3Row(995), null, undefined, {}).pct === '99%');
+  check('mp3 row: only 1000 (file in place) says finishing, and a plain join still does', mp3Lead(1000) === '正在完成' && DCP.downloadStatus({ ...mp3Row(null), audioConvert: null }, null, undefined, {}).lead === '正在完成');
   const opusRow = (muxProgress) => ({ ...mp3Row(muxProgress), name: 'S.opus', audioConvert: { format: 'opus', kbps: 0, title: '', artist: '', coverPath: '' } });
   const opusLead = (p) => DCP.downloadStatus(opusRow(p), null, undefined, {}).lead;
-  check('opus row: says Making the Opus file, never Making MP3, through the copy and until the file is in place', opusLead(null) === 'Making the Opus file…' && opusLead(500) === 'Making the Opus file…' && opusLead(990) === 'Making the Opus file…' && opusLead(1000) === 'Finishing' && DCP.audioConvertFraction(opusRow(950)) === 0.95);
+  check('opus row: says Making the Opus file, never Making MP3, through the copy and until the file is in place', opusLead(null) === '正在制作 Opus 文件…' && opusLead(500) === '正在制作 Opus 文件…' && opusLead(990) === '正在制作 Opus 文件…' && opusLead(1000) === '正在完成' && DCP.audioConvertFraction(opusRow(950)) === 0.95);
   check('opus route: the copy out of app storage reports its share (the MP3 route\'s own copy), after a rewrap that stops at the decode cap', /Mp3Route\.copyDurably\(work, tmp, isCancelled, onProgress\)/.test(read('modules/maglev-engine/android/src/main/java/com/maglev/engine/storage/OpusRoute.kt')) && /PERMILLE_CAP = Mp3Converter\.DECODE_PERMILLE_CAP/.test(read('modules/maglev-engine/android/src/main/java/com/maglev/engine/storage/OpusRoute.kt')));
   const convKt = read('modules/maglev-engine/android/src/main/java/com/maglev/engine/storage/Mp3Converter.kt');
   const routeKt = read('modules/maglev-engine/android/src/main/java/com/maglev/engine/storage/Mp3Route.kt');

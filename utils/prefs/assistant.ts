@@ -56,11 +56,11 @@ export const PRESETS: readonly ProviderPreset[] = [
     // for openrouter/free (router, 200k context) and google/gemma-4-31b-it:free. openai/gpt-5-nano is paid and has tools.
     defaultModel: 'openrouter/free',
     models: [
-      { id: 'openrouter/free', label: 'Auto (any free model)', free: true },
+      { id: 'openrouter/free', label: '自动（任意免费模型）', free: true },
       { id: 'google/gemma-4-31b-it:free', label: 'Gemma 4 31B', free: true },
       { id: 'openai/gpt-5-nano', label: 'GPT-5 Nano', free: false },
     ],
-    notes: 'One key, many models. Sign in with OpenRouter, or paste a key.',
+    notes: '一个密钥可使用多个模型。登录 OpenRouter，或直接粘贴密钥。',
     verified: true,
     sourceUrl: 'https://openrouter.ai/docs/quickstart',
     local: false,
@@ -75,14 +75,14 @@ export const PRESETS: readonly ProviderPreset[] = [
       { id: 'gpt-5-nano', label: 'GPT-5 Nano', free: false },
       { id: 'gpt-5-mini', label: 'GPT-5 Mini', free: false },
     ],
-    notes: 'OpenAI API key from the OpenAI platform.',
+    notes: '使用 OpenAI 平台生成的 API 密钥。',
     verified: true,
     sourceUrl: 'https://developers.openai.com/api/reference/overview',
     local: false,
   },
   {
     id: 'anthropic',
-    label: 'Anthropic (compatible)',
+    label: 'Anthropic（兼容）',
     baseUrl: 'https://api.anthropic.com/v1/',
     defaultModel: 'claude-haiku-5-5',
     // Claude models support tool use: https://platform.claude.com/docs/en/about-claude/models/overview (no free tier).
@@ -90,7 +90,7 @@ export const PRESETS: readonly ProviderPreset[] = [
       { id: 'claude-haiku-5-5', label: 'Claude Haiku 5.5', free: false },
       { id: 'claude-sonnet-5-5', label: 'Claude Sonnet 5.5', free: false },
     ],
-    notes: 'Claude through its OpenAI-compatible layer. Anthropic calls this layer a test tool, not a production API.',
+    notes: '通过 OpenAI 兼容接口使用 Claude。Anthropic 将此接口定位为测试工具。',
     verified: true,
     sourceUrl: 'https://platform.claude.com/docs/en/cli-sdks-libraries/libraries/openai-sdk',
     local: false,
@@ -106,14 +106,14 @@ export const PRESETS: readonly ProviderPreset[] = [
       { id: 'openai/gpt-oss-20b', label: 'GPT-OSS 20B', free: true },
       { id: 'llama-3.1-8b-instant', label: 'Llama 3.1 8B', free: true },
     ],
-    notes: 'Fast hosted models. Free tier has daily token limits.',
+    notes: '提供快速的云端模型。免费套餐有每日 token 限额。',
     verified: true,
     sourceUrl: 'https://console.groq.com/docs/openai',
     local: false,
   },
   {
     id: 'gemini',
-    label: 'Gemini (OpenAI-compatible)',
+    label: 'Gemini（OpenAI 兼容）',
     baseUrl: 'https://generativelanguage.googleapis.com/v1beta/openai/',
     defaultModel: 'gemini-2.5-flash-lite',
     // Both are on https://ai.google.dev/gemini-api/docs/pricing with a free tier (checked 2026-11-12); function calling is supported.
@@ -121,19 +121,19 @@ export const PRESETS: readonly ProviderPreset[] = [
       { id: 'gemini-2.5-flash-lite', label: 'Gemini 2.5 Flash-Lite', free: true },
       { id: 'gemini-2.5-flash', label: 'Gemini 2.5 Flash', free: true },
     ],
-    notes: 'Google AI Studio key, through the OpenAI-compatible endpoint.',
+    notes: '使用 Google AI Studio 密钥，通过 OpenAI 兼容接口连接。',
     verified: true,
     sourceUrl: 'https://aistudio.google.com/docs/openai',
     local: false,
   },
   {
     id: 'custom',
-    label: 'Custom (Ollama on your network)',
+    label: '自定义（网络中的 Ollama）',
     // No default. On a phone, localhost is the phone; the user types the computer's address.
     baseUrl: '',
     defaultModel: 'llama3.1',
     models: [],
-    notes: 'Ollama or any OpenAI-compatible server. Private addresses may use http.',
+    notes: '连接 Ollama 或其他 OpenAI 兼容服务。局域网地址可使用 HTTP。',
     verified: true,
     sourceUrl: 'https://docs.ollama.com/api/openai-compatibility',
     local: true,
@@ -205,10 +205,10 @@ export function isPrivateHost(hostname: string): boolean {
   return isPrivateHostName(hostname);
 }
 
-const ADDRESS_COPY = 'That address must start with https://';
+const ADDRESS_COPY = '地址必须使用 HTTPS。';
 
 /** Android can't resolve mDNS (.local) names, so those addresses are refused with this line. */
-export const LOCAL_NAME_COPY = "Use the computer's address, like 192.168.1.20, not a .local name.";
+export const LOCAL_NAME_COPY = '请使用电脑的 IP 地址（例如 192.168.1.20），不要使用 .local 名称。';
 
 export type BaseUrlCheck = { ok: true; url: string } | { ok: false; reason: string };
 

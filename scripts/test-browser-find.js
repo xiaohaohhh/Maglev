@@ -80,7 +80,7 @@ async function main() {
   check('switching tabs closes find', /findTab\.current !== activeId\) closeFind\(\)/.test(scr));
   check('a new document closes find', /newDocument && id === findTab\.current\) closeFind\(\)/.test(scr));
   check('the menu has a Find in page row (Text size lives in Settings, Browser, General)', /findCopy\.menuRow/.test(scr));
-  check('copy: find and text size strings', /export const findCopy/.test(copy) && /'Find in page'/.test(copy) && /'No matches'/.test(copy) && /`Match \$\{n\} of \$\{total\}`/.test(copy) && /'Previous match'/.test(copy) && /'Next match'/.test(copy) && /'Close find'/.test(copy) && /export const textSizeCopy/.test(copy));
+  check('copy: find and text-size strings are Chinese', /export const findCopy/.test(copy) && /menuRow: '页内查找'/.test(copy) && /noMatches: '没有匹配项'/.test(copy) && /第 \$\{n\} \/ \$\{total\} 个匹配/.test(copy) && /previous: '上一个匹配'/.test(copy) && /next: '下一个匹配'/.test(copy) && /close: '关闭查找'/.test(copy) && /export const textSizeCopy/.test(copy));
 
   console.log('text size');
   const P = await import('../utils/prefs/browser.ts');

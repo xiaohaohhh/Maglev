@@ -22,8 +22,8 @@ object UpdateNotices {
     fun ensureChannel(context: Context) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
         val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-        val ch = NotificationChannel(CH_UPDATES, "Updates", NotificationManager.IMPORTANCE_DEFAULT).apply {
-            description = "New Maglev versions and update results"
+        val ch = NotificationChannel(CH_UPDATES, "更新", NotificationManager.IMPORTANCE_DEFAULT).apply {
+            description = "Maglev 新版本和更新结果"
         }
         nm.createNotificationChannel(ch)
     }
@@ -73,13 +73,13 @@ object UpdateNotices {
      */
     fun show(context: Context, kind: String, version: String, path: String? = null, sha256: String? = null): Boolean {
         when (kind) {
-            "available" -> post(context, ID_AVAILABLE, "Maglev $version is available", null, aboutIntent(context))
+            "available" -> post(context, ID_AVAILABLE, "Maglev $version 已发布", null, aboutIntent(context))
             "ready" -> {
                 val about = aboutIntent(context)
                 val action = if (path != null && sha256 != null) installAction(context, version, path, sha256) else about
-                post(context, ID_READY, "Maglev $version is ready", null, about, "Install", action)
+                post(context, ID_READY, "Maglev $version 已准备就绪", null, about, "安装", action)
             }
-            "updated" -> post(context, ID_UPDATED, "Maglev was updated to $version", null, aboutIntent(context))
+            "updated" -> post(context, ID_UPDATED, "Maglev 已更新至 $version", null, aboutIntent(context))
             else -> return false
         }
         return true
@@ -97,14 +97,14 @@ object UpdateNotices {
             launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             PendingIntent.getActivity(context, ID_UPDATED, launch, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
         }
-        post(context, ID_UPDATED, "Maglev was updated to $version", "Tap to open Maglev", tap)
+        post(context, ID_UPDATED, "Maglev 已更新至 $version", "点按打开 Maglev", tap)
     }
 
     /** "Ready, Install" whose tap opens the system confirm screen. Used when the confirm intent arrives in the background. */
     fun showConfirm(context: Context, version: String?, confirm: Intent) {
         confirm.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         val tap = PendingIntent.getActivity(context, 4202, confirm, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
-        post(context, ID_READY, if (version != null) "Maglev $version is ready" else "Maglev update is ready", null, tap, "Install")
+        post(context, ID_READY, if (version != null) "Maglev $version 已准备就绪" else "Maglev 更新已准备就绪", null, tap, "安装")
     }
 
     fun clear(context: Context, kind: String) {

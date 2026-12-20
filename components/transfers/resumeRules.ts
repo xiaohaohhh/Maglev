@@ -8,9 +8,10 @@
  */
 import { notices } from '../../constants/copy.ts';
 import { isHeldByFiles, needsChoice } from './model.ts';
+import { engineErrorBody } from '../../utils/addErrorNotice.ts';
 
 /** The toast action that goes to the torrent's page, where the Recheck banner or the folder choice is. */
-export const OPEN_TORRENT_LABEL = 'Open';
+export const OPEN_TORRENT_LABEL = '查看';
 
 export interface ResumeNotice {
   message: string;
@@ -19,8 +20,7 @@ export interface ResumeNotice {
 }
 
 /**
- * The toast for a resume that failed. A file-health hold shows the engine's own message ("Files were changed after
- * downloading. Recheck them first.") with Open. Any other failure keeps the generic text.
+ * The toast for a resume that failed. File-health holds get copy by health reason and open the torrent page.
  */
 export function resumeFailureNotice(
   res: { code?: string; debugMessage?: string },
@@ -29,8 +29,18 @@ export function resumeFailureNotice(
 ): ResumeNotice {
   // FILES_MISSING always leads to the page: the engine tags the torrent in the same call, so the row may not show
   // the tag yet when the toast appears.
-  if (res.code === 'FILES_MISSING' && res.debugMessage) return { message: res.debugMessage, openTorrent: true };
-  if (res.code === 'UNSUPPORTED' && torrent && isHeldByFiles(torrent) && res.debugMessage) return { message: res.debugMessage, openTorrent: true };
+  if (res.code === 'FILES_MISSING' && res.debugMessage) return { message: engineErrorBody(res.code, res.debugMessage), openTorrent: true };
+  if (res.code === 'UNSUPPORTED' && torrent && isHeldByFiles(torrent) && res.debugMessage) {
+    const health = torrent.health ?? torrent.pausedBy;
+    const message = health === 'files_changed'
+      ? '文件已变更，请先重新校验。'
+      : health === 'files_foreign'
+        ? '此文件夹中的文件由旧版 Maglev 创建，请选择文件夹。'
+        : health === 'files_mismatch'
+          ? '已有文件与此种子不匹配，请选择如何处理。'
+          : engineErrorBody(res.code, res.debugMessage);
+    return { message, openTorrent: true };
+  }
   return { message: notices.engine.resumeFailed(label), openTorrent: false };
 }
 

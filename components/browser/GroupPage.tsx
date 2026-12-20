@@ -189,7 +189,7 @@ function GroupTabRow({ tab, index, count, active, drag, removeTop, onLift, onOve
             if (name === 'moveUp' || name === 'moveDown') {
               const to = name === 'moveUp' ? index - 1 : index + 1;
               onMove(tab.id, to);
-              AccessibilityInfo.announceForAccessibility(`${title}, ${to + 1} of ${count}`);
+              AccessibilityInfo.announceForAccessibility(`已将“${title}”移至第 ${to + 1} 项，共 ${count} 项。`);
             } else if (name === 'remove') onRemove(tab.id);
             else if (name === 'longpress') onTabMenu(tab.id);
           }}
@@ -257,7 +257,7 @@ export function GroupPage(props: GroupPageProps) {
   return (
     <View style={[s.root, { paddingTop: insets.top, paddingBottom: insets.bottom }]}>
       <View style={s.header}>
-        <IconButton icon="back" accessibilityLabel="Back" onPress={onBack} />
+        <IconButton icon="back" accessibilityLabel="返回" onPress={onBack} />
         <PressableScale pressableRef={dotRef} onPress={onChangeColour} accessibilityRole="button" accessibilityLabel={G.colourDotLabel(colour)} style={s.dotButton}>
           <GroupDot group={group} />
         </PressableScale>

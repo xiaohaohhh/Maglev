@@ -68,10 +68,10 @@ async function main() {
 
   console.log('UI');
   const sec = read('components/settings/RetrySection.tsx');
-  check('title', /Retry failed downloads/.test(sec));
-  check('slider with Off and the stops, plus Custom typing', /<SliderSetting/.test(sec) && /return 'Off'/.test(sec) && /AUTO_RETRY_DELAYS/.test(sec) && /customLabel/.test(sec) && /\[1, 5, 15, 30, 60\]/.test(read('modules/maglev-engine/src/MaglevSettings.types.ts')));
+  check('title is 重试失败的下载', /title: '重试失败的下载'/.test(sec));
+  check('slider with 关闭 and the stops, plus custom typing', /<SliderSetting/.test(sec) && /return '关闭'/.test(sec) && /AUTO_RETRY_DELAYS/.test(sec) && /customLabel/.test(sec) && /\[1, 5, 15, 30, 60\]/.test(read('modules/maglev-engine/src/MaglevSettings.types.ts')));
   check('Kotlin takes any whole minute up to a day', /DELAYS = 1\.\.1440/.test(read('modules/maglev-engine/android/src/main/java/com/maglev/engine/AutoRetryWorker.kt')));
-  check('Keep trying toggle', /Keep trying/.test(sec) && /Off: stop after 3 tries\./.test(sec));
+  check('继续尝试 toggle', /keepTitle: '继续尝试'/.test(sec) && /关闭时，尝试 3 次后停止。/.test(sec));
   const downloads = read('app/settings/downloads.tsx');
   check('rendered on the downloads page', /<RetrySection \/>/.test(downloads) && /<PartsSection \/>/.test(downloads));
 

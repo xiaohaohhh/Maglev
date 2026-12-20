@@ -115,10 +115,10 @@ async function main() {
 
   // ---- Version and shape --------------------------------------------------------------------
   const future = M.parseBackup(JSON.stringify({ format: 'maglev-backup', v: 3 }));
-  check('future version is refused with a plain message', !future.ok && future.reason === 'too_new' && /newer Maglev/.test(future.message));
+  check('future version is refused with a Chinese message', !future.ok && future.reason === 'too_new' && future.message === '此备份由更新版本的 Maglev 创建，请先更新应用后重试。');
   for (const [name, input] of [['not JSON', 'nope{'], ['wrong format', '{"format":"x","v":1}'], ['no version', '{"format":"maglev-backup"}'], ['v0', '{"format":"maglev-backup","v":0}'], ['an array', '[]'], ['null', 'null']]) {
     const r = M.parseBackup(input);
-    check(`refuses ${name}`, !r.ok && r.reason === 'not_backup' && r.message === "That isn't a Maglev backup.");
+    check(`refuses ${name}`, !r.ok && r.reason === 'not_backup' && r.message === '这不是 Maglev 备份文件。');
   }
   const sparse = M.parseBackup(JSON.stringify({ format: 'maglev-backup', v: 1, torrents: [{ infoHash: 'zz' }, null, 5, { infoHash: H1.toUpperCase(), name: 'N', onlyFiles: [2, 'x', -1, 2, 0] }], downloads: [{ url: 'file:///x' }, { url: 'https://a.example/f' }] }));
   check('bad entries are dropped, good ones normalised', sparse.ok && sparse.backup.torrents.length === 1 && sparse.backup.torrents[0].infoHash === H1 && JSON.stringify(sparse.backup.torrents[0].onlyFiles) === '[0,2]' && sparse.backup.downloads.length === 1);
@@ -149,16 +149,16 @@ async function main() {
   check('bookmarks are exported and survive the round trip', Array.isArray(bms) && bms.length === 2 && bms[0].url === 'https://a.example/x');
   check('bookmarks belong to the settings part', F.PART_PREFS.settings.includes('maglev.browser.bookmarks.v1'));
   check('browsing history is never exported', !text.includes('secret.example') && !('maglev.browser.history.v1' in b.prefs));
-  check('preview counts bookmarks', F.previewCounts(b).bookmarks === 2 && /2 bookmarks/.test(F.previewSentence(F.previewCounts(b))));
+  check('preview counts bookmarks', F.previewCounts(b).bookmarks === 2 && /2 个书签/.test(F.previewSentence(F.previewCounts(b))));
   const noBm = M.parseBackup(JSON.stringify({ format: 'maglev-backup', v: 1, prefs: { 'maglev.tabs.prefs.v1': { order: [] } } }));
   check('an older backup without bookmarks parses and previews fine', noBm.ok && noBm.backup.prefs['maglev.browser.bookmarks.v1'] === undefined && F.previewCounts(noBm.backup).bookmarks === 0);
 
   // ---- Preview ------------------------------------------------------------------------------
   const p = F.previewCounts(b);
   check('preview counts', p.torrents === 3 && p.downloads === 1 && p.hasSettings && p.searchSources === 2 && p.feeds === 1 && p.hasSchedule && p.hasAssistant);
-  check('preview sentence', F.previewSentence(p) === 'This backup has 3 torrents, 1 download, your settings, 2 search sources, 1 feed and 2 bookmarks.', F.previewSentence(p));
-  check('preview sentence for the spec example', F.previewSentence({ torrents: 12, downloads: 3, hasSettings: true, searchSources: 28, feeds: 0 }) === 'This backup has 12 torrents, 3 downloads, your settings and 28 search sources.');
-  check('empty backup says so', F.previewSentence({ torrents: 0, downloads: 0, hasSettings: false, searchSources: 0, feeds: 0 }) === 'This backup is empty.');
+  check('preview sentence', F.previewSentence(p) === '此备份包含：3 个种子任务、1 个下载任务、设置、2 个搜索源、1 个订阅、2 个书签。', F.previewSentence(p));
+  check('preview sentence for the spec example', F.previewSentence({ torrents: 12, downloads: 3, hasSettings: true, searchSources: 28, feeds: 0 }) === '此备份包含：12 个种子任务、3 个下载任务、设置、28 个搜索源。');
+  check('empty backup says so', F.previewSentence({ torrents: 0, downloads: 0, hasSettings: false, searchSources: 0, feeds: 0 }) === '此备份为空。');
 
   // ---- Restore: duplicates, folders, paused, parts -------------------------------------------
   const calls = [];
@@ -360,7 +360,7 @@ async function main() {
   const screen = read('app/settings/backup.tsx');
   check('screen reads copy from constants/copy.ts', /backupCopy/.test(screen));
   check('screen has no raw colours', !/#[0-9a-fA-F]{3,8}\b/.test(screen));
-  check('copy says secrets are never saved', /never saved/.test(read('constants/copy.ts')));
+  check('copy says secrets are never saved', /密码、API 密钥和访问凭证不会存入备份/.test(read('constants/copy.ts')));
 
   if (failed) {
     console.error(`\n${failed} check(s) failed`);

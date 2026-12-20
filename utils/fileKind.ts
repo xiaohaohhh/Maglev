@@ -27,9 +27,9 @@ export function isApk(path: string): boolean {
   return /\.apk$/i.test(path);
 }
 
-/** The Open button's word: Install for an APK when this build may install, Open for everything else. */
-export function openLabel(path: string): 'Install' | 'Open' {
-  return isApk(path) && canInstallApks() ? 'Install' : 'Open';
+/** The primary action for a file: install APKs when this build supports it, open everything else. */
+export function openLabel(path: string): '安装' | '打开' {
+  return isApk(path) && canInstallApks() ? '安装' : '打开';
 }
 
 const GLYPH: Record<FileKind, PixelIconName> = {

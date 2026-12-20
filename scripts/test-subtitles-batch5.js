@@ -85,7 +85,7 @@ async function main() {
     const srt = common.toPayload(bytes('subclub/download.srt'));
     check('a subtitle file is text with its format read', srt.kind === 'text' && srt.format === 'srt' && srt.bytes.length > 1000);
     const rar = await throws(() => common.toPayload(new Uint8Array([0x52, 0x61, 0x72, 0x21, 0x1a, 0x07, 0x00, 1, 2, 3])));
-    check('RAR is refused as an unsupported file type', rar?.kind === 'parse' && /isn't supported/.test(rar.message));
+    check('RAR is refused as an unsupported file type', rar?.kind === 'parse' && /不支持此字幕文件的格式/.test(rar.message));
     const sevenZ = await throws(() => common.toPayload(new Uint8Array([0x37, 0x7a, 0xbc, 0xaf, 0x27, 0x1c, 0, 4, 1, 1])));
     check('7z is refused', sevenZ?.kind === 'parse');
     const page = await throws(() => common.toPayload(new TextEncoder().encode('<!DOCTYPE html><html><body>nope</body></html>')));
@@ -197,7 +197,7 @@ async function main() {
     check('download() gives subtitle text', dl.kind === 'text' && dl.format === 'srt');
     globalThis.fetch = fakeFetch({ [`${base}/down.php?id=10100`]: { body: new Uint8Array([0x52, 0x61, 0x72, 0x21, 0x1a, 7, 0, 1, 2, 3, 4]), type: 'application/octet-stream' } });
     const rar = await throws(() => sc.subclub.download(sc.candidatesFor(hits[0], [])[0], ctx(base)));
-    check('a whole-archive RAR fails as an unsupported type', rar?.kind === 'parse' && /isn't supported/.test(rar.message));
+    check('a whole-archive RAR fails as an unsupported type', rar?.kind === 'parse' && /不支持此字幕文件的格式/.test(rar.message));
     globalThis.fetch = realFetch;
   }
 

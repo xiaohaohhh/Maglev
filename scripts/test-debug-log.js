@@ -52,11 +52,11 @@ check('logcat writer is android-only (host tests still build)', /#\[cfg\(target_
 check('nativeInit installs it once', /crate::android_log::init\(\)/.test(rustJni));
 
 console.log('About row and Dialog');
-check('copy: row title and caption', /title: 'Export debug log'/.test(copy) && /subtitle: 'For bug reports'/.test(copy));
-check('copy: dialog title, body and buttons', /dialogTitle: 'Share debug log\?'/.test(copy)
-  && /dialogBody: 'The log can include file names and website addresses\. Send it only to someone you trust\.'/.test(copy)
-  && /share: 'Share'/.test(copy) && /cancel: 'Cancel'/.test(copy));
-check('copy: failure notice', /failed: "Couldn't make the debug log\."/.test(copy));
+check('copy: row title and caption are Chinese', /title: '导出调试日志'/.test(copy) && /subtitle: '用于提交问题报告'/.test(copy));
+check('copy: dialog title, body and buttons are Chinese', /dialogTitle: '分享调试日志？'/.test(copy)
+  && /dialogBody: '日志可能包含文件名和网站地址。请只发送给你信任的人。'/.test(copy)
+  && /share: '分享'/.test(copy) && /cancel: '取消'/.test(copy));
+check('copy: failure notice is Chinese', /failed: '无法生成调试日志。'/.test(copy));
 check('About has the row, opening the warning first', /aboutExtrasCopy\.debugLog\.title/.test(about) && /setLogWarning\(true\)/.test(about) && /<Dialog/.test(about));
 check('Share exports, then opens the share sheet', /exportDebugLog\(\)[\s\S]{0,200}shareDebugLog\(made\.uri\)/.test(about));
 check('an error shows the notice', /showNotice\(\{ message: aboutExtrasCopy\.debugLog\.failed \}\)/.test(about));

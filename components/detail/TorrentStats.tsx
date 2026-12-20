@@ -33,12 +33,12 @@ export function TorrentStats(p: TorrentStatsProps) {
     <View style={styles.wrap}>
       <StatGrid
         stats={[
-          { label: 'Download', value: formatSpeed(p.downBps), tint: colors.download },
-          { label: 'Upload', value: formatSpeed(p.upBps), tint: colors.upload },
-          { label: 'ETA', value: p.etaSecs > 0 ? formatEta(p.etaSecs) : '—' },
-          { label: 'Ratio', value: p.ratio >= 0 ? p.ratio.toFixed(2) : '—' },
-          { label: 'Peers', value: peers, note: mobile > 0 ? networkCopy.boost.connectionsOnMobile(mobile) : undefined },
-          { label: 'Size', value: p.totalBytes > 0 ? formatBytes(p.totalBytes) : '—' },
+          { label: '下载', value: formatSpeed(p.downBps), tint: colors.download },
+          { label: '上传', value: formatSpeed(p.upBps), tint: colors.upload },
+          { label: '剩余时间', value: p.etaSecs > 0 ? formatEta(p.etaSecs) : '—' },
+          { label: '分享率', value: p.ratio >= 0 ? p.ratio.toFixed(2) : '—' },
+          { label: '节点', value: peers, note: mobile > 0 ? networkCopy.boost.connectionsOnMobile(mobile) : undefined },
+          { label: '大小', value: p.totalBytes > 0 ? formatBytes(p.totalBytes) : '—' },
         ]}
       />
       <TimingRow timing={p.timing} />

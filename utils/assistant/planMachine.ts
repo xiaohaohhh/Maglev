@@ -25,7 +25,7 @@ export interface PlanState {
   invalid?: { step: number; reason?: string }[];
   /** Failure message for a halted plan. */
   reason?: string;
-  /** Summary line after the last step finishes, e.g. "Done: 3 steps.". */
+  /** Summary line after the last step finishes. */
   summary?: string;
 }
 
@@ -78,7 +78,7 @@ function advance(total: number, i: number): PlanStep {
       effects: [{ type: 'revalidate', step: i + 1 }],
     };
   }
-  const summary = `Done: ${total} steps.`;
+  const summary = `已完成 ${total} 个步骤。`;
   return { state: { kind: 'done', total, summary }, effects: [{ type: 'summary', text: summary }] };
 }
 
@@ -126,7 +126,7 @@ export function planStep(state: PlanState, event: PlanEvent): PlanStep {
         if (event.ok) {
           return { state: { kind: 'running', total, index: i, phase: 'executing' }, effects: [{ type: 'execute', step: i }] };
         }
-        return halt(total, i, event.reason ?? 'This step is no longer valid.');
+        return halt(total, i, event.reason ?? '此步骤已失效。');
       }
       if (event.type === 'STEP_STATE' && phase === 'rechecking') {
         if (event.alreadyDone) return advance(total, i);

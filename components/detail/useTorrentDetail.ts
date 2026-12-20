@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useFocusEffect } from 'expo-router';
 import { maglevEngine, type Detail } from 'maglev-engine';
 import { notices } from '../../constants/copy';
+import { engineErrorBody } from '../../utils/addErrorNotice.ts';
 
 export type DetailStatus = 'loading' | 'ready' | 'missing' | 'error';
 
@@ -52,12 +53,13 @@ export function useTorrentDetail(id: string | undefined, wantPieces: boolean) {
           } else if (res.code === 'NOT_FOUND') {
             setStatus('missing');
           } else {
-            setError(res.debugMessage);
+            setError(engineErrorBody(res.code, res.debugMessage, notices.common.retryFailed));
             if (!hasData.current) setStatus('error');
           }
         } catch (e) {
           if (!alive) return;
-          setError(e instanceof Error ? e.message : notices.inline.readInfoFailed);
+          const error = e as { code?: string; message?: string } | null;
+          setError(engineErrorBody(error?.code, error?.message, notices.inline.readInfoFailed));
           if (!hasData.current) setStatus('error');
         } finally {
           inFlight.current = false;

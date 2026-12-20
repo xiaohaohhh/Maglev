@@ -100,9 +100,9 @@ async function main() {
   const m1 = reduceProvider(testing, ok);
   check('PROBE_OK event is accepted by the machine (ready + storeKey)', m1.state.kind === 'ready' && m1.effects[0].type === 'storeKey');
   const m2 = reduceProvider(testing, await run(res(401, {})));
-  check('401 event -> invalid with the bad-key copy', m2.state.kind === 'invalid' && /didn't accept this key/.test(m2.state.reason));
+  check('401 event -> invalid with the Chinese bad-key copy', m2.state.kind === 'invalid' && /不接受此密钥/.test(m2.state.reason));
   const m3 = reduceProvider(testing, await run(res(200, { choices: [{ message: { content: 'x' } }] })));
-  check('no tool support -> invalid', m3.state.kind === 'invalid' && /can't work with Maglev's actions/.test(m3.state.reason));
+  check('no tool support -> invalid with Chinese copy', m3.state.kind === 'invalid' && /不支持 Maglev 的工具调用功能/.test(m3.state.reason));
 
   // ---- PKCE ----
   console.log('pkce');

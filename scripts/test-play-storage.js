@@ -61,7 +61,7 @@ async function main() {
 
   const sp = playPlan(half, { state: 'PAUSED', pausedBy: 'storage_full' });
   check('a storage-paused torrent is blocked with a storage reason', sp.kind === 'blocked' && sp.reason === 'storageFull', JSON.stringify(sp));
-  check('storage-blocked Play message points to freeing space', /free up space/i.test(copy.playCopy.storageFull ?? '') && !/resume/i.test(copy.playCopy.storageFull ?? ''));
+  check('storage-blocked Play message points to freeing space', copy.playCopy.storageFull.includes('腾出空间') && !copy.playCopy.storageFull.includes('恢复下载'));
   const pa = fs.readFileSync(path.join(root, 'components/detail/playActions.ts'), 'utf8');
   check('playActions uses the storage message for a storage block', /storageFull/.test(pa));
 
@@ -72,12 +72,12 @@ async function main() {
   const ts = model.torrentStatus(tor, '—');
   const dl = { id: 'dl:1', name: 'f.pdf', urlDisplay: 'https://a.example/f.pdf', state: 'paused', pausedBy: 'storage_full', size: 13000, downloaded: 5000, downBps: 0, eta: -1, error: null };
   const ds = dcopy.downloadStatus(dl);
-  check('torrent Storage full: red, phrase and percent, amount on the right, no sub-line', ts.lead === 'Storage full' && ts.pct === '40%' && ts.tone === 'danger' && ts.value === '40 B of 100 B' && !('sub' in ts), JSON.stringify(ts));
-  check('download Storage full: same as the torrent', ds.lead === 'Storage full' && ds.pct === '38%' && ds.tone === 'danger' && /^\d.* of ~?\d/.test(ds.value) && !('sub' in ds), JSON.stringify(ds));
+  check('torrent Storage full: red, phrase and percent, amount on the right, no sub-line', ts.lead === '存储空间已满' && ts.pct === '40%' && ts.tone === 'danger' && ts.value === '40 B / 100 B' && !('sub' in ts), JSON.stringify(ts));
+  check('download Storage full: same as the torrent', ds.lead === '存储空间已满' && ds.pct === '38%' && ds.tone === 'danger' && /^\d.* \/ ~?\d/.test(ds.value) && !('sub' in ds), JSON.stringify(ds));
   const da = dcopy.downloadActions(dl)[0];
   const ta = model.torrentCardAction(tor);
   const dfree = dcopy.downloadActions(dl)[1];
-  check('Storage full offers Resume first on both, the download also Free up space', da.kind === 'resume' && ta.kind === 'resume' && da.icon === ta.icon && dfree && dfree.kind === 'freeSpace' && dfree.label === 'Free up space', JSON.stringify([da, dfree]));
+  check('Storage full offers Resume first on both, the download also Free up space', da.kind === 'resume' && ta.kind === 'resume' && da.icon === ta.icon && dfree && dfree.kind === 'freeSpace' && dfree.label === '腾出空间', JSON.stringify([da, dfree]));
   check('freeSpace routes to /free-space', dcopy.actionRoute('freeSpace') === '/free-space');
 
   // Screen-reader progress for a link download uses the known size.
@@ -118,9 +118,9 @@ async function main() {
   check('selected bytes add known sizes only', selectedBytes(rows, new Set(['t2', 'dl_c', 'dl_a'])) === 14000);
 
   // Copy strings.
-  check('paused title matches the notification', copy.storageCopy.pausedTitle === 'Paused: phone storage is almost full');
-  check('free up space action', copy.storageCopy.freeUp === 'Free up space' && copy.storageCopy.removeAction === 'Remove and delete files');
-  check('play label', copy.playCopy.label === 'Play');
+  check('paused title matches the notification', copy.storageCopy.pausedTitle === '已暂停：手机可用空间不足');
+  check('free up space action', copy.storageCopy.freeUp === '腾出空间' && copy.storageCopy.removeAction === '移除并删除文件');
+  check('play label', copy.playCopy.label === '播放');
   {
     const card = fs.readFileSync(path.join(__dirname, '..', 'components', 'TransferCard.tsx'), 'utf8');
     check('row Play uses the video icon, not the Resume triangle', /<IconButton icon="file-video"[^>]*playCopy\.a11y/.test(card) && !/<IconButton icon="play"[^>]*playCopy\.a11y/.test(card));
@@ -165,6 +165,7 @@ async function main() {
     const sm = fs.readFileSync(path.join(kdir, 'storage/StorageManager.kt'), 'utf8');
     const host = fs.readFileSync(path.join(kdir, 'EngineHost.kt'), 'utf8');
     const fa = fs.readFileSync(path.join(kdir, 'storage/FileActions.kt'), 'utf8');
+    check('video player chooser uses a Chinese title', /Intent\.createChooser\(view, "选择播放器"\)/.test(host));
     const copyOne = host.slice(host.indexOf('private fun copyOne('), host.indexOf('private fun copyStagedDownloads'));
     check('torrent copy goes through copyTorrentFileIntoTree, not the replacing copyFileIntoTree', /copyTorrentFileIntoTree\(/.test(copyOne) && !/copyFileIntoTree\(/.test(copyOne));
     const place = saf.slice(saf.indexOf('private fun placeCopy('), saf.indexOf('private fun removeTemp('));

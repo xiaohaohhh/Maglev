@@ -11,14 +11,14 @@ import { networkCopy } from '../../constants/copy';
 export default function SpeedSettings() {
   const { restartPending, busy, restart } = useNetworkStatus();
   return (
-    <SettingsPage title="Speed and sharing">
+    <SettingsPage title="速度与做种">
       <Stack.Screen options={{ headerShown: false }} />
       <NetworkRestartBanner restartPending={restartPending} busy={busy} onRestart={() => void restart()} />
-      <SectionHeader title="Speed" />
+      <SectionHeader title="速度" />
       <SpeedSection />
       <SectionHeader title={networkCopy.boost.header} />
       <BoostCard />
-      <SectionHeader title="Queue" />
+      <SectionHeader title="队列" />
       <QueueSection />
     </SettingsPage>
   );

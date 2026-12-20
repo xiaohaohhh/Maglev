@@ -42,11 +42,11 @@ export function SubtitlesAutoRow({ on, onChange, disabled }: { on: boolean; onCh
   return (
     <View style={styles.row}>
       <View style={styles.text}>
-        <Text style={styles.label}>Subtitles</Text>
-        <Text style={styles.note}>In your languages, once it starts</Text>
+        <Text style={styles.label}>字幕</Text>
+        <Text style={styles.note}>开始后使用你的语言</Text>
       </View>
-      <Text style={styles.value}>Auto</Text>
-      <Toggle value={on} onValueChange={onChange} disabled={disabled} accessibilityLabel="Get subtitles automatically" />
+      <Text style={styles.value}>自动</Text>
+      <Toggle value={on} onValueChange={onChange} disabled={disabled} accessibilityLabel="自动获取字幕" />
     </View>
   );
 }

@@ -24,6 +24,7 @@ require('node:module').registerHooks({
   },
 });
 const h = require('../utils/browser/hardening.ts');
+check('held download notice and action are Chinese', h.DOWNLOAD_HELD_NOTICE === '下载已暂缓，请打开文件列表并保存。' && h.DOWNLOAD_HELD_ACTION === '打开');
 const { appendBlockedRedirect, redirectRows } = require('../utils/browser/blockedRedirects.ts');
 const { configuredSiteHosts, hostFromAddress, popupOverride, popupOverridePatch, redirectSiteKey, setRedirectBlock } = require('../utils/browser/siteRules.ts');
 
@@ -62,13 +63,13 @@ check('clearing a redirect rule only clears the selected site',
   check('redirect chooser: repeated attempts from the same host keep the same choice object',
     appendBlockedRedirect(original, { ...first, sourceUrl: from + '?step=2' }) === original);
   const later = appendBlockedRedirect(appendBlockedRedirect(original, second), app);
-  const rows = redirectRows(later, 'Another app');
+  const rows = redirectRows(later, '其他应用');
   check('redirect chooser: new attempts append and distinguish two paths on one host',
     later[0] === first && rows[1].attempt === second &&
     eq(rows.map(({ title, detail }) => [title, detail]), [
       ['accounts.example.net', '/sign-in'],
       ['accounts.example.net', '/recover'],
-      ['Another app', undefined],
+      ['其他应用', undefined],
     ]));
   const fromSubdomain = { ...first, sourceUrl: 'https://go.example.com/' };
   const twoSenders = redirectRows(appendBlockedRedirect(original, fromSubdomain), 'Another app');
@@ -181,7 +182,7 @@ check('https: failure and loop', h.isUpgradeFailure('example.com', 'https://exam
 
 // ---- 3. found-files hint ----
 check('hint: due once, with files, tray closed', h.foundHintDue(2, 'idle', false) && !h.foundHintDue(0, 'idle', false) && !h.foundHintDue(2, 'shown', false) && !h.foundHintDue(2, 'done', false) && !h.foundHintDue(2, 'idle', true));
-check('hint: copy is plain', h.foundHintText(1) === 'Maglev found 1 file on this page' && h.foundHintText(4) === 'Maglev found 4 files on this page' && h.FOUND_HINT_MS <= 8000);
+check('hint: copy is Chinese', h.foundHintText(1) === 'Maglev 在此页面发现 1 个文件' && h.foundHintText(4) === 'Maglev 在此页面发现 4 个文件' && h.FOUND_HINT_MS <= 8000);
 
 // ---- Kotlin and screen wiring (source checks) ----
 const strip = (s) => s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
@@ -220,7 +221,7 @@ check('kotlin: a host that does not exist is reported plainly, never as a certif
   return /ERROR_HOST_LOOKUP/.test(body) && /!lookup \|\| \(!viaRedirect && HttpsFirst\.isUpgradeFailure\(pending\.host, failed\)\)/.test(body) && /onLoadError\(mapOf\("url" to failed, "kind" to kind\)\)/.test(body) && /lookup -> HttpsFirst\.notFoundReason\(viaRedirect\)/.test(body) && !/"ssl"/.test(body) && /redirectTarget = if \(request\.isRedirect\) uri\.toString\(\) else null/.test(view) &&
     /private fun beginLoad[\s\S]{0,400}redirectTarget = null/.test(view) && /redirectTarget = https\b/.test(view) && /redirectTarget = clean\b/.test(view);
 })());
-check('screen: a certificate refusal still shows the security banner and the dead not-found notices are gone', /e\.reason === 'ssl' \|\| e\.reason === 'local'/.test(read('app/browser.tsx')) && /sslRefused: \{ title: "Couldn't open this page securely"/.test(read('constants/copy.ts')) && !/notices\.browser\.notFound|notices\.browser\.redirectNotFound|d\.missing/.test(read('app/browser.tsx')) && !/redirectNotFound: "This site sent you/.test(read('constants/copy.ts')));
+check('screen: a certificate refusal still shows the security banner and the dead not-found notices are gone', /e\.reason === 'ssl' \|\| e\.reason === 'local'/.test(read('app/browser.tsx')) && /sslRefused: \{ title: '无法安全打开此网页'/.test(read('constants/copy.ts')) && !/notices\.browser\.notFound|notices\.browser\.redirectNotFound|d\.missing/.test(read('app/browser.tsx')) && !/redirectNotFound: "This site sent you/.test(read('constants/copy.ts')));
 check('screen: a failed load is never recorded in History, and its error page clears when the next load starts', /skipRecord = [^;]*e\.loadFailed === true;/.test(read('app/browser.tsx')) && /e\.loadFailed === false && \(!d\.loadRetrying \|\| e\.committed === true \|\| !e\.loading\)\) \{\s+d\.loadError = null;/.test(read('app/browser.tsx')) && /if \(!redirectInFlight\) loadFailed = false/.test(read(KOTLIN_VIEW)) && /loadFailed = true\s+\/\/ The bar must end on an error/.test(read(KOTLIN_VIEW)));
 check('view: "committed" reports pageCommitted, only a load that has not failed commits, and the https fallback frees the Referer', (() => { const v = read(KOTLIN_VIEW); return /"committed" to pageCommitted/.test(v) && /if \(!loadFailed\) pageCommitted = true/.test(v) && /fun fallBackToHttp[\s\S]+?referrerSent = false\s+loadMain\(up\.httpUrl\)/.test(v); })());
 check('screen: a retry that ends with no page and no error re-enables Try again', /e\.state === 'end' && getData\(id\)\.loadRetrying\) patch\(id, \(d\) => void \(d\.loadRetrying = false\)\)/.test(read('app/browser.tsx')));
@@ -269,7 +270,7 @@ check('the main-frame filter receives the navigation state and the redirect rule
 check('no mock browser engine emits download requests', !/onDownloadRequest|BrowserDownloadRequest/.test(read('modules/maglev-engine/src/MaglevMockEngine.ts')));
 
 // ---- 4. mining list ----
-const miners = read('modules/maglev-engine/android/src/main/assets/miners.txt');
+const miners = read('modules/maglev-engine/android/src/main/assets/miners.txt').replace(/\r\n/g, '\n');
 const lines = miners.split('\n');
 const head = lines.filter((l) => l.startsWith('#')).join('\n');
 const domains = lines.filter((l) => l && !l.startsWith('#'));

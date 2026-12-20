@@ -8,14 +8,14 @@ import { PressableScale, SegmentedControl, Sheet } from '../ui';
 import { DensityPreview, type PreviewKind } from './DensityPreview';
 
 const KINDS = [
-  { value: 'link', label: 'Link' },
-  { value: 'torrent', label: 'Torrent' },
+  { value: 'link', label: '链接' },
+  { value: 'torrent', label: '种子' },
 ] as const;
 
 // The two names, their icons and their one line each.
 const OPTIONS: { value: TelemetryDensity; name: string; text: string; spoken: string; icon: PixelIconName }[] = [
-  { value: 'COMPACT', name: 'Compact', text: 'Speed and time left', spoken: 'Compact, speed and time left', icon: 'card-text' },
-  { value: 'VERBOSE', name: 'Detailed', text: 'Adds amounts, connections and timing', spoken: 'Detailed, adds amounts, connections and timing', icon: 'grid-3x2' },
+  { value: 'COMPACT', name: '简洁', text: '速度与剩余时间', spoken: '简洁模式，显示速度和剩余时间', icon: 'card-text' },
+  { value: 'VERBOSE', name: '详细', text: '增加数量、连接与耗时', spoken: '详细模式，显示数量、连接数和耗时', icon: 'grid-3x2' },
 ];
 
 export interface DensitySheetProps {
@@ -38,19 +38,19 @@ export function DensitySheet({ visible, onClose, value, onChange }: DensitySheet
     <Sheet
       visible={visible}
       onClose={onClose}
-      title="Download page look"
-      subtitle="How much you see when you tap a download in Transfers. The buttons and files are the same in both."
+      title="下载页样式"
+      subtitle="在传输中点按下载看到多少内容。两种模式的按钮与文件相同。"
       testID="density-sheet"
       scroll={false}
     >
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={s.content}>
         <View style={s.previewRow}>
-          <Text style={s.previewLabel}>Preview</Text>
+          <Text style={s.previewLabel}>预览</Text>
           <View style={s.kindSwitch}>
-            <SegmentedControl<PreviewKind> options={KINDS} value={kind} onChange={setKind} accessibilityLabel="Preview" />
+            <SegmentedControl<PreviewKind> options={KINDS} value={kind} onChange={setKind} accessibilityLabel="预览" />
           </View>
         </View>
-        <View style={s.cards} accessibilityRole="radiogroup" accessibilityLabel="Download page look">
+        <View style={s.cards} accessibilityRole="radiogroup" accessibilityLabel="下载页样式">
           {OPTIONS.map((o) => {
             const selected = value === o.value;
             return (
@@ -60,7 +60,7 @@ export function DensitySheet({ visible, onClose, value, onChange }: DensitySheet
                 haptic={selected ? false : 'select'}
                 onPress={() => !selected && onChange(o.value)}
                 accessibilityRole="radio"
-                accessibilityLabel={selected ? `${o.spoken}, selected` : o.spoken}
+                accessibilityLabel={selected ? `${o.spoken}，已选中` : o.spoken}
                 accessibilityState={{ selected, checked: selected }}
                 style={[s.card, { borderColor: selected ? colors.accent : colors.border }]}
                 containerStyle={s.cardOuter}
@@ -85,7 +85,7 @@ export function DensitySheet({ visible, onClose, value, onChange }: DensitySheet
           accessibilityElementsHidden={kind === 'link'}
           importantForAccessibility={kind === 'link' ? 'no-hide-descendants' : 'auto'}
         >
-          Detailed torrents also show upload and ratio.
+          种子任务的详细布局还会显示上传速度和分享率。
         </Text>
       </ScrollView>
     </Sheet>

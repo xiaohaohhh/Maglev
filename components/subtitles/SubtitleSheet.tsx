@@ -22,6 +22,7 @@ import {
   HEARING_IMPAIRED_TAG,
   COPIES_FULL_TITLE,
   KEEP_BOTH_NOTE,
+  KEEP_BOTH_HINT,
   NO_OTHER_ROWS,
   NAME_TAKEN_ACTIONS,
   NAME_TAKEN_TITLE,
@@ -84,7 +85,7 @@ interface Props {
 }
 
 /** The folder toast's words. The engine's own text is never shown: it can carry a path. */
-const CANT_OPEN_FOLDER = "Maglev can't open this folder.";
+const CANT_OPEN_FOLDER = "Maglev 无法打开此文件夹。";
 
 const nameOf = (id: string): string => SUBTITLE_PROVIDERS.find((p) => p.id === id)?.name ?? id;
 
@@ -465,7 +466,7 @@ export function SubtitleSheet({ target, onClose, initial = 'results' }: Props) {
             <Button label={NAME_TAKEN_ACTIONS.replace} fullWidth onPress={() => send({ type: 'CHOOSE', choice: 'replace' })} />
             {state.copiesFull ? null : <Button label={NAME_TAKEN_ACTIONS.keepBoth} variant="secondary" fullWidth onPress={() => send({ type: 'CHOOSE', choice: 'keep-both' })} />}
           </ButtonPair>
-          {state.copiesFull ? null : <Text style={styles.hint}>{`Keep both saves a second file. ${KEEP_BOTH_NOTE}`}</Text>}
+          {state.copiesFull ? null : <Text style={styles.hint}>{KEEP_BOTH_HINT}</Text>}
           <Button label={NAME_TAKEN_ACTIONS.cancel} variant="ghost" fullWidth onPress={() => send({ type: 'CHOOSE', choice: 'cancel' })} />
         </View>
       );
@@ -496,7 +497,7 @@ export function SubtitleSheet({ target, onClose, initial = 'results' }: Props) {
               />
             ))}
           </ScrollView>
-          <Button label="Back" variant="ghost" fullWidth onPress={() => setPicker(false)} />
+          <Button label="返回" variant="ghost" fullWidth onPress={() => setPicker(false)} />
         </View>
       );
     }

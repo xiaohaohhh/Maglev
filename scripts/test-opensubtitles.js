@@ -80,7 +80,7 @@ function makeMemoryStores() {
   console.log('\nopensubtitlesPrefs & secrets isolation');
   const mem = makeMemoryStores();
   const store = P.createOpenSubtitlesPrefsStore(mem.kv, mem.secrets);
-  check('unconfigured status reads Add OpenSubtitles', P.openSubtitlesStatus(store.get(), false, now).title === 'Add OpenSubtitles');
+  check('unconfigured status reads Add OpenSubtitles', P.openSubtitlesStatus(store.get(), false, now).title === '添加 OpenSubtitles');
 
   await store.saveTestedKey('secret_api_key_123', { limit: 5, remaining: 5 });
   check('API key stays only in SecretStore, never in KV JSON', mem.secretData.get(P.OPENSUBTITLES_API_KEY_SECRET) === 'secret_api_key_123' && !String(mem.kvData.get(P.OPENSUBTITLES_KV_KEY)).includes('secret_api_key_123'));
@@ -93,7 +93,7 @@ function makeMemoryStores() {
     remaining: 17,
     userLevel: 'Free',
   });
-  check('token stays only in SecretStore and status shows 17 of 20', mem.secretData.get(P.OPENSUBTITLES_TOKEN_SECRET) === 'jwt_token_xyz' && !String(mem.kvData.get(P.OPENSUBTITLES_KV_KEY)).includes('jwt_token_xyz') && P.openSubtitlesStatus(store.get(), true, now).line === 'Connected · 17 of 20 left today');
+  check('token stays only in SecretStore and status shows 17 of 20', mem.secretData.get(P.OPENSUBTITLES_TOKEN_SECRET) === 'jwt_token_xyz' && !String(mem.kvData.get(P.OPENSUBTITLES_KV_KEY)).includes('jwt_token_xyz') && P.openSubtitlesStatus(store.get(), true, now).line === '已连接 · 今日剩余 17/20 次下载');
 
   console.log('\nREST query mapping across media types');
   const movieQ = Search.buildQuery({ fileName: 'Dune.Part.Two.2024.1080p.WEB-DL.H264-FLUX.mkv', videoBytes: 5_000_000, hash: '8e245d9679d31e12' }, ['en', 'pt-BR']);

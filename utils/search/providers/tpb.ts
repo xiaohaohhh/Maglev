@@ -78,7 +78,7 @@ export const tpb: SearchProvider = {
   mirrors: ['https://apibay.org'],
   categories: ['movies', 'tv', 'music', 'apps', 'games', 'books', 'other', 'adult'],
   nsfw: false,
-  unsafeReason: 'Many fake or malware uploads. Check comments before downloading.',
+  unsafeReason: '有些上传内容可能是伪造文件或含有恶意软件。下载前请查看评论。',
   enabledByDefault: false,
   method: 'json',
   canPage: false,

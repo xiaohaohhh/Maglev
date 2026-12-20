@@ -14,13 +14,13 @@ object DownloadNoticeText {
     /** Longest name shown in a row before it is cut in the middle. */
     const val NAME_MAX = 40
 
-    const val OPEN_MAGLEV = "Open Maglev"
-    const val OPEN = "Open"
-    const val PAUSE_ALL = "Pause all"
-    const val RESUME_ALL = "Resume all"
-    const val STOP_BOOST = "Stop Boost mode"
-    const val UNLOCK_TO_SEE_MORE = "Unlock to see more"
-    const val EACH_HAS_OWN = "Each has its own notification"
+    const val OPEN_MAGLEV = "打开 Maglev"
+    const val OPEN = "打开"
+    const val PAUSE_ALL = "全部暂停"
+    const val RESUME_ALL = "全部继续"
+    const val STOP_BOOST = "关闭加速模式"
+    const val UNLOCK_TO_SEE_MORE = "解锁后查看更多"
+    const val EACH_HAS_OWN = "每个任务单独显示通知"
 
     /** The same text the app shows (`SpeedText`, twin of `formatSpeed`). */
     fun speed(bps: Long): String = SpeedText.format(bps)
@@ -28,20 +28,20 @@ object DownloadNoticeText {
     /** "12 min" style, without the word "left". Null when unknown. */
     fun eta(secs: Long): String? = when {
         secs < 0 -> null
-        secs < 60 -> "under 1 min"
-        secs < 3600 -> "${(secs + 59) / 60} min"
+        secs < 60 -> "不到 1 分钟"
+        secs < 3600 -> "${(secs + 59) / 60} 分钟"
         secs < 86_400 -> {
             val h = secs / 3600
             val m = (secs % 3600) / 60
-            if (m == 0L) "$h h" else "$h h $m min"
+            if (m == 0L) "$h 小时" else "$h 小时 $m 分钟"
         }
-        else -> "${secs / 86_400} d ${(secs % 86_400) / 3600} h"
+        else -> "${secs / 86_400} 天 ${(secs % 86_400) / 3600} 小时"
     }
 
     /** "about 4 min left"; "under 1 min left" is already approximate, so it takes no "about". Null when unknown. */
     fun etaAbout(secs: Long): String? {
         val e = eta(secs) ?: return null
-        return if (secs < 60) "$e left" else "about $e left"
+        return if (secs < 60) "剩余$e" else "约剩 $e"
     }
 
     /**
@@ -64,15 +64,15 @@ object DownloadNoticeText {
     fun oneText(pct: Int, bps: Long, etaSecs: Long): String = listOfNotNull(
         if (pct >= 0) "$pct%" else null,
         speed(bps),
-        eta(etaSecs)?.let { "$it left" },
+        eta(etaSecs)?.let { "剩余 $it" },
     ).joinToString(SEP)
 
     /** "3 on the way · 12.4 MB/s · about 4 min left". */
     fun severalTitle(count: Int, bps: Long, etaSecs: Long): String =
-        listOfNotNull("$count on the way", speed(bps), etaAbout(etaSecs)).joinToString(SEP)
+        listOfNotNull(everyOwnTitle(count), speed(bps), etaAbout(etaSecs)).joinToString(SEP)
 
     /** "2 on the way · 1 saved". */
-    fun savedTitle(onWay: Int, saved: Int): String = "$onWay on the way$SEP$saved saved"
+    fun savedTitle(onWay: Int, saved: Int): String = "${everyOwnTitle(onWay)}${SEP}已保存 $saved 个"
 
     /** "9.1 MB/s · about 3 min left". */
     fun speedEtaText(bps: Long, etaSecs: Long): String =
@@ -80,19 +80,19 @@ object DownloadNoticeText {
 
     /** "1 on the way · 1 seeding · 1 reading", with any 0 part left out and a saved count last. */
     fun mixedTitle(onWay: Int, seeding: Int, reading: Int, saved: Int): String = listOfNotNull(
-        if (onWay > 0) "$onWay on the way" else null,
-        if (seeding > 0) "$seeding seeding" else null,
-        if (reading > 0) "$reading reading" else null,
-        if (saved > 0) "$saved saved" else null,
+        if (onWay > 0) everyOwnTitle(onWay) else null,
+        if (seeding > 0) "$seeding 个正在做种" else null,
+        if (reading > 0) "$reading 个正在读取" else null,
+        if (saved > 0) "已保存 $saved 个" else null,
     ).joinToString(SEP)
 
     /** "2.1 MB/s down · 180 KB/s up"; empty when nothing moves. */
     fun mixedText(downBps: Long, upBps: Long): String = listOfNotNull(
-        if (downBps > 0) "${speed(downBps)} down" else null,
-        if (upBps > 0) "${speed(upBps)} up" else null,
+        if (downBps > 0) "下载 ${speed(downBps)}" else null,
+        if (upBps > 0) "上传 ${speed(upBps)}" else null,
     ).joinToString(SEP)
 
-    fun everyOwnTitle(count: Int): String = "$count on the way"
+    fun everyOwnTitle(count: Int): String = "$count 个下载任务进行中"
 
     // endregion
 
@@ -101,12 +101,12 @@ object DownloadNoticeText {
     fun rowDownloading(name: String, pct: Int, bytesSoFar: Long): String =
         cutName(name) + SEP + (if (pct >= 0) "$pct%" else CompletionPolicy.size(bytesSoFar))
 
-    fun rowSeeding(name: String, upBps: Long): String = cutName(name) + SEP + "Seeding $UP ${speed(upBps)}"
-    fun rowReading(host: String): String = cutName(host) + SEP + "Reading$ELLIPSIS"
-    fun rowQueued(name: String): String = cutName(name) + SEP + "Waiting"
-    fun rowChecking(name: String): String = cutName(name) + SEP + "Checking$ELLIPSIS"
-    fun rowLooking(name: String): String = cutName(name) + SEP + "Looking for info$ELLIPSIS"
-    fun moreRow(count: Int): String = "+$count more"
+    fun rowSeeding(name: String, upBps: Long): String = cutName(name) + SEP + "做种 $UP ${speed(upBps)}"
+    fun rowReading(host: String): String = cutName(host) + SEP + "正在读取$ELLIPSIS"
+    fun rowQueued(name: String): String = cutName(name) + SEP + "等待中"
+    fun rowChecking(name: String): String = cutName(name) + SEP + "正在校验$ELLIPSIS"
+    fun rowLooking(name: String): String = cutName(name) + SEP + "正在获取种子信息$ELLIPSIS"
+    fun moreRow(count: Int): String = "另有 $count 个"
 
     // endregion
 
@@ -119,11 +119,11 @@ object DownloadNoticeText {
     private fun rulesOnly(s: TransferSummary) = s.busy == 0 && s.pausedByRules > 0
 
     internal fun reasonLabel(reason: String?): String = when (reason) {
-        "battery" -> "battery"
-        "charging_only" -> "charging"
-        "storage_full" -> "free space"
-        "storage_unavailable" -> "the SD card"
-        "network_unvalidated" -> "internet"
+        "battery" -> "电量恢复"
+        "charging_only" -> "充电"
+        "storage_full" -> "释放存储空间"
+        "storage_unavailable" -> "SD 卡可用"
+        "network_unvalidated" -> "网络连接"
         "vpn_required" -> "VPN"
         else -> "Wi-Fi"
     }
@@ -133,38 +133,38 @@ object DownloadNoticeText {
      * checking, looking for info, waiting for a slot. The same words as before the summary was redone.
      */
     fun stateTitle(s: TransferSummary): String {
-        val name = s.primaryName?.takeIf { it.isNotBlank() } ?: "Download"
+        val name = s.primaryName?.takeIf { it.isNotBlank() } ?: "下载任务"
         return when {
             s.downloading == 1 -> name
-            s.downloading > 1 -> "$name +${s.downloading - 1} more"
-            s.seeding > 0 -> if (s.seeding == 1) "Seeding 1 torrent" else "Seeding ${s.seeding} torrents"
-            rulesOnly(s) && s.ruleReason == "seed_metered" -> "Paused: seeding waits for Wi-Fi"
+            s.downloading > 1 -> "$name 等 ${s.downloading} 个任务"
+            s.seeding > 0 -> "${s.seeding} 个种子正在做种"
+            rulesOnly(s) && s.ruleReason == "seed_metered" -> "做种已暂停，等待 Wi-Fi"
             rulesOnly(s) && s.ruleReason == "storage_full" -> StorageGuard.PAUSED_TITLE
-            rulesOnly(s) -> "Paused: waiting for ${reasonLabel(s.ruleReason)}"
-            s.busy == 0 && s.pausedBySchedule > 0 -> "Scheduled pause"
-            s.busy == 0 && s.pausedByUser > 0 -> if (s.pausedByUser == 1) "Paused · 1 download" else "Paused · ${s.pausedByUser} downloads"
+            rulesOnly(s) -> "已暂停，等待 ${reasonLabel(s.ruleReason)}"
+            s.busy == 0 && s.pausedBySchedule > 0 -> "已按计划暂停"
+            s.busy == 0 && s.pausedByUser > 0 -> "已暂停${SEP}${s.pausedByUser} 个下载任务"
             else -> "Maglev"
         }
     }
 
     /** "3 downloads will go on by themselves". */
     fun goOnByThemselves(count: Int): String =
-        if (count == 1) "1 download will go on by itself" else "$count downloads will go on by themselves"
+        "$count 个下载任务将自动继续"
 
     /** Empty string means no content text. */
     fun stateText(s: TransferSummary): String = when {
         s.downloading == 1 -> oneText(s.downloadingPct, s.downBps, s.primaryEtaSecs)
-        s.downloading > 1 -> "${s.downloading} downloading$SEP$DOWN ${speed(s.downBps)}"
+        s.downloading > 1 -> "${s.downloading} 个正在下载$SEP$DOWN ${speed(s.downBps)}"
         s.seeding > 0 -> "$UP ${speed(s.upBps)}"
         rulesOnly(s) && s.ruleReason == "storage_full" -> StorageGuard.PAUSED_TEXT
-        rulesOnly(s) && s.ruleReason == "vpn_required" -> "Turn on your VPN to go on"
+        rulesOnly(s) && s.ruleReason == "vpn_required" -> "连接 VPN 后继续"
         rulesOnly(s) -> goOnByThemselves(s.pausedByRules)
-        s.busy == 0 && s.pausedBySchedule > 0 -> s.scheduleResumeAt?.let { "Resumes $it" } ?: ""
-        s.lookingForInfo -> "Looking for torrent info$ELLIPSIS"
-        s.checking > 0 -> "Checking files$ELLIPSIS"
-        s.queued > 0 -> "Waiting for a free slot"
+        s.busy == 0 && s.pausedBySchedule > 0 -> s.scheduleResumeAt?.let { "$it 恢复下载" } ?: ""
+        s.lookingForInfo -> "正在获取种子信息$ELLIPSIS"
+        s.checking > 0 -> CHILD_CHECKING
+        s.queued > 0 -> CHILD_QUEUED
         // Resume all starts only what Pause all stopped, so it is offered (and named) only when Pause all stopped something.
-        s.pausedByAll > 0 -> "Tap Resume all to continue"
+        s.pausedByAll > 0 -> "点按“$RESUME_ALL”继续"
         else -> ""
     }
 
@@ -172,20 +172,20 @@ object DownloadNoticeText {
 
     // region followed items' own notices
 
-    const val PAUSE = "Pause"
-    const val RESUME = "Resume"
-    const val CANCEL = "Cancel"
-    const val CHILD_QUEUED = "Waiting for a free slot"
-    const val CHILD_CHECKING = "Checking files$ELLIPSIS"
-    const val CHILD_LOOKING = "Looking for info$ELLIPSIS"
-    const val CHILD_FINISHING = "Finishing the file$ELLIPSIS"
+    const val PAUSE = "暂停"
+    const val RESUME = "继续"
+    const val CANCEL = "取消"
+    const val CHILD_QUEUED = "正在排队"
+    const val CHILD_CHECKING = "正在校验文件$ELLIPSIS"
+    const val CHILD_LOOKING = "正在获取种子信息$ELLIPSIS"
+    const val CHILD_FINISHING = "正在完成文件保存$ELLIPSIS"
 
     /** "Paused · 45%"; just "Paused" when the size is unknown. */
-    fun childPaused(pct: Int): String = if (pct >= 0) "Paused$SEP$pct%" else "Paused"
+    fun childPaused(pct: Int): String = if (pct >= 0) "已暂停$SEP$pct%" else "已暂停"
 
     /** "Waiting for Wi-Fi · 45%": a rule holds it and it goes on by itself. */
     fun childWaitingRule(reason: String?, pct: Int): String {
-        val w = "Waiting for ${reasonLabel(reason)}"
+        val w = "等待 ${reasonLabel(reason)}"
         return if (pct >= 0) "$w$SEP$pct%" else w
     }
 
@@ -194,10 +194,10 @@ object DownloadNoticeText {
     // region lock screen (public versions)
 
     /** "3 on the way · 12.4 MB/s": no names. */
-    fun publicOnWay(count: Int, bps: Long): String = "$count on the way$SEP${speed(bps)}"
+    fun publicOnWay(count: Int, bps: Long): String = "${everyOwnTitle(count)}$SEP${speed(bps)}"
 
     /** A followed or child notification. */
-    fun publicChild(pct: Int): String = if (pct >= 0) "1 download$SEP$pct%" else "1 download"
+    fun publicChild(pct: Int): String = if (pct >= 0) "1 个下载任务$SEP$pct%" else "1 个下载任务"
 
     // endregion
 
@@ -206,29 +206,29 @@ object DownloadNoticeText {
     /** The sound line. [stopped] and [paused] are the batch's items that didn't make it. */
     fun batchTitle(saved: List<String>, stopped: Int, paused: Int): String = when {
         stopped == 0 && paused == 0 && saved.size == 1 -> saved[0]
-        stopped == 0 && paused == 0 -> "All saved$SEP${saved.size} files"
+        stopped == 0 && paused == 0 -> "全部保存${SEP}${saved.size} 个文件"
         else -> listOfNotNull(
-            "${saved.size} saved",
-            if (stopped > 0) "$stopped stopped" else null,
-            if (paused > 0) "$paused paused" else null,
+            "已保存 ${saved.size} 个",
+            if (stopped > 0) "已停止 $stopped 个" else null,
+            if (paused > 0) "已暂停 $paused 个" else null,
         ).joinToString(SEP)
     }
 
     /** "Saved · 1.4 GB" for one file, else the names, comma-separated. */
     fun batchText(saved: List<String>, sizeBytes: Long, single: Boolean): String =
-        if (single) (if (sizeBytes > 0) "Saved$SEP${CompletionPolicy.size(sizeBytes)}" else "Saved") else saved.joinToString(", ")
+        if (single) (if (sizeBytes > 0) "已保存$SEP${CompletionPolicy.size(sizeBytes)}" else "已保存") else saved.joinToString("、")
 
     /** The notice for a finished file that could not be moved into the person's folder. Same words as the row. */
-    const val COPY_FAILED = "Couldn't save to your folder. Pick the folder again in Storage settings."
-    const val STORAGE_SETTINGS = "Storage settings"
+    const val COPY_FAILED = "无法保存到所选文件夹，请在存储设置中重新选择。"
+    const val STORAGE_SETTINGS = "存储设置"
 
     /** Names in the expanded view: up to 5. */
     const val BATCH_LINES = 5
 
     fun batchPublic(savedCount: Int, allSaved: Boolean): String = when {
-        savedCount == 1 -> "1 file saved"
-        allSaved -> "All saved$SEP$savedCount files"
-        else -> "$savedCount files saved"
+        savedCount == 1 -> "已保存 1 个文件"
+        allSaved -> "全部保存${SEP}$savedCount 个文件"
+        else -> "已保存 $savedCount 个文件"
     }
 
     // endregion

@@ -20,6 +20,7 @@ import {
   type HistoryEntry,
 } from '../utils/history';
 import { openBrowser } from '../utils/browser/openBrowser';
+import { historyDateLabel } from '../utils/localDateCopy';
 
 /** Rows asked for at a time. */
 const PAGE = 100;
@@ -71,19 +72,9 @@ function rangeBounds(range: RangeId | null, now: number): { from?: number; to?: 
   }
 }
 
-/** Mon 7 Dec, in the device language; the year is added only when it is not this year. */
+/** Local date and weekday, with the year only when it is not this year. */
 function dateLabel(ms: number, now: number): string {
-  const d = new Date(ms);
-  try {
-    return d.toLocaleDateString(undefined, {
-      weekday: 'short',
-      day: 'numeric',
-      month: 'short',
-      ...(d.getFullYear() !== new Date(now).getFullYear() ? { year: 'numeric' as const } : null),
-    });
-  } catch {
-    return d.toDateString();
-  }
+  return historyDateLabel(ms, now);
 }
 
 /** Every day gets the full date; Today and Yesterday keep their name in front of it. */
@@ -224,7 +215,7 @@ export default function BrowserHistoryScreen() {
       showNotice(
         {
           message,
-          actionLabel: 'Undo',
+          actionLabel: '撤销',
           onAction: () => {
             restorePages(removed).catch(() => showNotice({ message: notices.browser.historyRestoreFailed }, 3000));
           },
@@ -325,7 +316,7 @@ export default function BrowserHistoryScreen() {
             <PressableScale
               onPress={() => toggleDay(section.day)}
               accessibilityRole="button"
-              accessibilityLabel={`${section.title}, ${count}`}
+              accessibilityLabel={`${section.title}，${count}`}
               accessibilityState={{ expanded: !isCollapsed }}
               accessibilityHint={isCollapsed ? historyCopy.expandHint : historyCopy.collapseHint}
               style={styles.header}
@@ -343,7 +334,7 @@ export default function BrowserHistoryScreen() {
             <PressableScale
               onPress={() => open(item.url)}
               accessibilityRole="button"
-              accessibilityLabel={`${item.title || item.host}, ${item.host}, ${timeLabel(item.lastVisited)}`}
+              accessibilityLabel={`${item.title || item.host}，${item.host}，${timeLabel(item.lastVisited)}`}
               style={styles.rowMain}
             >
               <Text style={styles.title} numberOfLines={1}>
@@ -385,7 +376,7 @@ export default function BrowserHistoryScreen() {
         <TextField
           leadingIcon="search"
           clearable
-          clearLabel="Clear search"
+          clearLabel="清除搜索"
           value={text}
           onChangeText={setText}
           placeholder={historyCopy.searchPlaceholder}

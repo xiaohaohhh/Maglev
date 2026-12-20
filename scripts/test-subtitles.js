@@ -260,14 +260,14 @@ const utf8 = (s) => Uint8Array.from(Buffer.from(s, 'utf8'));
   // ------------------------------------------------------------------ copy
   console.log('[copy]');
   const EC = copy.errorCopy;
-  check('offline', eq(EC('offline'), { message: "You're offline.", action: 'Retry' }));
-  check('timeout and error name the source', EC('timeout', { source: 'Foo' }).message === "Foo isn't responding." && EC('error', { source: 'Foo' }).action === 'Try again' && EC('challenge', { source: 'Foo' }).message === "Foo isn't responding.");
-  check('limit', eq(EC('limit', { source: 'Foo' }), { message: "Foo says you've reached today's limit.", action: 'Use another source' }));
-  check('nothing found names the language', EC('nothing', { language: 'de' }).message === 'No German subtitles found.' && EC('nothing', { language: 'pt-BR' }).message === 'No Portuguese (Brazil) subtitles found.' && EC('nothing').action === 'Other language');
-  check('file, folder, space, verify', EC('missing').message === "The video isn't there any more." && EC('CANT_WRITE').action === 'Open folder' && EC('NO_SPACE').message === 'Not enough space.' && EC('VERIFY_FAILED').message === "The subtitle didn't save correctly.");
-  check('archive and text errors', EC('unsupported_archive').message === "This subtitle's file type isn't supported." && EC('unsupported_archive').action === 'Pick another' && EC('unreadable_text').message === "Maglev can't read this subtitle's text." && EC('ambiguous_pack').message.startsWith('This file has subtitles for several episodes'));
-  check('notice text', copy.privacyNotice(['A', 'B']) === "Finding subtitles sends this video's file name and a fingerprint of the file to the sources you have on (A, B). They can see what you're watching.");
-  check('privacy line and sheet strings', copy.PRIVACY_LINE.endsWith('Nothing is sent until you tap Find subtitles.') && copy.NOT_THIS_RELEASE === 'None of these are for this exact release.' && copy.TIMING_MAY_BE_OFF === 'Timing may be off.' && copy.downloadButton('French') === 'Download French subtitle');
+  check('offline', eq(EC('offline'), { message: "未连接网络。", action: '重试' }));
+  check('timeout and error name the source', EC('timeout', { source: 'Foo' }).message === "Foo未响应。" && EC('error', { source: 'Foo' }).action === '重试' && EC('challenge', { source: 'Foo' }).message === "Foo未响应。");
+  check('limit', eq(EC('limit', { source: 'Foo' }), { message: "Foo的今日额度已用完。", action: '更换来源' }));
+  check('nothing found names the language in Chinese', EC('nothing', { language: 'de' }).message === `未找到${lang.languageName('de')}字幕。` && EC('nothing', { language: 'pt-BR' }).message === `未找到${lang.languageName('pt-BR')}字幕。` && EC('nothing').action === '其他语言');
+  check('file, folder, space, verify', EC('missing').message === "视频文件已不存在。" && EC('CANT_WRITE').action === '打开文件夹' && EC('NO_SPACE').message === '空间不足。' && EC('VERIFY_FAILED').message === "未能正确保存字幕。");
+  check('archive and text errors', EC('unsupported_archive').message === "不支持此字幕文件的格式。" && EC('unsupported_archive').action === '选择其他字幕' && EC('unreadable_text').message === "Maglev 无法读取此字幕的文本。" && EC('ambiguous_pack').message.startsWith('此文件包含多集字幕'));
+  check('notice text', copy.privacyNotice(['A', 'B']) === '查找字幕会向已启用的来源（A、B）发送视频文件名和文件指纹。这些来源可能知道你在看什么。');
+  check('privacy line and sheet strings', copy.PRIVACY_LINE.endsWith('点按「查找字幕」前不会发送。') && copy.NOT_THIS_RELEASE === '没有找到与此版本完全匹配的字幕。' && copy.TIMING_MAY_BE_OFF === '字幕时间可能不同步。' && copy.downloadButton(lang.languageName('fr')) === '下载法语字幕');
   const jargon = Object.values(copy).filter((v) => typeof v === 'string').join(' ');
   check('no cryptic words in the copy', !/\b(hash|http|429|api|md5)\b/i.test(jargon.replace(/fingerprint/g, '')));
 

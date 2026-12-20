@@ -21,30 +21,30 @@ export default function NetworkSettings() {
   );
 
   return (
-    <SettingsPage title="Network">
+    <SettingsPage title="网络">
       <Stack.Screen options={{ headerShown: false }} />
       <NetworkRestartBanner restartPending={restartPending} busy={busy} onRestart={() => void restart()} />
 
       <Card>
         <ListRow
-          title="Wi-Fi only"
-          subtitle="Pause downloads on mobile data."
-          accessory={sw('Wi-Fi only', n.wifiOnly, (v) => set({ wifiOnly: v }))}
+          title="仅 Wi-Fi"
+          subtitle="移动数据时暂停下载。"
+          accessory={sw("仅 Wi-Fi", n.wifiOnly, (v) => set({ wifiOnly: v }))}
         />
         <ListRow
-          title="Share on mobile data"
-          subtitle="Off: finished torrents stop uploading until you're on Wi-Fi."
-          accessory={sw('Share on mobile data', n.seedOnMobileData, (v) => set({ seedOnMobileData: v }))}
+          title="移动数据下做种"
+          subtitle="关闭后，已完成的种子会停止上传，直到连接 Wi-Fi。"
+          accessory={sw("移动数据下做种", n.seedOnMobileData, (v) => set({ seedOnMobileData: v }))}
         />
         <ListRow
-          title="Only download over a VPN"
-          subtitle="Pauses when no VPN is connected."
-          accessory={sw('Only download over a VPN', n.vpnOnly, (v) => set({ vpnOnly: v }))}
+          title="仅通过 VPN 下载"
+          subtitle="未连 VPN 时暂停。"
+          accessory={sw("仅通过 VPN 下载", n.vpnOnly, (v) => set({ vpnOnly: v }))}
         />
         <ListRow
-          title="Only on these networks"
-          subtitle="Limit downloads to Wi-Fi names you list."
-          accessory={sw('Only on these networks', n.ssidWhitelistEnabled, (v) => set({ ssidWhitelistEnabled: v }))}
+          title="仅在这些网络"
+          subtitle="将下载限定在你列出的 Wi-Fi。"
+          accessory={sw("仅在这些网络", n.ssidWhitelistEnabled, (v) => set({ ssidWhitelistEnabled: v }))}
         />
         {n.ssidWhitelistEnabled ? (
           <>
@@ -56,17 +56,17 @@ export default function NetworkSettings() {
                   <IconButton
                     icon="close"
                     size={16}
-                    accessibilityLabel={`Remove ${name}`}
+                    accessibilityLabel={`移除 ${name}`}
                     onPress={() => set({ allowedSsids: n.allowedSsids.filter((x) => x !== name) })}
                   />
                 }
               />
             ))}
-            <ListRow icon="plus" title="Add network name" onPress={() => setField('ssid')} />
+            <ListRow icon="plus" title="添加网络名称" onPress={() => setField('ssid')} />
           </>
         ) : null}
       </Card>
-      {n.ssidWhitelistEnabled ? <Caption tone="warning">Needs location permission to work</Caption> : null}
+      {n.ssidWhitelistEnabled ? <Caption tone="warning">需要位置权限才能工作</Caption> : null}
 
       <Card>
         <ListRow
@@ -77,13 +77,13 @@ export default function NetworkSettings() {
       </Card>
       <InputSheet
         visible={field === 'ssid'}
-        title="Add network name"
-        subtitle="Type the Wi-Fi name exactly as it appears."
+        title="添加网络名称"
+        subtitle="按显示的名称输入 Wi-Fi 名称。"
         initial=""
         validate={(r) =>
-          !r ? 'Enter a network name.' : n.allowedSsids.includes(r) ? 'That network is already in the list.' : null
+          !r ? "请输入网络名称。" : n.allowedSsids.includes(r) ? "此网络已在列表中。" : null
         }
-        submitLabel="Add"
+        submitLabel="添加"
         onClose={() => setField(null)}
         onSubmit={(r) => {
           set({ allowedSsids: [...n.allowedSsids, r] });

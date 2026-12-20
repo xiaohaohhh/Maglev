@@ -191,7 +191,7 @@ export default function BackupSettings() {
             disabled={step.parts.length === 0 && !step.stats}
             onPress={() => onRestore(step)}
           />
-          <Button label="Cancel" variant="ghost" onPress={() => setStep({ kind: 'idle' })} />
+          <Button label="取消" variant="ghost" onPress={() => setStep({ kind: 'idle' })} />
         </>
       ) : null}
 
@@ -209,15 +209,15 @@ function Done({ st, onStart, onClose }: { st: Extract<Step, { kind: 'done' }>; o
   const r = st.result;
   const lines: string[] = [];
   if (r.torrentsAdded + r.torrentsSkipped + r.torrentsFailed > 0) {
-    lines.push(`Torrents: ${copy.added(r.torrentsAdded)}${r.torrentsSkipped ? `, ${copy.skipped(r.torrentsSkipped)}` : ''}${r.torrentsFailed ? `, ${copy.failed(r.torrentsFailed)}` : ''}.`);
+    lines.push(`种子：${copy.added(r.torrentsAdded)}${r.torrentsSkipped ? `，${copy.skipped(r.torrentsSkipped)}` : ''}${r.torrentsFailed ? `，${copy.failed(r.torrentsFailed)}` : ''}。`);
   }
   if (r.downloadsAdded + r.downloadsSkipped + r.downloadsFailed > 0) {
-    lines.push(`Downloads: ${copy.added(r.downloadsAdded)}${r.downloadsSkipped ? `, ${copy.skipped(r.downloadsSkipped)}` : ''}${r.downloadsFailed ? `, ${copy.failed(r.downloadsFailed)}` : ''}.`);
+    lines.push(`下载：${copy.added(r.downloadsAdded)}${r.downloadsSkipped ? `，${copy.skipped(r.downloadsSkipped)}` : ''}${r.downloadsFailed ? `，${copy.failed(r.downloadsFailed)}` : ''}。`);
   }
-  if (r.downloadsQueued > 0) lines.push(`${copy.queued(r.downloadsQueued)}.`);
-  if (r.downloadsExpired > 0) lines.push(`${copy.expired(r.downloadsExpired)}.`);
-  for (const service of r.debridSignIn) lines.push(`${copy.signInAgain(DEBRID_NAMES[service as DebridService] ?? service)}.`);
-  if (r.defaultFolderCount > 0) lines.push(`${copy.defaultFolder(r.defaultFolderCount)}.`);
+  if (r.downloadsQueued > 0) lines.push(`${copy.queued(r.downloadsQueued)}。`);
+  if (r.downloadsExpired > 0) lines.push(`${copy.expired(r.downloadsExpired)}。`);
+  for (const service of r.debridSignIn) lines.push(`${copy.signInAgain(DEBRID_NAMES[service as DebridService] ?? service)}。`);
+  if (r.defaultFolderCount > 0) lines.push(`${copy.defaultFolder(r.defaultFolderCount)}。`);
   if (r.resetSortFolders.length > 0) {
     lines.push(copy.sortFoldersReset(r.resetSortFolders.map((id) => DEFAULT_SORT_FOLDERS[id])));
   }

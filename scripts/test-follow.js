@@ -71,7 +71,7 @@ async function main() {
   check('apostrophes do not leave a stray letter', !followRuleFromResult("Journey's.End.S01E01.1080p", '', 'tv').rule.include.split(' ').includes('s'));
 
   check('feed: anime uses a Nyaa RSS filtered by title', followFeedFor(anime).url === 'https://nyaa.si/?page=rss&c=1_0&f=0&q=frieren');
-  check('feed: TV uses the EZTV RSS', followFeedFor(ep).url === 'https://eztvx.to/ezrss.xml');
+  check('feed: TV uses the EZTV RSS with a Chinese default name', followFeedFor(ep).url === 'https://eztvx.to/ezrss.xml' && followFeedFor(ep).name === 'EZTV 最新发布');
 
   // planFollow
   const base = { feeds: [], rules: [], automationEnabled: false };
@@ -83,10 +83,15 @@ async function main() {
   const other = followRuleFromResult('Andor.S02E01.1080p.WEB', 'andor', 'tv');
   const p3 = planFollow(p1, other, true, 3000);
   check('plan: second TV show reuses the EZTV feed', p3.feeds.length === 1 && !p3.feedIsNew && p3.rules.length === 2);
+  const oldFeed = { ...p1.feed, name: 'My custom feed name' };
+  const reused = planFollow({ ...base, feeds: [oldFeed] }, ep, false, 3000);
+  check('plan: reusing a feed keeps its existing name', reused.feed === oldFeed && reused.feed.name === 'My custom feed name' && !reused.feedIsNew);
   check('plan: auto-download on enables rule and global switch', p3.rules[1].enabled && p3.automationEnabled);
 
   // Round-trip through the real stores.
   const feeds = await import('../utils/feeds.ts');
+  const now = 2_000_000_000_000;
+  check('feed dates use Chinese units across all ranges', feeds.relativeTime(null, now) === '' && feeds.relativeTime(now, now) === '刚刚' && feeds.relativeTime(now - 60_000, now) === '1 分钟前' && feeds.relativeTime(now - 3_600_000, now) === '1 小时前' && feeds.relativeTime(now - 86_400_000, now) === '1 天前' && feeds.relativeTime(now - 30 * 86_400_000, now) === '1 个月前' && feeds.relativeTime(now - 360 * 86_400_000, now) === '1 年前');
   const auto = await import('../utils/prefs/feedAutomation.ts');
   feeds.saveFeeds(p3.feeds);
   auto.updateFeedAutomation({ rules: p3.rules, enabled: p3.automationEnabled });

@@ -75,7 +75,7 @@ export function SliderSetting({
                 onPress={() => setOpen(true)}
                 accessibilityRole="button"
                 accessibilityLabel={`${label}: ${text}`}
-                accessibilityHint="Opens a field to type a value"
+                accessibilityHint="打开数值输入框"
                 hitSlop={{ top: spacing.md, bottom: spacing.md, left: spacing.md, right: spacing.lg }}
                 style={({ pressed }) => pressed && s.valuePressed}
               >

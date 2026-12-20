@@ -31,14 +31,14 @@ export function TimingRow({ timing, onOpen }: { timing: TimingInput; onOpen?: ()
         </Text>
       </View>
       <View style={s.cellBox}>
-        <Text style={s.k}>Avg download</Text>
+        <Text style={s.k}>平均下载速度</Text>
         <Text style={s.v} numberOfLines={1}>
           {v.avg ?? '—'}
         </Text>
       </View>
     </>
   );
-  const label = `Timing: ${v.tookLabel.toLowerCase()} ${v.took ?? 'unknown'}, average download ${v.avg ?? 'unknown'}`;
+  const label = `${v.tookLabel} ${v.took ?? '未知'}，平均下载速度 ${v.avg ?? '未知'}`;
   if (!v.known) {
     return (
       <View style={[s.row, s.box]} accessible accessibilityLabel={label}>
@@ -55,7 +55,7 @@ export function TimingRow({ timing, onOpen }: { timing: TimingInput; onOpen?: ()
         style={[s.row, s.box]}
         accessibilityRole="button"
         accessibilityLabel={label}
-        accessibilityHint="Opens details"
+        accessibilityHint="打开详情"
       >
         {cells}
         <View style={s.chev}>
@@ -63,7 +63,7 @@ export function TimingRow({ timing, onOpen }: { timing: TimingInput; onOpen?: ()
         </View>
       </PressableScale>
       {onOpen ? null : (
-        <Sheet visible={open} onClose={() => setOpen(false)} title="Timing" returnFocusRef={ref}>
+        <Sheet visible={open} onClose={() => setOpen(false)} title="耗时" returnFocusRef={ref}>
           <TimingDetails timing={timing} />
         </Sheet>
       )}
@@ -78,32 +78,32 @@ function TimingDetails({ timing }: { timing: TimingInput }) {
   const v = timingView(timing, Date.now());
   return (
     <>
-      {v.added ? <Row k="Added" v={v.added} s={s} first /> : null}
-      {v.finished ? <Row k="Finished" v={v.finished} s={s} /> : null}
+      {v.added ? <Row k="已添加" v={v.added} s={s} first /> : null}
+      {v.finished ? <Row k="已完成" v={v.finished} s={s} /> : null}
       {v.span ? (
         <Strip
           s={s}
-          title="From added to finished"
+          title="从添加到完成"
           total={v.span.totalLabel}
           parts={[
-            { label: 'Downloading', value: v.span.downloadingLabel, n: v.span.total === 0 ? 1 : v.span.downloading, color: colors.download },
-            { label: 'Queued, paused or waiting', value: v.span.waitingLabel, n: v.span.waiting, color: colors.borderStrong },
+            { label: '下载中', value: v.span.downloadingLabel, n: v.span.total === 0 ? 1 : v.span.downloading, color: colors.download },
+            { label: '排队、暂停或等待', value: v.span.waitingLabel, n: v.span.waiting, color: colors.borderStrong },
           ]}
         />
       ) : null}
       {v.network ? (
         <Strip
           s={s}
-          title="Network"
+          title="网络"
           total={fmtSize(v.network.wifi + v.network.mobile)}
           parts={[
             { label: 'Wi-Fi', value: fmtSize(v.network.wifi), n: v.network.wifi, color: colors.download },
-            { label: 'Mobile', value: fmtSize(v.network.mobile), n: v.network.mobile, color: colors.borderStrong },
+            { label: '移动数据', value: fmtSize(v.network.mobile), n: v.network.mobile, color: colors.borderStrong },
           ]}
         />
       ) : null}
-      {v.seeding ? <Row k="Seeding for" v={v.seeding} s={s} /> : null}
-      {v.uploaded ? <Row k="Uploaded" v={v.uploaded} s={s} /> : null}
+      {v.seeding ? <Row k="做种时长" v={v.seeding} s={s} /> : null}
+      {v.uploaded ? <Row k="已上传" v={v.uploaded} s={s} /> : null}
     </>
   );
 }
@@ -121,7 +121,7 @@ function Row({ k, v, s, first }: { k: string; v: string; s: S; first?: boolean }
 
 function Strip({ s, title, total, parts }: { s: S; title: string; total: string; parts: { label: string; value: string; n: number; color: string }[] }) {
   return (
-    <View style={s.strip} accessible accessibilityLabel={`${title} ${total}: ${parts.map((p) => `${p.label} ${p.value}`).join(', ')}`}>
+    <View style={s.strip} accessible accessibilityLabel={`${title} ${total}：${parts.map((p) => `${p.label} ${p.value}`).join('，')}`}>
       <View style={s.hd}>
         <Text style={s.tl}>{title}</Text>
         <Text style={s.hv}>{total}</Text>

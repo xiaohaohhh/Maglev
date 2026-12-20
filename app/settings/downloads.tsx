@@ -13,9 +13,9 @@ export default function DownloadsSettings() {
   const p = settings.power;
   const set = (patch: Partial<typeof p>) => updateSettings((prev) => ({ power: { ...prev.power, ...patch } }));
   return (
-    <SettingsPage title="Adding and finishing">
+    <SettingsPage title="添加与完成">
       <Stack.Screen options={{ headerShown: false }} />
-      <SectionHeader title="Adding downloads" />
+      <SectionHeader title="添加下载" />
       <Card>
         <ListRow
           title={quickShareCopy.setting.title}
@@ -30,20 +30,20 @@ export default function DownloadsSettings() {
         />
         <ClipboardSetting />
       </Card>
-      <SectionHeader title="Link downloads" />
+      <SectionHeader title="链接下载" />
       <PartsSection />
       <RetrySection />
-      <SectionHeader title="When downloads finish" />
+      <SectionHeader title="下载完成后" />
       <Card>
         <ListRow
-          title="Close when done"
-          subtitle="Exit Maglev after the last download finishes."
-          accessory={<Toggle value={p.autoExitOnComplete} onValueChange={(v) => set({ autoExitOnComplete: v })} accessibilityLabel="Close when done" />}
+          title="完成后关闭"
+          subtitle="最后一个下载完成后退出 Maglev。"
+          accessory={<Toggle value={p.autoExitOnComplete} onValueChange={(v) => set({ autoExitOnComplete: v })} accessibilityLabel="完成后关闭" />}
         />
         <ListRow
-          title="Resume after restart"
-          subtitle="Continue downloads after the phone restarts or Maglev updates."
-          accessory={<Toggle value={p.resumeAfterRestart} onValueChange={(v) => set({ resumeAfterRestart: v })} accessibilityLabel="Resume after restart" />}
+          title="重启后继续"
+          subtitle="手机重启或 Maglev 更新后继续下载。"
+          accessory={<Toggle value={p.resumeAfterRestart} onValueChange={(v) => set({ resumeAfterRestart: v })} accessibilityLabel="重启后继续" />}
         />
       </Card>
     </SettingsPage>

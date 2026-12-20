@@ -34,14 +34,14 @@ export function mediaKind(result: { category?: string; name: string }): MediaKin
   return 'unknown';
 }
 
-/** Plain-English word for the row's accessibility label. */
+/** Chinese label for the search row's accessibility description. */
 export const MEDIA_WORD: Record<MediaKind, string> = {
-  video: 'Video',
-  audio: 'Audio',
-  book: 'Book',
-  app: 'App',
-  game: 'Game',
-  archive: 'Archive',
-  image: 'Image',
-  unknown: 'File',
+  video: '视频',
+  audio: '音频',
+  book: '书籍',
+  app: '应用',
+  game: '游戏',
+  archive: '压缩包',
+  image: '图片',
+  unknown: '文件',
 };

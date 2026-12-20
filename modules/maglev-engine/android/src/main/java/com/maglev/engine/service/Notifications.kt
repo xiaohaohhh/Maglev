@@ -88,15 +88,15 @@ object Notifications {
     fun ensureChannels(context: Context) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
         val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-        val transfers = NotificationChannel(CH_TRANSFERS, "Downloading", NotificationManager.IMPORTANCE_LOW).apply {
-            description = "One quiet notice for everything that is downloading or being added"
+        val transfers = NotificationChannel(CH_TRANSFERS, "下载进度", NotificationManager.IMPORTANCE_LOW).apply {
+            description = "静默显示正在下载或添加的任务"
             setShowBadge(false)
         }
-        val completed = NotificationChannel(CH_COMPLETED, "Finished", NotificationManager.IMPORTANCE_DEFAULT).apply {
-            description = "Downloads that finished, with one sound per batch"
+        val completed = NotificationChannel(CH_COMPLETED, "下载完成", NotificationManager.IMPORTANCE_DEFAULT).apply {
+            description = "显示已完成的下载，每批只响铃一次"
         }
-        val reminders = NotificationChannel(CH_NEEDS_YOU, "Needs you", NotificationManager.IMPORTANCE_DEFAULT).apply {
-            description = "Only when you need to do something, with the fix as its button"
+        val reminders = NotificationChannel(CH_NEEDS_YOU, "需要处理", NotificationManager.IMPORTANCE_DEFAULT).apply {
+            description = "仅在需要你操作时提醒，并提供相应按钮"
         }
         nm.createNotificationChannel(transfers)
         nm.createNotificationChannel(completed)
@@ -422,7 +422,7 @@ object Notifications {
             .setCategory(NotificationCompat.CATEGORY_STATUS)
             .setGroup(GROUP_COMPLETED)
             .setContentIntent(contentIntent(context, id))
-        if (openFile != null) b.addAction(0, "Open", openFile)
+        if (openFile != null) b.addAction(0, DownloadNoticeText.OPEN, openFile)
         post(context, nid, b.build())
         postCompletedSummary(context, nid, name)
     }
@@ -458,7 +458,7 @@ object Notifications {
             val count = others.size + 1
             val inbox = NotificationCompat.InboxStyle().setBigContentTitle(CompletionPolicy.summaryTitle(count))
             names.take(5).forEach { inbox.addLine(it) }
-            if (names.size > 5) inbox.setSummaryText("+${names.size - 5} more")
+            if (names.size > 5) inbox.setSummaryText("另有 ${names.size - 5} 项下载")
             post(
                 context, ID_COMPLETED_SUMMARY,
                 NotificationCompat.Builder(context, CH_COMPLETED)
@@ -489,7 +489,7 @@ object Notifications {
         context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         null
     } catch (e: Exception) {
-        e.message ?: "Notification settings are not available"
+        e.message ?: "无法打开通知设置"
     }
 
     /** Opens the system settings page for a channel, or the app notification page below API 26. Null on success. */
@@ -507,7 +507,7 @@ object Notifications {
             context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
             null
         } catch (e: Exception) {
-            e.message ?: "Notification settings are not available"
+            e.message ?: "无法打开通知设置"
         }
     }
 
@@ -516,7 +516,7 @@ object Notifications {
             context, ID_TIMEOUT,
             NotificationCompat.Builder(context, CH_NEEDS_YOU)
                 .setSmallIcon(android.R.drawable.stat_sys_warning)
-                .setContentTitle("Paused after 6 hours in the background. Open Maglev to continue.")
+                .setContentTitle("后台运行 6 小时后已暂停。打开 Maglev 可继续。")
                 .setAutoCancel(true)
                 .setContentIntent(contentIntent(context))
                 .build(),
@@ -529,8 +529,8 @@ object Notifications {
             context, ID_SCHEDULE_READY,
             NotificationCompat.Builder(context, CH_NEEDS_YOU)
                 .setSmallIcon(R.drawable.ic_tile_maglev)
-                .setContentTitle("Scheduled downloads are ready")
-                .setContentText("Tap to start them.")
+                .setContentTitle("计划下载已就绪")
+                .setContentText("点按开始下载。")
                 .setAutoCancel(true)
                 .setCategory(NotificationCompat.CATEGORY_REMINDER)
                 .setContentIntent(serviceStart(context, MaglevTorrentService.ACTION_SCHEDULE_RESUME, 10))
@@ -544,8 +544,8 @@ object Notifications {
             context, banded(FEED_BAND, ruleId),
             NotificationCompat.Builder(context, CH_NEEDS_YOU)
                 .setSmallIcon(R.drawable.ic_tile_maglev)
-                .setContentTitle("$count new from $ruleName")
-                .setContentText("Tap to download.")
+                .setContentTitle("“$ruleName”有 $count 条新内容")
+                .setContentText("点按下载。")
                 .setAutoCancel(true)
                 .setCategory(NotificationCompat.CATEGORY_REMINDER)
                 .setContentIntent(serviceStart(context, MaglevTorrentService.ACTION_DRAIN_FEED_ADDS, 11))
@@ -596,13 +596,13 @@ object Notifications {
      * one). Tapping opens the app on Transfers, where each download offers a new link. Same id, so the count updates in place.
      */
     fun notifyNeedsLink(context: Context, count: Int) {
-        val title = if (count == 1) "1 download needs a new link" else "$count downloads need a new link"
+        val title = "$count 个下载需要更新链接"
         post(
             context, ID_NEEDS_LINK,
             NotificationCompat.Builder(context, CH_NEEDS_YOU)
                 .setSmallIcon(R.drawable.ic_tile_maglev)
                 .setContentTitle(title)
-                .setContentText("Open Maglev to paste the link again.")
+                .setContentText("打开 Maglev 后重新粘贴链接。")
                 .setAutoCancel(true)
                 .setOnlyAlertOnce(true)
                 .setCategory(NotificationCompat.CATEGORY_STATUS)
@@ -635,7 +635,7 @@ object Notifications {
                 context, ID_ERRORS_SUMMARY,
                 NotificationCompat.Builder(context, CH_NEEDS_YOU)
                     .setSmallIcon(android.R.drawable.stat_sys_warning)
-                    .setContentTitle("$count downloads stopped")
+                    .setContentTitle("$count 个下载已停止")
                     .setGroup(GROUP_ERRORS)
                     .setGroupSummary(true)
                     .setGroupAlertBehavior(NotificationCompat.GROUP_ALERT_CHILDREN)

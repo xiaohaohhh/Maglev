@@ -15,28 +15,28 @@ import { assistantPrefs, useAssistantPrefs } from '../../utils/prefs/assistantAp
 const NOTICE: { icon: PixelIconName; title: string; body: string }[] = [
   {
     icon: 'external',
-    title: 'What gets sent',
-    body: 'Your messages, and the torrent names, sizes and search results the Assistant looks at, go to the AI provider you choose. Your files never leave the phone.',
+    title: '会发送什么',
+    body: '你的消息、助手查看的种子名称、大小与搜索结果会发给你选的 AI 服务商。你的文件永不离开手机。',
   },
   {
     icon: 'shield',
-    title: 'Your key stays here',
-    body: "Your API key is kept in this phone's secure storage and only sent to that provider.",
+    title: '你的密钥保存在本机',
+    body: 'API 密钥保存在本机的安全存储中，只会发送给你选择的服务商。',
   },
   {
     icon: 'warning',
-    title: 'It can be wrong',
-    body: 'Check the name, size and source on every card before you confirm.',
+    title: '它可能出错',
+    body: '确认前检查每张卡片的名称、大小与来源。',
   },
   {
     icon: 'check',
-    title: 'Nothing happens without your tap',
-    body: 'It only suggests. Adding, removing and changing anything needs you to press Confirm.',
+    title: '不点按不会发生任何事',
+    body: '它只建议。添加、移除与更改都需你按确认。',
   },
   {
     icon: 'bandwidth',
-    title: 'Your provider may charge',
-    body: 'Each message uses tokens on your provider account. Maglev shows the count, not the cost.',
+    title: '你的服务商可能收费',
+    body: '每条消息都会消耗服务商账户的文本用量。Maglev 显示用量，不显示费用。',
   },
 ];
 
@@ -55,9 +55,9 @@ export default function AssistantTab() {
 
   if (!prefs.warningAcceptedAt) {
     return (
-      <Screen title="ASSISTANT" edges={EDGES_NO_BOTTOM}>
+      <Screen title="助手" edges={EDGES_NO_BOTTOM}>
         <ScrollView contentContainerStyle={styles.notice}>
-          <Text style={styles.lead}>Before you start</Text>
+          <Text style={styles.lead}>开始之前</Text>
           {NOTICE.map((n) => (
             <View key={n.title} style={styles.point}>
               <PixelIcon name={n.icon} size={20} color={colors.accentText} />
@@ -67,10 +67,10 @@ export default function AssistantTab() {
               </View>
             </View>
           ))}
-          <Text style={styles.legal}>Only download what you have the right to.</Text>
+          <Text style={styles.legal}>只下载你有权利的内容。</Text>
           <View style={styles.actions}>
-            <Button label="I understand" fullWidth onPress={() => assistantPrefs.update({ warningAcceptedAt: Date.now() })} />
-            <Button label="Not now" variant="ghost" fullWidth onPress={() => router.navigate('/')} />
+            <Button label="我理解了" fullWidth onPress={() => assistantPrefs.update({ warningAcceptedAt: Date.now() })} />
+            <Button label="稍后再说" variant="ghost" fullWidth onPress={() => router.navigate('/')} />
           </View>
         </ScrollView>
       </Screen>

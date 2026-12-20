@@ -141,7 +141,7 @@ export function MultiSubtitleSheet({ visible, asks, mode, onConfirm, onClose, no
               router.push('/settings/subtitles' as never);
             }}
             accessibilityRole="button"
-            accessibilityLabel={`${CHANGE_LANGUAGES} subtitle languages`}
+            accessibilityLabel="更改字幕语言"
             style={styles.change}
           >
             <Text style={styles.changeText}>{CHANGE_LANGUAGES}</Text>
@@ -263,7 +263,7 @@ export function MultiSubtitleSheet({ visible, asks, mode, onConfirm, onClose, no
                         {titles[i]}
                       </Text>
                       <Text style={styles.detail} numberOfLines={1}>
-                        {typed ? `Searching for ${typed}` : a.detail}
+                        {typed ? `正在搜索：${typed}` : a.detail}
                       </Text>
                       {mode === 'status' && word ? <Text style={styles.phase}>{word}</Text> : null}
                     </>
@@ -280,7 +280,7 @@ export function MultiSubtitleSheet({ visible, asks, mode, onConfirm, onClose, no
                   </PressableScale>
                 ) : null}
                 {editingRow ? (
-                  <Button label="Search" size="md" disabled={!draftOk} onPress={() => submit(a)} />
+                  <Button label="搜索" size="md" disabled={!draftOk} onPress={() => submit(a)} />
                 ) : canEdit ? (
                   <IconButton icon="pencil" accessibilityLabel={CHANGE_NAME_LABEL} onPress={() => startEdit(a)} />
                 ) : null}

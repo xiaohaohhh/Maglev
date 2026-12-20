@@ -234,7 +234,7 @@ async function runProvider(a: RunArgs): Promise<RunOutcome> {
   });
 
   const left = pausedFor(p.id);
-  if (left > 0) return finish('error', [], `Paused after repeated failures. Retrying in ${Math.ceil(left / 60000)} min.`);
+  if (left > 0) return finish('error', [], `连续失败后已暂停，将在 ${Math.ceil(left / 60000)} 分钟后重试。`);
 
   const controller = new AbortController();
   let timedOut = false;
@@ -306,7 +306,7 @@ async function runProvider(a: RunArgs): Promise<RunOutcome> {
       return finish('error', [], e.message);
     }
     recordFailure(p.id);
-    return finish('error', [], e instanceof Error ? e.message : 'Unexpected error');
+    return finish('error', [], e instanceof Error ? e.message : '意外的错误');
   } finally {
     clearTimeout(timer);
     a.cancel?.removeEventListener('abort', onCancel);
@@ -428,7 +428,7 @@ export async function testProvider(
   opts: TestOptions = {},
 ): Promise<{ ok: boolean; ms: number; count: number; message: string }> {
   const p = lookup(id, opts.extraProviders);
-  if (!p) return { ok: false, ms: 0, count: 0, message: 'Unknown source' };
+  if (!p) return { ok: false, ms: 0, count: 0, message: '未知来源' };
   const category: Category = p.categories.every((c) => c === 'adult') ? 'adult' : 'all';
   const out = await runProvider({
     provider: p,
@@ -443,7 +443,13 @@ export async function testProvider(
     cancel: opts.signal,
   });
   const { state, count, ms, message } = out.status;
-  if (state === 'done') return { ok: true, ms, count, message: `Working. ${count} result${count === 1 ? '' : 's'}.` };
-  if (state === 'empty') return { ok: true, ms, count: 0, message: 'Reachable. No results for the test search.' };
-  return { ok: false, ms, count: 0, message: message ?? 'Failed' };
+  if (state === 'done') return { ok: true, ms, count, message: `连接正常，测试搜索返回 ${count} 个结果。` };
+  if (state === 'empty') return { ok: true, ms, count: 0, message: '可连接。测试搜索没有结果。' };
+  if (message && /[\u3400-\u9fff]/.test(message)) return { ok: false, ms, count: 0, message };
+  const fallback = state === 'timeout'
+    ? '来源响应超时，请稍后重试。'
+    : state === 'blocked' || state === 'challenge'
+      ? '来源要求验证或拒绝了请求。'
+      : '来源暂时无法搜索，请检查网络后重试。';
+  return { ok: false, ms, count: 0, message: fallback };
 }

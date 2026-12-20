@@ -45,7 +45,7 @@ async function readReport(): Promise<VideoSitesReport> {
   return { version: r.version, lastCheckAt: r.lastCheckAt, result: null, error: null, errorKind: null, builtIn: false };
 }
 
-const VIDEO_SITES_CAPTION = "The part that reads video links from YouTube, X, Instagram and more. Experimental: some sites may fail. It downloads yt-dlp's newest release from GitHub in the background.";
+const VIDEO_SITES_CAPTION = "用于解析 YouTube、X、Instagram 等网站的视频链接。此功能处于实验阶段，部分网站可能失败。会在后台从 GitHub 下载最新版 yt-dlp。";
 
 /** "Keeping video sites working": the reader behind video page links changes often, so the app keeps it current. */
 export function VideoSiteUpdates() {
@@ -77,33 +77,33 @@ export function VideoSiteUpdates() {
     : ' ';
   return (
     <>
-      <SectionHeader title="Keeping video sites working" trailing={<ExperimentalTag />} />
+      <SectionHeader title="保持视频网站可用" trailing={<ExperimentalTag />} />
       <Caption>{VIDEO_SITES_CAPTION}</Caption>
       <Card>
         <ListRow
-          title="Keep video sites working"
-          subtitle="Update the reader once a day, in the background, on Wi-Fi."
+          title="保持视频网站可用"
+          subtitle="每天一次在 Wi-Fi 后台更新阅读器。"
           accessory={
             <Toggle
               value={prefs.videoSitesAuto}
               onValueChange={(videoSitesAuto) => setPrefs({ videoSitesAuto })}
-              accessibilityLabel="Keep video sites working"
+              accessibilityLabel="保持视频网站可用"
             />
           }
         />
         <ListRow
-          title="Update on mobile data"
-          subtitle="Also update when you are not on Wi-Fi."
+          title="移动数据下更新"
+          subtitle="非 Wi-Fi 时也更新。"
           accessory={
             <Toggle
               value={prefs.videoSitesMobile}
               onValueChange={(videoSitesMobile) => setPrefs({ videoSitesMobile })}
-              accessibilityLabel="Update on mobile data"
+              accessibilityLabel="移动数据下更新"
             />
           }
         />
         <ListRow
-          title="Video site helper"
+          title="视频网站助手"
           subtitle={subtitle}
           accessory={
             <Button
@@ -111,7 +111,7 @@ export function VideoSiteUpdates() {
               variant="secondary"
               loading={checking}
               onPress={() => void check()}
-              accessibilityLabel="Check now: Video site helper"
+              accessibilityLabel="立即检查：视频网站助手"
             />
           }
         />

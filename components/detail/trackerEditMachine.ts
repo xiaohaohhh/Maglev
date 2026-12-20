@@ -85,10 +85,6 @@ export function parseTrackerLines(text: string, existing: readonly string[]): Pa
   return { valid, invalid, duplicates };
 }
 
-function plural(n: number): string {
-  return n === 1 ? 'tracker' : 'trackers';
-}
-
 /** One step of the tracker-edit machine. Returns the next state and the effects to run. */
 export function trackerEditStep(state: TrackerEditState, event: TrackerEditEvent): TrackerEditStep {
   const same: TrackerEditStep = { state, effects: [] };
@@ -113,11 +109,11 @@ export function trackerEditStep(state: TrackerEditState, event: TrackerEditEvent
       if (event.type === 'SUBMIT') {
         const { valid, invalid } = state.parsed;
         if (valid.length === 0) {
-          const message = invalid.length ? `Not a tracker address: ${invalid[0]}` : 'Paste at least one tracker address.';
+          const message = invalid.length ? `追踪器地址无效：${invalid[0]}` : '请至少输入一个追踪器地址。';
           return { state: { ...state, error: message }, effects: [{ type: 'show', message }] };
         }
         if (invalid.length > 0) {
-          const message = `Not a tracker address: ${invalid[0]}`;
+          const message = `追踪器地址无效：${invalid[0]}`;
           return { state: { ...state, error: message }, effects: [{ type: 'show', message }] };
         }
         return {
@@ -134,12 +130,12 @@ export function trackerEditStep(state: TrackerEditState, event: TrackerEditEvent
       if (event.type === 'OK') {
         const n = event.addedCount ?? state.parsed.valid.length;
         const d = state.parsed.duplicates.length;
-        const skipped = d > 0 ? ` Skipped ${d} already in the list.` : '';
+        const skipped = d > 0 ? `已跳过列表中已有的 ${d} 项。` : '';
         return {
           state: TRACKER_EDIT_INITIAL,
           effects: [
             { type: 'closeSheet' },
-            { type: 'notice', text: `Added ${n} ${plural(n)}.${skipped}`, tone: 'info' },
+            { type: 'notice', text: `已添加 ${n} 个追踪器。${skipped}`, tone: 'info' },
           ],
         };
       }
@@ -165,7 +161,7 @@ export function trackerEditStep(state: TrackerEditState, event: TrackerEditEvent
       if (event.type === 'OK') {
         return {
           state: { ...state, kind: 'idle', url: undefined },
-          effects: [{ type: 'closeSheet' }, { type: 'notice', text: 'Tracker removed.', tone: 'info' }],
+          effects: [{ type: 'closeSheet' }, { type: 'notice', text: '已移除追踪器。', tone: 'info' }],
         };
       }
       if (event.type === 'ERR') {

@@ -5,6 +5,7 @@
 import type { StreamAudioTrack, StreamKind, StreamProbe, StreamSelection, StreamVariant } from '../../modules/maglev-engine/src/MaglevEngine.types';
 import { sizeLabel } from '../../constants/format.ts';
 import type { StreamQuality } from '../../utils/prefs/browser.ts';
+import { languageName, normalizeLanguage } from '../../utils/subtitles/languages.ts';
 
 /** The tallest variant; without heights, the one with the most bandwidth. Null when there are none. */
 export function defaultVariant(variants: readonly StreamVariant[]): StreamVariant | null {
@@ -41,16 +42,16 @@ export function isAudioOnly(v: StreamVariant): boolean {
   return v.height == null && !!v.codecs?.trim() && !VIDEO_CODEC.test(v.codecs);
 }
 
-/** "1080p", "Audio only", or Low / Medium / High quality by bandwidth when the stream gives no height. */
+/** "1080p", "仅音频", or a quality tier by bandwidth when the stream gives no height. */
 export function qualityName(v: StreamVariant, all: readonly StreamVariant[]): string {
   if (v.height != null) return `${v.height}p`;
-  if (isAudioOnly(v)) return 'Audio only';
+  if (isAudioOnly(v)) return '仅音频';
   const blind = all.filter((x) => x.height == null && !isAudioOnly(x)).sort((a, b) => a.bandwidth - b.bandwidth);
-  if (blind.length <= 1) return 'Medium quality';
+  if (blind.length <= 1) return '中等画质';
   const i = blind.findIndex((x) => x.id === v.id);
-  if (i <= 0) return 'Low quality';
-  if (i === blind.length - 1) return 'High quality';
-  return 'Medium quality';
+  if (i <= 0) return '较低画质';
+  if (i === blind.length - 1) return '较高画质';
+  return '中等画质';
 }
 
 /** "1080p · ~1.2 GB" (a stream's size is always an estimate). The size is left out when it is unknown. */
@@ -59,9 +60,15 @@ export function qualityLabel(v: StreamVariant, all: readonly StreamVariant[]): s
   return v.estBytes != null && v.estBytes > 0 ? `${name} · ${sizeLabel(v.estBytes, false)}` : name;
 }
 
-/** The track name, else its language, else "Track N" (N counts from 1). */
+/** Known language names/codes are localized; custom track titles are kept. */
 export function audioLabel(t: StreamAudioTrack, index: number): string {
-  return t.name?.trim() || t.lang?.trim() || `Track ${index + 1}`;
+  const name = t.name?.trim();
+  const lang = t.lang?.trim();
+  const nameCode = name ? normalizeLanguage(name) : null;
+  const langCode = lang ? normalizeLanguage(lang) : null;
+  const code = nameCode ?? langCode;
+  if (code && (!name || nameCode === code)) return languageName(code);
+  return name || `音轨 ${index + 1}`;
 }
 
 /** True when the sheet should ask for an audio language. */

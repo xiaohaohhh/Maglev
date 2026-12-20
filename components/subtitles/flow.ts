@@ -259,11 +259,11 @@ export function noAnswerCount(sources: readonly SubtitleSourceStatus[]): number 
   return failedSources(sources).length;
 }
 
-/** "2 sources didn't respond", the same wording Search uses. Empty when all answered. */
+/** Search uses the same wording. Empty when all sources answered. */
 export function didntRespondLine(sources: readonly SubtitleSourceStatus[]): string {
   const n = failedSources(sources).length;
   if (n === 0) return '';
-  return n === 1 ? "1 source didn't respond" : `${n} sources didn't respond`;
+  return `有 ${n} 个来源未响应`;
 }
 
 // ---------------------------------------------------------------- card icon
@@ -286,11 +286,11 @@ export function sameCardIcon(a: CardIconModel | null | undefined, b: CardIconMod
 
 /** What TalkBack says: the state in words. */
 export function cardIconLabel(m: CardIconModel): string {
-  return `${CARD_ICON_WORDS[m.state] ?? CARD_ICON_WORDS['needs-look']}. Opens subtitles.`;
+  return `${CARD_ICON_WORDS[m.state] ?? CARD_ICON_WORDS['needs-look']}。打开字幕`;
 }
 
-/** The saved toast, e.g. "English subtitles saved". */
-export const savedToast = (lang: string): string => `${languageName(lang)} subtitles saved`;
+/** The saved toast, e.g. "已保存英语字幕". */
+export const savedToast = (lang: string): string => `已保存${languageName(lang)}字幕`;
 
 // ---------------------------------------------------------------- download and save
 

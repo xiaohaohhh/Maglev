@@ -2,6 +2,8 @@
 // Pure TypeScript: no React, no engine, no network. Never throws.
 // Every fact is read from the name; anything the name does not say stays unknown.
 
+import { LANGUAGES } from '../subtitles/languages.ts';
+
 export type SourceKind =
   | 'cam' | 'ts' | 'tc' | 'scr' | 'hdtv' | 'webdl' | 'webrip' | 'web'
   | 'bluray' | 'remux' | 'dvdrip' | 'hdrip' | 'unknown';
@@ -802,8 +804,11 @@ export function subtitleFiles(paths: readonly string[]): { count: number; langua
 
 /** "hindi" → "Hindi". */
 export function languageLabel(want: LanguageWant): string {
-  if (want === 'multi') return 'more than one';
-  return want.charAt(0).toUpperCase() + want.slice(1);
+  if (want === 'multi') return '多音轨';
+  const known = LANGUAGES.find((language) =>
+    language.englishName.toLowerCase() === want.toLowerCase() || language.code.toLowerCase() === want.toLowerCase(),
+  );
+  return known?.name ?? want.charAt(0).toUpperCase() + want.slice(1);
 }
 
 function hasOwnKey<T extends object>(obj: T, key: string): boolean {

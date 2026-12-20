@@ -346,8 +346,8 @@ async function main() {
     check('newest upload first', j.data.results.map((r) => r.uploaded).join('|') === '1 day ago|2 days ago|3 days ago|5 days ago', j.data.results.map((r) => r.uploaded));
     check('rows have the search row shape', j.data.results.every((r) => /^r\d+$/.test(r.id) && typeof r.size_text === 'string' && 'sharing' in r && typeof r.fit === 'string' && Array.isArray(r.flags)), j.data.results[0]);
     check('the first 3 rows are on cards, in the same order', out.results.length === 3 && j.data.results.slice(0, 3).every((r, i) => r.on_card === true && r.id === out.results[i].handle), [out.results.map((c) => c.handle), j.data.results.map((r) => r.id)]);
-    check('progress names the browse', ctx.lines.some(([t, s]) => t === 'Looking at new movies this week' && s === 'running') && ctx.lines.some(([t, s]) => t === 'Looking at new movies this week' && s === 'done'), ctx.lines);
-    check('detail line counts titles and sources', out.detail === '4 titles from 2 sources', out.detail);
+    check('progress names the browse', ctx.lines.some(([t, s]) => t === '正在浏览本周最新电影' && s === 'running') && ctx.lines.some(([t, s]) => t === '正在浏览本周最新电影' && s === 'done'), ctx.lines);
+    check('detail line counts titles and sources', out.detail === '4 个标题，来自 2 个来源', out.detail);
     check('no hashes or magnets in the content', !/magnet:|[0-9a-f]{40}/i.test(out.content));
 
     // Same handle registry and stored entries as search: details and propose_add work.
@@ -380,7 +380,7 @@ async function main() {
     globalThis.fetch = fakeFetch(ROUTES, [], ['knaben']);
     const { runner } = runnerWith();
     const j = parse(await run(runner, 'browse_torrents', { kind: 'movies' }));
-    check('a source that fails is named in notes like search', j.ok && j.data.notes.includes("Knaben didn't answer."), j.data.notes);
+    check('a source that fails is named in notes like search', j.ok && j.data.notes.includes('Knaben 无响应。'), j.data.notes);
     check('the other source still fills the list', j.data.count === 2, j.data.results.map((r) => r.name_untrusted));
   }
   {
@@ -391,15 +391,15 @@ async function main() {
     const out = await run(runner, 'browse_torrents', { kind: 'movies', order: 'new', period: 'week' });
     const j = parse(out);
     check('all rows old: empty result', j.ok && j.data.count === 0 && out.results.length === 0, j.data);
-    check('all rows old: a note says nothing new in that period', j.data.notes.some((n) => /^Nothing new in that period/.test(n)), j.data.notes);
-    check('detail says no titles', out.detail === 'No titles', out.detail);
+    check('all rows old: a note says nothing new in that period', j.data.notes.some((n) => /该时间段内没有新上传的内容/.test(n)), j.data.notes);
+    check('detail says no titles', out.detail === '没有标题', out.detail);
   }
   {
     resetHealth();
     globalThis.fetch = fakeFetch(ROUTES, []);
     const { runner } = runnerWith({ prefs: { enabled: [] } });
     const j = parse(await run(runner, 'browse_torrents', { kind: 'movies' }));
-    check('no source can list the kind: a plain note', j.ok && j.data.count === 0 && j.data.notes.some((n) => /None of your sources can list/.test(n)), j.data.notes);
+    check('no source can list the kind: a plain note', j.ok && j.data.count === 0 && j.data.notes.some((n) => /当前开启的来源无法列出电影/.test(n)), j.data.notes);
   }
   {
     resetHealth();
@@ -407,7 +407,7 @@ async function main() {
     const { runner, w } = runnerWith();
     w.free = 1 * GB;
     const j = parse(await run(runner, 'browse_torrents', { kind: 'movies' }));
-    check('nothing fits: all_too_big and shortfall_text like search', j.data.all_too_big === true && /more space needed/.test(j.data.shortfall_text), j.data);
+    check('nothing fits: all_too_big and shortfall_text like search', j.data.all_too_big === true && /还需要约/.test(j.data.shortfall_text), j.data);
   }
 
   console.log('runner: search_torrents falls back to browse for a generic query');
@@ -418,7 +418,7 @@ async function main() {
     const out = await run(runner, 'search_torrents', { query: 'latest movies', category: 'movies', sort: 'newest' });
     const j = parse(out);
     check('ran browse, not search', w.searchCalls === 0 && j.ok && j.data.kind === 'movies' && j.data.order === 'new' && j.data.period === 'week', j.data);
-    check('adds the note', j.data.notes.includes('Treated as a browse request.'), j.data.notes);
+    check('adds the note', j.data.notes.includes('已将此请求作为分类浏览处理。'), j.data.notes);
     check('cards come back', out.results.length === 3);
     const p = parse(await run(runner, 'search_torrents', { query: 'popular movies', category: 'movies' }));
     check('"popular movies" → order popular', p.data.order === 'popular', p.data);

@@ -25,7 +25,7 @@ import { DEFAULT_NAME_LINES, type NameLines } from "../utils/prefs/transfers";
 import { useSettings } from "../context/SettingsContext";
 import { friendlySavePath, rootFolderLeaf } from "../utils/sortDestination";
 
-const PAUSE_ACTION: TorrentCardAction = { icon: "pause", label: "Pause", kind: "pause" };
+const PAUSE_ACTION: TorrentCardAction = { icon: "pause", label: "暂停", kind: "pause" };
 
 /**
  * Name (two lines by default), one bar, one status line. At the default font size the height never changes
@@ -170,16 +170,16 @@ function TransferCardImpl({
   const canAct = !!action && !selectionMode && !buttonBusy;
   const playRight = spacing.sm + (action ? touch.min : 0);
   const a11yActions = [
-    { name: "activate", label: selectionMode ? (selected ? "Deselect" : "Select") : "Open" },
+    { name: "activate", label: selectionMode ? (selected ? "取消选择" : "选择") : "打开" },
     ...(canAct && action ? [{ name: action.kind, label: action.label }] : []),
     // Remove from the list (files kept, Undo) is always offered to screen readers, whatever the swipe setting says.
-    ...(onRemove && !selectionMode && !actionBusy && !moving ? [{ name: "remove", label: "Remove" }] : []),
+    ...(onRemove && !selectionMode && !actionBusy && !moving ? [{ name: "remove", label: "移除" }] : []),
   ];
   const swipe = swipePlan({ action, busy: actionBusy, moving, selectionMode, enabled: swipeEnabled });
   const onSwipeRight = useCallback((kind: "pause" | "resume") => (kind === "pause" ? onPause(t.id) : onResume(t.id)), [onPause, onResume, t.id]);
   const onSwipeLeft = useCallback(() => onRemove?.(t.id), [onRemove, t.id]);
   const heights = useMemo(() => cardMinHeights(nameLines), [nameLines]);
-  const a11yLabel = `${t.name}, ${status.text}, ${pct.toFixed(0)} percent${selectionMode && selected ? ", selected" : ""}`;
+  const a11yLabel = `${t.name}，${status.text}，${pct.toFixed(0)}%${selectionMode && selected ? "，已选择" : ""}`;
 
   const card = (
     <View style={[styles.card, { minHeight: heights.card }, selected && styles.cardSelected]}>

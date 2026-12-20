@@ -39,7 +39,7 @@ function check(name, cond, extra) {
   l = B.addTo(l, 'https://b.com/p', 'Beta', 2, 'b').list;
   l = B.addTo(l, 'https://c.com/', 'Gamma', 3, 'c').list;
   check('isBookmarkedIn', B.isBookmarkedIn(l, 'https://b.com/p#x') && !B.isBookmarkedIn(l, 'https://b.com/q'));
-  check('rename', B.renameIn(l, 'a', 'New')[0].title === 'New' && B.renameIn(l, 'a', ' ')[0].title === 'a.com');
+  check('rename', B.renameIn(l, 'a', "新")[0].title === "新" && B.renameIn(l, 'a', ' ')[0].title === 'a.com');
   check('move to front and end', B.moveIn(l, 'c', 0).map((x) => x.id).join() === 'c,a,b' && B.moveIn(l, 'a', 99).map((x) => x.id).join() === 'b,c,a');
   check('move unknown id changes nothing', B.moveIn(l, 'nope', 0).map((x) => x.id).join() === 'a,b,c');
   const without = B.removeFrom(l, 'b');
@@ -207,11 +207,12 @@ function check(name, cond, extra) {
 
   console.log('[import copy]');
   const ic = bookmarkCopy.importResult;
-  check('added with duplicates', ic.added(312, 18, 0, 5000) === 'Added 312 bookmarks. 18 were already there.');
-  check('added without duplicates, singular', ic.added(1, 0, 0, 5000) === 'Added 1 bookmark.' && ic.added(2, 1, 0, 5000) === 'Added 2 bookmarks. 1 was already there.');
-  check('all already there', ic.allThere(18) === 'All 18 bookmarks were already there.' && ic.allThere(1) === 'That bookmark was already there.');
-  check('cap reached', ic.added(4982, 0, 30, 5000) === "Added 4,982 bookmarks. The rest didn't fit: Maglev keeps up to 5,000." && ic.full(5000) === 'Bookmarks are full. Maglev keeps up to 5,000.');
-  check('empty and wrong file', ic.empty === 'No bookmarks in this file.' && ic.notBookmarks === "This isn't a bookmarks file. Export bookmarks as HTML from your other browser.");
+  check('added with duplicates', ic.added(312, 18, 0, 5000) === '已添加 312 条书签。另有 18 条已存在。');
+  check('singular counts and optional duplicate notice', ic.added(1, 0, 0, 5000) === '已添加 1 条书签。' && ic.added(2, 1, 0, 5000) === '已添加 2 条书签。另有 1 条已存在。');
+  check('all already there', ic.allThere(18) === '这 18 条书签已存在。' && ic.allThere(1) === '这 1 条书签已存在。');
+  check('cap reached', ic.added(4982, 0, 30, 5000) === '已添加 4,982 条书签。其余未导入，Maglev 最多保存 5,000 条。' && ic.full(5000) === '书签已满，Maglev 最多保存 5,000 条。');
+  check('file read limit', ic.added(1, 0, 0, 5000, 2000) === '已添加 1 条书签。只读取了文件中的前 2,000 条链接。');
+  check('empty and wrong file', ic.empty === '此文件中没有书签。' && ic.notBookmarks === '这不是书签文件。请在其他浏览器中将书签导出为 HTML 文件。');
 
   console.log('[frequent]');
   const rows = [

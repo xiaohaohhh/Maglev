@@ -26,7 +26,7 @@ export default function WhatsNewSettings() {
       ) : (
         sections.map((section, si) => (
           <View key={`${si}-${section.title}`}>
-            {section.title ? <SectionHeader title={section.title} /> : null}
+            {section.title ? <SectionHeader title={aboutExtrasCopy.notes.sectionTitle(section.title)} /> : null}
             <Card>
               {section.items.map((item, i) => (
                 <View key={i} style={[s.item, i > 0 && s.divider]}>

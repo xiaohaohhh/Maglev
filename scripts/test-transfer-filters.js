@@ -88,20 +88,20 @@ async function main() {
   const total = m.debridTotals(job('t', 'downloading', { files: [file('a', 60), file('b', 40), file('c', 500, { chosen: false })] }), [kid('1', 't', { downloaded: 30, downBps: 10 }), kid('2', 't', { downloaded: 20, downBps: 10 })]);
   check('totals use the chosen files and sum the downloads', total.size === 100 && total.downloaded === 50 && total.downBps === 20 && total.eta === 2.5);
 
-  const st = (j, kids = []) => m.debridStatus({ job: j, children: kids }, '3 min', {}, { nowMs: 0 });
-  check('cloud says fetching with a percent and via', st(job('x', 'cloud', { cloudProgress: 0.42 })).text === 'TorBox is fetching it · 42% · via TorBox');
-  check('cloud with no seeds says nobody shares it', st(job('x', 'cloud', { noPeers: true })).lead === "TorBox can't find anyone sharing this yet");
-  check('a copy waiting for its owner to pick files says where to pick', st(job('x', 'cloud', { service: 'realdebrid', error: { code: 'DEBRID_CHOOSE_ON_SERVICE', message: '' } })).lead === 'Choose the files on Real-Debrid first');
-  check('choose says Choose files', st(job('x', 'choose', { files: [file('a', 1), file('b', 1)] })).lead === 'Ready on TorBox · Choose files');
-  check('a waiting job with no link yet says Getting a link', st(job('x', 'downloading')).lead === 'Getting a link from TorBox');
-  check('a file waiting for a fresh link says so', st(job('x', 'downloading', { files: [file('a', 100)] }), [kid('1', 'x', { state: 'needs_link' })]).lead === 'Getting a fresh link from TorBox');
+  const st = (j, kids = []) => m.debridStatus({ job: j, children: kids }, '3 分钟', {}, { nowMs: 0 });
+  check('cloud says fetching with a percent and via', st(job('x', 'cloud', { cloudProgress: 0.42 })).text === 'TorBox 正在获取 · 42% · 通过 TorBox');
+  check('cloud with no seeds says nobody shares it', st(job('x', 'cloud', { noPeers: true })).lead === 'TorBox 暂未找到分享者');
+  check('a copy waiting for its owner to pick files says where to pick', st(job('x', 'cloud', { service: 'realdebrid', error: { code: 'DEBRID_CHOOSE_ON_SERVICE', message: '' } })).lead === '先在 Real-Debrid 选文件');
+  check('choose says Choose files', st(job('x', 'choose', { files: [file('a', 1), file('b', 1)] })).lead === 'TorBox 已就绪 · 选择文件');
+  check('a waiting job with no link yet says Getting a link', st(job('x', 'downloading')).lead === '正在从 TorBox 获取链接');
+  check('a file waiting for a fresh link says so', st(job('x', 'downloading', { files: [file('a', 100)] }), [kid('1', 'x', { state: 'needs_link' })]).lead === '正在从 TorBox 获取新链接');
   const flowing = st(job('x', 'downloading', { files: [file('a', 100)] }), [kid('1', 'x', { downloaded: 25, downBps: 5e6 })]);
-  check('downloading shows time left, percent and the speed', flowing.lead === '3 min left' && flowing.pct === '25%' && flowing.slot === 'speed' && /via TorBox/.test(flowing.amount));
-  check('sign_in and limit read from the table', st(job('x', 'sign_in')).lead === 'Sign in to TorBox again' && st(job('x', 'limit')).lead === 'Your TorBox account is full');
-  check('failed reads the error code', st(job('x', 'failed', { error: { code: 'DEBRID_PLAN', message: '' } })).lead === "Your TorBox plan doesn't allow this");
-  check('a TorBox plan that apps cannot use has its own title, and the size cap its own', st(job('x', 'failed', { error: { code: 'DEBRID_PLAN_NO_APPS', message: '' } })).lead === "Your TorBox plan can't be used from apps" && st(job('x', 'failed', { error: { code: 'DEBRID_TOO_LARGE', message: '' } })).lead === 'Too big for your TorBox plan');
-  check('a busy service says when it tries again', st(job('x', 'cloud', { error: { code: 'DEBRID_UNAVAILABLE', message: '' }, retryAtMs: 120_000 })).lead === "TorBox isn't answering. Trying again in 2 min.");
-  check('done says Downloaded', st(job('x', 'done')).lead === 'Downloaded');
+  check('downloading shows time left, percent and the speed', flowing.lead === '剩余 3 分钟' && flowing.pct === '25%' && flowing.slot === 'speed' && /通过 TorBox/.test(flowing.amount));
+  check('sign_in and limit read from the table', st(job('x', 'sign_in')).lead === '重新登录 TorBox' && st(job('x', 'limit')).lead === 'TorBox 账号已满');
+  check('failed reads the error code', st(job('x', 'failed', { error: { code: 'DEBRID_PLAN', message: '' } })).lead === 'TorBox 方案不支持此操作');
+  check('a TorBox plan that apps cannot use has its own title, and the size cap its own', st(job('x', 'failed', { error: { code: 'DEBRID_PLAN_NO_APPS', message: '' } })).lead === '无法在应用中使用你的 TorBox 方案' && st(job('x', 'failed', { error: { code: 'DEBRID_TOO_LARGE', message: '' } })).lead === '超出你的 TorBox 方案');
+  check('a busy service says when it tries again', st(job('x', 'cloud', { error: { code: 'DEBRID_UNAVAILABLE', message: '' }, retryAtMs: 120_000 })).lead === 'TorBox 暂无响应，将在 2 分钟后重试。');
+  check('done says Downloaded', st(job('x', 'done')).lead === '已下载');
   check('the line never pulses or trails dots', ['checking', 'adding', 'cloud', 'ready', 'removing'].every((p) => !/…|\.\.\./.test(st(job('x', p)).text)));
 
   const acts = (j, kids = []) => m.debridActions({ job: j, children: kids }).map((a) => a.kind).join();
@@ -117,17 +117,17 @@ async function main() {
   check('done offers open and share for one file, Open folder for several, then remove', acts(job('x', 'done'), [kid('1', 'x', { state: 'finished' })]) === 'open,share,remove' && acts(job('x', 'done'), [kid('1', 'x', { state: 'finished' }), kid('2', 'x', { state: 'finished' })]) === 'openFolder,remove');
   const btn = (j, kids = []) => m.debridRowButton({ job: j, children: kids })?.kind ?? null;
   check('a row button shows while working, when a choice is due, and when done; a stopped row has none', btn(job('x', 'downloading'), [kid('1', 'x')]) === 'pause' && btn(job('x', 'choose')) === 'chooseFiles' && btn(job('x', 'done'), [kid('1', 'x', { state: 'finished' })]) === 'open' && ['ask', 'limit', 'sign_in', 'failed', 'cloud', 'removing'].every((p) => btn(job('x', p)) === null));
-  check('a finished torrent of many files offers Open folder', m.debridActions({ job: job('x', 'done'), children: [kid('1', 'x', { state: 'finished' }), kid('2', 'x', { state: 'finished' })] })[0].label === 'Open folder');
+  check('a finished torrent of many files offers Open folder', m.debridActions({ job: job('x', 'done'), children: [kid('1', 'x', { state: 'finished' }), kid('2', 'x', { state: 'finished' })] })[0].label === '打开文件夹');
   check('every debrid status line starts with the cloud', ['checking', 'cloud', 'ask', 'done', 'failed'].every((p) => st(job('x', p)).cloud === true));
-  check('an offline job reads Waiting for a connection', st(job('x', 'downloading', { files: [file('a', 100)] }), [kid('1', 'x', { state: 'paused', pausedBy: 'offline' })]).lead === 'Waiting for a connection');
+  check('an offline job reads Waiting for a connection', st(job('x', 'downloading', { files: [file('a', 100)] }), [kid('1', 'x', { state: 'paused', pausedBy: 'offline' })]).lead === '等待连接');
   const dc = await import('../utils/debridCopy.ts');
-  check('the Remove note says whether the service keeps its copy', dc.debridRemoveNote({ service: 'torbox', phase: 'cloud', addedByMaglev: false }) === 'It stays on TorBox, because it was there before you sent it.' && dc.debridRemoveNote({ service: 'torbox', phase: 'cloud', addedByMaglev: true }) === "It's also removed from TorBox." && dc.debridRemoveNote({ service: 'torbox', phase: 'cloud' }) === null);
+  check('the Remove note says whether the service keeps its copy', dc.debridRemoveNote({ service: 'torbox', phase: 'cloud', addedByMaglev: false }) === '它保留在 TorBox，因为在你发送前就在那里。' && dc.debridRemoveNote({ service: 'torbox', phase: 'cloud', addedByMaglev: true }) === '也会从 TorBox 中移除。' && dc.debridRemoveNote({ service: 'torbox', phase: 'cloud' }) === null);
   check('no debrid word says Maglev for the phone path', !/Download with Maglev|Use Maglev|This phone/.test(JSON.stringify([dc.debridErrorCopy('DEBRID_PLAN', 'torbox'), dc.debridActionLabel('maglev', 'torbox'), dc.debridDetailCopy.askBody('torbox')])));
   check('the 10 GB cap is named only for a Free plan', /10 GB/.test(dc.debridErrorCopy('DEBRID_TOO_LARGE', 'torbox', { freePlan: true }).body) && !/10 GB/.test(dc.debridErrorCopy('DEBRID_TOO_LARGE', 'torbox').body) && !/10 GB/.test(dc.debridErrorCopy('DEBRID_TOO_LARGE', 'torbox', { freePlan: false }).body));
-  check('the no-apps body says what to do', /directly/.test(dc.debridErrorCopy('DEBRID_PLAN_NO_APPS', 'torbox').body) && /paid/.test(dc.debridErrorCopy('DEBRID_PLAN_NO_APPS', 'torbox').body));
+  check('the no-apps body says what to do', /直接下载/.test(dc.debridErrorCopy('DEBRID_PLAN_NO_APPS', 'torbox').body) && /付费方案/.test(dc.debridErrorCopy('DEBRID_PLAN_NO_APPS', 'torbox').body));
   check('every debrid service is marked Experimental', ['torbox', 'alldebrid', 'realdebrid', 'offcloud'].every((s) => dc.isExperimentalService(s)));
   check('removing offers nothing', acts(job('x', 'removing')) === '');
-  check('archives are named when a job holds them', m.debridArchiveLine(job('x', 'done', { files: [file('a.rar', 1), file('b.rar', 1), file('c.rar', 1)] })) === 'Saved as they came: 3 .rar files.');
+  check('archives are named when a job holds them', m.debridArchiveLine(job('x', 'done', { files: [file('a.rar', 1), file('b.rar', 1), file('c.rar', 1)] })) === '按原样保存了 3 个 .rar 文件。');
 
   if (failed) {
     console.error(`\n${failed} failed`);

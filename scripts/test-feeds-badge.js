@@ -51,7 +51,7 @@ check('label 100 is 99+', store.badgeLabel(100) === '99+');
 // Static wiring
 const layout = read('app/(tabs)/_layout.tsx');
 check('TabButton has badge prop', /badge\?: number/.test(layout));
-check('a11y label appends ", N new"', /, \$\{[^}]*\} new/.test(layout));
+check('a11y label appends the Chinese new-item count', /，\$\{badge\} 条新内容/.test(layout));
 check('layout passes useFeedsNewCount to feeds', /useFeedsNewCount\(\)/.test(layout) && /tab\('feeds'[^\n]*feedsNew/.test(layout));
 check('feeds screen publishes the count', /setFeedsNewCount\(/.test(read('app/(tabs)/feeds.tsx')));
 check('feeds.ts re-exports the store', /feedsBadge/.test(read('utils/feeds.ts')));

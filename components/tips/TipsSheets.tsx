@@ -80,7 +80,7 @@ export function StepsSheet({
       </ScrollView>
       <View style={s.stepsActions}>
         {shown?.action.route ? <Button label={shown.action.routeLabel ?? shown.action.label} onPress={onOpen} /> : null}
-        <Button label="Got it" variant={shown?.action.route ? 'ghost' : 'primary'} onPress={onClose} />
+        <Button label="知道了" variant={shown?.action.route ? 'ghost' : 'primary'} onPress={onClose} />
       </View>
     </Sheet>
   );

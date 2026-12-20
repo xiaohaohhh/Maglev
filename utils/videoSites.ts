@@ -6,6 +6,7 @@ import type { AudioCodec, AudioSource } from './audioLadder.ts';
 import type { VideoTags } from '../modules/maglev-engine/src/MaglevEngine.types.ts';
 import { VIDEO_HOST_RULES } from '../constants/videoHosts.generated.ts';
 import { snapchatCopy } from '../constants/copy.ts';
+import { languageName as subtitleLanguageName, normalizeLanguage } from './subtitles/languages.ts';
 
 /**
  * Hosts whose links can be video pages, not files. A subdomain counts (m.youtube.com, www.instagram.com). The list is
@@ -305,50 +306,50 @@ export interface VideoSiteErrorDetails {
 }
 
 /**
- * Plain-English bodies by code (decision: copy only from codes). Kotlin's `QuickShareText.errorBody` holds the same
+ * User-facing bodies by code (decision: copy only from codes). Kotlin's `QuickShareText.errorBody` holds the same
  * words; `scripts/test-video-sites.js` keeps them equal. Where a site is named, this is the text for "no site named"
  * and `videoSiteErrorMessage` puts the site in.
  */
 export const VIDEO_SITE_MESSAGES: Record<VideoSiteErrorCode, string> = {
-  SITE_NOT_SUPPORTED: "No video Maglev can read here. Open it in Maglev's browser to find the video.",
-  SITE_NEEDS_LOGIN: 'This site only shows this video to people who are signed in.',
-  SITE_FAILED: "Couldn't read this video. Try again.",
+  SITE_NOT_SUPPORTED: '这里没有 Maglev 可读取的视频。请在 Maglev 浏览器中打开页面查找视频。',
+  SITE_NEEDS_LOGIN: '此网站仅向已登录用户显示视频。',
+  SITE_FAILED: '无法读取此视频，请重试。',
   /** The page has no video (a picture or text post). Nothing to retry; Maglev's browser can still show the post. */
-  SITE_NO_VIDEO: "There's no video in this post. Open it in Maglev's browser to see it.",
+  SITE_NO_VIDEO: '此帖子中没有视频。请在 Maglev 浏览器中打开查看。',
   /** The page lists video, but none of it is a file Maglev can save. The browser may still find one. */
-  SITE_NO_FORMAT: "The site offers it in a way Maglev can't save yet. Open it in Maglev's browser to look for another copy.",
-  VIDEO_SITES_UNAVAILABLE: "Video sites aren't available in this build.",
+  SITE_NO_FORMAT: '此网站提供的视频格式暂不支持保存。请在 Maglev 浏览器中打开，查找其他版本。',
+  VIDEO_SITES_UNAVAILABLE: '当前版本无法使用视频网站功能。',
   /**
    * The read failed while the copy that came with the app still runs (a fresh install that hasn't reached Wi-Fi yet).
    * The screen offers Update now, which may use mobile data because the person asked for it.
    */
   VIDEO_SITES_OUTDATED:
-    'Video support still runs the version that came with the app, and sites refuse it. Maglev gets the new one by itself on Wi-Fi, or tap Update now.',
+    '视频网站支持仍是应用自带的旧版本，网站已拒绝访问。Maglev 会在连接 Wi-Fi 后自动更新，你也可以点按“立即更新”。',
   /** Only HLS or DASH pieces: the browser's Find videos can save the stream. */
-  SITE_STREAM_ONLY: "This site sends the video in small pieces. Open it in Maglev's browser, play it, then tap the video in Find videos.",
-  SITE_PROTECTED: "The site locks this video, so Maglev can't save it.",
-  SITE_UNAVAILABLE: 'It may be private, removed or blocked where you are.',
-  SITE_UPCOMING: "Try again once it's out.",
-  STREAM_LIVE: 'Maglev can save it once the stream has ended.',
-  PLAYLIST_EMPTY: "It's empty, or every video in it is private or removed.",
-  READ_TIMEOUT: "The site didn't answer in time. Try again.",
-  LAN_ADDRESS: "Maglev doesn't read video from addresses on your own network.",
+  SITE_STREAM_ONLY: '此网站将视频拆成小片段传输。请在 Maglev 浏览器中打开并播放，再到“查找视频”中点按视频。',
+  SITE_PROTECTED: '此视频受到网站保护，Maglev 无法保存。',
+  SITE_UNAVAILABLE: '视频可能是私有内容、已删除，或在你所在地区被屏蔽。',
+  SITE_UPCOMING: '视频发布后再试。',
+  STREAM_LIVE: '直播结束后，Maglev 就能保存。',
+  PLAYLIST_EMPTY: '播放列表为空，或其中的视频均为私有或已删除。',
+  READ_TIMEOUT: '网站响应超时，请重试。',
+  LAN_ADDRESS: 'Maglev 不会读取本地网络设备上的视频。',
   /** Snapchat's reader is broken until it updates itself: nothing to retry now, and the browser can't save it either. */
   SITE_SNAPCHAT_DOWN: snapchatCopy.down,
   /** A Snapchat story or profile: no reader saves these. */
   SITE_SNAPCHAT_STORY: snapchatCopy.story,
-  SITE_SIGN_IN_REFUSED: "Your account can't watch this video. It may be for members only or private.",
-  SITE_BLOCKED_WITH_SIGN_IN: "YouTube blocked this video even with your account. Signing in again won't help. Try again later.",
-  SITE_RATE_LIMITED: 'YouTube is limiting your account or connection for up to an hour. Try again later.',
+  SITE_SIGN_IN_REFUSED: '你的账号无法观看此视频。视频可能仅限会员观看或设为私有。',
+  SITE_BLOCKED_WITH_SIGN_IN: '即使使用你的账号，YouTube 仍拒绝播放此视频。重新登录也无济于事，请稍后再试。',
+  SITE_RATE_LIMITED: 'YouTube 限制了你的账号或网络连接，最长可能持续一小时，请稍后重试。',
   SIGN_IN_PRIVATE:
-    "Turn off private browsing to use your account. On this phone, turning it off also signs you out of every site in Maglev's browser.",
-  SIGN_IN_BROWSER_UNSUPPORTED: "Maglev's browser can't share its sign-in on this phone.",
-  SIGN_IN_MISSING: 'This site only shows this video to people who are signed in.',
-  SIGN_IN_FILE_UNREADABLE: "Maglev can't open the cookies file you imported any more.",
-  SIGN_IN_UNAVAILABLE: "Maglev couldn't use your account just now. Try again.",
-  NETWORK: 'Connect to the internet, then try again.',
+    '请关闭无痕浏览后再使用账号。在此手机上，关闭无痕浏览也会退出 Maglev 浏览器中的所有网站账号。',
+  SIGN_IN_BROWSER_UNSUPPORTED: '此手机上的 Maglev 浏览器无法共享登录状态。',
+  SIGN_IN_MISSING: '此网站仅向已登录用户显示视频。',
+  SIGN_IN_FILE_UNREADABLE: 'Maglev 无法再打开你导入的 Cookie 文件。',
+  SIGN_IN_UNAVAILABLE: 'Maglev 暂时无法使用你的账号，请重试。',
+  NETWORK: '请连接互联网后重试。',
   /** YouTube needs the JavaScript engine the app ships, and it doesn't run on this phone: a newer reader can't help. */
-  SITE_JS_ENGINE_FAILED: "YouTube needs a part of Maglev that doesn't run on this phone. Reinstalling Maglev may fix it.",
+  SITE_JS_ENGINE_FAILED: 'YouTube 需要的 Maglev 组件无法在此手机上运行，重新安装 Maglev 可能可以解决。',
 };
 
 /** The read failed because video support still runs the copy that came with the app: offer Update now. */
@@ -463,15 +464,16 @@ export function videoSiteErrorMessage(code: string | undefined, details?: VideoS
   const site = details?.site?.trim() || null;
   switch (known) {
     case 'SITE_NEEDS_LOGIN':
-      return `${site ?? 'This site'} only shows this ${post ? 'post' : 'video'} to people who are signed in.`;
+      if (!site && !post) return VIDEO_SITE_MESSAGES.SITE_NEEDS_LOGIN;
+      return `${site ? `${site} ` : '此网站'}只向已登录用户显示此${post ? '帖子' : '视频'}。`;
     case 'SITE_SIGN_IN_REFUSED':
       return post
-        ? `Your ${site ? `${site} ` : ''}account can't see this post. It may be for members only or private.`
-        : `Your ${site ? `${site} ` : ''}account can't watch this video. It may be for members only or private.`;
+        ? `你的${site ? ` ${site} ` : ''}账号无法查看此帖子。内容可能仅限会员观看或已设为私有。`
+        : `你的${site ? ` ${site} ` : ''}账号无法观看此视频。内容可能仅限会员观看或已设为私有。`;
     case 'SIGN_IN_MISSING':
       return details?.source === 'file'
-        ? `The cookies file you imported has nothing for ${site ?? 'this site'}.`
-        : `${site ?? 'This site'} only shows this ${post ? 'post' : 'video'} to people who are signed in.`;
+        ? `你导入的 Cookie 文件中没有 ${site ?? '此网站'} 的登录信息。`
+        : `${site ? `${site} ` : '此网站'}只向已登录用户显示此${post ? '帖子' : '视频'}。`;
     default: {
       const text = VIDEO_SITE_MESSAGES[known] ?? VIDEO_SITE_MESSAGES.SITE_FAILED;
       // Only the general failure names the kind of page; every other message already says what is wrong.
@@ -489,7 +491,7 @@ export function isPostLink(url: string): boolean {
   return name !== null && POST_SITE_NAMES.has(name);
 }
 
-const POST_FAILED_MESSAGE = "Couldn't read this post. Try again.";
+const POST_FAILED_MESSAGE = '无法读取此帖子，请重试。';
 
 interface RawFormat {
   format_id?: string;
@@ -721,7 +723,7 @@ function labelFor(prefix: string, est: number | null, exact: boolean): string {
 
 /** Audio only taken out of a video: the number is what is downloaded, the m4a that comes out is smaller. Always an estimate. */
 function extractLabel(est: number | null): string {
-  return est ? `Audio only · downloads ${sizeLabel(est, false)}` : 'Audio only · —';
+  return est ? `仅音频 · 下载 ${sizeLabel(est, false)}` : '仅音频 · —';
 }
 
 /**
@@ -736,7 +738,7 @@ function sizesTrusted(r: Record<string, unknown>): boolean {
   return page ? isVideoSiteUrl(page) : true;
 }
 
-/** #352's chip label: "Small (4 MB)", or the word alone when the size is unknown. */
+/** #352's chip label: "较小文件（4 MB）", or the word alone when the size is unknown. */
 function audioChipLabel(word: string, est: number | null, exact: boolean): string {
   return est ? `${word} (${sizeLabel(est, exact)})` : word;
 }
@@ -770,7 +772,7 @@ function audioOption(tier: SoundQuality, c: Cand): VideoSiteAudioOption {
   return {
     tier,
     id: String(c.fmt.format_id ?? `audio-${c.index}`),
-    label: audioChipLabel(tier === 'small' ? 'Small' : 'Normal', est, isExactSize(c.fmt)),
+    label: audioChipLabel(tier === 'small' ? '较小文件' : '标准音质', est, isExactSize(c.fmt)),
     abrKbps: num(c.fmt.abr) ?? num(c.fmt.tbr),
     estBytes: est,
     sizeExact: est !== null && isExactSize(c.fmt),
@@ -1052,7 +1054,7 @@ export function buildVideoSiteInfo(raw: unknown, pick: SoundPick = {}): VideoSit
     // H.264 plays everywhere and joins fastest; VP9 and AV1 only win at a height H.264 doesn't reach.
     const plain = here.filter((c) => mimeForCodec(c.fmt.vcodec) === 'video/avc');
     const video = single ? null : best(plain.length ? plain : here);
-    const prefix = h ? `${h}p` : 'Video';
+    const prefix = h ? `${h}p` : '视频';
     if (single) {
       const est = singleEstimate(single.fmt);
       const exact = est !== null && isExactSize(single.fmt);
@@ -1129,7 +1131,7 @@ export function buildVideoSiteInfo(raw: unknown, pick: SoundPick = {}): VideoSit
     const est = sizeOf(sound.fmt);
     options.push({
       id: `audio-${sound.fmt.format_id ?? sound.index}`,
-      label: labelFor('Audio only', est, est !== null && isExactSize(sound.fmt)),
+      label: labelFor('仅音频', est, est !== null && isExactSize(sound.fmt)),
       height: null,
       audioOnly: true,
       ext: 'm4a',
@@ -1185,7 +1187,7 @@ export function buildVideoSiteInfo(raw: unknown, pick: SoundPick = {}): VideoSit
       const est = streamSizeOf(c.fmt, duration);
       rows.push({
         id: String(c.fmt.format_id ?? `stream-${c.index}`),
-        label: labelFor(h ? `${h}p` : 'Video', est, false),
+        label: labelFor(h ? `${h}p` : '视频', est, false),
         height: h,
         audioOnly: false,
         ext: 'mp4',
@@ -1206,7 +1208,7 @@ export function buildVideoSiteInfo(raw: unknown, pick: SoundPick = {}): VideoSit
       const est = streamSizeOf(c.fmt, duration);
       options.push({
         id: `audio-${c.fmt.format_id ?? c.index}`,
-        label: labelFor('Audio only', est, false),
+      label: labelFor('仅音频', est, false),
         height: null,
         audioOnly: true,
         ext: 'm4a',
@@ -1410,11 +1412,11 @@ export function applySoundQuality(info: VideoSiteInfo, tier: SoundQuality): Vide
       const aBytes = pickedAudio.estBytes;
       const estBytes = vBytes !== null && aBytes !== null ? vBytes + aBytes : null;
       const sizeExact = estBytes !== null && (o.videoSizeExact ?? false) && pickedAudio.sizeExact;
-      const prefix = o.height ? `${o.height}p${o.hdr ? ' HDR' : ''}` : 'Video';
+      const prefix = o.height ? `${o.height}p${o.hdr ? ' HDR' : ''}` : '视频';
       return { ...o, audio: pickedAudio.part, estBytes, sizeExact, label: labelFor(prefix, estBytes, sizeExact), sound: pickedAudio.tier };
     }
     if (o.audioOnly && !o.extractAudio) {
-      return { ...o, video: pickedAudio.part, estBytes: pickedAudio.estBytes, sizeExact: pickedAudio.sizeExact, label: labelFor('Audio only', pickedAudio.estBytes, pickedAudio.sizeExact), sound: pickedAudio.tier };
+      return { ...o, video: pickedAudio.part, estBytes: pickedAudio.estBytes, sizeExact: pickedAudio.sizeExact, label: labelFor('仅音频', pickedAudio.estBytes, pickedAudio.sizeExact), sound: pickedAudio.tier };
     }
     return o;
   });
@@ -1468,16 +1470,16 @@ const LANGUAGE_NAMES: Record<string, string> = {
   vi: 'Vietnamese', zh: 'Chinese',
 };
 
-/** A language code as a name in the app's language ("es-419" → "Spanish (Latin America)"), else the code. */
+/** A language code as a name in the app's language ("es-419" → "西班牙语（拉丁美洲）"), else the code. */
 export function languageName(code: string | null | undefined): string {
   const c = (code ?? '').trim();
   if (!c) return '';
-  const regional = regionalName(c);
-  if (regional) return regional;
+  const normalized = normalizeLanguage(c);
+  if (normalized) return subtitleLanguageName(normalized);
   try {
     const DN = (Intl as unknown as { DisplayNames?: new (l: string[], o: { type: string }) => { of(x: string): string | undefined } }).DisplayNames;
     if (DN) {
-      const name = new DN(['en'], { type: 'language' }).of(c);
+      const name = new DN(['zh-CN'], { type: 'language' }).of(c);
       if (name && name.toLowerCase() !== c.toLowerCase()) return name;
     }
   } catch {
@@ -1486,42 +1488,23 @@ export function languageName(code: string | null | undefined): string {
   return LANGUAGE_NAMES[c.toLowerCase().split('-')[0]] ?? c;
 }
 
-/**
- * Sites dub into both written forms of Chinese (and into Brazilian and European Portuguese, Latin American and
- * Spain Spanish). Without Intl.DisplayNames (Hermes has none) the base-language table would name both "Chinese", so
- * the sound-language sheet showed two identical rows.
- */
-function regionalName(code: string): string | null {
-  const parts = code.toLowerCase().replace(/_/g, '-').split('-');
-  const rest = parts.slice(1);
-  if (parts[0] === 'zh') {
-    if (rest.includes('hant') || rest.some((p) => p === 'tw' || p === 'hk' || p === 'mo')) return 'Chinese (Traditional)';
-    if (rest.includes('hans') || rest.some((p) => p === 'cn' || p === 'sg')) return 'Chinese (Simplified)';
-  }
-  if (parts[0] === 'pt' && rest.includes('br')) return 'Portuguese (Brazil)';
-  if (parts[0] === 'pt' && rest.includes('pt')) return 'Portuguese (Portugal)';
-  if (parts[0] === 'es' && rest.includes('419')) return 'Spanish (Latin America)';
-  if (parts[0] === 'es' && rest.includes('es')) return 'Spanish (Spain)';
-  return null;
-}
-
 /** A track's name for the list: its language, or "Track 3" when it has none. */
 export function soundLanguageName(t: VideoSiteAudioTrack): string {
-  return languageName(t.language) || `Track ${t.position + 1}`;
+  return languageName(t.language) || `音轨 ${t.position + 1}`;
 }
 
-/** The Sound language row's value: "English (original)", "English · Audio description". */
+/** The Sound language row's value includes the localized track name and role. */
 export function soundLanguageLabel(t: VideoSiteAudioTrack): string {
   const name = soundLanguageName(t);
-  if (t.isDescription) return `${name} · Audio description`;
-  return t.isOriginal ? `${name} (original)` : name;
+  if (t.isDescription) return `${name} · 描述音轨`;
+  return t.isOriginal ? `${name}（原声）` : name;
 }
 
 /** The tag a row shows in the language sheet: Original only at rank 10, Dubbed for the other ranked tracks. */
-export function soundLanguageTag(t: VideoSiteAudioTrack): 'Original' | 'Dubbed' | 'Audio description' | null {
-  if (t.isDescription) return 'Audio description';
-  if (t.isOriginal) return 'Original';
-  return t.rank !== null && t.rank < 5 ? 'Dubbed' : null;
+export function soundLanguageTag(t: VideoSiteAudioTrack): '原声' | '配音' | '描述音轨' | null {
+  if (t.isDescription) return '描述音轨';
+  if (t.isOriginal) return '原声';
+  return t.rank !== null && t.rank < 5 ? '配音' : null;
 }
 
 /**

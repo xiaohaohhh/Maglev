@@ -12,16 +12,16 @@ function check(name, cond) {
 }
 
 (async () => {
-  const copy = await import(path.join(root, 'constants/clipboardCopy.ts'));
-  const prefs = await import(path.join(root, 'utils/prefs/clipboard.ts'));
+  const copy = await import('../constants/clipboardCopy.ts');
+  const prefs = await import('../utils/prefs/clipboard.ts');
 
-  check('title', copy.clipboardCopy.title === 'Download the copied link?');
-  check('buttons', copy.clipboardCopy.download === 'Download' && copy.clipboardCopy.notNow === 'Not now');
-  check('setting title', copy.clipboardCopy.settingTitle === 'Offer to download copied links');
-  check('setting subtitle', /when you open Maglev with a link copied/i.test(copy.clipboardCopy.settingSubtitle) && /Android shows a notice/.test(copy.clipboardCopy.settingSubtitle) && copy.clipboardCopy.settingSubtitle.length <= 90);
+  check('title', copy.clipboardCopy.title === '下载已复制的链接？');
+  check('buttons', copy.clipboardCopy.download === '下载' && copy.clipboardCopy.notNow === '稍后再说');
+  check('setting title', copy.clipboardCopy.settingTitle === '提议下载复制的链接');
+  check('setting subtitle is Chinese', copy.clipboardCopy.settingSubtitle === '你带着复制的链接打开 Maglev 时会询问。Android 读取时显示提示。' && copy.clipboardCopy.settingSubtitle.length <= 90);
 
   const hash = 'magnet:?xt=urn:btih:0123456789abcdef0123456789abcdef01234567';
-  check('magnet without name never shows the hash', copy.clipboardLabel(hash) === 'Torrent from your clipboard');
+  check('magnet without name never shows the hash', copy.clipboardLabel(hash) === '来自剪贴板的种子');
   check('magnet dn name', copy.clipboardLabel(hash + '&dn=Big+Buck%20Bunny&tr=x') === 'Big Buck Bunny');
   check('http file name', copy.clipboardLabel('https://www.example.com/a/movie.mp4?x=1') === 'movie.mp4');
   check('http host when no file', copy.clipboardLabel('https://www.example.com/watch') === 'example.com');
@@ -40,11 +40,11 @@ function check(name, cond) {
   prefs.dismissClip(http);
   check('dismissed text remembered', prefs.isDismissedClip(http) === true && prefs.isDismissedClip(' ' + http + ' ') === true);
   check('another text is not dismissed', prefs.isDismissedClip('https://e.com/other.zip') === false);
-  const { kvGet } = await import(path.join(root, 'utils/prefs/kv.ts'));
+  const { kvGet } = await import('../utils/prefs/kv.ts');
   check('stored in kv (survives restart)', typeof kvGet(prefs.DISMISSED_CLIP_KEY) === 'string');
 
   const ctx = read('context/EngineContext.tsx');
-  check('checkClipboard returns before reading when off', /checkClipboard = useCallback\(async \(\) => \{\s*\/\/ Off.*\n\s*if \(!getCatchCopiedLinks\(\)\) \{\s*setClipboardMagnet\(null\);\s*return;\s*\}\s*try \{\s*const content = await Clipboard/.test(ctx));
+  check('checkClipboard returns before reading when off', /checkClipboard = useCallback\(async \(\) => \{\s*\/\/ Off.*\r?\n\s*if \(!getCatchCopiedLinks\(\)\) \{\s*setClipboardMagnet\(null\);\s*return;\s*\}\s*try \{\s*const content = await Clipboard/.test(ctx));
 
   const idx = read('app/(tabs)/index.tsx');
   check('index routes through clipboardRoute', /router\.push\(clipboardRoute\(clipboardMagnet\)\)/.test(idx));

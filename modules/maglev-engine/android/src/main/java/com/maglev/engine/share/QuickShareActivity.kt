@@ -657,7 +657,7 @@ class QuickShareActivity : Activity() {
                     else -> host(cls.source) ?: ""
                 }
                 val sizeText = when {
-                    info.sizeBytes != null -> size(info.sizeBytes!!) + (info.fileCount?.takeIf { it > 1 }?.let { " · $it files" } ?: "")
+                    info.sizeBytes != null -> size(info.sizeBytes!!) + (info.fileCount?.takeIf { it > 1 }?.let { " · ${QuickShareText.fileCount(it)}" } ?: "")
                     !loaded -> QuickShareText.GETTING_DETAILS
                     else -> QuickShareText.SIZE_UNKNOWN
                 }
@@ -666,7 +666,7 @@ class QuickShareActivity : Activity() {
                 val low = lowSpace
                 when {
                     engineFailed -> CardState(Glyph.WARNING, title, detail, null, QuickShareText.ENGINE_FAILED, close, open)
-                    e != null -> CardState(glyph, title, "${QuickShareText.ALREADY_IN} · ${e.percent}% done", null, null, open, null)
+                    e != null -> CardState(glyph, title, QuickShareText.alreadyProgress(e.percent), null, null, open, null)
                     low != null -> CardState(
                         Glyph.WARNING, title, detail, folderName(), QuickShareText.notEnoughSpace(size(low.shortfallBytes), low.othersPending),
                         CardButton(CardAction.DOWNLOAD_ANYWAY, QuickShareText.DOWNLOAD_ANYWAY, !adding),
@@ -839,7 +839,7 @@ class QuickShareActivity : Activity() {
     private fun copyDetails() {
         try {
             val cm = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-            cm.setPrimaryClip(ClipData.newPlainText("Maglev share details", shape))
+            cm.setPrimaryClip(ClipData.newPlainText(QuickShareText.DETAILS_CLIP_LABEL, shape))
             Toast.makeText(this, QuickShareText.DETAILS_COPIED, Toast.LENGTH_SHORT).show()
         } catch (e: Exception) {
             // Nothing else to do: the card stays.

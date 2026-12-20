@@ -64,11 +64,11 @@ export function CloudflareSolverSheet({
       if (done.current) return;
       const why = solveVerdict(cookies, before.current, onCheckPage.current);
       if (!why) {
-        log(`staying open: clearance ${clearanceValue(cookies) ? (clearanceValue(cookies) === before.current ? 'is the old one' : 'found, page still checking') : 'not set yet'}`);
+        log(`保持页面打开：验证凭据${clearanceValue(cookies) ? (clearanceValue(cookies) === before.current ? '仍是旧值' : '已更新，页面仍在检查') : '尚未生成'}`);
         return;
       }
       if (!ua.current) return; // the message handler retries once the User-Agent arrives
-      log(`closing: ${why}`);
+      log(`关闭验证页：${why}`);
       done.current = true;
       setClearance(hostOf(solverUrl), ua.current);
       onSolved();
@@ -92,13 +92,13 @@ export function CloudflareSolverSheet({
         // Whatever clearance is there was refused (the sheet only opens after a new check), so drop it before loading.
         await clearCookies([solverUrl]);
         if (clearanceValue(await getCookies(solverUrl)) === null) before.current = null;
-        log('removed an old clearance before loading');
+        log('加载前已清除旧的验证凭据');
       }
       if (alive) setReady(true);
     })();
     const t = setTimeout(() => {
       if (!done.current) {
-        log('timed out');
+        log('验证超时');
         setTimedOut(true);
       }
     }, SOLVE_TIMEOUT_MS);
@@ -129,9 +129,9 @@ export function CloudflareSolverSheet({
       <View style={[styles.root, { paddingTop: insets.top, paddingBottom: Math.max(insets.bottom, spacing.md) }]} accessibilityViewIsModal>
         <View style={styles.head}>
           <Text style={styles.title} accessibilityRole="header">
-            {`Check ${providerName}`}
+            {`验证 ${providerName}`}
           </Text>
-          {hasWebView ? <Text style={styles.caption}>Cloudflare is checking that you're a person. If a box appears, tick it.</Text> : null}
+          {hasWebView ? <Text style={styles.caption}>Cloudflare 正在确认你是真人。如果出现复选框，请勾选。</Text> : null}
         </View>
         <View style={styles.web}>
           {!hasWebView ? (
@@ -154,10 +154,10 @@ export function CloudflareSolverSheet({
           ) : null}
         </View>
         <View style={styles.foot}>
-          {timedOut && hasWebView ? <Text style={styles.error}>Didn't finish. Try again or close.</Text> : null}
+          {timedOut && hasWebView ? <Text style={styles.error}>验证未完成，请重试或关闭。</Text> : null}
           <View style={styles.actions}>
-            {timedOut && hasWebView ? <Button label="Try again" variant="secondary" onPress={() => setAttempt((n) => n + 1)} /> : null}
-            <Button label="Close" variant={!hasWebView ? 'primary' : timedOut ? 'ghost' : 'secondary'} onPress={onClose} />
+            {timedOut && hasWebView ? <Button label="重试" variant="secondary" onPress={() => setAttempt((n) => n + 1)} /> : null}
+            <Button label="关闭" variant={!hasWebView ? 'primary' : timedOut ? 'ghost' : 'secondary'} onPress={onClose} />
           </View>
         </View>
       </View>

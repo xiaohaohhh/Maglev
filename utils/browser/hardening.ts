@@ -18,8 +18,8 @@ export function downloadTapped(tapAgeMs: number | null, usesSoFar: number, userL
 const DOWNLOAD_VOUCH_MS = 30_000;
 
 /** Shown when a download is held. A download is never held silently, and the view still lists it in Files. */
-export const DOWNLOAD_HELD_NOTICE = 'A download was held. Open Files to save it.';
-export const DOWNLOAD_HELD_ACTION = 'Open';
+export const DOWNLOAD_HELD_NOTICE = '下载已暂缓，请打开文件列表并保存。';
+export const DOWNLOAD_HELD_ACTION = '打开';
 
 /** The save sheet opens only for a download the user asked for. An event with no `tapped` (an old build) counts as asked for. */
 export const opensSaveSheet = (tapped: boolean | undefined): boolean => tapped !== false;
@@ -140,4 +140,4 @@ export type FoundHintState = 'idle' | 'shown' | 'done';
 /** The hint is due once per page: files found, the tray not opened, not shown yet. */
 export const foundHintDue = (count: number, state: FoundHintState, trayOpen: boolean): boolean => count > 0 && state === 'idle' && !trayOpen;
 
-export const foundHintText = (count: number): string => `Maglev found ${count} ${count === 1 ? 'file' : 'files'} on this page`;
+export const foundHintText = (count: number): string => `Maglev 在此页面发现 ${count} 个文件`;

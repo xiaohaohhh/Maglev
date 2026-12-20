@@ -65,13 +65,13 @@ async function main() {
 
   console.log('settings row and search');
   const q = read('components/settings/QueueSection.tsx');
-  check('row label', /label="Give up on a stuck torrent after"/.test(q));
-  check('options 10 min, 30 min, 1 hour, 6 hours, Never', ['10 min', '30 min', '1 hour', '6 hours', 'Never'].every((l) => q.includes(`label: '${l}'`)));
+  check('row label', /label="卡住的种子放弃时限"/.test(q));
+  check('options 10 分钟、30 分钟、1 小时、6 小时和从不', ['10 分钟', '30 分钟', '1 小时', '6 小时', '从不'].every((l) => q.includes(`'${l}'`) || q.includes(`"${l}"`)));
   check('row writes peerTimeoutMins', /peerTimeoutMins: v/.test(q));
-  const entry = SETTINGS_INDEX.find((x) => x.title === 'Give up on a stuck torrent after');
+  const entry = SETTINGS_INDEX.find((x) => x.title === '卡住的种子放弃时限');
   check('search entry exists on the speed page', !!entry && entry.page === 'speed');
-  for (const kw of ['timeout', 'peers', 'stalled', 'stuck', 'waiting']) {
-    check(`searching "${kw}" finds it`, searchSettings(kw).some((r) => (r.entry ?? r).title === 'Give up on a stuck torrent after'));
+  for (const kw of ['超时', '节点', '卡住', '等待', '找不到人']) {
+    check(`搜索“${kw}”可找到该设置`, searchSettings(kw).some((r) => (r.entry ?? r).title === '卡住的种子放弃时限'));
   }
 
   console.log('Rust wiring');

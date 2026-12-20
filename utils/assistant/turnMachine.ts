@@ -36,36 +36,36 @@ export type TurnKind = 'idle' | 'requesting' | 'streaming' | 'runningTools' | 'a
 
 /** Fixed copy. */
 export const COPY = {
-  notEnabled: 'Turn on the Assistant in Settings first.',
-  noWarning: 'Read the Assistant notice in Settings first.',
-  noKey: 'Add an API key in Settings → Assistant.',
+  notEnabled: '请先在设置中开启助手。',
+  noWarning: '请先阅读设置中的助手须知。',
+  noKey: '请在设置 → 助手中添加 API 密钥。',
   // `{provider}` is filled with the provider's name by the chat controller when it shows the error.
-  checkKey: "{provider} didn't accept your key. Sign in again in Settings → Assistant.",
-  noCredits: 'Your {provider} account is out of credit. Add credit on their site, or pick a free model in Settings.',
-  rateLimited: 'Rate limited. Try again in a minute.',
-  rateLimitedLong: "You've hit this model's limit for now. Try again later, or pick another model.",
-  dailyLimit: "You've used today's free requests on OpenRouter (50 a day). They reset tomorrow, or adding $10 of credit there raises the limit to 1000 a day.",
-  noTools: "This model can't use Maglev's tools. Pick another model in Settings → Assistant.",
-  modelGone: "That model isn't available any more. Pick another in Settings → Assistant.",
-  tooMuch: 'That was too much for this model. Clear the chat or ask a shorter question.',
-  toolBroken: 'The model sent a broken request. Try again.',
-  portal: "Couldn't reach the AI service. If you're on public Wi-Fi, open your browser to sign in to it.",
-  noAnswer: "The model didn't answer. Try again.",
-  stoppedAway: 'Stopped when you left Maglev.',
-  stopped: "I hit my limit for one question. Here's what I found. Ask me to keep going.",
-  answerTooLong: 'The answer was too long. Ask a narrower question.',
-  oneDelete: 'Only one delete per question. Ask again after this one.',
-  tooManyProposals: 'That is enough proposals for one question. Ask again after these.',
-  tooManyDetails: 'I already looked at two results. Ask again to see more.',
-  outOfSteps: 'No steps left for this question.',
-  cancelled: 'cancelled',
-  toolTimeout: 'That took too long.',
-  tooLong: 'That message is too long. Try a shorter one.',
-  network: "Couldn't reach the provider. Check your connection.",
-  providerDown: 'The provider is having trouble. Try again later.',
-  rejected: 'The AI service refused this message. Try again, or pick another model in Settings.',
+  checkKey: '服务商 {provider} 不接受此密钥。请在设置 → 助手中重新登录。',
+  noCredits: '你的 {provider} 账户余额不足。请前往其网站充值，或在设置中选择免费模型。',
+  rateLimited: '请求过于频繁，请一分钟后重试。',
+  rateLimitedLong: '此模型目前已达到调用上限。请稍后重试，或更换模型。',
+  dailyLimit: '你今天已用完 OpenRouter 免费调用次数（每天 50 次）。明天会重置；也可在 OpenRouter 充值 10 美元，将上限提高到每天 1000 次。',
+  noTools: '此模型无法使用 Maglev 的操作功能。请在设置 → 助手中更换模型。',
+  modelGone: '此模型已不可用。请在设置 → 助手中更换模型。',
+  tooMuch: '请求内容超出此模型的处理范围。请清空对话或缩短问题。',
+  toolBroken: '模型发送了无效请求，请重试。',
+  portal: '无法连接 AI 服务。若你使用公共 Wi-Fi，请打开浏览器登录网络。',
+  noAnswer: '模型没有回复，请重试。',
+  stoppedAway: '离开 Maglev 时已停止。',
+  stopped: '此问题的处理次数已达上限。以下是目前找到的内容；如需继续，请告诉我。',
+  answerTooLong: '回复太长，请缩小问题范围。',
+  oneDelete: '每个问题最多只能删除一项。该操作完成后可再次请求。',
+  tooManyProposals: '本次问题的操作建议已达上限。请先处理这些建议，再继续提问。',
+  tooManyDetails: '已查看两项结果。若要查看更多，请再次提问。',
+  outOfSteps: '此问题没有剩余步骤。',
+  cancelled: '已取消',
+  toolTimeout: '处理超时。',
+  tooLong: '消息太长，请缩短后重试。',
+  network: '无法连接服务商，请检查网络连接。',
+  providerDown: '服务商暂时无法响应，请稍后重试。',
+  rejected: 'AI 服务拒绝了此消息。请重试，或在设置中更换模型。',
   providerStopped: PROVIDER_STOPPED,
-  toolMissing: 'The tool did not return a result.',
+  toolMissing: '工具没有返回结果。',
 } as const;
 
 export interface TurnConfig {
@@ -500,7 +500,7 @@ function toolCallsDone(s: TurnState, calls: AssistantToolCall[], truncated: bool
       entry.content = withNote(JSON.stringify({ status: 'proposed', card_id: cardId }), entry.note);
       return;
     }
-    entry.content = toolError('There is no tool with that name.');
+    entry.content = toolError('找不到此操作。');
   });
 
   const assistant: ChatMessage = { role: 'assistant', content: s.streamText || null, tool_calls: toolCalls };

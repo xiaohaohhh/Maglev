@@ -12,12 +12,12 @@ export interface ErrorActions {
   secondary?: ErrorAction;
 }
 
-const DISK_FULL: ErrorActions = { message: 'Storage full.', primary: 'freeSpace', secondary: 'move' };
-const PERMISSION: ErrorActions = { message: "Maglev can't write to this folder.", primary: 'pickFolder' };
-const FILES_MISSING: ErrorActions = { message: 'Some files are missing.', primary: 'filesMissing' };
-const STORAGE_UNAVAILABLE: ErrorActions = { message: "The SD card isn't there.", primary: 'none', secondary: 'move' };
-const NETWORK: ErrorActions = { message: "Can't reach anyone right now.", primary: 'retry' };
-const INTERNAL: ErrorActions = { message: 'Something went wrong.', primary: 'retry', secondary: 'recheck' };
+const DISK_FULL: ErrorActions = { message: '存储空间已满。', primary: 'freeSpace', secondary: 'move' };
+const PERMISSION: ErrorActions = { message: 'Maglev 无法写入此文件夹。', primary: 'pickFolder' };
+const FILES_MISSING: ErrorActions = { message: '部分文件缺失。', primary: 'filesMissing' };
+const STORAGE_UNAVAILABLE: ErrorActions = { message: '下载文件夹不可用。', primary: 'none', secondary: 'move' };
+const NETWORK: ErrorActions = { message: '暂时无法连接到节点。', primary: 'retry' };
+const INTERNAL: ErrorActions = { message: '出了点问题。', primary: 'retry', secondary: 'recheck' };
 
 /**
  * Maps an engine error code (plus the torrent's pausedBy reason) to a banner message and buttons.

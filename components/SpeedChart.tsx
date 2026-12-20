@@ -43,15 +43,15 @@ function SpeedChartBase({ downBps, upBps, sampleId, showUp = true }: SpeedChartP
     <View
       style={styles.card}
       accessible
-      accessibilityLabel={showUp ? `Speed. Download ${formatSpeed(downBps)}, upload ${formatSpeed(upBps)}` : `Speed. Download ${formatSpeed(downBps)}`}
+      accessibilityLabel={showUp ? `速度。下载 ${formatSpeed(downBps)}，上传 ${formatSpeed(upBps)}` : `速度。下载 ${formatSpeed(downBps)}`}
     >
       <View style={styles.header}>
-        <Text style={styles.title}>Speed</Text>
-        <Text style={styles.peak}>Peak {formatSpeed(peak === 1 ? 0 : peak)}</Text>
+        <Text style={styles.title}>速度</Text>
+        <Text style={styles.peak}>峰值 {formatSpeed(peak === 1 ? 0 : peak)}</Text>
       </View>
       <View style={styles.plot}>
         {history.length === 0 ? (
-          <Text style={styles.empty}>Collecting…</Text>
+          <Text style={styles.empty}>正在收集数据…</Text>
         ) : (
           history.map((s, i) => (
             <View key={i} style={styles.col}>
@@ -64,12 +64,12 @@ function SpeedChartBase({ downBps, upBps, sampleId, showUp = true }: SpeedChartP
       <View style={styles.legend}>
         <View style={styles.legendItem}>
           <View style={[styles.swatch, { backgroundColor: colors.download }]} />
-          <Text style={[styles.legendText, { color: colors.download }]}>Down {formatSpeed(downBps)}</Text>
+          <Text style={[styles.legendText, { color: colors.download }]}>下载 {formatSpeed(downBps)}</Text>
         </View>
         {showUp ? (
           <View style={styles.legendItem}>
             <View style={[styles.swatch, { backgroundColor: colors.upload }]} />
-            <Text style={[styles.legendText, { color: colors.upload }]}>Up {formatSpeed(upBps)}</Text>
+            <Text style={[styles.legendText, { color: colors.upload }]}>上传 {formatSpeed(upBps)}</Text>
           </View>
         ) : null}
       </View>

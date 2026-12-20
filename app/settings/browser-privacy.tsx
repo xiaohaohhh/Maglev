@@ -109,7 +109,7 @@ export default function BrowserPrivacySettings() {
           />
           <ListRow
             icon="trash"
-            title="Clear browsing data"
+            title="清除浏览数据"
             destructive
             onPress={() => {
               haptic('warn');

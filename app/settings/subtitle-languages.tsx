@@ -62,7 +62,7 @@ export default function SubtitleLanguagesSettings() {
         <TextField
           leadingIcon="search"
           clearable
-          clearLabel="Clear search"
+          clearLabel="清除搜索"
           size="lg"
           value={query}
           onChangeText={setQuery}
@@ -76,7 +76,7 @@ export default function SubtitleLanguagesSettings() {
         ) : (
           <Card>
             {pickable.map((l) => (
-              <ListRow key={l.code} title={l.name} subtitle={l.native !== l.name ? l.native : undefined} icon="plus" onPress={() => set(toggleLanguage(chosen, l.code))} accessibilityLabel={`Add ${l.name}`} />
+              <ListRow key={l.code} title={l.name} subtitle={l.native !== l.name ? l.native : undefined} icon="plus" onPress={() => set(toggleLanguage(chosen, l.code))} accessibilityLabel={`添加 ${l.name}`} />
             ))}
           </Card>
         )}

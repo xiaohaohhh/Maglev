@@ -91,7 +91,7 @@ export const therarbg: SearchProvider = {
   mirrors: ['https://therarbg.com', 'https://therarbg.to'],
   categories: ['movies', 'tv', 'anime', 'music', 'apps', 'games', 'books', 'other'],
   nsfw: false,
-  unsafeReason: 'Many uploads are fake or carry malware. Check the comments and the file list before opening anything.',
+  unsafeReason: '很多上传内容可能是伪造文件或含有恶意软件。打开前请查看评论和文件列表。',
   enabledByDefault: false,
   method: 'html',
   canPage: false,

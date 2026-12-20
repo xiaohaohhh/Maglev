@@ -36,38 +36,38 @@ const row = (o = {}) => ({
 
   console.log('[card lines]');
   let s = model.torrentStatus(row(), '—');
-  check('finished + files_changed: "Done · Files changed", no percent, size on the right', s.lead === 'Done · Files changed' && !s.pct && s.value === '24.0 GB' && s.slot === 'size', JSON.stringify(s));
+  check('finished + files_changed: localized label, no percent, size on the right', s.lead === '已完成 · 文件已变更' && !s.pct && s.value === '24.0 GB' && s.slot === 'size', JSON.stringify(s));
   s = model.torrentStatus(row({ pausedBy: 'files_missing', health: 'files_missing' }), '—');
-  check('files_missing never leads with Done: the card counts the missing files in the warning tone', s.lead === 'Files missing' && !s.pct && s.tone === 'warning' && s.value === '24.0 GB', JSON.stringify(s));
-  check('files_missing says "1 file missing" and "N files missing"', model.torrentStatus(row({ pausedBy: 'files_missing', health: 'files_missing', missingFiles: 1 }), '—').lead === '1 file missing' && model.torrentStatus(row({ pausedBy: 'files_missing', health: 'files_missing', missingFiles: 3 }), '—').lead === '3 files missing');
-  check('files_missing under a user pause is still not Done', model.torrentStatus(row({ pausedBy: 'user', health: 'files_missing', missingFiles: 2 }), '—').lead === '2 files missing');
+  check('files_missing never leads with Done: the card counts the missing files in the warning tone', s.lead === '文件缺失' && !s.pct && s.tone === 'warning' && s.value === '24.0 GB', JSON.stringify(s));
+  check('files_missing says the count of missing files', model.torrentStatus(row({ pausedBy: 'files_missing', health: 'files_missing', missingFiles: 1 }), '—').lead === '1 个文件缺失' && model.torrentStatus(row({ pausedBy: 'files_missing', health: 'files_missing', missingFiles: 3 }), '—').lead === '3 个文件缺失');
+  check('files_missing under a user pause is still not Done', model.torrentStatus(row({ pausedBy: 'user', health: 'files_missing', missingFiles: 2 }), '—').lead === '2 个文件缺失');
   // A seed-limit stop keeps its pause reason and the engine reads it as COMPLETED; seeding is stopped a tick after the scan.
   for (const [state, pausedBy] of [['COMPLETED', 'seed_limit'], ['PAUSED', 'seed_limit'], ['SEEDING', null], ['COMPLETED', null]]) {
     const gone = row({ state, pausedBy, health: 'files_missing', missingFiles: 2 });
-    check(`${state}/${pausedBy} with files gone: "2 files missing", Fix files, not Done, not cleared`,
-      model.torrentStatus(gone, '—').lead === '2 files missing' && model.torrentCardAction(gone)?.label === 'Fix files'
+    check(`${state}/${pausedBy} with files gone: count and fix action, not Done, not cleared`,
+      model.torrentStatus(gone, '—').lead === '2 个文件缺失' && model.torrentCardAction(gone)?.label === '修复文件'
         && !model.matchesFilter(gone, 'done') && !model.matchesFilter(gone, 'seeding') && model.matchesFilter(gone, 'paused')
         && model.finishedTransfers([gone]).torrents.length === 0);
   }
   const counted = row({ state: 'COMPLETED', pausedBy: 'seed_limit', health: null, missingFiles: 1 });
-  check('a counted missing file alone is enough to stop reading Done', model.torrentStatus(counted, '—').lead === '1 file missing' && !model.matchesFilter(counted, 'done'));
+  check('a counted missing file alone is enough to stop reading Done', model.torrentStatus(counted, '—').lead === '1 个文件缺失' && !model.matchesFilter(counted, 'done'));
   check('a seed-limit stop with every file in place stays Done and is cleared', model.matchesFilter(row({ state: 'COMPLETED', pausedBy: 'seed_limit', health: null }), 'done'));
   s = model.torrentStatus(row({ pausedBy: 'files_foreign', health: 'files_foreign' }), '—');
-  check('finished + files_foreign: "Done · Needs your choice"', s.lead === 'Done · Needs your choice' && !s.pct, JSON.stringify(s));
+  check('finished + files_foreign: localized choice hint', s.lead === '已完成 · 等待你选择' && !s.pct, JSON.stringify(s));
   s = model.torrentStatus(row({ pausedBy: 'user', health: null }), '—');
-  check('finished + user pause: "Done · Paused"', s.lead === 'Done · Paused' && !s.pct, JSON.stringify(s));
+  check('finished + user pause: localized pause hint', s.lead === '已完成 · 已暂停' && !s.pct, JSON.stringify(s));
   s = model.torrentStatus(row({ finished: false, pausedBy: 'user', health: null }), '—');
-  check('finished by bytes alone (no flag) is still Done', s.lead === 'Done · Paused' && !s.pct, JSON.stringify(s));
+  check('finished by bytes alone (no flag) is still Done', s.lead === '已完成 · 已暂停' && !s.pct, JSON.stringify(s));
   s = model.torrentStatus(row({ finished: false, pausedBy: 'user', health: null, downloadedBytes: 12 * GB }), '—');
-  check('unfinished paused keeps the percent', s.lead === 'Paused' && s.pct === '50%', JSON.stringify(s));
+  check('unfinished paused keeps the percent', s.lead === '已暂停' && s.pct === '50%', JSON.stringify(s));
   s = model.torrentStatus(row({ finished: false, pausedBy: 'user', health: null, downloadedBytes: 24 * GB - 1 }), '—');
   check('unfinished never reads above 99', s.pct === '99%', JSON.stringify(s));
-  check('seed lines are unchanged', model.torrentStatus(row({ pausedBy: 'seed_limit', health: null }), '—').lead.startsWith('Done'));
+  check('seed lines are unchanged', model.torrentStatus(row({ pausedBy: 'seed_limit', health: null }), '—').lead.startsWith('已完成'));
   check('storage_full is not turned into Done', model.torrentStatus(row({ pausedBy: 'storage_full', health: 'storage_full', finished: false, downloadedBytes: 12 * GB }), '—').pct === '50%');
 
   console.log('[no Resume for a held torrent]');
   check('card: files_changed has no button', model.torrentCardAction(row()) === null);
-  for (const [tag, label] of [['files_missing', 'Fix files'], ['files_foreign', 'Choose folder']]) {
+  for (const [tag, label] of [['files_missing', '修复文件'], ['files_foreign', '选择文件夹']]) {
     const a = model.torrentCardAction(row({ pausedBy: tag, health: tag }));
     check(`card: ${tag} offers ${label}`, !!a && a.kind === 'choose' && a.label === label && a.icon === 'folder', JSON.stringify(a));
     const u = model.torrentCardAction(row({ pausedBy: 'user', health: tag }));
@@ -75,9 +75,9 @@ const row = (o = {}) => ({
   }
   // Files that were there and match nothing: the card says Choose (the answer is Skip them or Replace, not a folder).
   const mm = model.torrentCardAction(row({ pausedBy: 'files_mismatch', health: 'files_mismatch' }));
-  check('card: files_mismatch offers Choose', !!mm && mm.kind === 'choose' && mm.label === 'Choose', JSON.stringify(mm));
+  check('card: files_mismatch offers a localized choice', !!mm && mm.kind === 'choose' && mm.label === '选择', JSON.stringify(mm));
   check('files_mismatch holds the torrent and needs a choice', model.isHeldByFiles({ health: 'files_mismatch' }) && model.needsChoice({ pausedBy: 'files_mismatch' }));
-  check('finished + files_mismatch: "Done · Needs your choice"', model.torrentStatus(row({ pausedBy: 'files_mismatch', health: 'files_mismatch', finished: true }), '—').lead === 'Done · Needs your choice');
+  check('finished + files_mismatch: localized choice hint', model.torrentStatus(row({ pausedBy: 'files_mismatch', health: 'files_mismatch', finished: true }), '—').lead === '已完成 · 等待你选择');
   check('card: user pause over a files_changed tag has no button', model.torrentCardAction(row({ pausedBy: 'user' })) === null);
   check('card: a plain user pause still resumes', model.torrentCardAction(row({ pausedBy: 'user', health: null }))?.kind === 'resume');
   check('swipe: no right swipe for a held torrent', swipePlan({ action: model.torrentCardAction(row({ pausedBy: 'user' })), busy: false, selectionMode: false, enabled: true }).right === null);
@@ -89,15 +89,19 @@ const row = (o = {}) => ({
   console.log('[the refused resume]');
   const refused = { ok: false, code: 'UNSUPPORTED', debugMessage: 'Files were changed after downloading. Recheck them first.' };
   let n = rules.resumeFailureNotice(refused, row(), 'Season');
-  check('held + UNSUPPORTED: the engine message and an Open action', n.message === refused.debugMessage && n.openTorrent && rules.OPEN_TORRENT_LABEL === 'Open', JSON.stringify(n));
+  check('held + UNSUPPORTED: localized reason and action', n.message === '文件已变更，请先重新校验。' && n.openTorrent && rules.OPEN_TORRENT_LABEL === '查看', JSON.stringify(n));
+  const foreignResume = rules.resumeFailureNotice(refused, row({ pausedBy: 'files_foreign', health: 'files_foreign' }), 'Season');
+  check('a foreign-folder hold gets its recovery reason in Chinese', foreignResume.message === '此文件夹中的文件由旧版 Maglev 创建，请选择文件夹。' && foreignResume.openTorrent);
+  const mismatchResume = rules.resumeFailureNotice(refused, row({ pausedBy: 'files_mismatch', health: 'files_mismatch' }), 'Season');
+  check('a file mismatch hold gets its recovery reason in Chinese', mismatchResume.message === '已有文件与此种子不匹配，请选择如何处理。' && mismatchResume.openTorrent);
   n = rules.resumeFailureNotice({ ...refused, debugMessage: 'Some files are missing. Choose what to do with them first.', code: 'FILES_MISSING' }, row({ pausedBy: 'files_missing', health: 'files_missing' }), 'Season');
-  check('held by files_missing: the engine message and Open', /missing/.test(n.message) && n.openTorrent);
+  check('held by files_missing: localized reason and Open', n.message === '部分文件缺失，请修复后重试。' && n.openTorrent);
   n = rules.resumeFailureNotice(refused, row({ pausedBy: 'user', health: null }), 'Season');
-  check('UNSUPPORTED without a file hold keeps the generic text', n.message === "Couldn't resume Season. Try again." && !n.openTorrent, JSON.stringify(n));
+  check('UNSUPPORTED without a file hold keeps the generic text', n.message === '无法继续 Season，请重试。' && !n.openTorrent, JSON.stringify(n));
   n = rules.resumeFailureNotice({ ok: false, code: 'FILES_MISSING', debugMessage: 'Some files are missing. Choose what to do with them first.' }, row({ pausedBy: 'user', health: null }), 'Season');
-  check('FILES_MISSING before the row shows the tag: the engine message and Open', /missing/.test(n.message) && n.openTorrent, JSON.stringify(n));
+  check('FILES_MISSING before the row shows the tag: localized reason and Open', n.message === '部分文件缺失，请修复后重试。' && n.openTorrent, JSON.stringify(n));
   n = rules.resumeFailureNotice({ ok: false, code: 'INTERNAL', debugMessage: 'boom' }, row(), 'Season');
-  check('another failure keeps the generic text', n.message === "Couldn't resume Season. Try again." && !n.openTorrent);
+  check('another failure keeps the generic text', n.message === '无法继续 Season，请重试。' && !n.openTorrent);
   n = rules.resumeFailureNotice(refused, undefined, 'Season');
   check('an unknown torrent keeps the generic text', !n.openTorrent);
 

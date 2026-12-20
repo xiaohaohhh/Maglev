@@ -366,13 +366,13 @@ export default function DownloadScreen() {
   if (!id || !d) {
     // The missing state: never a blank page or a crash.
     return (
-      <Screen title="Download" onBack={goBack}>
+      <Screen title="下载" onBack={goBack}>
         <EmptyBlock
           icon="warning"
           error
           title={empty.detail.downloadNotFound.title}
           body={empty.detail.downloadNotFound.body}
-          primary={{ label: 'Back to transfers', onPress: goBack }}
+          primary={{ label: '返回传输', onPress: goBack }}
         />
       </Screen>
     );
@@ -405,7 +405,7 @@ export default function DownloadScreen() {
   const percent = unknownSize ? '—' : `${d.state === 'finished' ? rounded : Math.min(99, rounded)}%`;
   const tint = toneColor(status.tone, colors);
   const limit = d.downLimitBps;
-  const limitText = limit > 0 ? formatLimit(limit) : 'No limit';
+  const limitText = limit > 0 ? formatLimit(limit) : "不限速";
   const subtitleRow = downloadRowFacts(d, subtitleAvail);
   const copy = removeCopy(d);
   const finished = d.state === 'finished';
@@ -443,7 +443,7 @@ export default function DownloadScreen() {
           testID="download-header-action"
         />
       ) : null}
-      <IconButton icon="more" accessibilityLabel="More options" pressableRef={moreRef} onPress={() => setMoreOpen(true)} testID="download-more" />
+      <IconButton icon="more" accessibilityLabel="更多选项" pressableRef={moreRef} onPress={() => setMoreOpen(true)} testID="download-more" />
     </>
   );
 
@@ -457,7 +457,7 @@ export default function DownloadScreen() {
     >
       {/* The whole name, under back and the actions. It is the page's heading, and says the state too, as the header did. */}
       <View style={styles.nameRow}>
-        <LongName name={d.name} heading accessibilityLabel={`${d.name}, ${status.text}`} testID="detail-name" />
+        <LongName name={d.name} heading accessibilityLabel={`${d.name}，${status.text}`} testID="detail-name" />
       </View>
 
       {/* Progress card: the state in the card's words and colour, the percent, then the bar. */}
@@ -468,8 +468,8 @@ export default function DownloadScreen() {
         indeterminate={isIndeterminate(d)}
         tone={barTone(d)}
         flow={barFlow}
-        barLabel="Download progress"
-        accessibilityLabel={`${status.lead}, ${unknownSize ? downloadProgressLabel(d) : percent}`}
+        barLabel="下载进度"
+        accessibilityLabel={`${status.lead}，${unknownSize ? downloadProgressLabel(d) : percent}`}
       >
         {/* Compact, downloading: "↓ speed · time left" under the bar; no line in any other state. */}
         {compact && d.state === 'downloading' ? <CompactLine down={d.downBps} etaSecs={d.eta >= 0 ? d.eta : undefined} bolt={barFlow != null} /> : null}
@@ -526,8 +526,7 @@ export default function DownloadScreen() {
         <View style={styles.block}>
           <View style={styles.why} testID="why-stopped">
             <Text style={styles.whyHeading} accessibilityRole="header">
-              Why it stopped
-            </Text>
+              停止原因</Text>
             <View style={styles.whyItem}>
               <Text style={styles.whyTitle}>{problem.title}</Text>
               <Text style={styles.whyBody}>{problem.body}</Text>
@@ -565,14 +564,14 @@ export default function DownloadScreen() {
         {fileThere ? (
           <View style={styles.row}>
             <View style={styles.half}>
-              <Button label="Share" icon="share" variant="secondary" fullWidth onPress={() => actions.share(d.id)} />
+              <Button label="分享" icon="share" variant="secondary" fullWidth onPress={() => actions.share(d.id)} />
             </View>
             <View style={styles.half}>
-              <Button label="Open folder" icon="folder" variant="secondary" fullWidth onPress={() => actions.openFolder(d.id)} />
+              <Button label="打开文件夹" icon="folder" variant="secondary" fullWidth onPress={() => actions.openFolder(d.id)} />
             </View>
           </View>
         ) : noFile ? null : (
-          <Button label="Open folder" icon="folder" variant="secondary" fullWidth onPress={() => actions.openFolder(d.id)} />
+          <Button label="打开文件夹" icon="folder" variant="secondary" fullWidth onPress={() => actions.openFolder(d.id)} />
         )}
       </View>
 
@@ -605,10 +604,10 @@ export default function DownloadScreen() {
               onPress={canChange ? () => void startChangeLink() : () => void copyLink()}
               accessibilityLabel={
                 canChange
-                  ? `Link, ${rowHost}. Change the link.`
+                  ? `链接：${rowHost}。更改链接。`
                   : privateLink
-                    ? `Link, ${rowHost}. The link is private.`
-                    : `Link, ${rowHost}. Copies the link.`
+                    ? `链接：${rowHost}。此链接为私有链接。`
+                    : `链接：${rowHost}。复制链接。`
               }
               testID="download-link"
             />
@@ -616,16 +615,16 @@ export default function DownloadScreen() {
           {canChange && heldReason ? <Text style={styles.heldReason}>{heldReason}</Text> : null}
           {d.folder ? (
             <InfoRow
-              label="Saved to"
+              label="已保存到"
               value={friendlyPath(d.folder)}
               onPress={() => actions.openFolder(d.id)}
-              accessibilityLabel={`Saved to ${friendlyPath(d.folder)}. Opens the folder.`}
+              accessibilityLabel={`已保存到 ${friendlyPath(d.folder)}。打开文件夹。`}
             />
           ) : null}
           <TimeRows addedAt={d.addedAt} finishedAt={d.finishedAt} />
           {d.state === 'downloading' ? (
             <InfoRow
-              label="Speed"
+              label="速度"
               valueNode={
                 <Text style={styles.speedValue} numberOfLines={1}>
                   <Text style={{ color: colors.download }}>{`↓ ${formatSpeed(d.downBps)}`}</Text>
@@ -633,8 +632,8 @@ export default function DownloadScreen() {
               }
               expanded={speedOpen}
               onPress={() => setSpeedOpen((v) => !v)}
-              accessibilityLabel={`Speed: down ${formatSpeed(d.downBps)}`}
-              accessibilityHint={speedOpen ? 'Hides the chart' : 'Shows the chart'}
+              accessibilityLabel={`速度：下载 ${formatSpeed(d.downBps)}`}
+              accessibilityHint={speedOpen ? "隐藏图表" : "显示图表"}
             />
           ) : null}
           {/* Kept mounted while folded, and through a pause or reconnect, so the chart keeps its history. */}
@@ -646,10 +645,10 @@ export default function DownloadScreen() {
           {/* In Compact the Speed limit row moves into the ⋮ menu. Detailed keeps the row. */}
           {!compact ? (
             <InfoRow
-              label="Speed limit"
+              label="速度限制"
               value={limitText}
               onPress={() => setLimitOpen(true)}
-              accessibilityLabel={`Speed limit, ${limitText}. Opens the speed limit options.`}
+              accessibilityLabel={`速度限制：${limitText}。打开限速选项。`}
             />
           ) : null}
         </InfoRows>
@@ -709,7 +708,7 @@ export default function DownloadScreen() {
         }}
       />
       {/* The sheet's copy and two-step confirm, unchanged. */}
-      <Sheet visible={removeStep === 'choose'} onClose={() => setRemoveStep('closed')} title="Remove download">
+      <Sheet visible={removeStep === 'choose'} onClose={() => setRemoveStep('closed')} title="移除下载">
         <View style={styles.stack}>
           <Text style={styles.hint}>{copy.subtitle}</Text>
           <Button label={copy.keepLabel} variant="secondary" fullWidth onPress={() => removeNow(false)} />
@@ -725,19 +724,19 @@ export default function DownloadScreen() {
               }}
             />
           ) : null}
-          <Button label="Cancel" variant="ghost" fullWidth onPress={() => setRemoveStep('closed')} />
+          <Button label="取消" variant="ghost" fullWidth onPress={() => setRemoveStep('closed')} />
         </View>
       </Sheet>
       <Sheet
         visible={removeStep === 'confirmDelete'}
         onClose={() => setRemoveStep('closed')}
-        title={finished ? 'Delete the file?' : 'Delete the partial file?'}
-        subtitle={d.downloaded > 0 ? `This permanently deletes ${formatBytes(d.downloaded)} from your device.` : 'This removes the download.'}
+        title={finished ? '删除文件？' : '删除未下载完的文件？'}
+        subtitle={d.downloaded > 0 ? `将从设备中永久删除已下载的 ${formatBytes(d.downloaded)} 数据。` : '这会移除该下载任务。'}
       >
         <View style={styles.stack}>
           <ButtonPair>
-            <Button label="Delete" variant="danger" icon="trash" fullWidth onPress={() => removeNow(true)} />
-            <Button label="Cancel" variant="ghost" fullWidth onPress={() => setRemoveStep('closed')} />
+            <Button label="删除" variant="danger" icon="trash" fullWidth onPress={() => removeNow(true)} />
+            <Button label="取消" variant="ghost" fullWidth onPress={() => setRemoveStep('closed')} />
           </ButtonPair>
         </View>
       </Sheet>

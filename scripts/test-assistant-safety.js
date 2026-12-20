@@ -50,7 +50,7 @@ async function main() {
     name: 'Harbor.2023.1080p.WEB-DL.x265',
     files: [{ path: 'Harbor/Harbor.2023.1080p.mkv', sizeBytes: 2147483648 }],
   });
-  check('green text is the fixed wording', text(clean)[0] === "No warning signs in the file list. That isn't a guarantee." && GREEN_TEXT === text(clean)[0], text(clean)[0]);
+  check('green text is the fixed wording', text(clean)[0] === '文件列表中未发现警示信息，但这不代表内容一定安全。' && GREEN_TEXT === text(clean)[0], text(clean)[0]);
   check('green is one finding with code no_warning_signs', clean.level === 'green' && clean.findings.length === 1 && clean.findings[0].code === 'no_warning_signs');
   check('green never says "safe"', !text(clean).some((r) => /\bsafe\b/i.test(r)));
 
@@ -81,7 +81,7 @@ async function main() {
   check('music by content: exe is red', musicLabelled.category === 'music' && musicLabelled.level === 'red', JSON.stringify(musicLabelled));
   const app = checkFileSafety({ name: 'SomeTool 2.1', category: 'other', files: [{ path: 'SomeTool/setup.exe', sizeBytes: 5242880 }, { path: 'SomeTool/data.pak', sizeBytes: 50 * MB }] });
   check('exe in an app is amber, not red', app.level === 'amber' && has(app, 'programs_unchecked'), app.level);
-  check('app amber says programs cannot be checked', text(app).some((r) => /Programs can't be checked/.test(r)), text(app).join('|'));
+  check('app amber says programs cannot be checked', text(app).some((r) => /无法检查程序内容/.test(r)), text(app).join('|'));
   const game = checkFileSafety({
     name: 'Cool Game v1.2', category: 'movie',
     files: [{ path: 'Game/game.exe', sizeBytes: 20 * MB }, { path: 'Game/data.pak', sizeBytes: 3 * GB }, { path: 'Game/intro.mp4', sizeBytes: 30 * MB }],

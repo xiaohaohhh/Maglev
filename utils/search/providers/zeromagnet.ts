@@ -59,7 +59,7 @@ export const zeromagnet: SearchProvider = {
   mirrors: ['https://9mag.net'],
   categories: ['adult'],
   nsfw: true,
-  unsafeReason: 'A search over the public DHT. Nobody checks what gets listed, so fake and harmful files turn up. Check the name and size before opening anything.',
+  unsafeReason: '这是公共 DHT 搜索，收录内容未经审核，可能包含虚假或有害文件。打开前请核对文件名和大小。',
   enabledByDefault: false,
   method: 'html',
   canPage: false,

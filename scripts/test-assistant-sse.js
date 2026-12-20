@@ -167,15 +167,15 @@ async function main() {
     assert.strictEqual(errEvents.length, 1);
     assert.strictEqual(r.outcome.ok, false);
     assert.strictEqual(r.outcome.error.code, 'provider');
-    assert.strictEqual(r.outcome.error.message, 'The provider stopped mid-answer.');
+    assert.strictEqual(r.outcome.error.message, '服务商在回复完成前中断了连接。');
     assert.strictEqual(r.events.filter((e) => e.type === 'text').map((e) => e.delta).join(''), 'The download needs 3.2 GB.');
   });
 
-  test('numeric error codes map to plain English (401, 402, 429)', () => {
+  test('numeric provider errors use Chinese copy (401, 402, 429)', () => {
     const cases = [
-      [401, 'Check your key.'],
-      [402, 'Out of credits.'],
-      [429, 'Rate limited. Try again in a minute.'],
+      [401, '请检查 API 密钥。'],
+      [402, '服务商账户额度不足。'],
+      [429, '请求过于频繁，请一分钟后重试。'],
     ];
     for (const [status, msg] of cases) {
       const p = make();
@@ -196,9 +196,9 @@ async function main() {
     const p = make();
     const ev = p.push('data: {"choices":[{"index":0,"delta":{"content":"x"\n\n');
     assert.strictEqual(ev[0].type, 'error');
-    assert.strictEqual(ev[0].error.message, 'Bad response from the provider.');
+    assert.strictEqual(ev[0].error.message, '服务商返回了无法读取的内容，请重试。');
     const out = p.finish();
-    assert.deepStrictEqual(out.error, { code: 'bad_response', message: 'Bad response from the provider.' });
+    assert.deepStrictEqual(out.error, { code: 'bad_response', message: '服务商返回了无法读取的内容，请重试。' });
     assert.strictEqual(p.state, 'error');
   });
 
@@ -244,7 +244,7 @@ async function main() {
   test('stream that ends with no finish_reason and no [DONE] gives incomplete', () => {
     const p = make();
     p.push('data: {"choices":[{"index":0,"delta":{"content":"half"}}]}\n\n');
-    assert.deepStrictEqual(p.finish().error, { code: 'incomplete', message: 'The answer was cut off.' });
+    assert.deepStrictEqual(p.finish().error, { code: 'incomplete', message: '回复中断，请重试。' });
   });
 
   test('a final event without a trailing blank line is still dispatched on finish', () => {
@@ -477,8 +477,9 @@ async function main() {
       assert.deepStrictEqual(one.events, whole.events);
     });
     test(`${f}: CRLF variant matches LF`, () => {
-      const lf = feedWhole(make(), text);
-      const crlf = feedWhole(make(), text.replace(/\n/g, '\r\n'));
+      const lfText = text.replace(/\r\n/g, '\n');
+      const lf = feedWhole(make(), lfText);
+      const crlf = feedWhole(make(), lfText.replace(/\n/g, '\r\n'));
       assert.deepStrictEqual(crlf.outcome, lf.outcome);
       assert.deepStrictEqual(crlf.events, lf.events);
     });

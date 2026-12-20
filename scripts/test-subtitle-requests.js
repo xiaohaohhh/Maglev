@@ -34,7 +34,7 @@ function check(name, cond) {
   o = R.outcomeFromRanked([row('fr', 'fits')], ['en']);
   check('results only in other languages: needs-pick with the language', o.phase === 'needs-pick' && o.otherLang === 'fr' && !o.pick);
   check('no results: none', R.outcomeFromRanked([], ['en']).phase === 'none');
-  check('"Found in {other} only" copy', copy.foundInOtherOnly('fr') === 'Found in French only');
+  check('"Found in {other} only" copy', copy.foundInOtherOnly('fr') === '仅找到法语字幕');
   const src = (state, message) => ({ providerId: 'x', state, count: 0, ms: 1, message });
   check('every source failed while the phone is offline: offline', R.outcomeFromSources([src('error', 'Network request failed'), src('timeout')], false) === 'offline');
   check('every source failed with the phone online: failed, not offline', R.outcomeFromSources([src('error', 'Network request failed'), src('timeout')], true) === 'failed');
@@ -124,11 +124,11 @@ function check(name, cond) {
   check('links count as video by their name; every search uses effectiveLanguages', /linkNameKind\(d\.name\)/.test(runner) && /effectiveLanguages\(sub\)/.test(runner));
 
   console.log('[copy and settings]');
-  check('the settings line', copy.AUTO_NEW_VIDEOS_SUBTITLE === 'In your languages, while Maglev is open');
+  check('the settings line', copy.AUTO_NEW_VIDEOS_SUBTITLE === 'Maglev 打开时，查找你所选语言的字幕');
   const page = read('app/settings/subtitles.tsx');
-  check('the Settings switch', /title="Get subtitles for new videos"/.test(page) && /AUTO_NEW_VIDEOS_SUBTITLE/.test(page) && /autoNewVideos/.test(page) && /useSubtitleConsent/.test(page));
+  check('the Settings switch', /title="为新视频找字幕"/.test(page) && /AUTO_NEW_VIDEOS_SUBTITLE/.test(page) && /autoNewVideos/.test(page) && /useSubtitleConsent/.test(page));
   const { SETTINGS_INDEX } = await import('../utils/settingsIndex.ts');
-  check('searchable in Settings search', SETTINGS_INDEX.some((e) => e.page === 'subtitles' && e.title === 'Get subtitles for new videos'));
+  check('searchable in Settings search', SETTINGS_INDEX.some((e) => e.page === 'subtitles' && e.title === '为新视频找字幕'));
   check('autoNewVideos defaults off', types.DEFAULT_SETTINGS.subtitles.autoNewVideos === false);
   check(
     'it round-trips and bad values fall back',
@@ -141,10 +141,10 @@ function check(name, cond) {
   console.log('[card icon by shape]');
   check(
     'labels say the state in words',
-    F.cardIconLabel({ state: 'getting', lang: 'en' }).startsWith('Getting subtitles') &&
-      F.cardIconLabel({ state: 'saved', lang: 'en' }).startsWith('Subtitles saved') &&
-      F.cardIconLabel({ state: 'needs-look', lang: 'en' }).startsWith('Subtitles: pick one') &&
-      F.cardIconLabel({ state: 'none', lang: 'en' }).startsWith('No subtitles found'),
+    F.cardIconLabel({ state: 'getting', lang: 'en' }).startsWith('正在获取字幕') &&
+      F.cardIconLabel({ state: 'saved', lang: 'en' }).startsWith('字幕已保存') &&
+      F.cardIconLabel({ state: 'needs-look', lang: 'en' }).startsWith('字幕：请选择') &&
+      F.cardIconLabel({ state: 'none', lang: 'en' }).startsWith('未找到字幕'),
   );
   const icon = read('components/subtitles/SubtitleCardIcon.tsx');
   check('no warning colour, no hex, theme roles only', !/colors\.warning/.test(icon) && !/#[0-9A-Fa-f]{3,6}\b/.test(icon) && /colors\.accentText/.test(icon) && /colors\.textMuted/.test(icon));
@@ -154,16 +154,17 @@ function check(name, cond) {
   check('a "none" state shows for 24 h like the others', prefs.stateVisible({ lang: 'en', file: '', savedAt: t0, state: 'none' }, t0 + 23 * 3600e3) && !prefs.stateVisible({ lang: 'en', file: '', savedAt: t0, state: 'none' }, t0 + 25 * 3600e3));
 
   console.log('[multi-video sheet]');
-  check('title and button copy', copy.multiTitle(3) === 'Subtitles for 3 videos' && copy.multiButton(2) === 'Get subtitles for 2' && copy.multiButton(0) === 'Get subtitles' && copy.USES_YOUR_LANGUAGES === 'Uses your subtitle languages');
+  check('title and button copy', copy.multiTitle(3) === '3 个视频的字幕' && copy.multiButton(2) === '为 2 项获取字幕' && copy.multiButton(0) === '获取字幕' && copy.USES_YOUR_LANGUAGES === '使用你选择的字幕语言');
   const a = { key: 'a', title: 'Show S01', detail: '1080p', addedAt: new Date(2026, 0, 1, 9, 5).getTime() };
   const b = { key: 'b', title: 'Show S01', detail: '1080p', addedAt: new Date(2026, 0, 1, 14, 30).getTime() };
   const c = { key: 'c', title: 'Other', detail: '720p', addedAt: a.addedAt };
   const t = R.rowTitles([a, b, c]);
-  check('identical rows get " · 2nd", the first and others stay', t[0] === 'Show S01' && t[1] === 'Show S01 · 2nd' && t[2] === 'Other');
-  check('footnotes', copy.nonVideoOne('Abbey Road') === 'Abbey Road is music, so it gets no subtitles.' && copy.nonVideoMany(3) === '3 other adds are not videos, so they get no subtitles.');
-  check('status words and summary', copy.PHASE_WORDS.queued === 'Waiting for the file' && copy.PHASE_WORDS['needs-pick'] === 'Close match · pick' && copy.statusSummary({ saved: 2, needsYou: 1, waiting: 0 }) === '2 saved · 1 needs you');
+  check('identical rows get an ordinal, the first and others stay', t[0] === 'Show S01' && t[1] === 'Show S01 · 第 2 项' && t[2] === 'Other');
+  check('footnotes', copy.nonVideoOne('Abbey Road') === 'Abbey Road 是音乐，不获取字幕。' && copy.nonVideoMany(3) === '另有 3 个添加项不是视频，不获取字幕。');
+  check('status words and summary', copy.PHASE_WORDS.queued === '等待文件' && copy.PHASE_WORDS['needs-pick'] === '近似匹配 · 请选择' && copy.statusSummary({ saved: 2, needsYou: 1, waiting: 0 }) === '已保存 2 项 · 1 项待确认');
   const sheet = read('components/subtitles/MultiSubtitleSheet.tsx');
   check('sheet: pencil, 44 dp checkbox, skip, no hex', /icon="pencil"/.test(sheet) && /width: (?:44|touch\.min), height: (?:44|touch\.min)/.test(sheet) && /skipSubtitles/.test(sheet) && !/#[0-9A-Fa-f]{6}\b/.test(sheet));
+  check('language settings button has a Chinese accessibility label', /accessibilityLabel="更改字幕语言"/.test(sheet));
   check('the runner is mounted once in the layout', (read('app/_layout.tsx').match(/<SubtitleRequestRunner \/>/g) || []).length === 1);
 
 
@@ -225,18 +226,19 @@ function check(name, cond) {
     check('off clears it', R.getAutoBaseline() === null);
 
     console.log('[same-looking rows]');
-    check('ordinals in add order', copy.ordinalSuffix(2) === ' · 2nd' && copy.ordinalSuffix(3) === ' · 3rd' && copy.ordinalSuffix(4) === ' · 4th' && copy.ordinalSuffix(11) === ' · 11th' && copy.ordinalSuffix(21) === ' · 21st');
+    check('ordinals in add order', copy.ordinalSuffix(2) === ' · 第 2 项' && copy.ordinalSuffix(3) === ' · 第 3 项' && copy.ordinalSuffix(4) === ' · 第 4 项' && copy.ordinalSuffix(11) === ' · 第 11 项' && copy.ordinalSuffix(21) === ' · 第 21 项');
     const sameRows = R.rowTitles([askOf('x', { title: 'Show S01E01', detail: '1080p' }), askOf('y', { title: 'Show S01E01', detail: '1080p' }), askOf('z', { title: 'Show S01E01', detail: '1080p' })]);
-    check('first plain, then 2nd and 3rd', sameRows.join('|') === 'Show S01E01|Show S01E01 · 2nd|Show S01E01 · 3rd');
+    check('first plain, then ordinal numbers', sameRows.join('|') === 'Show S01E01|Show S01E01 · 第 2 项|Show S01E01 · 第 3 项');
     check('the h:mm rule is gone', !('addedAtSuffix' in copy) && !('clockHm' in R));
 
     console.log('[packs]');
     check('a pack row has no pencil', R.isPackAsk(askOf('p', { title: 'Severance S01 · 10 episodes' })) && R.isPackAsk(askOf('p', { title: 'Severance S01' })) && !R.isPackAsk(askOf('p', { title: 'Severance S01E01' })) && /canEdit = !pack/.test(read('components/subtitles/MultiSubtitleSheet.tsx')));
+    check('a localized pack is recognized alongside old saved English titles', R.isPackAsk(askOf('p', { title: 'Severance S01 · 10 集' })) && R.isPackAsk(askOf('p', { title: 'Severance S01 · 10 episodes' })));
     check('the pack card shows ? if any needs a pick, check if all saved, else the ring', R.packCardState(['saved', 'needs-pick']) === 'needs-look' && R.packCardState(['saved', 'saved']) === 'saved' && R.packCardState(['saved', 'searching']) === 'getting' && R.packCardState(['none', 'saved']) === 'none');
     check('the roll-up is written whenever an episode run changes', /packCardState/.test(runner) && /recordOwnerState/.test(runner));
     const packFacts = RM.torrentRowFacts({ finished: false, folder: '/x' }, [{ index: 0, path: 'a.mkv', length: 10, progressBytes: 5, included: true }, { index: 1, path: 'b.mkv', length: 10, progressBytes: 0, included: true }], { master: true, sourcesOn: 1 }, false);
     const packRow = RM.rowModel({ fileListKnown: false, started: true, canOpenSheet: false, canAskPack: packFacts.canAskPack });
-    check('a pack page row with no request says "Not asked yet" with Get subtitles', packRow.line === 'Not asked yet' && packRow.button.label === 'Get subtitles' && packRow.button.action === 'ask-pack');
+    check('a pack page row with no request says "Not asked yet" with Get subtitles', packRow.line === '尚未查找' && packRow.button.label === '获取字幕' && packRow.button.action === 'ask-pack');
 
     console.log('[failures are not offline]');
     const T0 = 1_000_000;
@@ -250,7 +252,7 @@ function check(name, cond) {
     check('offline never counts an attempt and has no timer', R.afterFailure('offline', { phase: 'searching', tries: 1, fails: 1 }, T0).fails === 1 && R.retryAt(R.afterFailure('offline', { phase: 'searching', tries: 0 }, T0)) === null);
     check('a retry time in the future holds the run', R.planRun(r1, { started: true, complete: false, typed: false, now: T0 + 1000 }) === null && R.planRun(r1, { started: true, complete: false, typed: false, now: T0 + 120_000 }) === 'name');
     const failedRow = RM.rowModel({ phase: 'failed', fileListKnown: true, started: true, canOpenSheet: true });
-    check('failed reads "Sources didn\'t answer" with Try again', failedRow.line === "Sources didn't answer" && failedRow.button.label === 'Try again' && failedRow.button.action === 'try-again');
+    check('failed reads "Sources didn\'t answer" with Try again', failedRow.line === '字幕源未响应' && failedRow.button.label === '重试' && failedRow.button.action === 'try-again');
     R.resetRequestsForTests();
     R.askSubtitles([askOf('d:f1')], { auto: false });
     R.setRun('d:f1', null, { phase: 'failed', tries: 1, fails: 3 });
@@ -260,7 +262,7 @@ function check(name, cond) {
 
     console.log('[cannot save here]');
     const unavailable = RM.rowModel({ phase: 'unavailable', fileListKnown: true, started: true, canOpenSheet: true });
-    check('unavailable has its line and no button', unavailable.line === "Can't save subtitles in this folder" && unavailable.button === null);
+    check('unavailable has its line and no button', unavailable.line === '无法在此文件夹保存字幕' && unavailable.button === null);
     check('it is settled (the runner stops polling) and not "none"', R.runSettled({ phase: 'unavailable', tries: 0 }, { typed: false }) && R.rollUp(['unavailable']) === 'unavailable' && /phase: 'unavailable'/.test(runner));
 
     console.log('[consent before asking]');
@@ -269,12 +271,12 @@ function check(name, cond) {
     check('the runner never shows a notice', !/showNotice|privacyNotice|consentShown/.test(runner));
     check('the runner makes no automatic request before the OK', /sub\.autoNewVideos && sub\.privacyAck/.test(runner));
     const heldRow = RM.rowModel({ phase: 'queued', needsOk: true, fileListKnown: true, started: true, canOpenSheet: true });
-    check('a held request reads "Needs your OK" with Review', heldRow.line === 'Needs your OK' && heldRow.button.label === 'Review' && heldRow.button.action === 'review');
+    check('a held request reads "Needs your OK" with Review', heldRow.line === '等待你确认' && heldRow.button.label === '查看' && heldRow.button.action === 'review');
     check('the notice is shown at opt-in: Settings switch, Add switch, tray and row', /consent\.require/.test(read('app/settings/subtitles.tsx')) && /consent\.require/.test(read('components/search/SubtitlesAutoRow.tsx')) && /consent\.require/.test(read('components/search/AddedTray.tsx')) && /consent\.require/.test(read('components/subtitles/SubtitlesRow.tsx')));
     check('it reuses the existing notice text and the single sheet accepts the same way', /privacyNotice\(names\)/.test(read('components/subtitles/useSubtitleConsent.tsx')) && /acceptPrivacy\(\)/.test(read('components/subtitles/SubtitleSheet.tsx')));
 
     console.log('[confirm before automatic mode turns on]');
-    check('copy: title, body and buttons', copy.AUTO_CONFIRM_TITLE === 'Get subtitles for new videos?' && copy.AUTO_CONFIRM_BODY === 'While Maglev is open, it sends the names of new videos you add to your subtitle sources, and saves a subtitle when one fits. Close matches wait for you.' && copy.AUTO_CONFIRM_TURN_ON === 'Turn on' && copy.AUTO_CONFIRM_NOT_NOW === 'Not now');
+    check('copy: title, body and buttons', copy.AUTO_CONFIRM_TITLE === '为新视频获取字幕？' && copy.AUTO_CONFIRM_BODY === 'Maglev 打开时，会将新添加视频的名称发送给字幕源，找到匹配字幕后自动保存。近似匹配的字幕会等待你确认。' && copy.AUTO_CONFIRM_TURN_ON === '开启' && copy.AUTO_CONFIRM_NOT_NOW === '暂不');
     check('notice already accepted: the sheet says only the confirm text', copy.autoConfirmBody(false, ['A']) === copy.AUTO_CONFIRM_BODY);
     check('notice never accepted: the privacy text comes first in the same sheet', copy.autoConfirmBody(true, ['A', 'B']) === `${copy.privacyNotice(['A', 'B'])}\n\n${copy.AUTO_CONFIRM_BODY}`);
     const hook = read('components/subtitles/useSubtitleConsent.tsx');
@@ -359,7 +361,7 @@ function check(name, cond) {
     ST.forgetAll('t:ABC', ['/dl/a.mkv']);
 
     console.log('[the tray follows the requests]');
-    check('the action row shows the live result', TR.liveLabel(['a'], { a: 'searching' }) === 'Getting subtitles' && TR.liveLabel(['a', 'b'], { a: 'saved', b: 'queued' }) === 'Getting subtitles for 2' && TR.liveLabel(['a'], { a: 'saved' }) === 'Subtitles saved' && TR.liveLabel(['a', 'b'], { a: 'needs-pick', b: 'needs-pick' }) === '2 need you' && TR.liveLabel(['a'], { a: 'none' }) === 'No subtitles found');
+    check('the action row shows the live result', TR.liveLabel(['a'], { a: 'searching' }) === '正在获取字幕' && TR.liveLabel(['a', 'b'], { a: 'saved', b: 'queued' }) === '正在获取 2 个字幕' && TR.liveLabel(['a'], { a: 'saved' }) === '字幕已保存' && TR.liveLabel(['a', 'b'], { a: 'needs-pick', b: 'needs-pick' }) === '2 项需要你选择' && TR.liveLabel(['a'], { a: 'none' }) === '未找到字幕');
     let liveTray = tryAdd(null, 'aaa', MOVIE, { auto: true });
     check('trayAction takes the phases', TR.trayAction(liveTray, { 't:aaa': 'saved' }).skip === true && TR.trayAction(tryAdd(null, 'aaa', MOVIE), undefined).main.kind === 'ask');
     const reAdded = tryAdd(null, 'aaa', MOVIE, { auto: true, phase: 'skipped' });

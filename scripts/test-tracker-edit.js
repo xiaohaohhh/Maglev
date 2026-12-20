@@ -46,13 +46,13 @@ async function main() {
   // adding
   expectStep('adding + TEXT stays adding', adding(), { type: 'TEXT', value: 'http://a.example.com/x' }, 'adding', []);
   expectStep('adding + SUBMIT with nothing valid asks for an address', adding(), { type: 'SUBMIT' }, 'adding', [
-    { type: 'show', message: 'Paste at least one tracker address.' },
+    { type: 'show', message: '请至少输入一个追踪器地址。' },
   ]);
   expectStep('adding + SUBMIT with an invalid line names it', withText('ftp://t.example.com/a'), { type: 'SUBMIT' }, 'adding', [
-    { type: 'show', message: 'Not a tracker address: ftp://t.example.com/a' },
+    { type: 'show', message: '追踪器地址无效：ftp://t.example.com/a' },
   ]);
   expectStep('adding + SUBMIT with valid and invalid lines blocks', withText('http://a.example.com/x\nnope'), { type: 'SUBMIT' }, 'adding', [
-    { type: 'show', message: 'Not a tracker address: nope' },
+    { type: 'show', message: '追踪器地址无效：nope' },
   ]);
   expectStep('adding + SUBMIT with valid lines saves', withText('http://a.example.com/x'), { type: 'SUBMIT' }, 'saving', [
     { type: 'call', fn: 'addTrackers', urls: ['http://a.example.com/x'] },
@@ -63,11 +63,11 @@ async function main() {
   const saving = withText('http://a.example.com/x\nhttp://b.example.com/y');
   expectStep('saving + OK notices the count', { ...saving, kind: 'saving' }, { type: 'OK' }, 'idle', [
     { type: 'closeSheet' },
-    { type: 'notice', text: 'Added 2 trackers.', tone: 'info' },
+    { type: 'notice', text: '已添加 2 个追踪器。', tone: 'info' },
   ]);
   expectStep('saving + OK notes skipped duplicates', { ...withText('http://a.example.com/x\nhttp://a.example.com/x'), kind: 'saving' }, { type: 'OK', addedCount: 1 }, 'idle', [
     { type: 'closeSheet' },
-    { type: 'notice', text: 'Added 1 tracker. Skipped 1 already in the list.', tone: 'info' },
+    { type: 'notice', text: '已添加 1 个追踪器。已跳过列表中已有的 1 项。', tone: 'info' },
   ]);
   expectStep('saving + ERR returns to adding with the message', { ...withText('http://a.example.com/x'), kind: 'saving' }, { type: 'ERR', message: 'Engine says no' }, 'adding', [
     { type: 'show', message: 'Engine says no' },
@@ -82,7 +82,7 @@ async function main() {
   const removing = { ...confirm, kind: 'removing' };
   expectStep('removing + OK notices removal', removing, { type: 'OK' }, 'idle', [
     { type: 'closeSheet' },
-    { type: 'notice', text: 'Tracker removed.', tone: 'info' },
+    { type: 'notice', text: '已移除追踪器。', tone: 'info' },
   ]);
   expectStep('removing + ERR shows the danger notice', removing, { type: 'ERR', message: 'Nope' }, 'idle', [
     { type: 'closeSheet' },

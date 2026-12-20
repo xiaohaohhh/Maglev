@@ -8,6 +8,7 @@ import { haptic } from '../../constants/haptics';
 import { banners, copiedCopy, mobileDataLine, notices, streamSheet } from '../../constants/copy';
 import { useCopied } from '../motion';
 import { probeErrorView } from '../../utils/downloadCopy';
+import { engineErrorBody } from '../../utils/addErrorNotice';
 import { useDownloadAdmission } from '../../utils/useDownloadAdmission';
 import { NoSpaceBanner } from '../add/NoSpaceBanner';
 import { hostOf } from '../../utils/browserUrl';
@@ -131,10 +132,10 @@ export function StreamSheet({ item, pageTitle, userAgent = '', pageUrl = '', onC
       }
       const known = STREAM_BANNERS[res.code as keyof typeof STREAM_BANNERS];
       if (known) {
-        setMessage(res.debugMessage || known);
+        setMessage(engineErrorBody(res.code, res.debugMessage, known));
         setCanRetry(false);
       } else {
-        setMessage(res.debugMessage || probeErrorView(res.code, res.debugMessage, res.httpStatus, 'sheet').body);
+        setMessage(engineErrorBody(res.code, res.debugMessage, probeErrorView(res.code, res.debugMessage, res.httpStatus, 'sheet').body));
         setCanRetry(true);
       }
       setPhase('error');
@@ -214,7 +215,7 @@ export function StreamSheet({ item, pageTitle, userAgent = '', pageUrl = '', onC
         return;
       }
       haptic('fail');
-      setMessage(res.debugMessage || notices.inline.startDownloadFailed);
+      setMessage(engineErrorBody(res.code, res.debugMessage, notices.inline.startDownloadFailed));
       startedRef.current = false;
       setPhase('ready');
     } catch {
@@ -245,7 +246,7 @@ export function StreamSheet({ item, pageTitle, userAgent = '', pageUrl = '', onC
                 <RadioCard
                   key={v.id}
                   title={qualityLabel(v, probe.variants)}
-                  description={v.audio === 'none' ? 'No sound' : `${(v.bandwidth / 1_000_000).toFixed(1)} Mbps`}
+                  description={v.audio === 'none' ? "无音轨" : `${(v.bandwidth / 1_000_000).toFixed(1)} Mbps`}
                   icon="file"
                   selected={v.id === variantId}
                   onPress={() => {
@@ -288,7 +289,7 @@ export function StreamSheet({ item, pageTitle, userAgent = '', pageUrl = '', onC
               minLines={1}
               size="lg"
               editable={!adding}
-              accessibilityLabel="File name"
+              accessibilityLabel="文件名"
             />
             <SaveToChoice value={sub} onChange={setSub} root={root} previewFolder={previewFolder} disabled={adding} />
           </>
@@ -300,7 +301,7 @@ export function StreamSheet({ item, pageTitle, userAgent = '', pageUrl = '', onC
 
         <View style={styles.actions}>
           <Button
-            label="Copy link"
+            label="复制链接"
             icon={copiedNow ? 'check' : 'copy'}
             variant="ghost"
             onPress={() => {
@@ -309,10 +310,10 @@ export function StreamSheet({ item, pageTitle, userAgent = '', pageUrl = '', onC
             disabled={adding}
           />
           {phase === 'error' ? (
-            canRetry ? <Button label="Try again" onPress={() => setTries((n) => n + 1)} /> : <Button label="Close" onPress={onClose} />
+            canRetry ? <Button label="重试" onPress={() => setTries((n) => n + 1)} /> : <Button label="关闭" onPress={onClose} />
           ) : (
             <View style={styles.startCell}>
-              <MorphButton label="Start" morphed={adding} disabled={phase !== 'ready' || !variant || doesntFit || folderMissing} onPress={() => void start()} />
+              <MorphButton label="开始" morphed={adding} disabled={phase !== 'ready' || !variant || doesntFit || folderMissing} onPress={() => void start()} />
             </View>
           )}
         </View>

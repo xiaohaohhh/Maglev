@@ -41,7 +41,7 @@ export default function SubtitlesSettings() {
       <Stack.Screen options={{ headerShown: false }} />
       <Card>
         <ListRow
-          title="Subtitles"
+          title="字幕"
           subtitle={SETTINGS_SWITCH_SUBTITLE}
           accessory={<Toggle value={sub.enabled} onValueChange={(enabled) => patch({ enabled })} accessibilityLabel={SETTINGS_TITLE} />}
         />
@@ -52,19 +52,19 @@ export default function SubtitlesSettings() {
         <View style={[styles.group, styles.below]}>
           <Card>
             <ListRow
-              title="Get subtitles for new videos"
+              title="为新视频找字幕"
               subtitle={AUTO_NEW_VIDEOS_SUBTITLE}
               accessory={<Toggle value={sub.autoNewVideos} onValueChange={(autoNewVideos) => {
                   // The switch stays off until Turn on; the sheet always shows.
                   if (autoNewVideos) consent.require(() => patch({ autoNewVideos: true }), { autoNewVideos: true }, { confirm: true });
                   else patch({ autoNewVideos: false });
-                }} accessibilityLabel="Get subtitles for new videos" />}
+                }} accessibilityLabel="为新视频找字幕" />}
             />
           </Card>
         </View>
 
         <View style={styles.group}>
-          <SectionHeader title="Looking for" />
+          <SectionHeader title="正在查找" />
           <Card>
             <ListRow
               icon="peers"
@@ -84,7 +84,7 @@ export default function SubtitlesSettings() {
         </View>
 
         <View style={[styles.group, styles.gap]}>
-          <SectionHeader title="Where from" />
+          <SectionHeader title="来源" />
           <Card>
             <ListRow icon="network" title={copy.sources.title} value={sources} disabled={off} onPress={() => router.push('/settings/subtitle-sources' as never)} />
             <FocusAnchor anchorKey={rowKey('OpenSubtitles')}>
@@ -106,7 +106,7 @@ export default function SubtitlesSettings() {
       <Caption>{SAF_UNAVAILABLE}.</Caption>
 
       {/* The privacy line is searchable as "Subtitle privacy". */}
-      <FocusAnchor anchorKey={rowKey('Subtitle privacy')}>
+      <FocusAnchor anchorKey={rowKey("字幕隐私")}>
         <Caption>{PRIVACY_LINE}</Caption>
       </FocusAnchor>
     </SettingsPage>

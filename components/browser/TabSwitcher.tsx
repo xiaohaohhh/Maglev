@@ -205,7 +205,7 @@ export function TabSwitcher({ state, entries, activeId, onSelect, onClose, onNew
   return (
     <View style={[styles.root, { paddingTop: insets.top, paddingBottom: insets.bottom }]}>
       <View style={styles.header}>
-        <IconButton icon="back" accessibilityLabel="Close" onPress={onDismiss} />
+        <IconButton icon="back" accessibilityLabel="关闭" onPress={onDismiss} />
         <Text style={styles.heading} numberOfLines={1} accessibilityRole="header">
           {browserTabs.switcher.title}
         </Text>

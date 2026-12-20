@@ -32,6 +32,8 @@
 
 </div>
 
+> **简体中文汉化版**：本仓库基于 Maglev v1.6，提供简体中文界面和 APK。原项目与上游版本信息请见下方链接。
+
 ## Screenshots
 
 <div align="center">

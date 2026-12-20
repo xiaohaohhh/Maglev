@@ -231,7 +231,7 @@ export default function AddLinksScreen() {
   const chosen: PlaylistQuality = quality ?? defaultPlaylistQuality(prefs.streamQuality, prefs.videoType);
   const rootDisplay = settings.downloadFolder?.displayName ?? friendlyPath(storageStatus?.path || defaultStoragePath);
   const folderLabel = folder ? friendlyPath(folder.label) : rootDisplay;
-  const optionsLine = C.options.row(folderLabel, hasVideo ? `Videos ${PLAYLIST_COPY.qualities[chosen]}` : null, paused);
+  const optionsLine = C.options.row(folderLabel, hasVideo ? `视频 ${PLAYLIST_COPY.qualities[chosen]}` : null, paused);
   const mobileNote = mobileDataCountLine(onMeteredNetwork, settings.network.wifiOnly, n);
 
   const changeFolder = async () => {

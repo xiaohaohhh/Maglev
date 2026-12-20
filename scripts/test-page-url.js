@@ -32,7 +32,7 @@ check('snake/camel converter maps pageUrl <-> page_url', (() => {
   return toSnake('pageUrl') === 'page_url' && toCamel('page_url') === 'pageUrl';
 })());
 
-const rs = readRustModule('native/maglev-core/src/http_dl/driver.rs');
+const rs = readRustModule('native/maglev-core/src/http_dl/driver.rs').replace(/\r\n/g, '\n');
 const run = read('native/maglev-core/src/http_dl/driver/stream_run.rs');
 check('rust: DownloadOptions.page_url', /pub page_url: Option<String>,[\s\S]{0,600}?\/\/\/ Save an HLS/.test(rs));
 check('rust: DlRecord.page_url is #[serde(default)]', /#\[serde\(default\)\]\n\s*pub page_url: Option<String>,/.test(rs));

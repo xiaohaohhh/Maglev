@@ -39,9 +39,9 @@ export default function AboutSettings() {
       .version()
       .then((v) => {
         if (!alive) return;
-        setEngine(v.engine === 'unavailable' || !v.version ? 'Unavailable' : `${v.engine} ${v.version}`);
+        setEngine(v.engine === 'unavailable' || !v.version ? "不可用" : `${v.engine} ${v.version}`);
       })
-      .catch(() => alive && setEngine('Unavailable'));
+      .catch(() => alive && setEngine("不可用"));
     return () => {
       alive = false;
     };
@@ -75,12 +75,13 @@ export default function AboutSettings() {
   const external = <PixelIcon name="external" size={16} color={colors.textFaint} />;
 
   return (
-    <SettingsPage title="About" onScrollBeginDrag={() => releaseCarousel.current?.()}>
+    <SettingsPage title="关于" onScrollBeginDrag={() => releaseCarousel.current?.()}>
       <Stack.Screen options={{ headerShown: false }} />
       <View style={s.brand}>
         <MaglevMark height={64} cruising tappable />
         <Wordmark />
         <Text style={s.tagline}>{aboutExtrasCopy.tagline}</Text>
+        <Text style={s.edition}>{aboutExtrasCopy.edition}</Text>
       </View>
       <AboutCarousel onSupport={() => setSupportOpen(true)} releaseRef={releaseCarousel} />
       <Card>
@@ -151,11 +152,11 @@ export default function AboutSettings() {
             accessibilityHint={aboutExtrasCopy.reddit.hint}
           />
           <ListRow
-            title="Built by Kaos"
-            subtitle="Source code on GitHub"
+            title="由 Kaos 构建"
+            subtitle="GitHub 上的源代码"
             icon="code"
             onPress={() => openLink(REPO_URL)}
-            accessibilityHint="Opens the Maglev source code on GitHub"
+            accessibilityHint="在 GitHub 打开 Maglev 源代码"
           />
         </Card>
       </Section>
@@ -183,9 +184,9 @@ export default function AboutSettings() {
         onPress={openUpdates}
         style={s.footer}
         accessibilityRole="button"
-        accessibilityLabel={`Version ${appVersion}. Opens Updates`}
+        accessibilityLabel={`版本 ${appVersion}。打开更新。`}
       >
-        <Text style={s.footerText}>{`Version ${appVersion} · ${engine}`}</Text>
+        <Text style={s.footerText}>{`版本 ${appVersion} · ${engine}`}</Text>
       </PressableScale>
       <SupportSheet visible={supportOpen} onClose={() => setSupportOpen(false)} />
       <Dialog
@@ -214,6 +215,7 @@ const makeStyles = (c: ThemeColors) =>
   StyleSheet.create({
     brand: { alignItems: 'center', gap: spacing.lg, paddingVertical: spacing.xxl },
     tagline: { ...type.body, fontSize: type.size.base, color: c.textMuted, textAlign: 'center', paddingHorizontal: spacing.lg },
+    edition: { ...type.mono, fontSize: type.size.sm, color: c.textMuted, textAlign: 'center', paddingHorizontal: spacing.lg },
     footer: { minHeight: touch.min, alignItems: 'center', justifyContent: 'center', paddingVertical: spacing.md },
     dialogBody: { ...type.body, color: c.textMuted },
     footerText: { ...type.mono, fontSize: type.size.md, color: c.textMuted, textAlign: 'center' },

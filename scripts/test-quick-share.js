@@ -64,7 +64,8 @@ async function main() {
   check('prefs read the keys JS sends', /"quickAdd"/.test(prefs) && /"appearanceMode"/.test(prefs));
   // --- debrid: where a shared magnet goes (no peers before the user chose) ---
   console.log('debrid default');
-  const { startingChoice, peerReadAllowed, debridOn, effectiveDefault } = await import('../utils/debridAdd.ts');
+  const { startingChoice, peerReadAllowed, debridOn, effectiveDefault, magnetName } = await import('../utils/debridAdd.ts');
+  check('an unnamed magnet gets a localized title', magnetName('magnet:?xt=urn:btih:abc') === '磁力链接' && magnetName('magnet:?xt=urn:btih:abc&dn=Movie%20Name') === 'Movie Name');
   check('default setting is Maglev', DEFAULT_SETTINGS.debrid.downloadWith === 'maglev');
   check('migrate keeps a stored choice and drops a wrong one', migrateSettings({ settings: { debrid: { downloadWith: 'torbox' } } }).debrid.downloadWith === 'torbox' && migrateSettings({ settings: { debrid: { downloadWith: 'x' } } }).debrid.downloadWith === 'maglev');
   check('governance carries it to Kotlin', toGovernance(DEFAULT_SETTINGS).debridDefault === 'maglev');
@@ -114,10 +115,19 @@ async function main() {
   const copy = read('constants/copy.ts');
   const m = /\/\/ region quick share[\s\S]*?\/\/ endregion quick share/.exec(copy);
   check('copy block is marked', !!m);
-  check('copy has the card strings', m && /No link in what you shared/.test(m[0]) && /This is a web page, not a file/.test(m[0]) && /Added to Maglev/.test(m[0]));
+  check('copy has Chinese card strings', m && /分享的内容中没有链接/.test(m[0]) && /这是网页，不是文件/.test(m[0]) && /已添加到 Maglev/.test(m[0]));
   const text = read(ENGINE_KT + 'share/QuickShareText.kt');
+  const act = read(ENGINE_KT + 'share/QuickShareActivity.kt');
+  check('file count and existing-download progress copy are Chinese',
+    /fun fileCount\(n: Int\) = "\$n 个文件"/.test(text) &&
+      /fun alreadyProgress\(percent: Int\) = "\$ALREADY_IN · 已下载 \$percent%"/.test(text) &&
+      /QuickShareText\.fileCount\(it\)/.test(act) &&
+      /QuickShareText\.alreadyProgress\(e\.percent\)/.test(act) &&
+      /fileCount: \(n: number\) => `\$\{n\} 个文件`/.test(copy) &&
+      /alreadyProgress: \(percent: number\) => `已在 Maglev 中 · 已下载 \$\{percent\}%`/.test(copy));
   const plain = m ? m[0].slice(m[0].indexOf('gettingDetails')) : '';
-  const strings = [...plain.matchAll(/'([^'\n]{6,})'|"([^"\n]{6,})"/g)].map((x) => x[1] || x[2]).filter((s) => /^[A-Z]/.test(s));
+  const strings = [...plain.matchAll(/^\s*\w+:\s*(?:'([^'\n]+)'|"([^"\n]+)"),\s*$/gm)]
+    .map((x) => x[1] || x[2]);
   const missing = strings.filter((s) => !text.includes(s));
   check('every plain copy string is mirrored in Kotlin', strings.length > 8 && missing.length === 0, missing.join(' | '));
 
@@ -275,7 +285,6 @@ async function main() {
   }
   const styles = read('modules/maglev-engine/android/src/main/res/values/quick_share.xml');
   check('theme resource', /name="MaglevQuickShare"/.test(styles) && /windowIsTranslucent/.test(styles));
-  const act = read(ENGINE_KT + 'share/QuickShareActivity.kt');
   check('activity finishes without starting MainActivity for the card', !/startActivity[\s\S]{0,40}MainActivity\.class/.test(act));
   check('activity adds through EngineHost add paths', /EngineHost\.addTorrent|QuickShareAdd\.add/.test(act + read(ENGINE_KT + 'share/QuickShareAdd.kt')));
   const add = read(ENGINE_KT + 'share/QuickShareAdd.kt');
@@ -283,7 +292,7 @@ async function main() {
   check('add path starts the engine and the service', /EngineHost\.ensureStarted\(\)/.test(add) && /BackgroundStart\.start\(/.test(add));
   check('EngineHost exposes ensureStarted', /fun ensureStarted\(/.test(read(ENGINE_KT + 'EngineHost.kt')));
   check('routes: browser url and free space', /maglev:\/\/browser\?url=/.test(act) && /maglev:\/\/free-space/.test(act));
-  check('Toast text', /Added to Maglev/.test(text));
+  check('toast text is localized', /ADDED = "已添加到 Maglev"/.test(text));
   check('no Compose in the share code', !/androidx\.compose/.test(act + read(ENGINE_KT + 'share/QuickShareCard.kt')));
   // Issue #162: Soul Browser's hand-off reached the card with "No link in what you shared" while the same link pasted worked.
   check('#162 text extras are read as CharSequence (styled text kept the link from getStringExtra)',
@@ -292,7 +301,9 @@ async function main() {
     ['EXTRA_STREAM', 'EXTRA_TEXT', 'clipData', 'EXTRA_SUBJECT', 'EXTRA_ORIGINATING_URI', 'LINK_EXTRAS'].every((k) => act.includes(k)));
   check('#162 the first candidate with a link wins (a shared file no longer hides the URL text)', /ShareClassify\.classifyFirst\(/.test(act));
   check('#162 the No-link card offers Copy details with the hand-off shape, never values',
-    /CardAction\.COPY_DETAILS, QuickShareText\.COPY_DETAILS/.test(act) && /describeHandOff\(/.test(act) && /COPY_DETAILS = "Copy details"/.test(text));
+    /CardAction\.COPY_DETAILS, QuickShareText\.COPY_DETAILS/.test(act) && /describeHandOff\(/.test(act) && /COPY_DETAILS = "复制详情"/.test(text));
+  check('#162 copied details use a Chinese clipboard label',
+    /DETAILS_CLIP_LABEL = "Maglev 分享详情"/.test(text) && /ClipData\.newPlainText\(QuickShareText\.DETAILS_CLIP_LABEL, shape\)/.test(act));
   // Download right away: one video starts at once with a bar; anything needing a choice still gets the card.
   {
     const gate = /if \(!fromBrowser && !VideoHosts\.isPlaylist\(applicationContext, link\) && QuickSharePrefs\.shareDownloads\(applicationContext\)\) \{\s*shareDirect\(link\)/;
@@ -352,8 +363,14 @@ async function main() {
   check('video card: a JioSaavn album or list is a playlist on the card and in its job (Choose videos, not the first song)',
     /isPlaylistLink get\(\) = VideoHosts\.isPlaylist\(app, url\)/.test(flow) && /if \(VideoHosts\.isPlaylist\(c, url\)\) \{ playlist\(c, id\)/.test(jobs));
   const qtext = read(ENGINE_KT + 'share/QuickShareText.kt');
+  const videoInfo = read(ENGINE_KT + 'videosites/VideoSiteInfo.kt');
+  check('video card: localized video, track and download-size copy is wired into the card',
+    /QuickShareText\.videoDescription\(it\.height, info\.soundName\)/.test(flow)
+      && /QuickShareText\.downloadSize\(VideoSiteInfo\.sizeLabel\(b, false\)\)/.test(flow)
+      && /\$\{it\}p 视频/.test(qtext) && /\$\{it\}音轨/.test(qtext) && /fun downloadSize\(size: String\) = "下载 \$size"/.test(qtext)
+      && /"en" to "英语"/.test(videoInfo) && /"繁体中文"/.test(videoInfo) && /"第 \$\{it\.index \+ 1\} 条"/.test(videoInfo));
   check('video card: Snapchat errors have their own title and body and end on Close',
-    /"SITE_SNAPCHAT_DOWN" -> "Try Snapchat again later"/.test(qtext) && /"SITE_SNAPCHAT_STORY" -> "Snapchat stories and profiles can't be saved\."/.test(qtext)
+    /"SITE_SNAPCHAT_DOWN" -> "稍后再试 Snapchat"/.test(qtext) && /"SITE_SNAPCHAT_STORY" -> "Maglev 无法保存此 Snapchat 内容"/.test(qtext)
       && /"SITE_SNAPCHAT_DOWN", "SITE_SNAPCHAT_STORY"[^\n]*-> ErrorStep\.CLOSE to null/.test(qtext));
   check('a job joins the live read its holder already has instead of starting a second one',
     /readsByHolder\[holder\]\?\.let \{ !it\.finished && !it\.killing \} == true/.test(sites));

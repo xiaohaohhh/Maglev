@@ -5,6 +5,7 @@ import { useTheme } from '../../context/ThemeContext';
 import { ThemeColors, spacing, type } from '../../constants/theme';
 import { formatBytes } from '../../constants/format';
 import { OPEN_FOLDER_FAILED_TEXT } from '../../utils/downloadCopy';
+import { engineErrorBody } from '../../utils/addErrorNotice';
 import { fileKind, openLabel } from '../../utils/fileKind';
 import { openWithHelp } from '../../utils/openFile';
 import { pickMainFile } from '../../utils/mainFile';
@@ -17,7 +18,7 @@ interface DoneActionsProps {
   onNotice: (n: { tone: 'info' | 'danger'; text: string; actionLabel?: string; onAction?: () => void }) => void;
 }
 
-type Result = { ok: boolean; debugMessage?: string };
+type Result = { ok: boolean; code?: string; debugMessage?: string };
 
 /** Open, Share and Open folder at the top of a finished torrent. Several videos (a season pack) ask which one. */
 export function DoneActions({ id, files, onNotice }: DoneActionsProps) {
@@ -33,7 +34,7 @@ export function DoneActions({ id, files, onNotice }: DoneActionsProps) {
   const report = async (call: Promise<Result>, fallback: string) => {
     try {
       const res = await call;
-      if (!res.ok) onNotice({ tone: 'danger', text: res.debugMessage || fallback });
+      if (!res.ok) onNotice({ tone: 'danger', text: engineErrorBody(res.code, res.debugMessage, fallback) });
     } catch {
       onNotice({ tone: 'danger', text: fallback });
     }
@@ -43,7 +44,7 @@ export function DoneActions({ id, files, onNotice }: DoneActionsProps) {
       showNotice: (n) => onNotice({ tone: 'danger', text: n.message, actionLabel: n.actionLabel, onAction: n.onAction }),
       showFolder: () => maglevEngine.openFolder(id),
     });
-  const share = (index: number) => report(maglevEngine.shareFile(id, index), 'Sharing failed.');
+  const share = (index: number) => report(maglevEngine.shareFile(id, index), "分享失败。");
   const folder = () => report(maglevEngine.openFolder(id), OPEN_FOLDER_FAILED_TEXT);
 
   const onOpen = () => (askFirst ? setChooser('open') : target && void open(target.index));
@@ -58,17 +59,17 @@ export function DoneActions({ id, files, onNotice }: DoneActionsProps) {
 
   return (
     <View style={styles.wrap}>
-      <Button label={openLabel(target?.path ?? '')} icon={isVideo ? 'play' : openLabel(target?.path ?? '') === 'Install' ? 'file-app' : 'file'} size="lg" fullWidth onPress={onOpen} />
+      <Button label={openLabel(target?.path ?? '')} icon={isVideo ? 'play' : openLabel(target?.path ?? '') === '安装' ? 'file-app' : 'file'} size="lg" fullWidth onPress={onOpen} />
       <View style={styles.row}>
         <View style={styles.half}>
-          <Button label="Share" icon="share" variant="secondary" fullWidth onPress={onShare} />
+          <Button label="分享" icon="share" variant="secondary" fullWidth onPress={onShare} />
         </View>
         <View style={styles.half}>
-          <Button label="Open folder" icon="folder" variant="secondary" fullWidth onPress={() => void folder()} />
+          <Button label="打开文件夹" icon="folder" variant="secondary" fullWidth onPress={() => void folder()} />
         </View>
       </View>
-      <Sheet visible={chooser !== null} onClose={() => setChooser(null)} title={chooser === 'share' ? 'Share which file?' : 'Open which file?'}>
-        <Text style={styles.hint}>This torrent has several videos.</Text>
+      <Sheet visible={chooser !== null} onClose={() => setChooser(null)} title={chooser === 'share' ? "选择要分享的文件" : "选择要打开的文件"}>
+        <Text style={styles.hint}>此种子有多个视频。</Text>
         {pick.videos.map((f) => (
           <ListRow key={f.index} title={fileName(f.path)} value={formatBytes(f.length)} icon="file-video" onPress={() => choose(f.index)} />
         ))}
@@ -90,10 +91,10 @@ export function OpenFolderButton({ id, onNotice }: { id: string; onNotice: DoneA
   const onPress = async () => {
     try {
       const res = await maglevEngine.openFolder(id);
-      if (!res.ok) onNotice({ tone: 'danger', text: res.debugMessage || OPEN_FOLDER_FAILED_TEXT });
+      if (!res.ok) onNotice({ tone: 'danger', text: engineErrorBody(res.code, res.debugMessage, OPEN_FOLDER_FAILED_TEXT) });
     } catch {
       onNotice({ tone: 'danger', text: OPEN_FOLDER_FAILED_TEXT });
     }
   };
-  return <Button label="Open folder" icon="folder" variant="secondary" fullWidth onPress={() => void onPress()} />;
+  return <Button label="打开文件夹" icon="folder" variant="secondary" fullWidth onPress={() => void onPress()} />;
 }

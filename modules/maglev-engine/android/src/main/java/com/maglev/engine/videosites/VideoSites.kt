@@ -92,13 +92,13 @@ object VideoSites {
     /** A read failed while the library's built-in copy still runs: the sites refuse that copy. The screen offers Update now. */
     const val OUTDATED = "VIDEO_SITES_OUTDATED"
     private const val OUTDATED_MESSAGE =
-        "Video support still runs the version that came with the app, and sites refuse it. Maglev gets the new one by itself on Wi-Fi, or tap Update now."
+        "视频网站支持仍是应用自带的旧版本，网站已拒绝访问。Maglev 会在连接 Wi-Fi 后自动更新，你也可以点按“立即更新”。"
     /**
      * A YouTube read failed while the JavaScript engine (`libqjs.so`, [JsEngine]) doesn't run on this phone. A newer yt-dlp
      * can't fix that, so it is never reported as [OUTDATED].
      */
     const val JS_ENGINE_FAILED = "SITE_JS_ENGINE_FAILED"
-    private const val JS_ENGINE_FAILED_MESSAGE = "YouTube needs a part of Maglev that doesn't run on this phone. Reinstalling Maglev may fix it."
+    private const val JS_ENGINE_FAILED_MESSAGE = "此设备无法运行 YouTube 需要的 Maglev 组件。重新安装 Maglev 可能可以解决。"
 
     @Volatile
     private var ready = false
@@ -367,7 +367,7 @@ object VideoSites {
                 YtDlpInstall.recover(context)
                 YoutubeDL.init(context)
             } catch (t: Throwable) {
-                throw VideoSitesException(UNAVAILABLE, "Video sites aren't available in this build.")
+                throw VideoSitesException(UNAVAILABLE, "当前版本无法使用视频网站功能。")
             }
             ready = true
         }
@@ -457,8 +457,8 @@ object VideoSites {
     const val SNAPCHAT_DOWN = "SITE_SNAPCHAT_DOWN"
     /** A Snapchat story, profile or Discover page: no reader saves these. */
     const val SNAPCHAT_STORY = "SITE_SNAPCHAT_STORY"
-    private const val SNAPCHAT_DOWN_MESSAGE = "Snapchat isn't working right now. Maglev updates its video reader on its own, so try again later."
-    private const val SNAPCHAT_STORY_MESSAGE = "Snapchat stories and profiles can't be saved."
+    private const val SNAPCHAT_DOWN_MESSAGE = "暂时无法下载 Snapchat 内容。Maglev 会自动更新视频解析器，请稍后重试。"
+    private const val SNAPCHAT_STORY_MESSAGE = "无法保存 Snapchat 故事和个人主页。"
 
     /** A fresh holder id for a caller that doesn't bring one (`maglev-hold-<n>`). */
     fun newHolder(): String = "maglev-hold-${readSeq.incrementAndGet()}"
@@ -482,7 +482,7 @@ object VideoSites {
     /** Takes [holder] out of [reserved]. Throws [CANCELLED] when it was cancelled before its read started. Call under [readsLock]. */
     private fun claimLocked(holder: String) {
         reserved -= holder
-        if (cancelledEarly.remove(holder)) throw VideoSitesException(CANCELLED, "Stopped.")
+        if (cancelledEarly.remove(holder)) throw VideoSitesException(CANCELLED, "已停止。")
     }
 
     /** A link made safe to read: http(s), a host, no control characters or spaces, not on the local network. */
@@ -494,10 +494,10 @@ object VideoSites {
         } else {
             null
         }
-        if (host.isNullOrBlank()) throw VideoSitesException(FAILED, "Couldn't read this video. Try again.")
+        if (host.isNullOrBlank()) throw VideoSitesException(FAILED, "无法读取此视频，请重试。")
         // The same guard the browser uses for a typed address: a page must not make Maglev read a phone on the network.
         if (com.maglev.engine.browser.LocalHost.isLanHost(host)) {
-            throw VideoSitesException(LAN_ADDRESS, "Maglev doesn't read video from addresses on your own network.")
+            throw VideoSitesException(LAN_ADDRESS, "Maglev 不会读取本地网络设备上的视频。")
         }
         // A VK video opened over a feed (`?z=video-1_2`) is not a page yt-dlp can read: it reads the video's own page.
         return VideoHosts.vkVideoLink(clean)
@@ -581,7 +581,7 @@ object VideoSites {
         try {
             if (starts) run(context, read) else read.done.await()
             read.error?.let { throw it }
-            return read.answer ?: throw VideoSitesException(FAILED, "Couldn't read this video. Try again.")
+            return read.answer ?: throw VideoSitesException(FAILED, "无法读取此视频，请重试。")
         } finally {
             logReadTime(clean, began, if (starts) (if (read.answer != null) "read" else "failed") else "joined")
             synchronized(readsLock) {
@@ -609,7 +609,7 @@ object VideoSites {
         } catch (e: VideoSitesException) {
             read.error = if (VideoHosts.isSnapchat(read.url)) snapchatError(e) else e
         } catch (t: Throwable) {
-            read.error = VideoSitesException(FAILED, "Couldn't read this video. Try again.")
+            read.error = VideoSitesException(FAILED, "无法读取此视频，请重试。")
         } finally {
             synchronized(readsLock) {
                 read.finished = true
@@ -626,7 +626,7 @@ object VideoSites {
      */
     private fun snapchatTarget(read: Read): String {
         val landed = if (VideoHosts.isSnapchatShort(read.url)) followRedirects(read.url) ?: return read.url else read.url
-        if (read.killing) throw VideoSitesException(CANCELLED, "Stopped.")
+        if (read.killing) throw VideoSitesException(CANCELLED, "已停止。")
         VideoHosts.snapchatSpotlight(landed)?.let { return it }
         // A short link that led off Snapchat, or nowhere Maglev could follow: yt-dlp follows it itself.
         if (!VideoHosts.isSnapchat(landed) || VideoHosts.isSnapchatShort(landed)) return landed
@@ -826,7 +826,7 @@ object VideoSites {
         onRunning: (() -> Unit)? = null,
     ): T {
         // A kill that landed before the process started: don't start it. The kill loop covers the gap after this check.
-        if (read.killing) throw VideoSitesException(CANCELLED, "Stopped.")
+        if (read.killing) throw VideoSitesException(CANCELLED, "已停止。")
         val request = YoutubeDLRequest(read.target ?: read.url)
         build(request)
         if (acct != null) request.addOption("--cookies", acct.path)
@@ -847,13 +847,13 @@ object VideoSites {
                 YoutubeDL.execute(request, read.processId, null)
             }
         } catch (e: YoutubeDL.CanceledException) {
-            throw VideoSitesException(CANCELLED, "Stopped.")
+            throw VideoSitesException(CANCELLED, "已停止。")
         } catch (t: Throwable) {
             if (logRun) logFirstEngineRun(t.message, acct)
-            if (read.killing) throw VideoSitesException(CANCELLED, "Stopped.")
+            if (read.killing) throw VideoSitesException(CANCELLED, "已停止。")
             val e = classify(t.message, acct?.use, SignInSites.siteOf(read.url))
             // No network is the phone's problem, not the site's, and not the age of the built-in copy.
-            if (e.code == FAILED && isOffline(context)) throw VideoSitesException(NETWORK, "Connect to the internet, then try again.")
+            if (e.code == FAILED && isOffline(context)) throw VideoSitesException(NETWORK, "请连接互联网后重试。")
             // YouTube without a working JavaScript engine fails whatever the yt-dlp version, so don't send people to update it.
             if (e.code == FAILED && youtube && !JsEngine.works(context)) throw VideoSitesException(JS_ENGINE_FAILED, JS_ENGINE_FAILED_MESSAGE)
             // A plain failure on the built-in copy is almost always that copy's age, so say so instead of "Try again".
@@ -861,7 +861,7 @@ object VideoSites {
             throw e
         }
         if (logRun) logFirstEngineRun(resp.err, acct)
-        if (read.killing) throw VideoSitesException(CANCELLED, "Stopped.")
+        if (read.killing) throw VideoSitesException(CANCELLED, "已停止。")
         return finish(resp, acct)
     }
 
@@ -911,7 +911,7 @@ object VideoSites {
             if (e.code !in PHOTO_FALLBACK || read.killing) throw e
             val photos = PhotoReader.read(VideoHosts.postLink(read.url), read.photoStop)
             // The lookup is its own request, which a Stop or the time limit can't break: check after it, even when it found nothing.
-            if (read.killing) throw VideoSitesException(CANCELLED, "Stopped.")
+            if (read.killing) throw VideoSitesException(CANCELLED, "已停止。")
             if (photos == null) throw e
             val text = photos.toString()
             store(context, read.url, text)
@@ -920,7 +920,7 @@ object VideoSites {
         // A video picked by its place is that video alone.
         if (!PhotoReader.mixes(read.url) || VideoHosts.photoPosition(read.url) != null) return answer
         val photos = PhotoReader.read(VideoHosts.postLink(read.url), read.photoStop)
-        if (read.killing) throw VideoSitesException(CANCELLED, "Stopped.")
+        if (read.killing) throw VideoSitesException(CANCELLED, "已停止。")
         if (photos == null) {
             // The video-only answer was held back from the cache until the photos were looked for.
             if (!answer.signIn.used && !answer.keepsCookies) store(context, read.url, answer.json)
@@ -951,19 +951,19 @@ object VideoSites {
         val raw = try {
             JSONObject(resp.out.trim())
         } catch (e: Exception) {
-            throw VideoSitesException(FAILED, "Couldn't read this video. Try again.")
+            throw VideoSitesException(FAILED, "无法读取此视频，请重试。")
         }
         val use = useOf(context, read.url, acct, resp)
         // An Instagram link with `img_index` (a carousel item Maglev saved by its place) reads the video at that place.
         val position = if (VideoHosts.isInstagram(read.url)) VideoHosts.photoPosition(read.url) else null
         // A queue entry asked for one video; if that one is gone on this read, saving the first video under its name is wrong.
         // Only a queue read is that strict: a link someone pasted with a place that holds a photo still opens the post's choices.
-        if (read.queueId != null && requestedVideoMissing(raw, position)) throw VideoSitesException(FAILED, "Couldn't read this video. Try again.")
+        if (read.queueId != null && requestedVideoMissing(raw, position)) throw VideoSitesException(FAILED, "无法读取此视频，请重试。")
         val cookies = HashMap<String, String>()
         val trimmed = trim(raw, position, cookies)
         // A post with neither a video nor a photo: what yt-dlp would have said without --ignore-no-formats-error.
         if ((trimmed.optJSONArray("formats")?.length() ?: 0) == 0 && !trimmed.has("images") && keepsPhotos(read.url)) {
-            throw VideoSitesException(NO_VIDEO, "There's no video in this post. Open it in Maglev's browser to see it.")
+            throw VideoSitesException(NO_VIDEO, "此帖子中没有视频。请在 Maglev 浏览器中打开查看。")
         }
         checkReadable(trimmed)?.let { throw it }
         // Says the answer came from a read with your account, so nothing from it goes to a lyrics service. Only ever
@@ -1224,7 +1224,7 @@ object VideoSites {
             val site = extractorSite(listOf(asking)) ?: extractorSite(errors) ?: linkSite
             if (use == null) {
                 return VideoSitesException(
-                    NEEDS_LOGIN, "This site only shows the video to signed-in people. Open it in Maglev's browser, sign in and play it.",
+                    NEEDS_LOGIN, "此网站仅向已登录用户显示视频。请在 Maglev 浏览器中登录并播放。",
                     site,
                 )
             }
@@ -1233,20 +1233,20 @@ object VideoSites {
             return if (blocked) {
                 VideoSitesException(BLOCKED_WITH_SIGN_IN, "YouTube blocked this video even with your account.", site, null, stale)
             } else {
-                VideoSitesException(SIGN_IN_REFUSED, "The site didn't accept your account for this video.", site, null, stale)
+                VideoSitesException(SIGN_IN_REFUSED, "你的账号无法观看此视频。视频可能仅限会员观看或设为私有。", site, null, stale)
             }
         }
         return when {
             m.contains("unsupported url") ->
-                failed(NOT_SUPPORTED, "No video Maglev can read here. Open it in Maglev's browser to find the video.")
-            NO_VIDEO_HINTS.any { m.contains(it) } -> failed(NO_VIDEO, "There's no video in this post. Open it in Maglev's browser to see it.")
-            DRM_HINTS.any { m.contains(it) } -> failed(PROTECTED, "The site locks this video, so Maglev can't save it.")
-            m.contains("rate-limited by youtube") -> failed(RATE_LIMITED, "YouTube is limiting this connection or account for up to an hour.")
+                failed(NOT_SUPPORTED, "这里没有 Maglev 可读取的视频。请在 Maglev 浏览器中打开页面查找视频。")
+            NO_VIDEO_HINTS.any { m.contains(it) } -> failed(NO_VIDEO, "此帖子中没有视频。请在 Maglev 浏览器中打开查看。")
+            DRM_HINTS.any { m.contains(it) } -> failed(PROTECTED, "此视频受到网站保护，Maglev 无法保存。")
+            m.contains("rate-limited by youtube") -> failed(RATE_LIMITED, "YouTube 限制了你的账号或网络连接，最长可能持续一小时，请稍后重试。")
             m.contains("--cookies") -> signIn { it.contains("--cookies") }
-            UNAVAILABLE_HINTS.any { m.contains(it) } -> failed(VIDEO_UNAVAILABLE, "It may be private, removed or blocked where you are.")
-            UPCOMING_HINTS.any { m.contains(it) } -> failed(UPCOMING, "Try again once it's out.")
+            UNAVAILABLE_HINTS.any { m.contains(it) } -> failed(VIDEO_UNAVAILABLE, "视频可能是私有内容、已删除，或在你所在地区被屏蔽。")
+            UPCOMING_HINTS.any { m.contains(it) } -> failed(UPCOMING, "视频发布后再试。")
             LOGIN_HINTS.any { m.contains(it) } -> signIn { line -> LOGIN_HINTS.any { line.contains(it) } }
-            else -> failed(FAILED, "Couldn't read this video. Try again.")
+            else -> failed(FAILED, "无法读取此视频，请重试。")
         }
     }
 
@@ -1287,9 +1287,9 @@ object VideoSites {
      */
     fun checkReadable(trimmed: JSONObject): VideoSitesException? {
         val liveStatus = trimmed.optString("live_status", "")
-        if (liveStatus == "is_upcoming") return VideoSitesException(UPCOMING, "Try again once it's out.")
+        if (liveStatus == "is_upcoming") return VideoSitesException(UPCOMING, "视频发布后再试。")
         if (trimmed.optBoolean("is_live", false) || liveStatus == "is_live") {
-            return VideoSitesException(LIVE, "Maglev can save it once the stream has ended.")
+            return VideoSitesException(LIVE, "直播结束后，Maglev 就能保存。")
         }
         val formats = trimmed.optJSONArray("formats") ?: return null
         if (formats.length() == 0) return null
@@ -1307,12 +1307,12 @@ object VideoSites {
                 if (VideoSiteInfo.streamSavable(f)) savable++
             }
         }
-        if (locked == formats.length()) return VideoSitesException(PROTECTED, "The site locks this video, so Maglev can't save it.")
+        if (locked == formats.length()) return VideoSitesException(PROTECTED, "此视频受到网站保护，Maglev 无法保存。")
         // Pieces Maglev can save through the stream path are a readable page (SoundCloud); only the rest is stream-only.
         if (plain == 0 && pieces > 0 && savable == 0) {
             return VideoSitesException(
                 STREAM_ONLY,
-                "This site sends the video in small pieces. Open it in Maglev's browser, play it, then tap the video in Find videos.",
+                "此网站将视频拆成小片段传输。请在 Maglev 浏览器中打开并播放，再到“查找视频”中点按视频。",
             )
         }
         return null
@@ -1587,12 +1587,12 @@ object VideoSites {
                         val raw = try {
                             JSONObject(resp.out.trim())
                         } catch (e: Exception) {
-                            throw VideoSitesException(FAILED, "Couldn't read this video. Try again.")
+                            throw VideoSitesException(FAILED, "无法读取此视频，请重试。")
                         }
                         val use = useOf(context, clean, a, resp)
                         val out = trimPlaylist(raw, first)
                         if (first == 1 && out.getJSONArray("entries").length() == 0) {
-                            throw VideoSitesException(PLAYLIST_EMPTY, "It's empty, or every video in it is private or removed.")
+                            throw VideoSitesException(PLAYLIST_EMPTY, "播放列表为空，或其中的视频均为私有或已删除。")
                         }
                         Answer(out.toString(), use)
                     },

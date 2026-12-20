@@ -13,7 +13,7 @@ export function TipsHeader({ topic, onBack, onOpenPicker }: { topic: DeckTopic; 
   const s = useMemo(() => makeStyles(colors), [colors]);
   return (
     <View style={s.header}>
-      <PressableScale onPress={onBack} accessibilityRole="button" accessibilityLabel="Go back" feedback="sink" style={s.back} testID="tips-back">
+      <PressableScale onPress={onBack} accessibilityRole="button" accessibilityLabel="返回" feedback="sink" style={s.back} testID="tips-back">
         <PixelIcon name="back" size={24} color={colors.text} />
       </PressableScale>
       <PressableScale

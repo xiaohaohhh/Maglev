@@ -37,7 +37,7 @@ export function SubtitleSkeleton() {
   }, [reduce, v]);
 
   return (
-    <View style={styles.list} accessibilityLabel="Loading" importantForAccessibility="yes">
+    <View style={styles.list} accessibilityLabel="加载中" importantForAccessibility="yes">
       {WIDTHS.map(([name, meta], i) => (
         <View key={i} style={styles.row} importantForAccessibility="no-hide-descendants">
           <Animated.View style={[styles.name, { width: name, opacity: v }]} />

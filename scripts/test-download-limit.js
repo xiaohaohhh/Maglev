@@ -18,12 +18,12 @@ check('wrapper is provided', /^\s+setDownloadLimits,$/m.test(ctx));
 const sheet = read('components/detail/SpeedLimitSheet.tsx');
 check('SpeedLimitSheet has a mode prop', /mode\?: 'both' \| 'download'/.test(sheet));
 check('upload group hidden in download mode', /mode !== 'download'|mode === 'both'/.test(sheet));
-check('download mode says link, torrent copy kept', /Only for this download/.test(sheet) && /Only for this torrent/.test(sheet));
+check('download mode names this download in Chinese', /仅用于此下载/.test(sheet) && /仅用于此种子/.test(sheet));
 
 const ds = read('app/download/[id].tsx');
 check('download page imports SpeedLimitSheet', /SpeedLimitSheet/.test(ds));
-check('download page has Speed limit row', /label="Speed limit"/.test(ds));
-check('row shows No limit or formatted limit', /No limit/.test(ds) && /formatLimit\(/.test(ds));
+check('download page has a Chinese speed-limit row', /label="速度限制"/.test(ds));
+check('row shows the Chinese no-limit value or formatted limit', /不限速/.test(ds) && /formatLimit\(/.test(ds));
 check('row reads downLimitBps', /downLimitBps/.test(ds));
 check('page sets the limit through the shared handler', /actions\.setLimit\(d\.id, l\.downBps\)/.test(ds));
 check('limit sheet opened in download mode', /mode="download"/.test(ds));

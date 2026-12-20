@@ -13,6 +13,19 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class VideoSitesTest {
+    @Test fun quickShareVideoDescriptionIsChinese() {
+        val text = com.maglev.engine.share.QuickShareText
+        assertEquals("1080p 视频，英语音轨", text.videoDescription(1080, "英语"))
+        assertEquals("视频，第 2 条音轨", text.videoDescription(null, "第 2 条"))
+        assertEquals("视频", text.videoDescription(null, null))
+        assertEquals("下载 ~4.8 MB", text.downloadSize("~4.8 MB"))
+        assertEquals("英语", VideoSiteInfo.languageName("en-US"))
+        assertEquals("繁体中文", VideoSiteInfo.languageName("zh_Hant"))
+        assertEquals("葡萄牙语（巴西）", VideoSiteInfo.languageName("pt-BR"))
+        assertEquals("西班牙语（拉丁美洲）", VideoSiteInfo.languageName("es-419"))
+        assertEquals("xx-YY", VideoSiteInfo.languageName("xx-YY"))
+        assertEquals("", VideoSiteInfo.languageName(null))
+    }
     @Test fun anAnonymousYoutubeReadWithTheEngineLeavesOutTheSlowTvClient() {
         val opt = "youtube:player_client=default,-tv_samsung"
         for (url in listOf(

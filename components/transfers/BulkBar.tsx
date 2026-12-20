@@ -24,7 +24,7 @@ export function BulkBar({ disabled, onPause, onResume, onDelete, name, onHeight 
       onPress={onPress}
       disabled={disabled}
       accessibilityRole="button"
-      accessibilityLabel={`${label} selected`}
+      accessibilityLabel={`${label}所选下载`}
       accessibilityState={{ disabled }}
       style={(pressed) => [styles.cell, pressed && styles.cellPressed, disabled && styles.cellDisabled]}
     >
@@ -43,9 +43,9 @@ export function BulkBar({ disabled, onPause, onResume, onDelete, name, onHeight 
         </View>
       ) : null}
       <View style={styles.cells}>
-        {cell('Pause', 'pause', onPause, colors.text)}
-        {cell('Resume', 'play', onResume, colors.text)}
-        {cell('Delete', 'trash', onDelete, colors.danger)}
+        {cell("暂停", 'pause', onPause, colors.text)}
+        {cell("继续", 'play', onResume, colors.text)}
+        {cell("删除", 'trash', onDelete, colors.danger)}
       </View>
     </View>
   );

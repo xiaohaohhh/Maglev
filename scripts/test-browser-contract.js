@@ -13,7 +13,7 @@ const zlib = require('zlib');
 const ROOT = path.join(__dirname, '..');
 const ENGINE = 'modules/maglev-engine';
 const BROWSER = `${ENGINE}/android/src/main/java/com/maglev/engine/browser`;
-const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
+const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8').replace(/\r\n/g, '\n');
 const stripKotlinComments = (s) => s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
 
 let failed = 0;

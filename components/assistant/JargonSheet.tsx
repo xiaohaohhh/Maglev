@@ -27,7 +27,7 @@ export function JargonSheet({ termKey, onClose }: JargonSheetProps) {
   return (
     <Modal visible={!!entry} transparent animationType="slide" onRequestClose={onClose} statusBarTranslucent navigationBarTranslucent>
       <View style={styles.fill}>
-        <Pressable style={styles.backdrop} onPress={onClose} accessibilityRole="button" accessibilityLabel="Close" />
+        <Pressable style={styles.backdrop} onPress={onClose} accessibilityRole="button" accessibilityLabel="关闭" />
         {entry ? (
           <View
             accessibilityViewIsModal
@@ -37,18 +37,18 @@ export function JargonSheet({ termKey, onClose }: JargonSheetProps) {
             <Text style={styles.term} accessibilityRole="header">
               {entry.label}
             </Text>
-            {entry.aka && entry.aka.length > 0 ? <Text style={styles.aka}>Also called {entry.aka.join(', ')}</Text> : null}
+            {entry.aka && entry.aka.length > 0 ? <Text style={styles.aka}>又称 {entry.aka.join('、')}</Text> : null}
             <ScrollView style={styles.scroll} contentContainerStyle={styles.body}>
               <Text style={styles.copy}>{entry.plain}</Text>
               {entry.tradeoff ? <Text style={styles.copy}>{entry.tradeoff}</Text> : null}
               {entry.phoneNote ? (
                 <Text style={styles.copy}>
-                  <Text style={styles.phoneLabel}>On your phone: </Text>
+                  <Text style={styles.phoneLabel}>手机上： </Text>
                   {entry.phoneNote}
                 </Text>
               ) : null}
             </ScrollView>
-            <Button label="Close" variant="secondary" fullWidth onPress={onClose} />
+            <Button label="关闭" variant="secondary" fullWidth onPress={onClose} />
           </View>
         ) : null}
       </View>

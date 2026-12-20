@@ -81,7 +81,7 @@ export default function FreeSpaceScreen() {
       const on = selected.has(item.id);
       return (
         <View style={[styles.row, on && styles.rowOn]}>
-          <Checkbox checked={on} onChange={() => toggle(item.id)} accessibilityLabel={`Select ${item.name}`} />
+          <Checkbox checked={on} onChange={() => toggle(item.id)} accessibilityLabel={`选择 ${item.name}`} />
           <View style={styles.rowText}>
             <Text style={styles.name} numberOfLines={2}>
               {item.name}

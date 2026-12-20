@@ -8,8 +8,8 @@ export function isLowShare(seeders: number | undefined): boolean {
 /** Short badge for a row, or null when the result is healthy or the source gives no counts. */
 export function sharingBadge(seeders: number | undefined): string | null {
   if (seeders === undefined) return null;
-  if (seeders === 0) return '0 seeders';
-  if (seeders === 1) return 'Low seeders: 1';
+  if (seeders === 0) return '0 人分享';
+  if (seeders === 1) return '分享人数较少：1 人';
   return null;
 }
 
@@ -18,16 +18,16 @@ export function sharingBadge(seeders: number | undefined): string | null {
  * a torrent downloads only from the people sharing it.
  */
 export function sharingHint(seeders: number | undefined): string | null {
-  if (seeders === 0) return 'Torrents download from seeders, the people sharing them. This one has none right now.';
-  if (seeders === 1) return 'Torrents download from seeders, the people sharing them. With one seeder, the speed depends on that person.';
+  if (seeders === 0) return '种子通过分享者提供的内容进行下载。目前还没有分享者。';
+  if (seeders === 1) return '种子通过分享者提供的内容进行下载。只有一位分享者时，速度取决于对方。';
   return null;
 }
 
 /** "12 sharing, 3 downloading" for the preview and screen readers. */
 export function sharingWords(seeders: number | undefined, leechers: number | undefined): string {
-  if (seeders === undefined && leechers === undefined) return 'Sharing count unknown';
-  const sharing = seeders === undefined ? 'Sharing count unknown' : seeders === 0 ? '0 sharing' : `${seeders.toLocaleString('en-US')} sharing`;
-  return leechers === undefined ? sharing : `${sharing}, ${leechers.toLocaleString('en-US')} downloading`;
+  if (seeders === undefined && leechers === undefined) return '分享人数未知';
+  const sharing = seeders === undefined ? '分享人数未知' : `${seeders.toLocaleString('zh-CN')} 人分享`;
+  return leechers === undefined ? sharing : `${sharing}，${leechers.toLocaleString('zh-CN')} 人下载`;
 }
 
 export interface ResultFilter {

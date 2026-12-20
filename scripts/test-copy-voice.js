@@ -45,7 +45,8 @@ function universalProblems(text, acronyms, proper, glossary) {
   if (/…|\.\.\./.test(text)) p.push('has an ellipsis');
   if (/\b(could not|cannot|please)\b|^(unable to|failed to)\b/i.test(text)) p.push('uses a banned phrase (use Couldn\'t / Can\'t, no please)');
   if (/\s{2,}/.test(text) || text !== text.trim()) p.push('has stray spaces');
-  if (!/^[A-Z.0-9]/.test(text)) p.push('does not start with a capital');
+  // Chinese copy has no case; a Han character is a valid sentence start.
+  if (!/^[A-Z.0-9\u3400-\u9fff]/.test(text)) p.push('does not start with a capital');
   const noQuotes = text.replace(/"[^"]*"/g, '');
   for (const w of noQuotes.match(/[A-Za-z][A-Za-z'-]*/g) ?? []) {
     if (w.length > 1 && w === w.toUpperCase() && /[A-Z]{2}/.test(w) && !acronyms.includes(w)) p.push(`ALL CAPS word "${w}"`);
@@ -66,6 +67,8 @@ function universalProblems(text, acronyms, proper, glossary) {
 async function main() {
   const copy = await import('../constants/copy.ts');
   const { notices, banners, empty, glossary, ACRONYMS, PROPER_WORDS } = copy;
+  check('backup secret copy uses localized credential wording', !/\btoken\b/i.test(copy.backupCopy.secrets));
+  check('OpenSubtitles password copy uses localized credential wording', !/\btoken\b/i.test(copy.subtitleSettingsCopy.opensubtitles.passwordNote));
 
   const items = [];
   collect(notices, ['notices'], 'notice', items);
@@ -96,29 +99,30 @@ async function main() {
   for (const it of items) {
     // Stats labels are fragments ("of finished bytes", "1080p") and can start in lower case or with a space; unit names, months and the board's platform names are fine.
     const frag = it.kind.startsWith('fragment');
-    const prob = universalProblems(frag ? it.text.trim() : it.text, frag ? [...ACRONYMS, 'MB', 'KB', 'GB', 'TB', 'MAGLEV'] : ACRONYMS, PROPER_WORDS, glossary).filter((x) => !(frag && /^(does not start with a capital|Title Case word)/.test(x)));
+    const proper = [...PROPER_WORDS, 'Inter'];
+    const prob = universalProblems(frag ? it.text.trim() : it.text, frag ? [...ACRONYMS, 'MB', 'KB', 'GB', 'TB', 'MAGLEV'] : ACRONYMS, proper, glossary).filter((x) => !(frag && /^(does not start with a capital|Title Case word)/.test(x)));
     const n = words(it.text).length;
     const endsPeriod = /\.$/.test(it.text);
     switch (it.kind) {
       case 'notice':
         if (n > 12) prob.push(`${n} words, max 12`);
-        if (!endsPeriod) prob.push('does not end with a period');
+        if (!endsPeriod && !/[。！？]$/.test(it.text)) prob.push('does not end with a period');
         break;
       case 'banner.title':
       case 'empty.title':
         if (n > (it.kind === 'banner.title' ? 8 : 5)) prob.push(`${n} words, max ${it.kind === 'banner.title' ? 8 : 5}`);
-        if (endsPeriod) prob.push('title ends with a period');
+        if (endsPeriod || /[。]$/.test(it.text)) prob.push('title ends with a period');
         break;
       case 'banner.body':
       case 'empty.body':
         if (n > 16) prob.push(`${n} words, max 16`);
-        if (!endsPeriod) prob.push('does not end with a period');
+        if (!endsPeriod && !/[。！？]$/.test(it.text)) prob.push('does not end with a period');
         break;
       default:
         // A bare string inside empty (a body variant) follows the body rules.
         if (it.kind === 'empty') {
           if (n > 16) prob.push(`${n} words, max 16`);
-          if (!endsPeriod) prob.push('does not end with a period');
+          if (!endsPeriod && !/[。！？]$/.test(it.text)) prob.push('does not end with a period');
         }
     }
     for (const x of prob) problems.push(`${it.path}: ${x} -> "${it.text}"`);

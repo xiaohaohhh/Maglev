@@ -148,7 +148,7 @@ async function main() {
     check('search url', tr.searchUrl('https://www.titrari.ro/', 'fight club', '1') === 'https://www.titrari.ro/index.php?page=cautare&z1=0&z2=fight+club&z3=1&z4=1');
 
     const rarErr = await rejects((async () => util.toPayload(raw('titrari/download_rar_head.rar'), { language: 'ro', requireCues: true }))());
-    check('download: RAR is "file type isn\'t supported"', rarErr && rarErr.kind === 'parse' && /file type isn't supported/.test(rarErr.message));
+  check('download: RAR is refused in Chinese', rarErr && rarErr.kind === 'parse' && /不支持此字幕文件的格式/.test(rarErr.message));
     check('download: zip is a zip payload', util.toPayload(raw('titrari/download_zip_head.zip'), { language: 'ro', requireCues: true }).kind === 'zip');
     const t = util.toPayload(raw('titrari/download_text_cp1252.srt'), { language: 'ro', requireCues: true });
     check('download: single-byte Romanian text is passed on as it is, format srt', t.kind === 'text' && t.format === 'srt' && t.bytes.length === 2500);
@@ -224,7 +224,7 @@ async function main() {
     check('download(): reads the page, then the listed file', run.calls.length === 2 && run.calls[0].url === 'https://subsunacs.net/subtitles/Fight_Club-55064/!' && run.calls[1].url === 'https://subsunacs.net/getentry.php?id=55064&ei=0', run.calls.map((x) => x.url).join(' '));
     check('download(): the file is srt text', run.result.kind === 'text' && run.result.format === 'srt');
     const empty = await withFetch(() => ['<html><body>no files</body></html>', { status: 200, headers: { 'content-type': 'text/html' } }], () => rejects(su.subsunacs.download(c[0], ctx('https://subsunacs.net'))));
-    check('download(): a page with no subtitle file is "file type isn\'t supported"', empty.result && empty.result.kind === 'parse' && /isn't supported/.test(empty.result.message));
+  check('download(): a page with no subtitle file is refused in Chinese', empty.result && empty.result.kind === 'parse' && /不支持此字幕文件的格式/.test(empty.result.message));
     const s = await withFetch(() => ['<html><body></body></html>', { status: 200 }], () => su.subsunacs.search(q({ languages: ['en', 'bg'] }), ctx('https://subsunacs.net')));
     check('search(): one POST per wanted language (bg then en), no cookies', s.calls.length === 2 && s.calls.every((x) => x.init.method === 'POST' && x.init.credentials === 'omit') && /l=0&/.test(s.calls[0].init.body) && /l=1&/.test(s.calls[1].init.body), String(s.calls.length));
   }

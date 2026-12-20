@@ -17,14 +17,14 @@ export interface SortSheetProps {
 
 export function SortSheet({ visible, sort, onChange, onClose, finishedCount = 0, onClearFinished }: SortSheetProps) {
   return (
-    <Sheet visible={visible} onClose={onClose} title="Sort by">
+    <Sheet visible={visible} onClose={onClose} title="排序方式">
       <View style={styles.dir}>
         <SegmentedControl<SortDir>
           value={sort.dir}
           onChange={(dir) => onChange({ ...sort, dir })}
           options={[
-            { value: 'asc', label: 'Ascending' },
-            { value: 'desc', label: 'Descending' },
+            { value: 'asc', label: '升序' },
+            { value: 'desc', label: '降序' },
           ]}
         />
       </View>
@@ -40,7 +40,7 @@ export function SortSheet({ visible, sort, onChange, onClose, finishedCount = 0,
         />
       ))}
       {finishedCount > 0 && onClearFinished ? (
-        <ListRow title="Clear finished" value={`${finishedCount} done`} icon="trash" onPress={onClearFinished} />
+        <ListRow title="清除已完成" value={`${finishedCount} 项`} icon="trash" onPress={onClearFinished} />
       ) : null}
     </Sheet>
   );

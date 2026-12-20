@@ -17,10 +17,10 @@ export const WhatsInside = memo(function WhatsInside({ details }: { details: Res
     <Collapsible
       open={open}
       onToggle={() => setOpen((o) => !o)}
-      accessibilityLabel={`What's inside. ${summary}`}
+      accessibilityLabel={`包含的文件。${summary}`}
       header={
         <>
-          <Text style={styles.title}>What's inside</Text>
+          <Text style={styles.title}>包含的文件</Text>
           <Text style={styles.summary}>{summary}</Text>
         </>
       }

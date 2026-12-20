@@ -115,27 +115,27 @@ export function youllGet(p: {
   const parts: string[] = [];
   if (p.mode === 'audio' && p.audio) {
     const { format, rate, container } = p.audio;
-    parts.push(format === 'original' ? `Original audio${container ? ` (${container})` : ''}` : `${AUDIO_FORMAT_NAME[format]} audio`);
+    parts.push(format === 'original' ? `原始音频${container ? `（${container}）` : ''}` : `${AUDIO_FORMAT_NAME[format]} 音频`);
     if (rate) parts.push(rate);
   } else if (p.mode === 'audio' && p.mp3) {
-    parts.push('MP3 audio', `${p.mp3 === 'small' ? 'Small' : 'Normal'} quality`);
+    parts.push('MP3 音频', `${p.mp3 === 'small' ? '较小文件' : '标准音质'}`);
   } else if (p.mode === 'audio') {
-    parts.push('M4A audio');
-    if (p.soundQuality) parts.push(`${p.soundQuality === 'small' ? 'Small' : 'Normal'} quality`);
+    parts.push('M4A 音频');
+    if (p.soundQuality) parts.push(p.soundQuality === 'small' ? '较小文件' : '标准音质');
   } else {
-    parts.push(p.picked.height ? `${p.picked.height}p${p.picked.hdr ? ' HDR' : ''} video` : 'Video');
-    if (p.soundLanguage) parts.push(`${p.soundLanguage} sound`);
-    if (p.subtitleCount > 0) parts.push(`${p.subtitleCount} ${p.subtitleCount === 1 ? 'subtitle' : 'subtitles'}`);
+    parts.push(p.picked.height ? `${p.picked.height}p${p.picked.hdr ? ' HDR' : ''} 视频` : '视频');
+    if (p.soundLanguage) parts.push(`${p.soundLanguage} 音轨`);
+    if (p.subtitleCount > 0) parts.push(`${p.subtitleCount} 条字幕`);
   }
   const est = p.picked.estBytes;
   // M4A taken out of a video: the number is what is downloaded, the m4a that comes out is smaller.
   const converted = p.audio ? p.audio.format === 'mp3' || p.audio.format === 'opus' : !!p.mp3;
   const takenOut = p.mode === 'audio' && !converted && p.picked.extractAudio === true;
-  const size = !est ? 'size unknown' : takenOut ? `downloads ${sizeLabel(est, false)}` : sizeLabel(est, p.picked.sizeExact);
+  const size = !est ? '大小未知' : takenOut ? `下载 ${sizeLabel(est, false)}` : sizeLabel(est, p.picked.sizeExact);
   return `${parts.join(', ')} · ${size}`;
 }
 
-const AUDIO_FORMAT_NAME: Record<AudioFormatPref, string> = { best: 'Best', original: 'Original', opus: 'Opus', m4a: 'M4A', mp3: 'MP3' };
+const AUDIO_FORMAT_NAME: Record<AudioFormatPref, string> = { best: '最佳音质', original: '原始格式', opus: 'Opus', m4a: 'M4A', mp3: 'MP3' };
 
 const CONTAINER_NAME: Record<string, string> = { webm: 'WebM', m4a: 'M4A', mp4: 'M4A', mp3: 'MP3', opus: 'Opus', ogg: 'Ogg', flac: 'FLAC', wav: 'WAV' };
 
@@ -146,12 +146,12 @@ export function containerName(ext: string): string {
 
 /** The Audio card's title when the sound is saved as MP3: the MP3's estimate with "~", or "—" when the length is unknown. */
 export function mp3RowLabel(estBytes: number | null): string {
-  return estBytes ? `Audio only · ${sizeLabel(estBytes, false)}` : 'Audio only · —';
+  return estBytes ? `仅音频 · ${sizeLabel(estBytes, false)}` : '仅音频 · —';
 }
 
 /** The Languages row's value: the picked names, or "None". */
 export function subtitleSummary(picked: readonly string[]): string {
-  if (picked.length === 0) return 'None';
+  if (picked.length === 0) return '无';
   return picked.map((l) => languageName(l) || l).join(', ');
 }
 
@@ -162,34 +162,34 @@ export function splitSubtitles(all: readonly VideoSiteSubtitle[]): { own: VideoS
 
 /** `maglev://download-options?url=&holder=&since=` as the router path. The holder is the read the Quick card handed over, `since` when it began (epoch ms). */
 export const OPTIONS_COPY = {
-  title: 'Download options',
-  reading: 'Reading the video…',
-  readAgain: 'Checking the video again…',
-  readThis: 'Read this video',
-  readThisBody: 'Maglev reads the page to find the sizes you can pick.',
+  title: '下载选项',
+  reading: '正在读取视频…',
+  readAgain: '正在重新检查视频…',
+  readThis: '读取此视频',
+  readThisBody: 'Maglev 会读取此页面，查找可供选择的视频。',
   /** The site's address is on the card, so the one tap reads a link you have seen. */
-  readThisFrom: (host: string) => `Read this video from ${host}`,
-  pickLanguage: 'Pick a subtitle language, or turn Save subtitles off.',
-  updated: 'Updated. Tap Download again.',
-  video: 'Video',
-  audio: 'Audio',
-  youllGet: "You'll get",
-  saves: 'Save as',
-  sound: 'Sound',
-  soundLanguage: 'Sound language',
-  soundQuality: 'Sound quality',
-  audioFormat: 'Format',
-  subtitles: 'Subtitles',
-  saveSubtitles: 'Save subtitles',
-  saveSubtitlesBody: 'Saved as a separate file next to the video.',
-  languages: 'Languages',
-  subtitleLanguages: 'Subtitle languages',
-  subtitleLanguagesBody: 'Each one is saved as its own file.',
-  madeAutomatically: 'Made automatically',
-  madeAutomaticallyBody: 'Made by the site, may have mistakes',
-  done: 'Done',
-  saveTo: 'Save to',
-  download: 'Download',
-  tryAgain: 'Try again',
-  close: 'Close',
+  readThisFrom: (host: string) => `从 ${host} 读取此视频`,
+  pickLanguage: '选择字幕语言，或关闭“保存字幕”。',
+  updated: '已更新。再次点按“下载”。',
+  video: '视频',
+  audio: '音频',
+  youllGet: '下载内容',
+  saves: '保存为',
+  sound: '音轨',
+  soundLanguage: '音轨语言',
+  soundQuality: '音质',
+  audioFormat: '音频格式',
+  subtitles: '字幕',
+  saveSubtitles: '保存字幕',
+  saveSubtitlesBody: '字幕将作为单独文件保存在视频旁边。',
+  languages: '语言',
+  subtitleLanguages: '字幕语言',
+  subtitleLanguagesBody: '每种语言的字幕都会单独保存。',
+  madeAutomatically: '自动生成',
+  madeAutomaticallyBody: '由网站生成，可能有误。',
+  done: '完成',
+  saveTo: '保存位置',
+  download: '下载',
+  tryAgain: '重试',
+  close: '关闭',
 } as const;

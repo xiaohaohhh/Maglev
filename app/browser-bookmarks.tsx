@@ -73,7 +73,7 @@ export default function BrowserBookmarksScreen() {
               onPress={() => open(item.url)}
               onLongPress={() => openMenu(item)}
               accessibilityRole="button"
-              accessibilityLabel={`${item.title}, ${item.host}`}
+              accessibilityLabel={`${item.title}，${item.host}`}
               accessibilityHint={bookmarkCopy.tileHint}
               style={styles.rowMain}
             >
@@ -103,7 +103,7 @@ export default function BrowserBookmarksScreen() {
           <TextField
             leadingIcon="search"
             clearable
-            clearLabel="Clear search"
+            clearLabel="清除搜索"
             value={text}
             onChangeText={setText}
             placeholder={bookmarkCopy.searchPlaceholder}

@@ -475,7 +475,7 @@ function DownloadOptions({ url, holder, since, handoff, ticketSite, account, fre
   const nameProblem = baseNameProblem(baseName);
   // Save subtitles is on but no language is picked: nothing would be saved, so Download waits and says why.
   const needsLanguage = activeMode === 'video' && subsOn && (info?.subtitles.length ?? 0) > 0 && subLangs.length === 0;
-  const nameError = nameProblem === 'empty' ? 'Enter a file name.' : nameProblem === 'slash' ? "A file name can't contain a slash." : null;
+  const nameError = nameProblem === 'empty' ? "请输入文件名。" : nameProblem === 'slash' ? "文件名不能包含斜杠。" : null;
 
   /**
    * Photo's and All's Download. One photo is a plain file; anything more goes to the playlist queue, one item per entry,
@@ -592,7 +592,7 @@ function DownloadOptions({ url, holder, since, handoff, ticketSite, account, fre
             durationSec: durationSec ?? undefined,
             ...(privateOpen ? { noSite: true } : {}),
           }),
-          name: `${sanitizeFileName(baseName.trim()) || 'Video'}.${outExt}`,
+          name: `${sanitizeFileName(baseName.trim()) || '视频'}.${outExt}`,
           ...(folderPath ? { folder: folderPath } : {}),
           // A video Maglev joins (or rewraps from a stream) carries its title, channel, date, description, chapters and
           // thumbnail inside the file, with the subtitles asked for below, when the Video sites setting says so.
@@ -680,7 +680,7 @@ function DownloadOptions({ url, holder, since, handoff, ticketSite, account, fre
           <View style={styles.loadingBar}>
             <ProgressBar indeterminate decorative />
           </View>
-          <Button label="Cancel" variant="ghost" onPress={close} />
+          <Button label="取消" variant="ghost" onPress={close} />
         </View>
       </Screen>
     );
@@ -717,10 +717,10 @@ function DownloadOptions({ url, holder, since, handoff, ticketSite, account, fre
             canRetry
               ? { label: C.tryAgain, onPress: () => void startRead(true, null) }
               : toBrowser
-                ? { label: "Open in Maglev's browser", onPress: () => openBrowser(router, { url }, 'replace') }
+                ? { label: "在 Maglev 浏览器中打开", onPress: () => openBrowser(router, { url }, 'replace') }
                 : { label: C.close, onPress: close }
           }
-          secondary={canRetry && toBrowser ? { label: "Open in Maglev's browser", onPress: () => openBrowser(router, { url }, 'replace') } : undefined}
+          secondary={canRetry && toBrowser ? { label: "在 Maglev 浏览器中打开", onPress: () => openBrowser(router, { url }, 'replace') } : undefined}
         />
       </Screen>
     );
@@ -764,7 +764,7 @@ function DownloadOptions({ url, holder, since, handoff, ticketSite, account, fre
         </Text>
         {savePreview.note ? <Text style={styles.meta}>{savePreview.note}</Text> : null}
       </View>
-      <Button label="Change" variant="secondary" disabled={adding} onPress={() => void changeFolder()} />
+      <Button label="更改" variant="secondary" disabled={adding} onPress={() => void changeFolder()} />
     </View>
   );
   const addErrorBlock = addError ? (
@@ -817,8 +817,8 @@ function DownloadOptions({ url, holder, since, handoff, ticketSite, account, fre
       ? photoCopy.youllGetOne(photos[0].width, photos[0].height)
       : all ? photoCopy.youllGetItems(photoPicks.length, videoPicks.length) : photoCopy.youllGetSome(photoPicks.length);
     const counted = [
-      `${photos.length} ${photos.length === 1 ? 'photo' : 'photos'}`,
-      videoItems.length > 0 ? `${videoItems.length} ${videoItems.length === 1 ? 'video' : 'videos'}` : null,
+      `${photos.length} 张图片`,
+      videoItems.length > 0 ? `${videoItems.length} 个视频` : null,
     ];
     const meta = [siteName, single ? null : counted.filter(Boolean).join(', ')].filter(Boolean).join(' · ');
     return (
@@ -889,7 +889,7 @@ function DownloadOptions({ url, holder, since, handoff, ticketSite, account, fre
           )}
 
           <TextField
-            label="File name"
+            label="文件名"
             value={baseName}
             onChangeText={(t) => {
               setNameTouched(true);
@@ -902,7 +902,7 @@ function DownloadOptions({ url, holder, since, handoff, ticketSite, account, fre
             // Only the extension: the numbered names are explained under the field, and a longer suffix got cut off beside a wrapped name.
             trailing={<Text style={styles.ext}>{dotExt(firstExt)}</Text>}
             error={nameError ?? undefined}
-            accessibilityLabel="File name"
+            accessibilityLabel="文件名"
           />
           {single ? null : <Text style={styles.meta}>{all ? photoCopy.itemNamesHint : photoCopy.namesHint(firstExt)}</Text>}
           {all ? <Text style={styles.meta}>{photoCopy.allOneByOne(allQueueQuality(videoPrefs.streamQuality))}</Text> : null}
@@ -944,7 +944,7 @@ function DownloadOptions({ url, holder, since, handoff, ticketSite, account, fre
   const mobileNote = mobileDataLine(onMeteredNetwork, settings.network.wifiOnly, shownPicked.estBytes, shownPicked.sizeExact);
   // Best quality is shown as the file it turns out to be ("Opus audio", "M4A audio", "Original audio (FLAC)").
   const shownFormat: AudioFormatPref = audioSource ? resolvedFormat(audioSource, audioFormat) : audioFormat;
-  const audioRate = mp3Mode ? (mp3Rate === 'variable' ? 'Variable' : `${mp3Rate} kbps`) : rung?.lossless ? 'Lossless' : rung?.kbps ? `${rung.kbps} kbps` : null;
+  const audioRate = mp3Mode ? (mp3Rate === 'variable' ? "可变比特率" : `${mp3Rate} kbps`) : rung?.lossless ? "无损" : rung?.kbps ? `${rung.kbps} kbps` : null;
   const summary = youllGet({
     mode: activeMode,
     picked: shownPicked,
@@ -1060,7 +1060,7 @@ function DownloadOptions({ url, holder, since, handoff, ticketSite, account, fre
         ) : null}
 
         <TextField
-          label="File name"
+          label="文件名"
           value={baseName}
           onChangeText={(t) => {
             setNameTouched(true);
@@ -1072,7 +1072,7 @@ function DownloadOptions({ url, holder, since, handoff, ticketSite, account, fre
           minLines={1}
           trailing={<Text style={styles.ext}>{dotExt(outExtShown)}</Text>}
           error={nameError ?? undefined}
-          accessibilityLabel="File name"
+          accessibilityLabel="文件名"
         />
         {destBlock(savePreview)}
 

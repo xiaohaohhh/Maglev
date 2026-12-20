@@ -52,12 +52,12 @@ async function main() {
 
   const { mobileDataLine } = await import('../constants/copy.ts');
   const GIB = 1024 ** 3;
-  check('builder: 1.2 GiB on mobile data', mobileDataLine(true, false, 1.2 * GIB) === "You're on mobile data. This is 1.2 GB.", String(mobileDataLine(true, false, 1.2 * GIB)));
+  check('builder: 1.2 GiB on mobile data', mobileDataLine(true, false, 1.2 * GIB) === '当前使用移动数据，文件大小为 1.2 GB。', String(mobileDataLine(true, false, 1.2 * GIB)));
   check('builder: unknown size says nothing', mobileDataLine(true, false, null) === null);
   check('builder: zero size says nothing', mobileDataLine(true, false, 0) === null);
   check('builder: not metered says nothing', mobileDataLine(false, false, 5 * GIB) === null);
-  check('builder: Wi-Fi only on mobile data waits', mobileDataLine(true, true, 5 * GIB) === 'This waits for Wi-Fi.');
-  check('builder: Wi-Fi only waits even with unknown size', mobileDataLine(true, true, null) === 'This waits for Wi-Fi.');
+  check('builder: Wi-Fi only on mobile data waits', mobileDataLine(true, true, 5 * GIB) === "等待连接 Wi-Fi 后开始。");
+  check('builder: Wi-Fi only waits even with unknown size', mobileDataLine(true, true, null) === "等待连接 Wi-Fi 后开始。");
   check('builder: Wi-Fi only on Wi-Fi says nothing', mobileDataLine(false, true, 5 * GIB) === null);
 
   if (failed) {

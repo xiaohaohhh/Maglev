@@ -978,7 +978,7 @@ export const EngineProvider: React.FC<{ children: React.ReactNode }> = ({ childr
             try {
               res = sent === 'pause' ? await maglevEngine.pause(id) : await maglevEngine.resume(id);
             } catch (e) {
-              res = { ok: false, code: 'INTERNAL', debugMessage: e instanceof Error ? e.message : 'Engine call failed' };
+              res = { ok: false, code: 'INTERNAL', debugMessage: e instanceof Error ? e.message : '引擎调用失败' };
             }
           }
           tapQueues.current.delete(id);
@@ -1178,7 +1178,7 @@ export const EngineProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       showNotice(
         {
           message: names.length === 1 ? notices.engine.removed(names[0]) : notices.engine.removedMany(names.length),
-          actionLabel: 'Undo',
+          actionLabel: '撤销',
           onAction: undoRemove,
         },
         null

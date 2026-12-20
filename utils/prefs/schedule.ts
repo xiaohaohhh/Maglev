@@ -7,12 +7,12 @@ import type { ScheduleConfig, ScheduleRule } from 'maglev-engine';
 const KEY = 'maglev.schedule.v1';
 const MB = 1_048_576;
 
-export const DAY_LABELS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] as const;
+export const DAY_LABELS = ['周一', '周二', '周三', '周四', '周五', '周六', '周日'] as const;
 const ALL_DAYS = [0, 1, 2, 3, 4, 5, 6];
 
 /** Speed presets in bytes per second. 0 means no limit in that direction. */
 export const LIMIT_PRESETS: readonly { bps: number; label: string }[] = [
-  { bps: 0, label: 'No limit' },
+  { bps: 0, label: '无限制' },
   { bps: 256 * 1024, label: '256 KB/s' },
   { bps: MB, label: '1 MB/s' },
   { bps: 5 * MB, label: '5 MB/s' },
@@ -121,7 +121,7 @@ export function isAllDay(r: Pick<ScheduleRule, 'start' | 'end'>): boolean {
 }
 
 function speedLabel(bps: number | undefined): string {
-  if (!bps || bps <= 0) return 'No limit';
+  if (!bps || bps <= 0) return '无限制';
   const preset = LIMIT_PRESETS.find((p) => p.bps === bps);
   if (preset) return preset.label;
   return bps >= MB ? `${+(bps / MB).toFixed(1)} MB/s` : `${Math.round(bps / 1024)} KB/s`;
@@ -129,30 +129,30 @@ function speedLabel(bps: number | undefined): string {
 
 /** "Limit 1 MB/s down, 256 KB/s up", or "Pause". */
 export function actionLabel(r: ScheduleRule): string {
-  if (r.action === 'pause') return 'Pause';
+  if (r.action === 'pause') return '暂停';
   const parts: string[] = [];
-  if (r.downBps) parts.push(`${speedLabel(r.downBps)} down`);
-  if (r.upBps) parts.push(`${speedLabel(r.upBps)} up`);
-  return `Limit ${parts.join(', ') || 'none'}`;
+  if (r.downBps) parts.push(`下载 ${speedLabel(r.downBps)}`);
+  if (r.upBps) parts.push(`上传 ${speedLabel(r.upBps)}`);
+  return `限速：${parts.join('，') || '无限制'}`;
 }
 
 export function daysLabel(days: number[]): string {
-  if (days.length === 7) return 'Every day';
-  if (days.length === 0) return 'No days';
-  if (days.join() === '0,1,2,3,4') return 'Weekdays';
-  if (days.join() === '5,6') return 'Weekends';
+  if (days.length === 7) return '每天';
+  if (days.length === 0) return '不重复';
+  if (days.join() === '0,1,2,3,4') return '工作日';
+  if (days.join() === '5,6') return '周末';
   return days.map((d) => DAY_LABELS[d]).join(' ');
 }
 
 /** Short value for the Settings list. */
 export function scheduleSummary(s: ScheduleConfig): string {
-  if (!s.enabled) return 'Off';
-  if (s.rules.length === 0) return 'No rules';
+  if (!s.enabled) return '已关闭';
+  if (s.rules.length === 0) return '没有规则';
   if (s.rules.length === 1) {
     const r = s.rules[0];
-    return `${r.action === 'pause' ? 'Pause' : 'Limit'} ${r.start}–${r.end}`;
+    return `${r.action === 'pause' ? '暂停' : '限速'} ${r.start}–${r.end}`;
   }
-  return `${s.rules.length} rules`;
+  return `${s.rules.length} 条规则`;
 }
 
 export function formatClock(epochMs: number): string {

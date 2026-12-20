@@ -39,8 +39,9 @@ function check(name, cond, extra) {
   });
 
   console.log('[mediaKind]');
-  const { mediaKind } = await import('../utils/search/mediaType.ts');
+  const { mediaKind, MEDIA_WORD } = await import('../utils/search/mediaType.ts');
   const k = (name, category) => mediaKind({ name, category });
+  check('media kind accessibility labels are Chinese', Object.values(MEDIA_WORD).join('、') === '视频、音频、书籍、应用、游戏、压缩包、图片、文件');
   check('category movies/tv/anime are video', k('x', 'movies') === 'video' && k('x', 'tv') === 'video' && k('x', 'anime') === 'video');
   check('category music is audio, books is book', k('x', 'music') === 'audio' && k('x', 'books') === 'book');
   check('category apps is app, games is game', k('x', 'apps') === 'app' && k('x', 'games') === 'game');
@@ -62,12 +63,12 @@ function check(name, cond, extra) {
   const meta = await import('../utils/search/age.ts');
   const NOW = Date.UTC(2026, 10, 13);
   const DAY = 86400000;
-  check('age long: just now', meta.formatAgeLong(NOW - 30000, NOW) === 'just now');
-  check('age long: 2 days ago', meta.formatAgeLong(NOW - 2 * DAY, NOW) === '2 days ago');
-  check('age long: 1 day ago (singular)', meta.formatAgeLong(NOW - DAY, NOW) === '1 day ago');
-  check('age long: 3 months ago', meta.formatAgeLong(NOW - 95 * DAY, NOW) === '3 months ago');
-  check('age long: 1 year ago', meta.formatAgeLong(NOW - 365 * DAY, NOW) === '1 year ago');
-  check('age long: 3 hours ago', meta.formatAgeLong(NOW - 3 * 3600000, NOW) === '3 hours ago');
+  check('age long: just now', meta.formatAgeLong(NOW - 30000, NOW) === '刚刚');
+  check('age long: 2 days ago', meta.formatAgeLong(NOW - 2 * DAY, NOW) === '2 天前');
+  check('age long: 1 day ago (singular)', meta.formatAgeLong(NOW - DAY, NOW) === '1 天前');
+  check('age long: 3 months ago', meta.formatAgeLong(NOW - 95 * DAY, NOW) === '3 个月前');
+  check('age long: 1 year ago', meta.formatAgeLong(NOW - 365 * DAY, NOW) === '1 年前');
+  check('age long: 3 hours ago', meta.formatAgeLong(NOW - 3 * 3600000, NOW) === '3 小时前');
   check('age long: unknown is empty', meta.formatAgeLong(undefined, NOW) === '');
 
   console.log('\n[fix line]');
@@ -98,16 +99,16 @@ function check(name, cond, extra) {
   const code = strip(search);
   check('search: no SourceScoreboard', !/SourceScoreboard/.test(code) && !exists('components/search/SourceScoreboard.tsx'));
   check('search: no SourcesCard', !/SourcesCard/.test(code) && !exists('components/search/SourcesCard.tsx'));
-  check('search: Browser button, labelled, hidden when the Browser tab shows', />\s*Browser\s*</.test(code) && /Open the browser/.test(code) && /useTabPrefs/.test(code) && /'browse'/.test(code));
+  check('search: browser button is labelled and hidden when the Browser tab shows', />\s*浏览器\s*</.test(code) && /打开浏览器/.test(code) && /useTabPrefs/.test(code) && /'browse'/.test(code));
   check('search: header dot instead of a count badge', /dot=\{/.test(code) && !/badge=\{prefs\.enabled/.test(code));
   const copySrc = read('constants/copy.ts');
-  check('search: idle title and body come from copy', /empty\.search\.idle\(enabledCount, offCount > 0\)/.test(code) && /sources at once/.test(copySrc) && /Tap the box to see your recent searches\./.test(copySrc) && /Add more sources for wider results\./.test(copySrc) && /SEARCH_ADD_SOURCES/.test(code));
-  check('search: recent dropdown on focus, with remove and Clear', /onFocus/.test(code) && /onBlur/.test(code) && /removeRecentSearch/.test(code) && /Clear/.test(code));
-  check('search: one progress line while searching', /Searching… \$\{[^}]+\} of \$\{[^}]+\}/.test(code) && !/sources answered, results appear/.test(code));
-  check('search: exactly one Stop button', (code.match(/label="Stop"/g) || []).length === 1);
-  check('search: result count line', /'results'/.test(code));
-  check('search: source filter lives in the sort sheet', /Source/.test(code) && /sourceFilter/.test(code) && /setSourceFilter/.test(code));
-  check('search: fix line copy and actions', /need[s]? a quick check/.test(code) && /They'll add more results\./.test(code) && /Fix/.test(code) && /fixHintDismissedAt/.test(code) && /shouldShowFixHint/.test(code));
+  check('search: idle title and body come from Chinese copy', /empty\.search\.idle\(enabledCount, offCount > 0\)/.test(code) && /同时搜索/.test(copySrc) && /点击输入框查看最近搜索/.test(copySrc) && /添加更多来源以获取更多结果/.test(copySrc) && /SEARCH_ADD_SOURCES/.test(code));
+  check('search: recent dropdown on focus, with remove and clear', /onFocus/.test(code) && /onBlur/.test(code) && /removeRecentSearch/.test(code) && /清除/.test(code));
+  check('search: one progress line while searching', /正在搜索…/.test(code) && /已响应/.test(code));
+  check('search: exactly one stop button', (code.match(/label="停止"/g) || []).length === 1);
+  check('search: result count line uses Chinese', /个结果/.test(code));
+  check('search: source filter lives in the sort sheet', /来源/.test(code) && /sourceFilter/.test(code) && /setSourceFilter/.test(code));
+  check('search: fix line copy and actions are Chinese', /需要快速验证/.test(code) && /验证后可获得更多结果/.test(code) && /修复/.test(code) && /fixHintDismissedAt/.test(code) && /shouldShowFixHint/.test(code));
   check('search: remembers needsCheck after a search and on solve', /nextNeedsCheck/.test(code) && /needsCheck/.test(code));
   const ib = read('components/ui/IconButton.tsx');
   check('IconButton: dot prop, badge kept', /dot\?: boolean/.test(ib) && /badge\?: number/.test(ib));
@@ -118,13 +119,13 @@ function check(name, cond, extra) {
   const visible = rowCode.replace(/accessibilityLabel=\{[^}]*\}/g, '');
   check('row: media tile via mediaKind', /mediaKind/.test(rowCode) && /file-video/.test(rowCode));
   check('row: no seeding/downloading words on screen', !/>[^<{]*(seeding|downloading)[^<]*</.test(visible));
-  check('row: accessibility label spells out seeding, downloading, uploaded and via', /seeding/.test(rowCode) && /downloading/.test(rowCode) && /uploaded \$\{/.test(rowCode) && /via \$\{via\}/.test(rowCode));
+  check('row: accessibility label describes sharing, downloads, upload time and source in Chinese', /人分享/.test(rowCode) && /人下载/.test(rowCode) && /上传于/.test(rowCode) && /来源：/.test(rowCode));
   check('row: title is one line', /numberOfLines=\{1\}/.test(rowCode));
-  check('row: keeps follow, add, added, risky and dim', /onFollow/.test(rowCode) && /Add \$\{name\}/.test(rowCode) && /, added/.test(rowCode) && /Risky source/.test(rowCode) && /isLowShare/.test(rowCode));
+  check('row: keeps follow, add, added, risky and dim', /onFollow/.test(rowCode) && /添加 \$\{name\}/.test(rowCode) && /已添加：/.test(rowCode) && /风险来源/.test(rowCode) && /isLowShare/.test(rowCode));
 
   console.log('\n[settings: search sources]');
   const sp = read('app/settings/search-providers.tsx');
-  check('sources: needs-a-check section on top', /Needs a quick check/.test(sp) && /Tap \? to open the site once/.test(sp) && sp.indexOf('Needs a quick check') < sp.indexOf('What sources to show'));
+  check('sources: needs-a-check section on top', /需要快速检查/.test(sp) && /点 \? 临时打开一次站点/.test(sp) && sp.indexOf('需要快速检查') < sp.indexOf('显示哪些来源'));
   check('sources: opens the solver and clears the flag on solve', /CloudflareSolverSheet/.test(sp) && /needsCheck/.test(sp));
   const pr = read('components/search-providers/ProviderRow.tsx');
   check('provider row: a ? button', /onCheck/.test(pr) && /\?/.test(pr));

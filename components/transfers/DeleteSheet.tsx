@@ -25,17 +25,16 @@ export function DeleteSheet({ visible, count, bytes, onClose, onConfirm, note = 
     if (!visible) setConfirming(false);
   }, [visible]);
 
-  const noun = count === 1 ? '1 transfer' : `${count} transfers`;
   const size = bytes > 0 ? formatBytes(bytes) : null;
 
   // Nothing on disk: there are no files to keep or delete, so the question is only about the list.
   if (noFiles) {
     return (
-      <Sheet visible={visible} onClose={onClose} title={`Remove ${noun}?`} subtitle={note ? `Nothing was downloaded, so there are no files to delete. ${note}` : 'Nothing was downloaded, so there are no files to delete.'}>
+      <Sheet visible={visible} onClose={onClose} title={`从传输列表中移除 ${count} 项？`} subtitle={note ? `尚未下载文件，没有需要删除的数据。${note}` : "尚未下载文件，无需删除。"}>
         <View style={styles.stack}>
           <ButtonPair>
-            <Button label="Remove" variant="danger" icon="trash" fullWidth onPress={() => onConfirm(false)} />
-            <Button label="Cancel" variant="ghost" fullWidth onPress={onClose} />
+            <Button label="移除" variant="danger" icon="trash" fullWidth onPress={() => onConfirm(false)} />
+            <Button label="取消" variant="ghost" fullWidth onPress={onClose} />
           </ButtonPair>
         </View>
       </Sheet>
@@ -47,13 +46,13 @@ export function DeleteSheet({ visible, count, bytes, onClose, onConfirm, note = 
       <Sheet
         visible={visible}
         onClose={onClose}
-        title={`Delete ${noun} and files?`}
-        subtitle={size ? `This permanently deletes ${size} from your device.` : 'This permanently deletes the downloaded files.'}
+        title={`同时删除 ${count} 项传输任务及其文件？`}
+        subtitle={size ? `将从设备永久删除 ${size} 的文件。` : "这将永久删除已下载的文件。"}
       >
         <View style={styles.stack}>
           <ButtonPair>
-            <Button label={size ? `Delete ${size}` : 'Delete files'} variant="danger" icon="trash" fullWidth onPress={() => onConfirm(true)} />
-            <Button label="Cancel" variant="ghost" fullWidth onPress={onClose} />
+            <Button label={size ? `删除 ${size} 的文件` : "删除文件"} variant="danger" icon="trash" fullWidth onPress={() => onConfirm(true)} />
+            <Button label="取消" variant="ghost" fullWidth onPress={onClose} />
           </ButtonPair>
         </View>
       </Sheet>
@@ -61,13 +60,13 @@ export function DeleteSheet({ visible, count, bytes, onClose, onConfirm, note = 
   }
 
   return (
-    <Sheet visible={visible} onClose={onClose} title={`Remove ${noun}?`} subtitle={note ? `Downloaded files can stay on your device or be deleted too. ${note}` : 'Downloaded files can stay on your device or be deleted too.'}>
+    <Sheet visible={visible} onClose={onClose} title={`从传输列表中移除 ${count} 项？`} subtitle={note ? `已下载的文件可保留在设备上，也可一并删除。${note}` : "可保留设备上的已下载文件，也可一并删除。"}>
       <View style={styles.stack}>
         <ButtonPair>
-          <Button label="Delete files" variant="danger" icon="trash" fullWidth onPress={() => setConfirming(true)} />
-          <Button label="Keep files" variant="secondary" fullWidth onPress={() => onConfirm(false)} />
+          <Button label="删除文件" variant="danger" icon="trash" fullWidth onPress={() => setConfirming(true)} />
+          <Button label="保留文件" variant="secondary" fullWidth onPress={() => onConfirm(false)} />
         </ButtonPair>
-        <Button label="Cancel" variant="ghost" fullWidth onPress={onClose} />
+        <Button label="取消" variant="ghost" fullWidth onPress={onClose} />
       </View>
     </Sheet>
   );

@@ -25,7 +25,7 @@ const ONLY = onlyArg ? onlyArg.split('=')[1].toUpperCase() : null;
 
 const abs = (rel) => path.join(ROOT, rel);
 const exists = (rel) => fs.existsSync(abs(rel));
-const read = (rel) => (exists(rel) ? fs.readFileSync(abs(rel), 'utf8') : '');
+const read = (rel) => (exists(rel) ? fs.readFileSync(abs(rel), 'utf8').replace(/\r\n/g, '\n') : '');
 
 /** Strip // and /* *\/ comments (and Kotlin/Rust/TS share this syntax), keeping string literals intact. */
 function stripComments(src, rust) {
@@ -77,7 +77,7 @@ function walk(relDir, exts) {
       if (e.name === 'node_modules' || e.name === 'build' || e.name.startsWith('.git')) continue;
       const p = path.join(dir, e.name);
       if (e.isDirectory()) rec(p);
-      else if (!exts || exts.includes(path.extname(e.name))) res.push(path.relative(ROOT, p));
+      else if (!exts || exts.includes(path.extname(e.name))) res.push(path.relative(ROOT, p).split(path.sep).join('/'));
     }
   })(base);
   return res;
@@ -508,11 +508,11 @@ contract('C-W3-1', 'P1', 'File priority, reannounce, free space, Live Updates', 
   assert(/Keep at least one file/.test(mock) && /every\(\(e\) => e\.priority === 'skip'\)/.test(mock), 'mock rejects an all-skip priority list');
   assert(/60_000/.test(mock) && /retryAfterSecs/.test(mock), 'mock rate-limits reannounce to once per 60 s');
   assert(/useFreeSpace\(/.test(add) && /getFreeSpace\(\)/.test(read('utils/useDownloadAdmission.ts')), 'add-torrent reads getFreeSpace (through useFreeSpace)');
-  assert(/admit\(/.test(add) && /'DoesntFit'/.test(add) && /Add paused/.test(add) && /doAdd\(false, doesntFit\)/.test(add), 'add-torrent checks the free-space budget and adds paused when it does not fit');
+  assert(/admit\(/.test(add) && /'DoesntFit'/.test(add) && /以暂停状态添加/.test(add) && /doAdd\(false, doesntFit\)/.test(add), 'add-torrent checks the free-space budget and adds paused when it does not fit');
   assert(/file_priorities|filePriorities/.test(add), 'add-torrent sends file priorities');
   assert(/reannounce/.test(detail) && /Find more peers/.test(detail), 'detail has Find more peers (reannounce)');
-  assert(/Download first/.test(detail) && /setFilePriorities/.test(detail) && /notices\.detail\.keepOneFile/.test(detail) && /keepOneFile: 'Keep at least one file\.'/.test(read('constants/copy.ts')), 'detail has the priority sheet and blocks all-skip');
-  assert(/Platform\.Version/.test(iface) && /Live progress in status bar/.test(iface), 'Notifications settings has the Live Updates row gated by API level');
+  assert(/先下载这些/.test(detail) && /setFilePriorities/.test(detail) && /notices\.detail\.keepOneFile/.test(detail) && /keepOneFile: '至少保留一个文件。'/.test(read('constants/copy.ts')), 'detail has the priority sheet and blocks all-skip');
+  assert(/Platform\.Version/.test(iface) && /状态栏实时进度/.test(iface), 'Notifications settings has the Live Updates row gated by API level');
 });
 
 // expo-router throws "Cannot use `href` and `tabBarButton` together" (TabsClient processScreens),

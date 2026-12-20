@@ -18,12 +18,16 @@ const store = read('utils/browser/tabStore.ts');
 const shared = read('utils/browser/tabData.ts');
 const opener = read('utils/browser/openBrowser.ts');
 const sw = read('components/browser/TabSwitcher.tsx');
+const groupPage = read('components/browser/GroupPage.tsx');
 const menu = read('components/browser/LinkMenu.tsx');
 const card = read('components/browser/PopupCard.tsx');
 const set = read('app/settings/browser-blocking.tsx');
+const browserSettingsCopy = read('constants/browserSettingsCopy.ts');
 const popupSites = read('app/settings/browser-popup-sites.tsx');
 const copy = read('constants/copy.ts');
 const pkg = read('package.json');
+
+check('browser blocking descriptions use Chinese for trackers', ['adBlockSubtitle', 'blocklistsSubtitle', 'offHint'].every((key) => new RegExp(`${key}: '[^']*追踪器`).test(browserSettingsCopy)));
 
 console.log('one view per live tab');
 check('the screen maps liveTabs to TabWebView', /liveTabs\(tabsState\)[\s\S]{0,600}<TabWebView/.test(scr));
@@ -70,6 +74,7 @@ check('tap opens the switcher, long press opens a new tab', /setSwitcherOpen\(tr
 check('the tab button is a 44 px target', /tabButton: \{ width: (44|touch\.min), height: (44|touch\.min)/.test(scr));
 
 console.log('switcher');
+check('group tab moves are announced in Chinese', groupPage.includes('已将“${title}”移至第 ${to + 1} 项，共 ${count} 项。'));
 check('newest first, a group as one card, through switcherEntries', /entries=\{switcherEntries\(tabsState\)\}/.test(scr));
 check('rows show title (host or New tab fallback), host and a close X', /browserTabs\.switcher\.blankTitle/.test(sw) && /hostOf\(t\.url\)/.test(sw) && /icon="close"/.test(sw));
 check('the X says Close {title}', /browserTabs\.switcher\.closeTabLabel\(title\)/.test(sw));
@@ -131,8 +136,8 @@ check('in the tab bar the screen skips the bottom inset (the tab bar already pad
 
 // History from a blank tab
 const recent = read('components/browser/StartPage.tsx'); // the Recent list now lives in StartPage (RecentHistory.tsx is gone)
-check('⋮ is enabled on a blank tab (gated on ready, not on a page)', /accessibilityLabel="More"[\s\S]{0,40}disabled=\{!ready\}/.test(scr) && !/accessibilityLabel="More"[\s\S]{0,40}disabled=\{!hasPage\}/.test(scr));
-check('with no page the sheet is titled Browser', /title=\{hasPage \? historyCopy\.menuTitlePage : historyCopy\.menuTitleBlank\}/.test(scr) && /menuTitleBlank: 'Browser'/.test(read('constants/copy.ts')));
+check('⋮ is enabled on a blank tab (gated on ready, not on a page)', /accessibilityLabel="更多"[\s\S]{0,40}disabled=\{!ready\}/.test(scr) && !/accessibilityLabel="更多"[\s\S]{0,40}disabled=\{!hasPage\}/.test(scr));
+check('with no page the sheet is titled Browser', /title=\{hasPage \? historyCopy\.menuTitlePage : historyCopy\.menuTitleBlank\}/.test(scr) && /menuTitleBlank: '浏览器'/.test(read('constants/copy.ts')));
 check('page-only rows sit behind hasPage; Bookmarks, History and Browser settings do not', /\{hasPage \? \(\s*<>[\s\S]*?findCopy\.menuRow[\s\S]*?pageMenuCopy\.desktopSite[\s\S]*?pageMenuCopy\.siteSettings[\s\S]*?<\/>\s*\) : null\}\s*<ListRow\s+icon="bookmark"[\s\S]*?<ListRow\s+icon="clock"/.test(scr));
 check('a blank tab shows the start page (Recent folded in, with its own empty state)', /<StartPage[\s\S]{0,200}onOpen=/.test(scr) && /<EmptyBlock icon="bookmark"/.test(recent));
 check('Recent lists 6 from history, refreshes on change, and links to the History screen', /listHistory\(\{ limit: HISTORY_SAMPLE \}\)/.test(recent) && /START_RECENT_LIMIT = 6/.test(recent) && /useHistoryVersion\(\)/.test(recent) && /\/browser-history/.test(recent) && /bookmarkCopy\.seeAll/.test(recent));

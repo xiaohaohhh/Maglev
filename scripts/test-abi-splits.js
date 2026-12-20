@@ -17,6 +17,8 @@ assert(once.includes('universalApk true'), 'universalApk missing');
 const arm64Only = applyAbiSplits(sample, ['arm64-v8a']);
 assert(arm64Only.includes('universalApk false'), 'a one-ABI build must not make a universal APK');
 assert(arm64Only.includes('include "arm64-v8a"'), 'a one-ABI build includes its ABI');
+assert(arm64Only.includes('ndk { abiFilters "arm64-v8a" }'), 'a one-ABI build filters bundled native libraries');
+assert(once.includes('ndk { abiFilters "arm64-v8a", "armeabi-v7a", "x86_64" }'), 'universal APK filters bundled native libraries');
 assert(/enable !gradle\.startParameter\.taskNames\.any \{ it\.toLowerCase\(\)\.contains\("bundle"\) \}/.test(once), 'splits must be off for bundle tasks');
 for (const abi of ['arm64-v8a', 'armeabi-v7a', 'x86_64']) assert(once.includes(`"${abi}"`), abi);
 assert(!/"x86"/.test(once), 'x86 must not be present');

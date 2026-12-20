@@ -60,6 +60,7 @@ async function main() {
   check('only https', !v('http://a.test/?q=%s').ok && !v('javascript:alert(%s)').ok && !v('data:text/html,%s').ok && !v('intent://x/%s').ok && !v('//a.test/?q=%s').ok);
   check('needs a real host', !v('https:///?q=%s').ok && !v('https://%s.test/').ok && !v('https://a b.test/?q=%s').ok && !v('').ok);
   check('name rules', u.validateEngineName(' Kagi ').ok && !u.validateEngineName('  ').ok && !u.validateEngineName('x'.repeat(41)).ok);
+  check('custom engine validation errors are localized', u.validateEngineName('  ').error === '请输入搜索引擎名称。' && u.validateEngineName('x'.repeat(41)).error === '名称不能超过 40 个字符。' && v('https://a.test/search').error === '请在搜索词的位置添加 %s，例如 https://example.com/search?q=%s' && v('http://a.test/?q=%s').error === '搜索地址必须以 https:// 开头。' && v('https://%s.test/').error === '搜索地址无效，请检查后重试。');
   const nc = u.normalizeCustomEngines([custom[0], custom[0], { id: 'b', name: 'Bad', template: 'http://x.test/%s' }, { id: 'c d', name: 'N', template: 'https://x.test/%s' }, 5, null]);
   check('saved list drops duplicates and broken entries', nc.length === 1 && nc[0].id === 'k1');
   check('saved list holds at most 8', u.normalizeCustomEngines(Array.from({ length: 12 }, (_, i) => ({ id: 'e' + i, name: 'E' + i, template: 'https://x.test/%s' }))).length === 8);
@@ -131,6 +132,7 @@ async function main() {
     const ubo = await import('../utils/filters/uboCatalog.ts');
     const cat = await import('../utils/filters/catalog.ts');
     const store = await import('../utils/filters/catalogStore.ts');
+    const copy = await import('../constants/filterListsCopy.ts');
     const entry = (o) => ({ content: 'filters', group: 'ads', title: 'A list', contentURL: 'https://x.test/a.txt', cdnURLs: [], ...o });
     const file = {
       'good-1': entry({}),
@@ -152,6 +154,9 @@ async function main() {
     check('catalog: Maglev equivalents, bad ids, http addresses and unknown groups are skipped', !ids.includes('easylist') && !ids.includes('badware') && !ids.includes('bad') && !ids.includes('http') && !ids.includes('odd'));
     check('catalog: a GitHub raw address wins and bundled paths are ignored', r.ok && r.lists.find((l) => l.id === 'ubo:reg-0').url.startsWith('https://raw.githubusercontent.com/') && r.lists.find((l) => l.id === 'ubo:reg-0').langs.join() === 'hi,bn');
     check('catalog: flags are removed from titles', r.ok && r.lists.find((l) => l.id === 'ubo:emoji').title === 'in: Flagged' && ubo.displayName('in lk np: IndianList').codes.join() === 'IN,LK,NP');
+    check('catalog: known list names are localized', copy.filterListName('ubo:adguard-mobile') === 'AdGuard - 移动端广告' && copy.filterListName('ubo:jpn-1') === 'AdGuard 日语列表');
+    check('catalog: Hungarian, Indonesian and Vietnamese list names keep their identities in Chinese', copy.filterListName('ubo:hun-0') === 'hufilter 匈牙利语列表' && copy.filterListName('ubo:idn-0') === 'ABPindo 印度尼西亚语和马来语列表' && copy.filterListName('ubo:vie-1') === 'ABPVN 越南语列表');
+    check('catalog: unknown names keep their original title', copy.filterListName('ubo:not-in-catalog', undefined, 'Original name') === 'Original name');
     check('catalog: over 512 KB or not an object is refused', ubo.validateCatalog('x'.repeat(513 * 1024)).reason === 'size' && ubo.validateCatalog('[]').reason === 'shape' && ubo.validateCatalog('{').reason === 'json');
     check('catalog: no id can equal a Maglev id', ubo.withoutBuiltIns([{ id: 'ubo:hagezi-pro' }, { id: 'ubo:ok' }], new Set(['hagezi-pro'])).map((l) => l.id).join() === 'ubo:ok');
 
@@ -247,7 +252,7 @@ async function main() {
     {
       const idx = read('utils/filters/index.ts');
       check('wiring: Update now asks native first and sends no catalog request when Wi-Fi-only or VPN-only forbids it (BLOCKED)', /const res = await filtersUpdateNow\(opts\.background === true\);\s*if \(!res\.ok && \(res\.code === 'BLOCKED' \|\| res\.code === 'WAITS_FOR_BROWSER'\)\) return res;\s*await refreshUboCatalog\(catalogFeed\)/.test(idx) && !/Promise\.all\(\[refreshUboCatalog/.test(idx));
-      const kt = (f) => read('modules/maglev-engine/android/src/main/java/com/maglev/engine/browser/' + f);
+      const kt = (f) => read('modules/maglev-engine/android/src/main/java/com/maglev/engine/browser/' + f).replace(/\r\n/g, '\n');
       check('wiring: a catalog list\'s first download may have a wider share of unreadable lines (uBO URL tracking list is 6.7%), later copies are held to the copy in use', /FIRST_CATALOG_UNREADABLE = 0\.25/.test(kt('filters/FilterStore.kt')) && /firstCatalog = old == null && list\.pinnedFirst/.test(kt('filters/FilterStore.kt')));
       {
         const store = kt('filters/FilterStore.kt');
@@ -279,6 +284,7 @@ async function main() {
   check('update persists in the cache', prefs.getBrowserPrefs().desktopMode === true);
 
   console.log('found tray');
+  check('found tray filters have Chinese labels', f.FILTER_LABEL.all === '全部' && f.FILTER_LABEL.video === '视频' && f.FILTER_LABEL.audio === '音频' && f.FILTER_LABEL.image === '图片' && f.FILTER_LABEL.document === '文档' && f.FILTER_LABEL.other === '其他');
   const mk = (id, kind, over = {}) => ({ id, url: `https://x.test/${id}`, kind, mime: null, ext: null, name: id, size: null, width: null, height: null, source: 'network', stream: null, pageUrl: 'https://x.test', pageTitle: 't', ...over });
   const items = [mk('a', 'video', { size: 100 }), mk('b', 'image'), mk('c', 'video', { size: 900 }), mk('d', 'video'), mk('e', 'document'), mk('f', 'video', { size: 900 })];
   const counts = f.countByKind(items);
@@ -318,20 +324,20 @@ async function main() {
   {
     const au = { id: 'v9', height: null, width: null, bandwidth: 128000, codecs: 'mp4a.40.2', estBytes: 1015808, audio: 'muxed' };
     const vid = { id: 'v1', height: 720, width: 1280, bandwidth: 2000000, codecs: 'avc1.4d401f,mp4a.40.2', estBytes: null, audio: 'muxed' };
-    check('audio-only variant is labelled Audio only', sc.qualityName(au, [au, vid]) === 'Audio only' && /^Audio only · ~/.test(sc.qualityLabel(au, [au, vid])));
-    check('blind variant with a video codec is still tiered', sc.qualityName({ ...vid, height: null }, [{ ...vid, height: null }]) === 'Medium quality');
+    check('audio-only variant is labelled', sc.qualityName(au, [au, vid]) === '仅音频' && /^仅音频 · ~/.test(sc.qualityLabel(au, [au, vid])));
+    check('blind variant with a video codec is still tiered', sc.qualityName({ ...vid, height: null }, [{ ...vid, height: null }]) === '中等画质');
     check('no codecs info is not called audio only', sc.isAudioOnly({ ...au, codecs: null }) === false);
     const b1 = { ...vid, id: 'b1', height: null, bandwidth: 1 }, b2 = { ...vid, id: 'b2', height: null, bandwidth: 2 };
-    check('audio-only does not shift the quality tiers', sc.qualityName(b1, [b1, b2, au]) === 'Low quality' && sc.qualityName(b2, [b1, b2, au]) === 'High quality');
+    check('audio-only does not shift the quality tiers', sc.qualityName(b1, [b1, b2, au]) === '较低画质' && sc.qualityName(b2, [b1, b2, au]) === '较高画质');
   }
   check('stream links are told by path', sc.streamKindOfLink('https://a.test/x/v.m3u8?t=1') === 'hls' && sc.streamKindOfLink('https://a.test/v.MPD#x') === 'dash' && sc.streamKindOfLink('https://a.test/v.mp4') === null && sc.streamKindOfLink('https://a.test/m3u8/file.zip') === null);
   check('add download sends an IS_STREAM answer to the stream sheet', /'IS_STREAM'/.test(read('app/add-download.tsx')));
   check('a probe answer that lands after the save sheet closed is dropped', /const mine = \+\+token\.current;\s*if \(!url \|\| !target\) \{[^}]*setPhase\('probing'\);\s*return;\s*\}/.test(read('components/browser/FoundDownload.tsx')));
   check('a playlist handed from the save sheet keeps its referer and user agent', /openStreamFor\(t\.url, kind, \{[^}]*referer: t\.referer, noReferer: t\.noReferer, userAgent: t\.userAgent/.test(read('app/browser.tsx')) && /openStreamFor\(e\.url, streamKind, \{[^}]*referer: e\.referer, noReferer: e\.noReferer, userAgent: e\.userAgent/.test(read('app/browser.tsx')));
   check('add download probes streams and opens the stream sheet', /streamKindOfLink\(input\)/.test(read('app/add-download.tsx')) && /<StreamSheet item=\{streamItem\}/.test(read('app/add-download.tsx')));
-  check('no height falls back to bandwidth tiers', sc.qualityName(blind[0], blind) === 'Low quality' && sc.qualityName(blind[1], blind) === 'Medium quality' && sc.qualityName(blind[2], blind) === 'High quality' && sc.qualityName(blind[0], [blind[0]]) === 'Medium quality');
+  check('no height falls back to bandwidth tiers', sc.qualityName(blind[0], blind) === '较低画质' && sc.qualityName(blind[1], blind) === '中等画质' && sc.qualityName(blind[2], blind) === '较高画质' && sc.qualityName(blind[0], [blind[0]]) === '中等画质');
   const tr = [{ id: 't1', lang: 'en', name: 'English', bandwidth: null }, { id: 't2', lang: 'fr', name: null, bandwidth: null }, { id: 't3', lang: null, name: null, bandwidth: null }];
-  check('audio label: name, lang, Track N', sc.audioLabel(tr[0], 0) === 'English' && sc.audioLabel(tr[1], 1) === 'fr' && sc.audioLabel(tr[2], 2) === 'Track 3');
+  check('audio label: localized language, custom name, fallback', sc.audioLabel(tr[0], 0) === '英语' && sc.audioLabel(tr[1], 1) === '法语' && sc.audioLabel(tr[2], 2) === '音轨 3');
   check('audio picker only for separate audio with 2+ tracks', sc.needsAudioPicker(V('s', 1, 1, 1, 'separate'), tr) && !sc.needsAudioPicker(V('m', 1, 1, 1, 'muxed'), tr) && !sc.needsAudioPicker(V('s', 1, 1, 1, 'separate'), [tr[0]]));
   check('default audio is first, a valid pick is kept', sc.defaultAudio(tr) === 't1' && sc.defaultAudio(tr, 't2') === 't2' && sc.defaultAudio(tr, 'gone') === 't1' && sc.defaultAudio([]) === null);
   const sel = sc.buildSelection('hls', { audioTracks: tr }, V('s', 1, 1, 1, 'separate'), 't2');
@@ -369,9 +375,9 @@ async function main() {
   }
   check('perf measure prints null percentiles when no frames', /f\+0 == 0[\s\S]{0,120}\\"p50\\":null[\s\S]{0,200}no frames \(list empty\?\)/.test(read('scripts/perf/measure.sh')));
   // 0.15: the Browser button is a compact labelled button (globe + the word) that hides when the Browser tab is on.
-  check('search tab has a labelled Browser button', />\s*Browser\s*</.test(read('app/(tabs)/search.tsx')) && /accessibilityLabel="Open the browser"/.test(read('app/(tabs)/search.tsx')));
+  check('search tab has a labelled Browser button', />\s*浏览器\s*</.test(read('app/(tabs)/search.tsx')) && /accessibilityLabel="打开浏览器"/.test(read('app/(tabs)/search.tsx')));
   check('settings list has Browser row', /route: 'browser'/.test(read('app/(tabs)/settings.tsx')));
-  check('add-download offers Open in browser', /Open in browser/.test(read('app/add-download.tsx')));
+  check('add-download offers Open in browser', /在(?:Maglev )?浏览器中打开/.test(read('app/add-download.tsx')));
 
   if (failed) {
     console.error(`\n${failed} check(s) failed`);

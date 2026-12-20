@@ -20,25 +20,25 @@ import { AppIconSection } from '../../components/settings/AppIconSection';
 import type { PixelIconName } from '../../components/PixelIcon';
 
 const MODES = [
-  { value: 'oled', label: 'OLED' },
-  { value: 'dim', label: 'Dim' },
-  { value: 'light', label: 'Light' },
-  { value: 'system', label: 'System' },
+  { value: 'oled', label: '深黑' },
+  { value: 'dim', label: '变暗' },
+  { value: 'light', label: '浅色' },
+  { value: 'system', label: '系统' },
 ] as const;
 // The row's second line and its spoken label, one pair per layout.
 const DENSITY_ROW: Record<TelemetryDensity, { line: string; spoken: string }> = {
-  COMPACT: { line: 'Compact: speed and time left', spoken: 'Download page look, Compact, speed and time left' },
-  VERBOSE: { line: 'Detailed: adds amounts, connections and timing', spoken: 'Download page look, Detailed, adds amounts, connections and timing' },
+  COMPACT: { line: "紧凑：速度与剩余时间", spoken: "下载页样式，紧凑，显示速度与剩余时间" },
+  VERBOSE: { line: "详细：增加数据量、连接数和时间信息", spoken: "下载页样式，详细，增加数据量、连接数和时间信息" },
 };
 const ACCENTS: { name: AccentName; label: string }[] = [
-  { name: 'lime', label: 'Lime' },
-  { name: 'cyan', label: 'Cyan' },
-  { name: 'pink', label: 'Pink' },
-  { name: 'orange', label: 'Orange' },
-  { name: 'violet', label: 'Violet' },
-  { name: 'blue', label: 'Blue' },
-  { name: 'amber', label: 'Amber' },
-  { name: 'mint', label: 'Mint' },
+  { name: 'lime', label: '黄绿' },
+  { name: 'cyan', label: '青色' },
+  { name: 'pink', label: '粉色' },
+  { name: 'orange', label: '橙色' },
+  { name: 'violet', label: '紫色' },
+  { name: 'blue', label: '蓝色' },
+  { name: 'amber', label: '琥珀' },
+  { name: 'mint', label: '薄荷' },
 ];
 
 // UI only: the cards read it directly and it never reaches the engine.
@@ -46,7 +46,7 @@ const TRANSFER_LINE_CHOICES: readonly { value: NameLines; label: string }[] = [
   { value: 1, label: '1' },
   { value: 2, label: '2' },
   { value: 3, label: '3' },
-  { value: 0, label: 'Full name' },
+  { value: 0, label: '完整名称' },
 ];
 
 const FONT_ICONS: Record<FontStyle, PixelIconName> = { clean: 'interface', retro: 'grid', mono: 'file' };
@@ -62,22 +62,22 @@ export default function InterfaceSettings() {
   const set = (patch: Partial<typeof a>) => updateSettings((prev) => ({ appearance: { ...prev.appearance, ...patch } }));
 
   return (
-    <SettingsPage title="Appearance">
+    <SettingsPage title="外观">
       <Stack.Screen options={{ headerShown: false }} />
       <Card>
         <View style={s.block}>
-          <Text style={s.label}>Mode</Text>
+          <Text style={s.label}>模式</Text>
           <SegmentedControl<AppearanceMode>
             options={MODES}
             value={a.mode}
             onChange={(mode) => set({ mode })}
-            accessibilityLabel="Mode"
+            accessibilityLabel="模式"
           />
-          <Caption>System follows your phone's dark or light setting.</Caption>
+          <Caption>跟随手机的深色或浅色外观设置。</Caption>
         </View>
         <View style={s.block}>
-          <Text style={s.label}>Accent</Text>
-          <View style={s.swatches} accessibilityRole="radiogroup" accessibilityLabel="Accent">
+          <Text style={s.label}>主题色</Text>
+          <View style={s.swatches} accessibilityRole="radiogroup" accessibilityLabel="主题色">
             {ACCENTS.map(({ name, label }) => {
               const selected = a.accent === name;
               const fill = dark ? accents[name].bright : accents[name].deep;
@@ -129,10 +129,9 @@ export default function InterfaceSettings() {
         </View>
         {/* The "Transfers" heading, then the Download page look row (the old Transfer details control is gone). */}
         <Text style={s.sectionLabel} accessibilityRole="header">
-          Transfers
-        </Text>
+          传输</Text>
         <ListRow
-          title="Download page look"
+          title="下载页样式"
           subtitle={DENSITY_ROW[a.telemetryDensity].line}
           accessory={
             <View style={s.thumbWrap}>
@@ -142,42 +141,42 @@ export default function InterfaceSettings() {
           }
           onPress={() => setDensityOpen(true)}
           accessibilityLabel={DENSITY_ROW[a.telemetryDensity].spoken}
-          accessibilityHint="Opens the choice with previews"
+          accessibilityHint="打开带预览的选择"
           testID="download-page-row"
         />
         <ChipGroup
-          label="Transfer name lines"
-          caption="How many lines a long name can use on each card in Transfers. Full name shows all of it."
+          label="传输名称行数"
+          caption="传输中每张卡片的长名称可用行数。完整名称显示全部。"
           options={TRANSFER_LINE_CHOICES}
           value={transferNameLines}
           onChange={setTransferNameLines}
           minChipWidth={touch.min}
         />
         <ListRow
-          title="Speed totals"
-          subtitle="Shows total download and upload speed above your transfers, with Pause all."
+          title="速度合计"
+          subtitle="在你的传输上方显示总下载与上传速度，附暂停全部。"
           accessory={
             <Toggle
               value={a.showSpeedTotals}
               onValueChange={(showSpeedTotals) => set({ showSpeedTotals })}
-              accessibilityLabel="Speed totals"
+              accessibilityLabel="速度合计"
             />
           }
         />
         <ListRow
-          title="Swipe to pause or remove"
-          subtitle="Swipe a download right to pause or resume it, or left to remove it from the list. Files are kept."
+          title="滑动暂停或移除"
+          subtitle="右滑一个下载暂停或继续，左滑从列表移除。文件保留。"
           accessory={
             <Toggle
               value={a.swipeActions}
               onValueChange={(swipeActions) => set({ swipeActions })}
-              accessibilityLabel="Swipe to pause or remove"
+              accessibilityLabel="滑动暂停或移除"
             />
           }
         />
         <ListRow
-          title="Vibration"
-          subtitle="Short buzzes when you tap, start a download or finish one. Notification vibration is set in Android."
+          title="振动"
+          subtitle="点击、开始或完成下载时轻微振动。通知振动由 Android 设置控制。"
           accessory={
             <Toggle
               value={a.vibration}
@@ -188,18 +187,18 @@ export default function InterfaceSettings() {
                 setHapticsEnabled(vibration);
                 if (vibration) haptic('select');
               }}
-              accessibilityLabel="Vibration"
+              accessibilityLabel="振动"
             />
           }
         />
         <ListRow
-          title="Show file type icons in Transfers"
-          subtitle="Show an icon for the kind of file on each download."
+          title="在传输中显示文件类型图标"
+          subtitle="为每个下载显示文件类型图标。"
           accessory={
             <Toggle
               value={a.showFileIcons}
               onValueChange={(showFileIcons) => set({ showFileIcons })}
-              accessibilityLabel="Show file type icons in Transfers"
+              accessibilityLabel="在传输中显示文件类型图标"
             />
           }
         />

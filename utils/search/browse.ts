@@ -262,7 +262,7 @@ async function runSource(
     results,
   });
   const left = pausedFor(src.id);
-  if (left > 0) return finish('error', [], `Paused after repeated failures. Retrying in ${Math.ceil(left / 60000)} min.`);
+  if (left > 0) return finish('error', [], `连续失败后已暂停，将在 ${Math.ceil(left / 60000)} 分钟后重试。`);
 
   const waitMs = (opts.waitSeconds ?? 8) * 1000;
   const controller = new AbortController();
@@ -323,7 +323,7 @@ async function runSource(
       return finish('error', [], e.message);
     }
     recordFailure(src.id);
-    return finish('error', [], e instanceof Error ? e.message : 'Unexpected error');
+    return finish('error', [], e instanceof Error ? e.message : '意外的错误');
   } finally {
     clearTimeout(timer);
     opts.signal?.removeEventListener('abort', onCancel);

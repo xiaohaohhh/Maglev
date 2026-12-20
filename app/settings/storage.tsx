@@ -16,9 +16,9 @@ import { RenameTypeFolderSheet } from '../../components/settings/RenameTypeFolde
 import { banners, notices, sortByTypeCopy } from '../../constants/copy';
 
 const hideCopy = {
-  title: 'Hide from gallery',
-  subtitle: "Photos and video apps won't list Maglev's downloads. Your files stay in the folder.",
-  caption: 'Turning this off shows only new files. Files already hidden show up the next time they are scanned.',
+  title: '从图库隐藏',
+  subtitle: "图库和视频应用将不再显示 Maglev 的下载，文件仍保留在原文件夹中。",
+  caption: '关闭后只显示新文件。已隐藏的文件下次扫描时出现。',
 } as const;
 
 export default function StorageSettings() {
@@ -92,18 +92,18 @@ export default function StorageSettings() {
       : null;
 
   const caption = !folder
-    ? 'Files are saved to the default folder.'
+    ? "文件会保存到默认文件夹。"
     : folder.mode === 'staging'
-      ? 'Files are copied there when they finish.'
-      : 'Files are saved straight to this folder.';
+      ? "下载完成后将文件复制到此位置。"
+      : "文件将直接保存到此文件夹。";
 
   return (
-    <SettingsPage title="Storage">
+    <SettingsPage title="存储">
       <Stack.Screen options={{ headerShown: false }} />
       {storageStatus?.safLost ? (
-        <Banner tone="danger" title={banners.storage.folderAccessLost.title} body={banners.storage.folderAccessLost.body} actionLabel="Pick again" onAction={change} actionBeside />
+        <Banner tone="danger" title={banners.storage.folderAccessLost.title} body={banners.storage.folderAccessLost.body} actionLabel="重新选择" onAction={change} actionBeside />
       ) : storageStatus?.fallback ? (
-        <Banner tone="info" title={banners.storage.appStorageFallback.title} body={banners.storage.appStorageFallback.body} actionLabel="Choose folder" onAction={change} actionBeside />
+        <Banner tone="info" title={banners.storage.appStorageFallback.title} body={banners.storage.appStorageFallback.body} actionLabel="选择文件夹" onAction={change} actionBeside />
       ) : unwritableFolder ? (
         <Banner
           tone="warning"
@@ -114,18 +114,18 @@ export default function StorageSettings() {
           actionBeside
         />
       ) : null}
-      {error ? <Banner tone="danger" title={error} actionLabel="Retry" onAction={change} /> : null}
+      {error ? <Banner tone="danger" title={error} actionLabel="重试" onAction={change} /> : null}
       <Card>
         <ListRow
           icon="folder"
-          title="Download folder"
+          title="下载文件夹"
           subtitle={rootDisplay}
         />
       </Card>
       <Caption>{caption}</Caption>
-      <Button label="Change folder" onPress={change} variant="secondary" />
+      <Button label="更换文件夹" onPress={change} variant="secondary" />
       {folder ? (
-        <Button label="Use default folder" onPress={useDefault} variant="ghost" />
+        <Button label="使用默认文件夹" onPress={useDefault} variant="ghost" />
       ) : null}
       <Card>
         <ListRow
@@ -148,8 +148,8 @@ export default function StorageSettings() {
         />
       </Card>
       {/* Always shown, greyed out while Sort by type is off, so a search for these rows still has somewhere to land. */}
-      <FocusAnchor anchorKey={rowKey('Type folders')}>
-        <Section title="Type folders" caption={sortByType.enabled ? sortByTypeCopy.section.caption : sortByTypeCopy.section.captionOff}>
+      <FocusAnchor anchorKey={rowKey("按类型分文件夹")}>
+        <Section title="按类型分文件夹" caption={sortByType.enabled ? sortByTypeCopy.section.caption : sortByTypeCopy.section.captionOff}>
           {/* Literal title keeps settings search section matching aligned with the rendered heading. */}
           <Card>
             {SORT_CATEGORY_IDS.map((id) => (

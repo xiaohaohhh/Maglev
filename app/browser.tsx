@@ -328,7 +328,7 @@ function BrowserScreen({ inTab = false }: { inTab?: boolean }) {
     if (!onVideoPage || list.some((f) => f.kind === 'video')) return list;
     const id = `page-video:${scanUrl}`;
     if (dismissed.has(id)) return list;
-    const own: FoundItem = { id, url: scanUrl, kind: 'video', mime: null, ext: null, name: scanTitle || 'Video on this page', size: null, width: null, height: null, source: 'page', stream: null, pageUrl: scanUrl, pageTitle: scanTitle };
+    const own: FoundItem = { id, url: scanUrl, kind: 'video', mime: null, ext: null, name: scanTitle || '此页面上的视频', size: null, width: null, height: null, source: 'page', stream: null, pageUrl: scanUrl, pageTitle: scanTitle };
     return [own, ...list];
   }, [foundAll, dismissed, scanUrl, scanTitle]);
   const [trayOpen, setTrayOpen] = useState(false);
@@ -1207,7 +1207,7 @@ function BrowserScreen({ inTab = false }: { inTab?: boolean }) {
       showNotice(
         {
           message: notices.browser.batchDone(result.added, result.duplicate, result.failed.length),
-          ...(result.failed.length > 0 ? { actionLabel: 'Retry', onAction: () => void runBatchFor(result.failed) } : {}),
+          ...(result.failed.length > 0 ? { actionLabel: '重试', onAction: () => void runBatchFor(result.failed) } : {}),
         },
         result.failed.length > 0 ? 8000 : 5000,
       );
@@ -1398,7 +1398,7 @@ function BrowserScreen({ inTab = false }: { inTab?: boolean }) {
   const blockedHereTotal = blocked + popupsBlockedHere;
   const siteSummary = [
     prefs.adBlock ? (allowedHere || visitExempt ? pageMenuCopy.adsAllowed : pageMenuCopy.adsBlocked) : null,
-    pageMenuCopy.popupsSummary(effectivePopupMode === 'allow' ? 'Allow' : effectivePopupMode === 'block' ? 'Block' : 'Ask'),
+    pageMenuCopy.popupsSummary(effectivePopupMode === 'allow' ? "允许" : effectivePopupMode === 'block' ? "拦截" : "询问"),
     blockedHereTotal > 0 ? pageMenuCopy.blockedHere(blockedHereTotal) : null,
   ]
     .filter(Boolean)
@@ -1461,10 +1461,10 @@ function BrowserScreen({ inTab = false }: { inTab?: boolean }) {
               autoCapitalize="none"
               autoCorrect={false}
               spellCheck={false}
-              placeholder="Search or type an address"
+              placeholder="搜索或输入地址"
               style={styles.input}
               numberOfLines={1}
-              accessibilityLabel="Address"
+              accessibilityLabel="地址"
             />
           </View>
           {draft !== '' ? (
@@ -1516,7 +1516,7 @@ function BrowserScreen({ inTab = false }: { inTab?: boolean }) {
             <Pressable
               onPress={() => setMenuOpen(true)}
               accessibilityRole="button"
-              accessibilityLabel="More"
+              accessibilityLabel="更多"
               disabled={!ready}
               style={styles.tabButton}
             >
@@ -1572,10 +1572,10 @@ function BrowserScreen({ inTab = false }: { inTab?: boolean }) {
               style={[styles.idleLabel, !idleText && styles.idlePlaceholder]}
               numberOfLines={1}
               accessibilityRole="button"
-              accessibilityLabel="Address"
-              accessibilityHint="Double tap to type an address"
+              accessibilityLabel="地址"
+              accessibilityHint="双击输入地址"
             >
-              {idleText || 'Search or type an address'}
+              {idleText || '搜索或输入网址'}
             </Text>
           </View>
         </View>
@@ -1591,7 +1591,7 @@ function BrowserScreen({ inTab = false }: { inTab?: boolean }) {
             tone="info"
             title={RELINK.waitingTitle}
             body={RELINK.waitingBody(relink.target.download.name)}
-            actionLabel="Cancel"
+            actionLabel="取消"
             onAction={() => relink.end(false)}
             actionBeside
             testID="relink-banner"
@@ -1700,7 +1700,7 @@ function BrowserScreen({ inTab = false }: { inTab?: boolean }) {
               title={empty.browser.crashed.title}
               body={empty.browser.crashed.body}
               primary={{
-                label: 'Reload',
+                label: '重新加载',
                 onPress: () => {
                   haptic('tap');
                   patch(activeId, (d) => void (d.crashed = false));
@@ -1728,10 +1728,10 @@ function BrowserScreen({ inTab = false }: { inTab?: boolean }) {
               </PressableScale>
             ) : null}
             <Button
-              label={`Files · ${found.length}`}
+              label={`文件 · ${found.length}`}
               icon="file"
               variant="secondary"
-              accessibilityLabel={`Files, ${found.length} found`}
+              accessibilityLabel={`找到 ${found.length} 个文件`}
               onPress={() => {
                 haptic('select');
                 setTrayOpen(true);
@@ -1987,7 +1987,7 @@ function BrowserScreen({ inTab = false }: { inTab?: boolean }) {
         actions={
           <ButtonPair>
             <Button label={browserTabs.thisPage.clearSiteAction} variant="danger" fullWidth onPress={() => void clearSiteData()} />
-            <Button label="Cancel" variant="secondary" fullWidth onPress={() => setClearSiteOpen(false)} />
+            <Button label="取消" variant="secondary" fullWidth onPress={() => setClearSiteOpen(false)} />
           </ButtonPair>
         }
       >

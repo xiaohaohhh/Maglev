@@ -45,18 +45,18 @@ async function main() {
 
   // formatEta: steps
   check('formatEta: unknown is a dash', formatEta(-1, null) === '—' && formatEta(NaN, null) === '—');
-  check('formatEta: under a minute', formatEta(0, null) === '<1 min' && formatEta(45, null) === '<1 min');
-  check('formatEta: whole minutes', formatEta(12 * 60, null) === '12 min' && formatEta(90, null) === '2 min');
-  check('formatEta: 59 minutes still minutes', formatEta(59 * 60, null) === '59 min');
-  check('formatEta: hours in 5 minute steps', formatEta(4800, null) === '1 h 20 min' && formatEta(4800 + 100, null) === '1 h 20 min');
-  check('formatEta: exact hour has no minutes', formatEta(7200, null) === '2 h');
-  check('formatEta: over a day', formatEta(90_000, null) === 'over a day' && formatEta(86_400, null) === 'over a day');
+  check('formatEta: under a minute', formatEta(0, null) === '不到 1 分钟' && formatEta(45, null) === '不到 1 分钟');
+  check('formatEta: whole minutes', formatEta(12 * 60, null) === '12 分钟' && formatEta(90, null) === '2 分钟');
+  check('formatEta: 59 minutes still minutes', formatEta(59 * 60, null) === '59 分钟');
+  check('formatEta: hours in 5 minute steps', formatEta(4800, null) === '1 小时 20 分钟' && formatEta(4800 + 100, null) === '1 小时 20 分钟');
+  check('formatEta: exact hour has no minutes', formatEta(7200, null) === '2 小时');
+  check('formatEta: over a day', formatEta(90_000, null) === '超过 1 天' && formatEta(86_400, null) === '超过 1 天');
 
   // formatEta: hysteresis
-  check('hysteresis: label stands for its value', etaLabelSecs('12 min') === 720 && etaLabelSecs('1 h 20 min') === 4800 && etaLabelSecs('<1 min') < 60);
-  check('hysteresis: within 10% keeps the previous label', formatEta(11.5 * 60, '12 min') === '12 min' && formatEta(12.5 * 60, '12 min') === '12 min');
-  check('hysteresis: outside 10% changes the label', formatEta(10 * 60, '12 min') === '10 min' && formatEta(14 * 60, '12 min') === '14 min');
-  check('hysteresis: crossing a step boundary changes at once', formatEta(50, '2 min') === '<1 min' && formatEta(3700, '58 min') === '1 h');
+  check('hysteresis: label stands for its value', etaLabelSecs('12 分钟') === 720 && etaLabelSecs('1 小时 20 分钟') === 4800 && etaLabelSecs('不到 1 分钟') < 60);
+  check('hysteresis: within 10% keeps the previous label', formatEta(11.5 * 60, '12 分钟') === '12 分钟' && formatEta(12.5 * 60, '12 分钟') === '12 分钟');
+  check('hysteresis: outside 10% changes the label', formatEta(10 * 60, '12 分钟') === '10 分钟' && formatEta(14 * 60, '12 分钟') === '14 分钟');
+  check('hysteresis: crossing a step boundary changes at once', formatEta(50, '2 分钟') === '不到 1 分钟' && formatEta(3700, '58 分钟') === '1 小时');
   check('hysteresis: a flicker series stays put', (() => {
     let label = formatEta(600, null);
     const seen = new Set([label]);
@@ -66,7 +66,7 @@ async function main() {
     }
     return seen.size === 1;
   })());
-  check('hysteresis: unknown resets to a dash then recovers', formatEta(-1, '12 min') === '—' && formatEta(720, '—') === '12 min');
+  check('hysteresis: unknown resets to a dash then recovers', formatEta(-1, '12 分钟') === '—' && formatEta(720, '—') === '12 分钟');
 
   console.log(`\n${passed} passed, ${failed} failed`);
   process.exit(failed ? 1 : 0);

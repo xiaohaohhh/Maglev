@@ -22,26 +22,26 @@ async function main() {
 
   console.log('chatview: steps');
   const S = (tool, text, state = 'done', detail) => ({ callId: text, tool, text, state, detail });
-  check('search label with source count', v.stepLabel(S('search_torrents', 'Searching 4 sources')) === 'Searched 4 sources');
-  check('look inside keeps handle', v.stepLabel(S('get_result_details', 'Looking inside r1')) === 'Looked inside r1');
-  check('running label', v.stepLabel(S('list_transfers', 'x', 'running')) === 'Checking your downloads');
+  check('search label with source count', v.stepLabel(S('search_torrents', 'Searching 4 sources')) === '已搜索 4 个来源');
+  check('result details label', v.stepLabel(S('get_result_details', 'Looking inside r1')) === '已查看结果');
+  check('running label', v.stepLabel(S('list_transfers', 'x', 'running')) === '正在查看下载');
   check('unknown tool falls back to text', v.stepLabel(S(undefined, 'Knaben didn\'t answer', 'failed')) === "Knaben didn't answer");
   check('failed icon is warning', v.stepIcon(S('search_torrents', 'x', 'failed')) === 'warning');
   check('detail wins', v.stepDetail(S('search_torrents', 'Searching 4 sources', 'done', '23 results')) === '23 results');
-  check('no raw text repeat', v.stepDetail(S('list_transfers', 'Checked your downloads')) === '');
+  check('known tool text does not fall back to English', v.stepDetail(S('list_transfers', 'Checked your downloads')) === '');
   check(
     'summary',
-    v.stepsSummary([S('search_torrents', 'Searching 4 sources'), S('get_result_details', 'Looking inside r1')]) === 'Searched 4 sources · Looked inside r1',
+    v.stepsSummary([S('search_torrents', 'Searching 4 sources'), S('get_result_details', 'Looking inside r1')]) === '已搜索 4 个来源 · 已查看结果',
   );
-  check('summary dedupes', v.stepsSummary([S('list_transfers', 'a'), S('list_transfers', 'b')]) === 'Checked your downloads');
-  check('summary names the running step', v.stepsSummary([S('search_torrents', 's', 'done'), S('get_free_space', 'c', 'running')]) === 'Checking space…');
-  check('summary counts failures', v.stepsSummary([S('search_torrents', 's'), S('get_free_space', 'c', 'failed')]) === 'Searched · 1 step failed');
+  check('summary dedupes', v.stepsSummary([S('list_transfers', 'a'), S('list_transfers', 'b')]) === '已查看下载');
+  check('summary names the running step', v.stepsSummary([S('search_torrents', 's', 'done'), S('get_free_space', 'c', 'running')]) === '正在检查存储空间…');
+  check('summary counts failures', v.stepsSummary([S('search_torrents', 's'), S('get_free_space', 'c', 'failed')]) === '已搜索 · 1 项失败');
   check('empty summary', v.stepsSummary([]) === '');
   check('running flag', v.stepsRunning([S('a', 'a', 'running')]) && !v.stepsRunning([S('a', 'a')]));
 
   console.log('chatview: whats inside');
-  check('kinds line', v.kindsSummary({ fileCount: 4, totalText: '4.2 GB', files: [], moreText: '', kinds: { video: 1, subtitle: 3 } }) === '1 video · 3 subtitles · 4.2 GB');
-  check('no kinds falls back to count', v.kindsSummary({ fileCount: 1, totalText: '1 MB', files: [], moreText: '', kinds: {} }) === '1 file · 1 MB');
+  check('kinds line', v.kindsSummary({ fileCount: 4, totalText: '4.2 GB', files: [], moreText: '', kinds: { video: 1, subtitle: 3 } }) === '1 个视频 · 3 个字幕文件 · 4.2 GB');
+  check('no kinds falls back to count', v.kindsSummary({ fileCount: 1, totalText: '1 MB', files: [], moreText: '', kinds: {} }) === '1 个文件 · 1 MB');
   check('kind icons', v.kindIcon('video') === 'file-video' && v.kindIcon('app') === 'file-app' && v.kindIcon('other') === 'file');
 
   console.log('chatview: light formatting');
@@ -59,10 +59,13 @@ async function main() {
   check('partial streaming text is safe', v.parseLight('- **Hel').length === 1);
 
   console.log('chatview: starters and composer');
-  check('six suggestions', v.SUGGESTIONS.length === 6 && v.SUGGESTIONS[0] === "What's new in movies this week?");
+  check('six suggestions', v.SUGGESTIONS.length === 6 && v.SUGGESTIONS[0] === '这周有哪些新电影？');
   check('compactCount', v.compactCount(950) === '950' && v.compactCount(12400) === '12.4k' && v.compactCount(1200) === '1.2k' && v.compactCount(2300000) === '2.3M');
-  check('tokens line', v.tokensLine({ input: 800, output: 400 }) === '1.2k tokens used');
-  check('tokens zero', v.tokensLine({ input: 0, output: 0 }) === 'No tokens used yet');
+  check('text usage line', v.tokensLine({ input: 800, output: 400 }) === '文本用量：1.2k');
+  check('text usage zero', v.tokensLine({ input: 0, output: 0 }) === '尚无文本用量');
+  const assistantTab = fs.readFileSync(path.join(__dirname, '..', 'app', '(tabs)', 'assistant.tsx'), 'utf8');
+  const assistantSettings = fs.readFileSync(path.join(__dirname, '..', 'app', 'settings', 'assistant.tsx'), 'utf8');
+  check('assistant usage copy avoids token jargon', !/\btoken\b/i.test(assistantTab + assistantSettings) && assistantSettings.includes('title="文本用量"'));
   check('model chip falls back to provider', v.modelChipText(undefined, 'OpenRouter') === 'OpenRouter' && v.modelChipText('Llama', 'X') === 'Llama');
 
   console.log('chatview: links and questions');
@@ -77,7 +80,7 @@ async function main() {
   check('settings sections', r({ screen: 'settings', section: 'search_providers' }).pathname === '/settings/search-providers' && r({ screen: 'settings', section: 'schedule' }).pathname === '/settings/scheduling' && r({ screen: 'settings', section: 'storage' }).pathname === '/settings/storage');
   check('settings without section', r({ screen: 'settings' }).pathname === '/settings');
   check('garbage falls back', r({ screen: 'nope' }).pathname === '/');
-  check('question label', v.questionLabel('Which?', 'A') === 'Which? You chose A.' && v.questionLabel('Which?').includes('Choose one'));
+  check('question label', v.questionLabel('Which?', 'A') === 'Which? 你选择了 A。' && v.questionLabel('Which?').includes('请选择一个答案'));
 
   if (failed) {
     console.error(`\n${failed} check(s) failed`);

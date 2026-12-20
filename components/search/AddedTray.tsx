@@ -137,9 +137,9 @@ function AddedTrayImpl({ view, onAsk, onStatus, onSkip, onView, onDismiss, onHol
       style={styles.viewAct}
       hitSlop={{ top: 2, bottom: 2 }}
       accessibilityRole="button"
-      accessibilityLabel="View in Transfers"
+      accessibilityLabel="在传输中查看"
     >
-      <Text style={styles.viewText}>View</Text>
+      <Text style={styles.viewText}>查看</Text>
     </PressableScale>
   );
   const hasActions = !!a.main || a.skip || a.see;
@@ -155,7 +155,7 @@ function AddedTrayImpl({ view, onAsk, onStatus, onSkip, onView, onDismiss, onHol
         onTouchStart={() => onHold(true)}
         onTouchEnd={() => onHold(false)}
         onTouchCancel={() => onHold(false)}
-        accessibilityActions={[{ name: 'dismiss', label: 'Dismiss' }]}
+        accessibilityActions={[{ name: 'dismiss', label: '忽略' }]}
         onAccessibilityAction={(e) => {
           if (e.nativeEvent.actionName === 'dismiss') onDismiss();
         }}
@@ -200,7 +200,7 @@ function AddedTrayImpl({ view, onAsk, onStatus, onSkip, onView, onDismiss, onHol
                   containerStyle={styles.stateOuter}
                   style={styles.state}
                   accessibilityRole={a.main.opensStatus ? 'button' : 'text'}
-                  accessibilityLabel={a.main.opensStatus ? `${a.main.label}. See which` : a.main.label}
+                  accessibilityLabel={a.main.opensStatus ? `${a.main.label}。查看字幕情况` : a.main.label}
                 >
                   <PixelIcon name="subtitles" size={20} color={colors.accentText} />
                   <Text style={styles.stateText} numberOfLines={1}>
@@ -222,15 +222,15 @@ function AddedTrayImpl({ view, onAsk, onStatus, onSkip, onView, onDismiss, onHol
               </>
             ) : null}
             {a.see ? (
-              <PressableScale onPress={onStatus} style={styles.mainAct} hitSlop={{ top: 2, bottom: 2 }} accessibilityRole="button" accessibilityLabel="See which videos get subtitles">
+              <PressableScale onPress={onStatus} style={styles.mainAct} hitSlop={{ top: 2, bottom: 2 }} accessibilityRole="button" accessibilityLabel="查看哪些视频有字幕">
                 <PixelIcon name="subtitles" size={20} color={colors.text} />
-                <Text style={styles.mainText}>See which</Text>
+                <Text style={styles.mainText}>查看哪些</Text>
               </PressableScale>
             ) : null}
             {!a.main && !a.see ? <View style={styles.spacer} /> : null}
             {a.skip ? (
-              <PressableScale onPress={onSkip} style={styles.skipAct} hitSlop={{ top: 2, bottom: 2 }} accessibilityRole="button" accessibilityLabel="Skip subtitles">
-                <Text style={styles.skipText}>Skip</Text>
+              <PressableScale onPress={onSkip} style={styles.skipAct} hitSlop={{ top: 2, bottom: 2 }} accessibilityRole="button" accessibilityLabel="跳过字幕">
+                <Text style={styles.skipText}>跳过</Text>
               </PressableScale>
             ) : null}
             {viewAct}

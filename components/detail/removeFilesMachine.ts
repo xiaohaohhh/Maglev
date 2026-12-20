@@ -1,6 +1,7 @@
 // Remove files. Pure: no React, no IO. The component runs the effects.
 // Anything not in the transition table is a no-op.
 import { formatBytes } from '../../constants/format.ts';
+import { engineErrorBody } from '../../utils/addErrorNotice.ts';
 
 export type RemoveFilesKind = 'idle' | 'confirming' | 'removing' | 'done' | 'failed';
 
@@ -44,7 +45,7 @@ export const REMOVE_FILES_INITIAL: RemoveFilesState = { kind: 'idle', indices: [
 
 const IDLE: RemoveFilesState = REMOVE_FILES_INITIAL;
 
-export const NOTHING_TO_REMOVE = "Nothing to remove. Those files aren't on your phone.";
+export const NOTHING_TO_REMOVE = '所选文件没有需要删除的数据。';
 
 export interface RemovableFile {
   index: number;
@@ -87,13 +88,13 @@ export function buildRemoveRequest(
 export function removeErrorCopy(code: string, message: string): string {
   switch (code) {
     case 'INVALID_STATE':
-      return 'Wait until the move or check finishes.';
+      return '请等待文件移动或校验完成后重试。';
     case 'IO_ERROR':
-      return "Couldn't delete the files. Check the folder still exists.";
+      return '无法删除文件，请检查文件夹是否仍可用。';
     case 'NOT_FOUND':
-      return 'This torrent is gone.';
+      return '此种子任务已不存在。';
     default:
-      return message || "Couldn't remove those files.";
+      return engineErrorBody(code, message, '无法删除所选文件。');
   }
 }
 
@@ -134,7 +135,7 @@ export function removeFilesStep(state: RemoveFilesState, event: RemoveFilesEvent
           effects: [
             { type: 'closeSheet' },
             { type: 'clearSelection' },
-            { type: 'notice', text: `Freed ${formatBytes(event.freedBytes)}.`, tone: 'info' },
+            { type: 'notice', text: `已释放 ${formatBytes(event.freedBytes)}。`, tone: 'info' },
             { type: 'haptic', style: 'success' },
           ],
         };

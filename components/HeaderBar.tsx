@@ -71,13 +71,13 @@ export function HeaderBar({ actions, selection, cruising = false }: HeaderBarPro
   if (selection) {
     return (
       <View style={styles.bar}>
-        <IconButton icon="close" accessibilityLabel="Exit selection" onPress={selection.onClose} />
+        <IconButton icon="close" accessibilityLabel="退出选择" onPress={selection.onClose} />
         <Text style={styles.selectedText} accessibilityLiveRegion="polite">
-          {`${selection.count} selected`}
+          {`已选择 ${selection.count} 项`}
         </Text>
         <IconButton
           icon="select"
-          accessibilityLabel={selection.allSelected ? 'All selected' : 'Select all'}
+          accessibilityLabel={selection.allSelected ? "已全选" : "全选"}
           selected={selection.allSelected}
           color={selection.allSelected ? colors.accentText : colors.text}
           onPress={selection.onSelectAll}

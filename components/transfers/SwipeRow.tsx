@@ -115,7 +115,7 @@ function SwipeRowImpl({ id, right, left, enabled, onRight, onLeft, children }: S
   );
   const renderLeft = useCallback(
     (_p: SharedValue<number>, translation: SharedValue<number>) => (
-      <Panel translation={translation} sign={-1} fill={colors.danger} ink={colors.onDanger} icon="trash" label="Remove" align="flex-end" />
+      <Panel translation={translation} sign={-1} fill={colors.danger} ink={colors.onDanger} icon="trash" label="移除" align="flex-end" />
     ),
     [colors],
   );

@@ -189,7 +189,7 @@ export function reduceOpenSubtitles(state: OpenSubtitlesState, event: OpenSubtit
         allowance: 'unknown',
         remaining: null,
         resetAt: null,
-        lastError: event.error ?? "OpenSubtitles didn't accept this key.",
+        lastError: event.error ?? 'OpenSubtitles 不接受此密钥。',
       };
 
     case 'KEY_CHECK_NET_ERROR':

@@ -87,10 +87,10 @@ class DefaultNetworkTrackerTest {
     }
 
     @Test fun notificationTextUsesDecimalSizes() {
-        assertEquals("Boost mode \u00B7 312 MB of 1 GB today", BoostPolicy.subText("boosting", true, 312_400_000L, 1_000_000_000L, "day"))
-        assertEquals("Boost mode \u00B7 1.5 GB of 2 GB this month", BoostPolicy.subText("boosting", true, 1_500_000_000L, 2_000_000_000L, "month"))
-        assertEquals("Boost mode \u00B7 312 MB today", BoostPolicy.subText("boosting", true, 312_400_000L, 0L, "day"))
-        assertEquals("Boost mode \u00B7 1.5 GB this month", BoostPolicy.subText("boosting", true, 1_500_000_000L, 0L, "month"))
+        assertEquals("加速模式 · 今日已用 312 MB / 1 GB", BoostPolicy.subText("boosting", true, 312_400_000L, 1_000_000_000L, "day"))
+        assertEquals("加速模式 · 本月已用 1.5 GB / 2 GB", BoostPolicy.subText("boosting", true, 1_500_000_000L, 2_000_000_000L, "month"))
+        assertEquals("加速模式 · 今日已用 312 MB", BoostPolicy.subText("boosting", true, 312_400_000L, 0L, "day"))
+        assertEquals("加速模式 · 本月已用 1.5 GB", BoostPolicy.subText("boosting", true, 1_500_000_000L, 0L, "month"))
         assertEquals(0L, BoostPrefs.fromRules(mapOf("limitMb" to 0)).limitBytes)
         assertEquals(1000, BoostPrefs.fromRules(mapOf("limitMb" to -5)).limitMb)
         assertEquals(1000, BoostPrefs.fromRules(mapOf("limitMb" to 10)).limitMb)

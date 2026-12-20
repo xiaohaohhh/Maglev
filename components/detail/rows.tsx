@@ -11,9 +11,9 @@ export function PeerRow({ peer }: { peer: DetailPeer }) {
   const { colors } = useTheme();
   const styles = useMemo(() => makeStyles(colors), [colors]);
   return (
-    <View style={styles.listItem} accessible accessibilityLabel={`${peer.addr}, ${peer.client || 'unknown client'}`}>
+    <View style={styles.listItem} accessible accessibilityLabel={`${peer.addr}，${peer.client || '客户端未知'}`}>
       <Text style={styles.name} numberOfLines={1}>{peer.addr}</Text>
-      <Text style={styles.meta} numberOfLines={1}>{peer.client || 'Unknown client'}</Text>
+      <Text style={styles.meta} numberOfLines={1}>{peer.client || '客户端未知'}</Text>
       <View style={styles.speeds}>
         <Text style={[styles.speed, { color: colors.download }]}>↓ {formatSpeed(peer.downBps)}</Text>
         <Text style={[styles.speed, { color: colors.upload }]}>↑ {formatSpeed(peer.upBps)}</Text>
@@ -32,7 +32,7 @@ export function TrackerRow({ tracker, onRemove }: { tracker: DetailTracker; onRe
         <IconButton
           icon="trash"
           color={colors.danger}
-          accessibilityLabel={`Remove tracker ${tracker.url}`}
+          accessibilityLabel={`移除追踪器 ${tracker.url}`}
           onPress={() => onRemove(tracker)}
         />
       ) : null}

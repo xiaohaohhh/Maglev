@@ -296,7 +296,7 @@ export function rowTitles(asks: readonly SubtitleAsk[]): string[] {
 /** A pack row (several episodes) has no pencil and no single typed name. */
 export function isPackAsk(ask: Pick<SubtitleAsk, 'title'>, files?: Record<string, FileRun>): boolean {
   if (files && Object.keys(files).length >= 2) return true;
-  return / · \d+ episodes$/.test(ask.title) || /\bS\d{1,2}$/i.test(ask.title);
+  return / · \d+ (?:episodes|集)$/.test(ask.title) || /\bS\d{1,2}$/i.test(ask.title);
 }
 
 // ---------------------------------------------------------------- what counts as new

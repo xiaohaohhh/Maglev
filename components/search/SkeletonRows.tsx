@@ -31,7 +31,7 @@ export function SkeletonRows({ count = SKELETON_FIRST_COUNT }: { count?: number 
   }, [opacity, reduceMotion]);
 
   return (
-    <Animated.View style={{ opacity }} accessibilityLabel="Loading" accessibilityLiveRegion="polite" importantForAccessibility="yes">
+    <Animated.View style={{ opacity }} accessibilityLabel="加载中" accessibilityLiveRegion="polite" importantForAccessibility="yes">
       {Array.from({ length: count }, (_, i) => (
         <View key={i} style={styles.row} importantForAccessibility="no-hide-descendants">
           <View style={styles.lines}>

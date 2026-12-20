@@ -75,13 +75,13 @@ export function ResolveProgress({ infoHash, starting, onStartNow, onCancel, sort
 
   let line: string | null = null;
   if (infoHash && activity !== undefined) {
-    line = activity && activity.dht ? `Looking for people sharing it${activity.peersFound > 0 ? ` · trying ${activity.peersFound.toLocaleString('en-US')} ${activity.peersFound === 1 ? 'address' : 'addresses'}` : ''}` : 'Asking trackers…';
+    line = activity && activity.dht ? `正在查找分享者${activity.peersFound > 0 ? ` · 已尝试联系 ${activity.peersFound.toLocaleString('zh-CN')} 个地址` : ''}` : '正在请求追踪器…';
   }
   const showStartNow = !!infoHash && elapsed >= START_NOW_AFTER_MS;
 
   return (
     <View style={styles.centered} accessibilityLiveRegion="polite">
-      <Text style={styles.heading}>Getting torrent info…</Text>
+      <Text style={styles.heading}>正在获取种子信息…</Text>
       <View style={styles.loadingBar}>
         <ProgressBar indeterminate decorative />
       </View>
@@ -93,14 +93,14 @@ export function ResolveProgress({ infoHash, starting, onStartNow, onCancel, sort
       ) : null}
       <View style={styles.row}>
         <PixelIcon name="clock" size={16} color={colors.textMuted} />
-        <Text style={styles.timer} accessibilityLabel={`${Math.floor(elapsed / 1000)} seconds`}>{clock(elapsed)}</Text>
+        <Text style={styles.timer} accessibilityLabel={`已等待 ${Math.floor(elapsed / 1000)} 秒`}>{clock(elapsed)}</Text>
       </View>
-      <Text style={styles.body}>This can take up to a minute for magnet links.</Text>
+      <Text style={styles.body}>磁力链接最多需要一分钟。</Text>
       {sortNote ? <Text style={styles.body}>{sortNote}</Text> : null}
       {showStartNow ? (
-        <Button label="Start now, choose files later" variant="secondary" loading={starting} onPress={onStartNow} />
+        <Button label="立即开始，稍后选文件" variant="secondary" loading={starting} onPress={onStartNow} />
       ) : null}
-      <Button label="Cancel" variant="ghost" disabled={starting} onPress={onCancel} />
+      <Button label="取消" variant="ghost" disabled={starting} onPress={onCancel} />
     </View>
   );
 }

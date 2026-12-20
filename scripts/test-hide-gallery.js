@@ -52,13 +52,13 @@ async function main() {
 
   console.log('UI');
   const ui = read('app/settings/storage.tsx');
-  check('row title', /Hide from gallery/.test(ui));
-  check('subtitle', /Photos and video apps won't list Maglev's downloads\. Your files stay in the folder\./.test(ui));
-  check('caption says only new files change', /new files/i.test(ui));
+  check('row title is 从图库隐藏', /title: '从图库隐藏'/.test(ui));
+  check('subtitle explains gallery and video-app visibility in Chinese', /图库和视频应用将不再显示 Maglev 的下载，文件仍保留在原文件夹中。/.test(ui));
+  check('caption says only new files change in Chinese', /关闭后只显示新文件。已隐藏的文件下次扫描时出现。/.test(ui));
   check('toggle writes settings.storage.hideFromGallery', /hideFromGallery: v/.test(ui));
   {
     const dl = read('app/settings/downloads.tsx');
-    check('clipboard setting under Adding downloads (Downloads page since 0.25)', /SectionHeader title="Adding downloads"/.test(dl) && /<ClipboardSetting \/>/.test(dl));
+    check('clipboard setting under 添加下载 (Downloads page since 0.25)', /SectionHeader title="添加下载"/.test(dl) && /<ClipboardSetting \/>/.test(dl));
   }
 
   if (failed) {

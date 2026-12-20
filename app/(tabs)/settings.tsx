@@ -32,16 +32,16 @@ import { StopMaglevDialog, StopMaglevRow } from '../../components/settings/StopM
 import { SettingsSearchField, SettingsSearchResults } from '../../components/settings/SettingsSearch';
 
 const ACCENT_LABEL = {
-  lime: 'Lime',
-  cyan: 'Cyan',
-  pink: 'Pink',
-  orange: 'Orange',
-  violet: 'Violet',
-  blue: 'Blue',
-  amber: 'Amber',
-  mint: 'Mint',
+  lime: "青柠",
+  cyan: "青色",
+  pink: "粉色",
+  orange: "橙色",
+  violet: "紫罗兰",
+  blue: "蓝色",
+  amber: "琥珀",
+  mint: "薄荷",
 } as const;
-const MODE_LABEL = { oled: 'OLED', dim: 'Dim', light: 'Light', system: 'System' } as const;
+const MODE_LABEL = { oled: '深黑', dim: "暗灰", light: "浅色", system: "跟随系统" } as const;
 
 interface RowSpec {
   icon: PixelIconName;
@@ -62,7 +62,7 @@ function StatsRow() {
   const keep = useStatsPrefs().keepStats;
   const router = useRouter();
   const onPress = useCallback(() => router.push('/stats' as never), [router]);
-  return <ListRow icon="grid" title="Stats" value={keep ? 'Your downloads, by day' : 'Off'} onPress={onPress} />;
+  return <ListRow icon="grid" title="统计" value={keep ? '按天查看下载' : '关闭'} onPress={onPress} />;
 }
 
 /** Debrid row: what Kotlin saved about the accounts, read again each time Settings comes into view. It makes no call to a service. */
@@ -82,7 +82,7 @@ function StorageRow() {
   const { settings } = useSettings();
   const { storageStatus, defaultStoragePath } = useEngine();
   const folder = settings.downloadFolder?.displayName ?? friendlyPath(storageStatus?.path || defaultStoragePath);
-  return <SettingsRow icon="folder" title="Storage" value={folder} route="storage" />;
+  return <SettingsRow icon="folder" title="存储" value={folder} route="storage" />;
 }
 
 /** Warning banners. Reads engine state itself, so engine ticks re-render only this block. */
@@ -101,7 +101,7 @@ function NeedsAttention() {
           tone="warning"
           title={banners.settings.notificationsOff.title}
           body={banners.settings.notificationsOff.body}
-          actionLabel="Open settings"
+          actionLabel="打开设置"
           onAction={() => void Linking.openSettings()}
           actionBeside
         />,
@@ -113,7 +113,7 @@ function NeedsAttention() {
           key="battery"
           tone="warning"
           title={banners.settings.batteryRestricted.title}
-          actionLabel="Allow"
+          actionLabel="允许"
           onAction={() => void maglevEngine.openBatterySettings().then(refreshPermissions)}
         />,
       );
@@ -125,7 +125,7 @@ function NeedsAttention() {
           tone="warning"
           title={banners.settings.legacyStorageDenied.title}
           body={banners.settings.legacyStorageDenied.body}
-          actionLabel="Grant access"
+          actionLabel="授予访问权限"
           actionBeside
           onAction={() => void maglevEngine.requestLegacyStorage().then(refreshPermissions)}
         />,
@@ -138,7 +138,7 @@ function NeedsAttention() {
           tone="danger"
           title={banners.storage.folderAccessLost.title}
           body={banners.storage.folderAccessLost.body}
-          actionLabel="Pick again"
+          actionLabel="重新选择"
           actionBeside
           onAction={() => router.push('/settings/storage')}
         />,
@@ -150,7 +150,7 @@ function NeedsAttention() {
           tone="info"
           title={banners.storage.appStorageFallback.title}
           body={banners.storage.appStorageFallback.body}
-          actionLabel="Choose folder"
+          actionLabel="选择文件夹"
           actionBeside
           onAction={() => router.push('/settings/storage')}
         />,
@@ -162,7 +162,7 @@ function NeedsAttention() {
   if (attention.length === 0) return null;
   return (
     <View style={styles.section}>
-      <SectionHeader title="Needs attention" />
+      <SectionHeader title="需要处理" />
       {attention}
     </View>
   );
@@ -216,57 +216,57 @@ export default function SettingsIndex() {
   // Strings only, so the memoised rows below see equal props until a value really changes.
   const limits =
     b.downloadLimitBytesPerSec <= 0 && b.uploadLimitBytesPerSec <= 0
-      ? 'Unlimited'
+      ? "不限"
       : `↓ ${formatLimit(b.downloadLimitBytesPerSec)} · ↑ ${formatLimit(b.uploadLimitBytesPerSec)}`;
   const power =
     p.batteryCutoffThreshold > 0
-      ? `Pause below ${p.batteryCutoffThreshold}%`
+    ? `电量低于 ${p.batteryCutoffThreshold}% 时暂停`
       : p.downloadOnlyWhileCharging
-        ? 'Charging only'
-        : 'Off';
-  const queue = `${b.maxActiveDownloads} at a time`;
+        ? "仅充电时"
+        : "关闭";
+  const queue = `同时下载 ${b.maxActiveDownloads} 项`;
   const interfaceValue = `${MODE_LABEL[a.mode]} · ${ACCENT_LABEL[a.accent]}`;
-  const network = n.wifiOnly ? 'Wi-Fi only' : 'Any network';
+  const network = n.wifiOnly ? "仅 Wi-Fi" : "任意网络";
   const scheduling = scheduleSummary(schedule);
-  const providers = `${searchPrefs.enabled.length} on`;
+  const providers = `已启用 ${searchPrefs.enabled.length} 个`;
   const auto = feedAutomationSummary(feedAuto);
 
-  const downloadsValue = linkPrefs.downloadParts === 1 ? '1 part' : `${linkPrefs.downloadParts} parts`;
-  const alerts = permissionStatus?.notifications === 'granted' ? 'On' : 'Off';
+  const downloadsValue = `${linkPrefs.downloadParts} 个分段`;
+  const alerts = permissionStatus?.notifications === 'granted' ? '开启' : '关闭';
 
   const generalRows: RowSpec[] = [
-    { icon: 'interface', title: 'Appearance', value: interfaceValue, route: 'interface' },
-    { icon: 'assistant', title: 'Assistant', value: assistant.enabled ? 'Experimental · On' : 'Experimental · Off', route: 'assistant' },
-    { icon: 'browser', title: 'Browser', value: browserPrefs.adBlock ? 'Ad blocking on' : 'Ad blocking off', route: 'browser' },
-    { icon: 'bell', title: 'Notifications', value: alerts, route: 'notifications' },
-    { icon: 'upload', title: 'Backup and restore', value: 'Settings and downloads', route: 'backup' },
+    { icon: 'interface', title: '外观', value: interfaceValue, route: 'interface' },
+    { icon: 'assistant', title: '助手', value: assistant.enabled ? "实验功能 · 已开启" : "实验功能 · 已关闭", route: 'assistant' },
+    { icon: 'browser', title: '浏览器', value: browserPrefs.adBlock ? "广告拦截已开启" : "广告拦截已关闭", route: 'browser' },
+    { icon: 'bell', title: '通知', value: alerts, route: 'notifications' },
+    { icon: 'upload', title: '备份与恢复', value: "设置与下载", route: 'backup' },
   ];
   const findRows: RowSpec[] = [
-    { icon: 'search', title: 'Search sources', value: providers, route: 'search-providers' },
-    { icon: 'feeds', title: 'Auto-download', value: auto, route: 'feeds' },
-    { icon: 'subtitles', title: 'Subtitles', value: subtitles.enabled ? 'On' : 'Off', route: 'subtitles' },
+    { icon: 'search', title: '搜索来源', value: providers, route: 'search-providers' },
+    { icon: 'feeds', title: '自动下载', value: auto, route: 'feeds' },
+    { icon: 'subtitles', title: '字幕', value: subtitles.enabled ? '开启' : '关闭', route: 'subtitles' },
   ];
-  const downloadsRow: RowSpec = { icon: 'arrow-down', title: 'Adding and finishing', value: downloadsValue, route: 'downloads' };
-  const speedRow: RowSpec = { icon: 'bandwidth', title: 'Speed and sharing', value: `${limits} · ${queue}`, route: 'speed' };
+  const downloadsRow: RowSpec = { icon: 'arrow-down', title: '添加与完成', value: downloadsValue, route: 'downloads' };
+  const speedRow: RowSpec = { icon: 'bandwidth', title: '速度与做种', value: `${limits} · ${queue}`, route: 'speed' };
   const videoSitesRow: RowSpec = {
     icon: 'file-video',
-    title: 'Video sites',
+    title: '视频网站',
     value:
       browserPrefs.videoType === 'audio'
-        ? `Audio · ${audioCopy.qualities[browserPrefs.audioQuality]} · ${audioCopy.formats[browserPrefs.audioFormat]}`
-        : `Video · ${browserPrefs.streamQuality === 'ask' ? 'Ask for quality' : `${browserPrefs.streamQuality}p`}`,
+        ? `音频 · ${audioCopy.qualities[browserPrefs.audioQuality]} · ${audioCopy.formats[browserPrefs.audioFormat]}`
+        : `视频 · ${browserPrefs.streamQuality === 'ask' ? "询问画质" : `${browserPrefs.streamQuality}p`}`,
     route: 'video-sites',
   };
-  const scheduleRow: RowSpec = { icon: 'schedule', title: 'Scheduling', value: scheduling, route: 'scheduling' };
+  const scheduleRow: RowSpec = { icon: 'schedule', title: '计划任务', value: scheduling, route: 'scheduling' };
   const watchRow: RowSpec = { icon: 'alarm', title: watchCopy.rowTitle, value: watchCopy.rowValue(watches.length), route: 'watch' };
   const networkRows: RowSpec[] = [
-    { icon: 'network', title: 'Network', value: network, route: 'network' },
-    { icon: 'power', title: 'Power', value: power, route: 'power' },
+    { icon: 'network', title: '网络', value: network, route: 'network' },
+    { icon: 'power', title: '电源', value: power, route: 'power' },
   ];
   const tipsRow: RowSpec = { icon: 'card-text', title: tipsCopy.title, value: tipsCopy.rowValue, route: 'tips' };
   const appRows: RowSpec[] = [
-    { icon: 'about', title: 'About', value: APP_VERSION, route: 'about' },
-    { icon: 'download', title: 'Updates', value: updatePrefs.updateAutoCheck ? 'Checks daily' : 'Manual', route: 'updates' },
+    { icon: 'about', title: '关于', value: APP_VERSION, route: 'about' },
+    { icon: 'download', title: '更新', value: updatePrefs.updateAutoCheck ? "每天检查" : "手动", route: 'updates' },
   ];
 
   // "More below": a fade over the bottom edge until the end is near, and a pill that stays until the end has been reached once (or it is tapped).
@@ -301,7 +301,7 @@ export default function SettingsIndex() {
   }, [dismissHint]);
 
   return (
-    <Screen title="SETTINGS" edges={EDGES_NO_BOTTOM} contentStyle={styles.body}>
+    <Screen title="设置" edges={EDGES_NO_BOTTOM} contentStyle={styles.body}>
       <ScrollView
         ref={scrollRef}
         style={styles.body}
@@ -326,7 +326,7 @@ export default function SettingsIndex() {
           <>
             <NeedsAttention />
             <View style={styles.section}>
-              <SectionHeader title="App" />
+              <SectionHeader title="应用" />
               <Card>
                 {appRows.map((r) => (
                   <SettingsRow key={r.route} {...r} />
@@ -336,7 +336,7 @@ export default function SettingsIndex() {
               </Card>
             </View>
             <View style={styles.section}>
-              <SectionHeader title="General" />
+              <SectionHeader title="常规" />
               <Card>
                 {generalRows.map((r) => (
                   <SettingsRow key={r.route} {...r} />
@@ -344,7 +344,7 @@ export default function SettingsIndex() {
               </Card>
             </View>
             <View style={styles.section}>
-              <SectionHeader title="Finding things" />
+              <SectionHeader title="查找内容" />
               <Card>
                 {findRows.map((r) => (
                   <SettingsRow key={r.route} {...r} />
@@ -352,7 +352,7 @@ export default function SettingsIndex() {
               </Card>
             </View>
             <View style={styles.section}>
-              <SectionHeader title="Transfers" />
+              <SectionHeader title="传输" />
               <Card>
                 <SettingsRow {...downloadsRow} />
                 <SettingsRow {...videoSitesRow} />
@@ -364,7 +364,7 @@ export default function SettingsIndex() {
               </Card>
             </View>
             <View style={styles.section}>
-              <SectionHeader title="Network and power" />
+              <SectionHeader title="网络与电源" />
               <Card>
                 {networkRows.map((r) => (
                   <SettingsRow key={r.route} {...r} />

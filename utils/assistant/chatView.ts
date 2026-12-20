@@ -33,17 +33,17 @@ export interface ToolMeta {
 }
 
 const META: Record<string, ToolMeta> = {
-  search_torrents: { icon: 'search', running: 'Searching', done: 'Searched', failed: "Couldn't search" },
-  browse_torrents: { icon: 'search', running: 'Looking at what is out', done: 'Looked at what is out', failed: "Couldn't list" },
-  get_result_details: { icon: 'folder', running: 'Looking inside', done: 'Looked inside', failed: "Couldn't look inside" },
-  parse_release_name: { icon: 'file-doc', running: 'Reading the name', done: 'Read the name', failed: "Couldn't read the name" },
-  get_free_space: { icon: 'storage', running: 'Checking space', done: 'Checked space', failed: "Couldn't check space" },
-  list_transfers: { icon: 'transfers', running: 'Checking your downloads', done: 'Checked your downloads', failed: "Couldn't check your downloads" },
-  get_transfer_details: { icon: 'transfers', running: 'Looking at a download', done: 'Looked at a download', failed: "Couldn't look at a download" },
-  explain_error: { icon: 'warning', running: 'Finding out what went wrong', done: 'Found out what went wrong', failed: "Couldn't find out what went wrong" },
+  search_torrents: { icon: 'search', running: '正在搜索', done: '已搜索', failed: '搜索失败' },
+  browse_torrents: { icon: 'search', running: '正在浏览资源', done: '已浏览资源', failed: '无法浏览资源' },
+  get_result_details: { icon: 'folder', running: '正在查看结果', done: '已查看结果', failed: '无法查看结果' },
+  parse_release_name: { icon: 'file-doc', running: '正在分析文件名', done: '已分析文件名', failed: '无法分析文件名' },
+  get_free_space: { icon: 'storage', running: '正在检查存储空间', done: '已检查存储空间', failed: '无法检查存储空间' },
+  list_transfers: { icon: 'transfers', running: '正在查看下载', done: '已查看下载', failed: '无法查看下载' },
+  get_transfer_details: { icon: 'transfers', running: '正在查看下载详情', done: '已查看下载详情', failed: '无法查看下载详情' },
+  explain_error: { icon: 'warning', running: '正在分析问题', done: '已分析问题', failed: '无法分析问题' },
 };
 
-const FALLBACK: ToolMeta = { icon: 'check', running: 'Working', done: 'Done', failed: "Couldn't finish" };
+const FALLBACK: ToolMeta = { icon: 'check', running: '处理中', done: '已完成', failed: '未能完成' };
 
 function toolMeta(tool: string | undefined): ToolMeta {
   return (tool && META[tool]) || FALLBACK;
@@ -56,11 +56,7 @@ export function stepLabel(step: ProgressStep): string {
   const base = step.state === 'running' ? known.running : step.state === 'failed' ? known.failed : known.done;
   if (step.tool === 'search_torrents') {
     const n = /(\d+)\s+sources?/i.exec(step.text);
-    if (n) return `${base} ${n[1]} source${n[1] === '1' ? '' : 's'}`;
-  }
-  if (step.tool === 'get_result_details') {
-    const h = /\br\d+\b/.exec(step.text);
-    if (h) return `${base} ${h[0]}`;
+    if (n) return `${base} ${n[1]} 个来源`;
   }
   return base;
 }
@@ -73,7 +69,9 @@ export function stepIcon(step: ProgressStep): ViewIcon {
 /** The expanded line: the plain detail if the app gave one, else the step's own text when it says more than the label. */
 export function stepDetail(step: ProgressStep): string {
   if (step.detail) return step.detail;
-  return step.text && step.text !== stepLabel(step) ? step.text : '';
+  const query = step.tool === 'search_torrents' ? /^(?:Searching:|正在搜索[：:])\s*(.+)$/i.exec(step.text ?? '') : null;
+  if (query) return `搜索内容：${query[1]}`;
+  return step.tool && META[step.tool] ? '' : step.text && step.text !== stepLabel(step) ? step.text : '';
 }
 
 /**
@@ -95,8 +93,8 @@ export function stepsSummary(steps: ProgressStep[]): string {
     }
   }
   const failed = steps.filter((s) => s.state === 'failed').length;
-  if (parts.length > 3) parts.splice(3, parts.length - 3, `${parts.length - 3} more`);
-  if (failed > 0) parts.push(failed === 1 ? '1 step failed' : `${failed} steps failed`);
+  if (parts.length > 3) parts.splice(3, parts.length - 3, `另有 ${parts.length - 3} 项`);
+  if (failed > 0) parts.push(`${failed} 项失败`);
   return parts.join(' · ');
 }
 
@@ -110,7 +108,7 @@ export function traceOpen(userChoice: boolean | null, steps: ProgressStep[]): bo
 
 /** The words next to the working squares, or null when the turn already shows its own progress. */
 export function workingLabel(phase: ChatPhase | undefined): string | null {
-  return phase === 'thinking' ? 'Thinking\u2026' : null;
+  return phase === 'thinking' ? '思考中\u2026' : null;
 }
 
 /** True when any step is still running. */
@@ -121,16 +119,16 @@ export function stepsRunning(steps: ProgressStep[]): boolean {
 // ---------------------------------------------------------------- What's inside
 
 const KIND_ORDER: FileKind[] = ['video', 'audio', 'subtitle', 'image', 'archive', 'app', 'book', 'text', 'other'];
-const KIND_WORDS: Record<FileKind, [string, string]> = {
-  video: ['video', 'videos'],
-  audio: ['audio file', 'audio files'],
-  subtitle: ['subtitle', 'subtitles'],
-  image: ['image', 'images'],
-  archive: ['archive', 'archives'],
-  app: ['app', 'apps'],
-  book: ['book', 'books'],
-  text: ['text file', 'text files'],
-  other: ['other file', 'other files'],
+const KIND_WORDS: Record<FileKind, string> = {
+  video: ' 个视频',
+  audio: ' 个音频文件',
+  subtitle: ' 个字幕文件',
+  image: ' 张图片',
+  archive: ' 个压缩包',
+  app: ' 个应用',
+  book: ' 本书',
+  text: ' 个文本文件',
+  other: ' 个其他文件',
 };
 
 /** "1 video · 3 subtitles · 4.2 GB". Uses the total from the file list, never the .torrent's own size. */
@@ -138,9 +136,9 @@ export function kindsSummary(d: ResultDetailsView): string {
   const parts: string[] = [];
   for (const k of KIND_ORDER) {
     const n = d.kinds?.[k] ?? 0;
-    if (n > 0) parts.push(`${n} ${KIND_WORDS[k][n === 1 ? 0 : 1]}`);
+    if (n > 0) parts.push(`${n}${KIND_WORDS[k]}`);
   }
-  if (parts.length === 0 && d.fileCount > 0) parts.push(`${d.fileCount} ${d.fileCount === 1 ? 'file' : 'files'}`);
+  if (parts.length === 0 && d.fileCount > 0) parts.push(`${d.fileCount} 个文件`);
   if (d.totalText) parts.push(d.totalText);
   return parts.join(' · ');
 }
@@ -246,12 +244,12 @@ export function parseLight(text: string): Block[] {
 
 /** One-tap prompts on the empty chat. */
 export const SUGGESTIONS: readonly string[] = [
-  "What's new in movies this week?",
-  'Popular shows right now',
-  'Why is my download stuck?',
-  'What does WEB-DL mean?',
-  'Suggest a good book to read',
-  'How do I download a game?',
+  '这周有哪些新电影？',
+  '现在有哪些热门剧集？',
+  '我的下载为什么卡住了？',
+  'WEB-DL 是什么意思？',
+  '推荐一本好书',
+  '如何下载游戏？',
 ];
 
 /** 950 -> "950", 12400 -> "12.4k", 2300000 -> "2.3M". */
@@ -265,7 +263,7 @@ export function compactCount(n: number): string {
 /** "12.4k tokens used" in plain words. Zero reads "No tokens used yet". */
 export function tokensLine(used: { input: number; output: number }): string {
   const total = (used?.input ?? 0) + (used?.output ?? 0);
-  return total > 0 ? `${compactCount(total)} tokens used` : 'No tokens used yet';
+  return total > 0 ? `文本用量：${compactCount(total)}` : '尚无文本用量';
 }
 
 /** The model chip's text: the model if known, else the provider. */
@@ -316,44 +314,44 @@ export function routeForTarget(t: ScreenTarget): AppRoute {
 
 /** Speech for a question once it is answered or shown. */
 export function questionLabel(question: string, answered?: string): string {
-  return answered ? `${question} You chose ${answered}.` : `${question} Choose one answer.`;
+  return answered ? `${question} 你选择了 ${answered}。` : `${question} 请选择一个答案。`;
 }
 
 // ---------------------------------------------------------------- "What the Assistant can do" sheet
 
-export const CAPABILITIES_TITLE = 'What the Assistant can do';
+export const CAPABILITIES_TITLE = '助手能做什么？';
 
 export const CAN_DO: readonly string[] = [
-  'Find something to download and compare the copies: quality, size and how many people are sharing.',
-  'Explain the words in file names, like WEB-DL or x265.',
-  'Look inside a download before you add it.',
-  'Check on your downloads and say why one is stuck.',
-  'Get an add, pause, file choice or removal ready for you to confirm.',
-  'Take you to the right screen or setting.',
+  '查找下载资源，并比较画质、大小和分享人数。',
+  '解释文件名中的术语，例如 WEB-DL 或 x265。',
+  '添加前查看种子包含的文件。',
+  '查看下载状态并说明任务为何停滞。',
+  '准备添加、暂停、选择文件或移除操作，等你确认后再执行。',
+  '带你前往相应页面或设置。',
 ];
 
 export const CANT_DO: readonly string[] = [
-  'Change anything without your tap. Every change is a card you confirm.',
-  'Remember earlier chats. Leaving Maglev or tapping Clear ends the chat.',
-  'Know the newest releases from memory. It searches for those.',
-  "Tell you a file is safe, or what's legal where you live.",
+  '未经你点按确认，不会更改任何内容。每项操作都会先显示确认卡片。',
+  '不会记住之前的对话。离开 Maglev 或点按清空后，对话就会结束。',
+  '不会凭记忆判断最新资源，会通过搜索查找。',
+  '无法判断文件是否安全，也不能提供所在地的法律意见。',
 ];
 
 export const CAPABILITIES_NOTE =
-  'Free models are small. They can misread a question, stop early or pick the wrong result. Check every card before you confirm.';
+  '免费模型能力有限，可能误解问题、中途停止或选错结果。确认前请检查每张卡片。';
 
 /** The collapsed "Technical details" lines. `contextLabel` is optional and skipped when empty. */
 export function capabilitiesFacts(info: { modelName?: string; providerName: string; contextLabel?: string }): string[] {
-  const model = info.modelName?.trim() || (/openrouter/i.test(info.providerName) ? 'Auto (any free model)' : "the provider's default model");
-  const context = info.contextLabel?.trim() ? ` Context ${info.contextLabel.trim()}.` : '';
+  const model = info.modelName?.trim() || (/openrouter/i.test(info.providerName) ? '自动（任意免费模型）' : '服务商默认模型');
+  const context = info.contextLabel?.trim() ? ` 上下文长度：${info.contextLabel.trim()}。` : '';
   return [
-    `Model: ${model} on ${info.providerName}.${context}`,
-    'Each message can use up to 6 model requests, 8 tool calls and 2 cards, only 1 of which can delete.',
-    'Tools: search by title, list what is new or popular, look inside a result, list downloads, ask you a question, open a screen, propose an add, propose a change.',
-    'The model only sees names, sizes, sharing counts and file lists from the search sources you turned on, and the names of your downloads. It never sees your files.',
-    'Every fact on a card is worked out by Maglev, not the model, and every tool call is checked before it runs.',
-    'Smaller models sometimes answer without searching, make up details in their text, or send a broken tool call. Maglev rejects broken calls; the text can still be wrong.',
-    "OpenRouter's free models are rate limited (about 20 requests a minute, and 50 a day on accounts with less than $10 of credit), and one message can use several requests.",
+    `模型：${model}（${info.providerName}）。${context}`,
+    '每条消息最多使用 6 次模型请求、8 次工具调用和 2 张操作卡片，其中最多 1 张可删除内容。',
+    '可用工具：按标题搜索、浏览最新或热门资源、查看结果详情、列出下载、向你提问、打开页面、提议添加或更改任务。',
+    '模型只能看到已启用搜索来源返回的名称、大小、分享人数和文件列表，以及你的下载名称，不会看到你的文件。',
+    '卡片上的事实由 Maglev 计算，而不是模型编造；每次工具调用也会先经过检查。',
+    '小型模型有时会跳过搜索、编造细节或发送无效的工具调用。Maglev 会拒绝无效调用，但模型文字仍可能出错。',
+    'OpenRouter 免费模型有调用频率限制（每分钟约 20 次；账户余额低于 10 美元时每天约 50 次），一条消息可能会消耗多次请求。',
   ];
 }
 

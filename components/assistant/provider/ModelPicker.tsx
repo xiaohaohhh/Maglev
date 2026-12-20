@@ -62,23 +62,23 @@ export function ModelPicker({
     const toRow = (m: ModelEntry): Row => ({
       id: m.id,
       name: shortModelName(m.name),
-      detail: [contextLabel(m.contextLength), 'Uses tools'].filter(Boolean).join(' · '),
+      detail: [contextLabel(m.contextLength), "支持工具调用"].filter(Boolean).join(' · '),
     });
     const source = list ? (tab === 'free' ? list.free : list.paid) : [];
     const out: Row[] = [];
-    if (tab === 'free') out.push({ id: AUTO_MODEL.id, name: AUTO_MODEL.name, detail: 'Maglev lets OpenRouter pick a free model · Uses tools' });
+    if (tab === 'free') out.push({ id: AUTO_MODEL.id, name: AUTO_MODEL.name, detail: "由 OpenRouter 自动选择免费模型 · 支持工具调用" });
     for (const m of source) out.push(toRow(m));
     const found = q ? out.filter((r) => r.name.toLowerCase().includes(q) || r.id.toLowerCase().includes(q)) : out;
     // A typed model id that is not on the list can still be used.
     if (q && /^[^\s/]+\/[^\s]+$/.test(query.trim()) && !out.some((r) => r.id.toLowerCase() === q)) {
-      found.push({ id: query.trim(), name: query.trim(), detail: 'Use this model name' });
+      found.push({ id: query.trim(), name: query.trim(), detail: "使用此模型名称" });
     }
     return found;
   }, [list, tab, query]);
 
   const pick = useCallback(
     (r: Row) => {
-      const custom = r.detail === 'Use this model name';
+      const custom = r.detail === '使用此模型名称';
       onChange(r.id, r.id === AUTO_MODEL.id || custom ? null : r.name);
       setOpen(false);
       setQuery('');
@@ -89,25 +89,25 @@ export function ModelPicker({
   return (
     <View style={s.wrap}>
       <ListRow
-        title="Model"
+        title="模型"
         value={displayName}
         onPress={() => setOpen(true)}
         disabled={!editable}
-        accessibilityLabel={`Model, ${displayName}`}
-        accessibilityHint="Opens the list of models"
+        accessibilityLabel={`模型，${displayName}`}
+        accessibilityHint="打开模型列表"
         testID="assistant-model-picker"
       />
-      <Sheet visible={open} onClose={() => setOpen(false)} title="Choose a model" subtitle="Free models may be slower and have daily limits." scroll={false}>
+      <Sheet visible={open} onClose={() => setOpen(false)} title="选择模型" subtitle="免费模型可能较慢且有每日限额。" scroll={false}>
         <View style={s.sheetBody}>
-          <Field label="Search" value={query} onChangeText={setQuery} placeholder="Name or provider/name" testID="assistant-model-search" />
+          <Field label="搜索" value={query} onChangeText={setQuery} placeholder="名称或 提供商/名称" testID="assistant-model-search" />
           <SegmentedControl
             options={[
-              { value: 'free', label: 'Free' },
-              { value: 'paid', label: 'Paid' },
+              { value: 'free', label: '免费' },
+              { value: 'paid', label: '付费' },
             ]}
             value={tab}
             onChange={setTab}
-            accessibilityLabel="Free or paid models"
+            accessibilityLabel="免费或付费模型"
             testID="assistant-model-tabs"
           />
           <FlatList
@@ -115,7 +115,7 @@ export function ModelPicker({
             data={rows}
             keyExtractor={(r) => r.id}
             keyboardShouldPersistTaps="handled"
-            ListEmptyComponent={<Text style={s.empty}>{list ? 'No models match.' : 'Loading models.'}</Text>}
+            ListEmptyComponent={<Text style={s.empty}>{list ? "没有匹配的模型。" : "正在加载模型。"}</Text>}
             renderItem={({ item }) => (
               <ListRow
                 title={item.name}

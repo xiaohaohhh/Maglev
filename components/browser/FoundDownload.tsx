@@ -8,6 +8,7 @@ import { formatBytes } from '../../constants/format';
 import { haptic } from '../../constants/haptics';
 import { banners, foundTray, mobileDataLine, notices } from '../../constants/copy';
 import { probeErrorView } from '../../utils/downloadCopy';
+import { engineErrorBody } from '../../utils/addErrorNotice';
 import { useDownloadAdmission } from '../../utils/useDownloadAdmission';
 import { NoSpaceBanner } from '../add/NoSpaceBanner';
 import { hostOf } from '../../utils/browserUrl';
@@ -269,7 +270,7 @@ export function FoundDownloadSheet({
         return;
       }
       haptic('fail');
-      setMessage(res.debugMessage || notices.inline.startDownloadFailed);
+      setMessage(engineErrorBody(res.code, res.debugMessage, notices.inline.startDownloadFailed));
       startedRef.current = false;
       setPhase('ready');
     } catch {
@@ -294,7 +295,7 @@ export function FoundDownloadSheet({
           ) : (
             <ButtonPair>
               <Button label={RELINK.useForThis} accessibilityLabel={RELINK.useForThisLabel} icon="link" fullWidth loading={relinking} onPress={() => void applyFoundLink(false)} />
-              <Button label="Cancel" variant="ghost" fullWidth disabled={relinking} onPress={dismiss} />
+              <Button label="取消" variant="ghost" fullWidth disabled={relinking} onPress={dismiss} />
             </ButtonPair>
           )}
         </View>
@@ -303,11 +304,11 @@ export function FoundDownloadSheet({
   }
 
   return (
-    <FloatingSheet visible={target != null} onClose={dismiss} title="Download" subtitle={hostOf(t.fromPage ? t.pageUrl || t.url : t.url)}>
+    <FloatingSheet visible={target != null} onClose={dismiss} title="下载" subtitle={hostOf(t.fromPage ? t.pageUrl || t.url : t.url)}>
       <View style={styles.body}>
         <TextField
           onSurface
-          label="Name"
+          label="名称"
           value={name}
           onChangeText={(text) => {
             editedRef.current = true;
@@ -318,21 +319,21 @@ export function FoundDownloadSheet({
           minLines={1}
           size="lg"
           editable={phase === 'ready'}
-          accessibilityLabel="File name"
+          accessibilityLabel="文件名"
         />
-        <Text style={styles.meta}>{phase === 'probing' ? 'Checking the file' : size != null ? formatBytes(size) : 'Size unknown'}</Text>
+        <Text style={styles.meta}>{phase === 'probing' ? "正在检查文件" : size != null ? formatBytes(size) : "大小未知"}</Text>
         <SaveToChoice value={sub} onChange={setSub} root={root} previewFolder={previewFolder} disabled={adding} />
         {mobileNote ? <NoteRow text={mobileNote} /> : null}
         {t.installer ? <Banner tone="warning" title={banners.browser.installer.title} body={banners.browser.installer.body} /> : null}
         <NoSpaceBanner admission={space} leave={(go) => { dismiss(); afterSheetCloses(go); }} stay={relink != null} />
         {message ? <Banner tone="danger" title={message} /> : null}
         <View style={styles.actions}>
-          <Button label="Cancel" variant="ghost" onPress={dismiss} disabled={adding || relinking} />
+          <Button label="取消" variant="ghost" onPress={dismiss} disabled={adding || relinking} />
           {phase === 'error' ? (
-            <Button label="Try again" onPress={() => setTries((n) => n + 1)} />
+            <Button label="重试" onPress={() => setTries((n) => n + 1)} />
           ) : (
             <Button
-              label="Start"
+              label="开始下载"
               loading={adding}
               disabled={phase !== 'ready' || doesntFit || folderMissing || relinking}
               onPress={() => void start()}

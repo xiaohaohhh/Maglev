@@ -29,7 +29,7 @@ export default function NotificationSettings() {
   const setNotices = (p: Partial<typeof notices>) => updateSettings((prev) => ({ notifications: { ...prev.notifications, ...p } }));
 
   return (
-    <SettingsPage title="Notifications">
+    <SettingsPage title="通知">
       <Stack.Screen options={{ headerShown: false }} />
       {Platform.OS === 'android' ? (
         <>
@@ -65,21 +65,21 @@ export default function NotificationSettings() {
       {Platform.OS === 'android' ? (
         <Card>
           <ListRow
-            title="Finished-download alerts"
-            subtitle="Choose sound and banners in Android settings."
+            title="下载完成提醒"
+            subtitle="在 Android 设置中选择声音与横幅。"
             onPress={() => void maglevEngine.openNotificationSettings('completed')}
-            accessibilityHint="Opens Android settings"
+            accessibilityHint="打开 Android 设置"
           />
         </Card>
       ) : null}
       {showLiveUpdates ? (
         <Card>
           <ListRow
-            title="Live progress in status bar"
-            subtitle="Shows download progress at the top of your screen."
-            value={liveUpdatesOn ? 'On' : 'Off'}
+            title="状态栏实时进度"
+            subtitle="在屏幕顶部显示下载进度。"
+            value={liveUpdatesOn ? "开启" : "关闭"}
             onPress={() => void openLiveUpdateSettings()}
-            accessibilityHint="Opens Android settings"
+            accessibilityHint="打开 Android 设置"
           />
         </Card>
       ) : null}

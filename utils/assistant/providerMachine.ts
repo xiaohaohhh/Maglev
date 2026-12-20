@@ -60,26 +60,26 @@ export const PROVIDER_TIMEOUT_MS = 10 * 60 * 1000;
 
 /** Copy. `{provider}` is replaced with the provider name by `fillProvider` when the reason is set. */
 export const COPY = {
-  pasteKey: 'Paste a key',
-  httpsOnly: 'That address must start with https://',
-  needAddress: "Type your computer's address, like http://192.168.1.20:11434/v1",
-  pickModel: 'Pick a model',
-  cantUseTools: "This model can't work with Maglev's actions. Pick another.",
-  badKey: "{provider} didn't accept this key. Paste it again or make a new one.",
-  outOfCredits: 'Your {provider} account is out of credit. Top up on their site or pick another model.',
+  pasteKey: '粘贴 API 密钥',
+  httpsOnly: '地址必须使用 HTTPS。',
+  needAddress: '请输入电脑的地址，例如 http://192.168.1.20:11434/v1。',
+  pickModel: '选择模型',
+  cantUseTools: '此模型不支持 Maglev 的工具调用功能，请更换模型。',
+  badKey: '{provider} 不接受此密钥。请重新粘贴或生成新密钥。',
+  outOfCredits: '你的 {provider} 账户余额不足。请前往其网站充值，或选择其他模型。',
   noCreditOpenRouter:
-    'Your OpenRouter account has no credit yet. Pick a free model below, or add credit on openrouter.ai and test again.',
-  saveFailed: "Couldn't save the key on this phone. Try again.",
-  cantReach: "Couldn't reach the provider. Try again.",
-  signInFailed: "Sign-in didn't finish. Try again.",
-  signInTimedOut: 'Sign-in took too long. Try again.',
-  modelNotFound: "That model wasn't found. Check the name.",
-  rateLimited: 'Too many requests. Wait a minute and test again.',
-  rejected: 'The provider refused the test. Check the address and model.',
-  localCaption: 'Runs on your network. Nothing leaves it.',
+    'OpenRouter 账户目前没有余额。请在下方选择免费模型，或前往 openrouter.ai 充值后再测试。',
+  saveFailed: '无法将密钥安全保存到此手机，请重试。',
+  cantReach: '无法连接服务商，请重试。',
+  signInFailed: '登录未完成，请重试。',
+  signInTimedOut: '登录超时，请重试。',
+  modelNotFound: '未找到此模型，请检查名称。',
+  rateLimited: '请求过于频繁，请稍等片刻后再测试。',
+  rejected: '服务商拒绝了此次测试，请检查地址和模型。',
+  localCaption: '在你的网络中运行，请求不会发送给外部 AI 服务。',
 } as const;
 
-/** The name shown in copy for a preset id. Unknown ids read as "The provider". */
+/** The name shown in copy for a preset id. Unknown ids read as "服务商". */
 export function providerName(preset: string): string {
   switch (preset) {
     case 'openrouter':
@@ -91,9 +91,9 @@ export function providerName(preset: string): string {
     case 'gemini':
       return 'Gemini';
     case 'custom':
-      return 'Your server';
+      return '你的服务器';
     default:
-      return 'The provider';
+      return '服务商';
   }
 }
 

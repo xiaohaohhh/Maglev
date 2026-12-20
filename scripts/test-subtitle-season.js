@@ -26,15 +26,15 @@ function check(name, cond) {
   const cand = (o = {}) => ({ p: 'os', id: 'a1', rel: 'The.Mentalist.S02E01.720p.HDTV.x264-CTU', l: 'en', t: 'The Mentalist', s: 2, e: 1, ...o });
 
   console.log('[plural rules]');
-  check('1 video / 2 videos', copy.multiTitle(1) === 'Subtitles for 1 video' && copy.multiTitle(2) === 'Subtitles for 2 videos');
-  check('1 episode / 23 episodes', copy.multiTitle(1, true) === 'Subtitles for 1 episode' && copy.multiTitle(23, true) === 'Subtitles for 23 episodes');
-  check('0 takes the plural', copy.multiTitle(0) === 'Subtitles for 0 videos');
-  check('1 subtitle / 3 subtitles', copy.groupFoundLine(1) === '1 subtitle' && copy.groupFoundLine(3) === '3 subtitles');
-  check('"1 needs you" / "2 need you" in the summary and the pack line', copy.statusSummary({ saved: 0, needsYou: 1, waiting: 0 }) === '1 needs you' && copy.rowPackLine({ saved: 0, total: 5, needYou: 1 }) === '0 of 5 saved · 1 needs you' && copy.statusSummary({ saved: 21, needsYou: 2, waiting: 0 }) === '21 saved · 2 need you');
-  check('non-video footnote follows the count', copy.nonVideoMany(2) === '2 other adds are not videos, so they get no subtitles.' && copy.nonVideoMany(1) === '1 other add is not a video, so it gets no subtitles.');
-  check('sources off: 1 source / 2 sources', copy.offSourcesTail(1) === '1 source off' && copy.offSourcesTail(2) === '2 sources off');
-  check('bulk copy: button, progress, result', copy.useBestMatchFor(18) === 'Use the best match for 18' && copy.bulkProgress(3, 18) === 'Saving 3 of 18…' && copy.USE_BEST_MATCH === 'Use best match');
-  check('bulk result: second part left out at 0, "1 still needs you" at 1', copy.bulkResult(18, 0) === 'Saved 18.' && copy.bulkResult(18, 5) === 'Saved 18. 5 still need you.' && copy.bulkResult(22, 1) === 'Saved 22. 1 still needs you.');
+  check('video titles include singular and plural counts', copy.multiTitle(1) === '1 个视频的字幕' && copy.multiTitle(2) === '2 个视频的字幕');
+  check('episode titles include singular and plural counts', copy.multiTitle(1, true) === '1 集的字幕' && copy.multiTitle(23, true) === '23 集的字幕');
+  check('zero videos keeps the Chinese count form', copy.multiTitle(0) === '0 个视频的字幕');
+  check('subtitle result counts use Chinese units', copy.groupFoundLine(1) === '1 个字幕' && copy.groupFoundLine(3) === '3 个字幕');
+  check('needs-confirmation counts appear in summaries and pack rows', copy.statusSummary({ saved: 0, needsYou: 1, waiting: 0 }) === '1 项待确认' && copy.rowPackLine({ saved: 0, total: 5, needYou: 1 }) === '已保存 0/5 项 · 1 项待确认' && copy.statusSummary({ saved: 21, needsYou: 2, waiting: 0 }) === '已保存 21 项 · 2 项待确认');
+  check('non-video footnotes use Chinese copy', copy.nonVideoMany(2) === '另有 2 个添加项不是视频，不获取字幕。' && copy.nonVideoMany(1) === '另有 1 个添加项不是视频，不获取字幕。');
+  check('off-source counts use Chinese copy', copy.offSourcesTail(1) === '1 个字幕源未开启' && copy.offSourcesTail(2) === '2 个字幕源未开启');
+  check('bulk copy uses Chinese buttons and progress', copy.useBestMatchFor(18) === '为 18 项使用最佳匹配' && copy.bulkProgress(3, 18) === '正在保存 3/18 项…' && copy.USE_BEST_MATCH === '使用最佳匹配');
+  check('bulk results use Chinese copy', copy.bulkResult(18, 0) === '已保存 18 项。' && copy.bulkResult(18, 5) === '已保存 18 项。另有 5 项待确认。' && copy.bulkResult(22, 1) === '已保存 22 项。另有 1 项待确认。');
 
   console.log('[a pack gives one row per file]');
   const files = {
@@ -51,15 +51,15 @@ function check(name, cond) {
   check('rows that need you first, then the rest in episode order', rows.map((r) => r.main).join('|') === 'S02E01 · Redemption|S02E04|extras behind the scenes|S02E02|S02E03 · Red Tide');
   check('an unreadable name shows the file name without its extension', rows.some((r) => r.main === 'extras behind the scenes'));
   check('the title is dropped when the name has none, and release tags are not a title', S.episodeLabel('The.Mentalist.S02E02.720p.HDTV.x264-CTU.mkv') === 'S02E02' && S.episodeLabel('Show.S01E05-GRP.mkv') === 'S01E05' && S.episodeLabel('Show S01E05 Pilot.mkv') === 'S01E05 · Pilot');
-  check('second line: size, then the result in words', rows[0].detail === '1.0 GB · Close match · pick');
-  check('saved names its language', rows.find((r) => r.phase === 'saved').detail.endsWith('Saved · English'));
-  check('result words: none, getting, waiting, failed', S.episodeWord('none', null) === 'None found · edit name' && S.episodeWord('searching', null) === 'Getting…' && S.episodeWord('queued', null) === 'Waiting for the file' && S.episodeWord('failed', null) === "Sources didn't answer");
-  check('saved with no known language says "Saved"', S.episodeWord('saved', null) === 'Saved');
-  check('a row without a known size shows only the words', rows.find((r) => r.phase === 'queued').detail === 'Waiting for the file');
+  check('second line: size, then the localized result', rows[0].detail === '1.0 GB · 近似匹配 · 请选择');
+  check('saved row names its language in Chinese', rows.find((r) => r.phase === 'saved').detail.endsWith('已保存 · 英语'));
+  check('result words are localized for none, getting, waiting and failed', S.episodeWord('none', null) === '未找到 · 修改名称' && S.episodeWord('searching', null) === '正在获取…' && S.episodeWord('queued', null) === '等待文件' && S.episodeWord('failed', null) === '字幕源未响应');
+  check('saved with no known language says 已保存', S.episodeWord('saved', null) === '已保存');
+  check('a row without a known size shows only the words', rows.find((r) => r.phase === 'queued').detail === '等待文件');
   // A searching episode opens its sheet, which takes it over from the automatic search; a queued one may have no file yet.
   check('a tap opens results for needs-pick, saved and searching, the name field for none, nothing while queued', S.episodeStart('needs-pick') === 'results' && S.episodeStart('saved') === 'results' && S.episodeStart('searching') === 'results' && S.episodeStart('none') === 'edit-name' && S.episodeStart('queued') === null);
   check('phase counts feed the summary', JSON.stringify(S.phaseCounts(rows.map((r) => r.phase))) === JSON.stringify({ saved: 1, needsYou: 1, waiting: 1 }));
-  check('23 files: 21 saved and 2 need you', copy.statusSummary(S.phaseCounts([...Array(21).fill('saved'), 'needs-pick', 'needs-pick'])) === '21 saved · 2 need you');
+  check('23 files: 21 saved and 2 need confirmation', copy.statusSummary(S.phaseCounts([...Array(21).fill('saved'), 'needs-pick', 'needs-pick'])) === '已保存 21 项 · 2 项待确认');
 
   console.log('[qualification]');
   check('the right show, season, episode and language qualifies', S.qualifies(cand(), ctx));
@@ -101,17 +101,17 @@ function check(name, cond) {
   check('k >= 1: "Use best match"; k = 0: "See all"', S.pageRowAction(1) === 'use-best' && S.pageRowAction(5) === 'use-best' && S.pageRowAction(0) === 'see-all');
   const base = { fileListKnown: true, started: true, canOpenSheet: false, phase: 'needs-pick', pack: { total: 23, saved: 0, needYou: 23 } };
   let m = M.rowModel({ ...base, bestK: 4 });
-  check('a pack with a qualifying run: button "Use best match"', m.button.label === 'Use best match' && m.button.action === 'use-best');
-  check('"See all" stays one tap away', m.extra && m.extra.label === 'See all' && m.extra.action === 'see-all');
-  check('the line stays "{s} of {n} saved · {p} need you"', m.line === '0 of 23 saved · 23 need you');
+  check('a pack with a qualifying run: button "Use best match"', m.button.label === '使用最佳匹配' && m.button.action === 'use-best');
+  check('"See all" stays one tap away', m.extra && m.extra.label === '查看全部' && m.extra.action === 'see-all');
+  check('pack status shows saved and needs-confirmation counts in Chinese', m.line === '已保存 0/23 项 · 23 项待确认');
   m = M.rowModel({ ...base, bestK: 0 });
-  check('a pack with none qualifying keeps "See all"', m.button.label === 'See all' && m.button.action === 'see-all' && !m.extra);
+  check('a pack with none qualifying keeps "See all"', m.button.label === '查看全部' && m.button.action === 'see-all' && !m.extra);
   m = M.rowModel({ ...base });
   check('no bestK given: "See all"', m.button.action === 'see-all');
   m = M.rowModel({ ...base, bestK: 4, bulk: { done: 2, total: 4 } });
-  check('while it runs the button reads "Saving 3 of 4…" and does nothing', m.button.label === 'Saving 3 of 4…' && m.button.action === 'busy');
+  check('while it runs the button shows Chinese progress and does nothing', m.button.label === '正在保存 3/4 项…' && m.button.action === 'busy');
   m = M.rowModel({ ...base, bestK: 4, bulk: { done: 4, total: 4 } });
-  check('progress never passes k', m.button.label === 'Saving 4 of 4…');
+  check('progress never passes k', m.button.label === '正在保存 4/4 项…');
 
   console.log('[stored candidates]');
   const rk = (language, group, id, releaseName) => ({ group, candidate: { providerId: 'os', id, language, releaseName: releaseName ?? `The.Mentalist.S02E01.${id}.720p-X`, matchedBy: 'title', hearingImpaired: true, format: 'srt', downloads: 99 } });

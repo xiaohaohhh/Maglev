@@ -15,16 +15,16 @@ export function PartsSection() {
   return (
     <Card>
       <SliderSetting
-        label="Parts per download"
-        caption="More parts can be faster. Some servers refuse many at once, and Maglev then uses one."
+        label="每个下载的分卷数"
+        caption="更多分卷可能更快。有些服务器拒绝同时多个，Maglev 就只用一个。"
         stops={PART_CHOICES}
         value={prefs.downloadParts}
         format={String}
         onChange={(v) => update({ downloadParts: v as DownloadParts })}
       />
       <SliderSetting
-        label="Video stream chunks at once"
-        caption="More can be faster on a fast connection. It also uses more memory."
+        label="同时分块视频流"
+        caption="连接快时更多分卷更快。也更费内存。"
         stops={STREAM_CHUNK_CHOICES}
         value={prefs.streamChunks}
         format={String}

@@ -47,7 +47,7 @@ class StorageGuardTest {
     }
 
     @Test fun notificationCopy() {
-        assertEquals("Paused: phone storage is almost full", StorageGuard.PAUSED_TITLE)
-        assertEquals("Free up space", StorageGuard.PAUSED_TEXT)
+        assertEquals("已暂停：手机可用空间不足", StorageGuard.PAUSED_TITLE)
+        assertEquals("腾出空间", StorageGuard.PAUSED_TEXT)
     }
 }

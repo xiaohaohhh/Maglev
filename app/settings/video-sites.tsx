@@ -20,8 +20,8 @@ const SHARE_ACTIONS: readonly { value: ShareAction; label: string }[] = [
 
 
 const TYPES: readonly { value: VideoType; label: string }[] = [
-  { value: 'video', label: 'Video' },
-  { value: 'audio', label: 'Audio' },
+  { value: 'video', label: '视频' },
+  { value: 'audio', label: '音频' },
 ];
 
 // The list goes up to 2160p and has no "Best available": 4K only when it is picked here. Default 1080p.
@@ -32,12 +32,12 @@ const QUALITIES: readonly { value: StreamQuality; label: string }[] = [
   { value: '720', label: '720p' },
   { value: '480', label: '480p' },
   { value: '360', label: '360p' },
-  { value: 'ask', label: 'Ask each time' },
+  { value: 'ask', label: '每次都询问' },
 ];
 
 const LANGUAGES: readonly { value: SoundLanguage; label: string }[] = [
-  { value: 'original', label: 'Original' },
-  { value: 'phone', label: "Phone's language" },
+  { value: 'original', label: '原声' },
+  { value: 'phone', label: "手机语言" },
 ];
 
 const AUDIO_QUALITY_OPTIONS = AUDIO_QUALITIES.map((value) => ({ value, label: audioCopy.qualities[value] }));
@@ -92,7 +92,7 @@ export default function VideoSitesSettings() {
   );
 
   return (
-    <SettingsPage title="Video sites">
+    <SettingsPage title="视频网站">
       <Stack.Screen options={{ headerShown: false }} />
       <Card>
         <ChipGroup
@@ -108,14 +108,14 @@ export default function VideoSitesSettings() {
             // Kotlin opens Maglev's own notification page while they are off as a whole, else the Needs you channel;
             // coming back re-reads both, so the caption and the share card follow at once.
             onPress={() => void maglevEngine.openNotificationSettings('problems')}
-            accessibilityHint="Opens Android settings"
+            accessibilityHint="打开 Android 设置"
           />
         ) : null}
       </Card>
       <Card>
         <ChipGroup
-          label="Save as"
-          caption="Used for video links. Audio uses the audio settings below. Links from music sites always start on Audio."
+          label="另存为"
+          caption="用于视频链接。音频采用下方的音频设置，音乐网站链接默认选择音频。"
           options={TYPES}
           value={prefs.videoType}
           onChange={(videoType) => setPrefs({ videoType })}
@@ -123,8 +123,8 @@ export default function VideoSitesSettings() {
       </Card>
       <Card>
         <ChipGroup
-          label="Video quality"
-          caption="Maglev takes this height, or the closest one below it. HDR versions are their own choices on the download screen and are never picked for you."
+          label="视频画质"
+          caption="Maglev 取此高度，或最接近的低一档。HDR 版本在下载屏幕上是自己的选项，从不替你选。"
           options={QUALITIES}
           value={prefs.streamQuality}
           onChange={(streamQuality) => setPrefs({ streamQuality })}
@@ -132,8 +132,8 @@ export default function VideoSitesSettings() {
       </Card>
       <Card>
         <ChipGroup
-          label="Sound language"
-          caption="Used when a video has more than one. If it has none in your language, you get the original."
+          label="声音语言"
+          caption="视频有多个音轨时用。没有你的语言时给原声。"
           options={LANGUAGES}
           value={prefs.soundLanguage}
           onChange={(soundLanguage) => setPrefs({ soundLanguage })}

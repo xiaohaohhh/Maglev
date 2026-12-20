@@ -188,7 +188,7 @@ async function main() {
   check('all eight are registered once, off by default, with mirrors', ids.every((id) => PROVIDERS.filter((p) => p.id === id).length === 1 && byId[id].enabledByDefault === false && byId[id].mirrors.length >= 1 && byId[id].method === 'html'));
   check('adult sources are nsfw and adult-only', ['mypornclub', 'xxxclub', 'xxxtracker'].every((id) => byId[id].nsfw && byId[id].categories.length === 1 && byId[id].categories[0] === 'adult'));
   check('general sources are not nsfw and list no adult category', ['limetorrents', 'torrentdownloads', 'torrentdownload', 'therarbg', 'ext'].every((id) => !byId[id].nsfw && !byId[id].categories.includes('adult')));
-  check('risky sources carry an unsafeReason', !!byId.limetorrents.unsafeReason && !!byId.therarbg.unsafeReason && !byId.ext.unsafeReason);
+  check('risky sources carry a Chinese unsafeReason', byId.limetorrents.unsafeReason?.includes('恶意软件') && byId.therarbg.unsafeReason?.includes('请查看评论') && !byId.ext.unsafeReason);
   check('Cloudflare sources carry a solverUrl on their own host', ['torrentdownloads', 'ext', 'xxxtracker'].every((id) => byId[id].cloudflare && new URL(byId[id].cloudflare.solverUrl).host === new URL(byId[id].mirrors[0]).host));
   check('deferred-magnet sources have resolveMagnet, hash-in-list sources do not', ['torrentdownloads', 'therarbg', 'ext', 'mypornclub', 'xxxclub'].every((id) => typeof byId[id].resolveMagnet === 'function') && ['limetorrents', 'torrentdownload', 'xxxtracker'].every((id) => !byId[id].resolveMagnet));
   const adultOff = agg.eligibleProviders('all', { enabled: ids, adult: false }).map((p) => p.id);

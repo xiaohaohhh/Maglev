@@ -175,7 +175,7 @@ export function InputSheet({
   validate,
   onClose,
   onSubmit,
-  submitLabel = 'Save',
+  submitLabel = "保存",
 }: InputSheetProps) {
   const { colors } = useTheme();
   const s = useMemo(() => makeStyles(colors), [colors]);
@@ -224,7 +224,7 @@ export function InputSheet({
         accessibilityLabel={title}
       />
       <View style={s.sheetActions}>
-        <Button label="Cancel" variant="ghost" onPress={onClose} />
+        <Button label="取消" variant="ghost" onPress={onClose} />
         <Button label={submitLabel} onPress={submit} disabled={!!error} />
       </View>
     </Sheet>
@@ -245,7 +245,7 @@ export function friendlyPath(path: string): string {
 
 const MB = 1_048_576;
 export function formatLimit(bytesPerSec: number): string {
-  if (bytesPerSec <= 0) return 'Unlimited';
+  if (bytesPerSec <= 0) return "不限";
   const mb = bytesPerSec / MB;
   return mb >= 1 ? `${Number.isInteger(mb) ? mb : mb.toFixed(1)} MB/s` : `${Math.round(bytesPerSec / 1024)} KB/s`;
 }

@@ -112,10 +112,10 @@ object SafStorageManager {
     }
 
     fun displayName(context: Context, treeUri: Uri): String =
-        DocumentFile.fromTreeUri(context, treeUri)?.name ?: treeUri.lastPathSegment ?: "Selected folder"
+            DocumentFile.fromTreeUri(context, treeUri)?.name ?: treeUri.lastPathSegment ?: "所选文件夹"
 
     /** Shown when the picked folder can't be opened at all. The export maps this one to "pick the folder again". */
-    const val FOLDER_GONE = "Folder is no longer available"
+    const val FOLDER_GONE = "所选文件夹已不可用，请重新选择文件夹。"
 
     /** True when the tree root itself can be read/created under [treeUri]. */
     fun isRootWritable(context: Context, treeUri: Uri): Boolean {
@@ -134,17 +134,17 @@ object SafStorageManager {
     /**
      * Copies [source] into the tree at [relativePath] (segments separated by `/`).
      * Skips files that already exist with the same size unless [replace] is set. Blocking, call from IO.
-     * Returns null on success (or when the target exists with the source size) and a plain-English error otherwise.
+     * Returns null on success (or when the target exists with the source size) and a Chinese error otherwise.
      * A missing source is a failure.
      */
     fun copyFileIntoTree(context: Context, treeUri: Uri, relativePath: String, source: File, replace: Boolean = false): String? {
-        if (!source.exists()) return "Missing file: $relativePath"
+        if (!source.exists()) return "找不到文件：$relativePath"
         val root = DocumentFile.fromTreeUri(context, treeUri) ?: return FOLDER_GONE
         val parts = relativePath.split('/').filter { it.isNotEmpty() }
         if (parts.isEmpty()) return null
         var dir: DocumentFile = root
         for (seg in parts.dropLast(1)) {
-            dir = findOrCreateSubdir(treeUri, dir, seg) ?: return "Could not create folder $seg"
+            dir = findOrCreateSubdir(treeUri, dir, seg) ?: return "无法创建文件夹：$seg"
         }
         val name = parts.last()
         val existing = findChildIgnoreCase(dir, name)
@@ -170,14 +170,14 @@ object SafStorageManager {
         earlier: String?,
         record: (String) -> Unit,
     ): FileCopy {
-        if (!source.exists()) return FileCopy("Missing file: $relativePath", null)
+        if (!source.exists()) return FileCopy("找不到文件：$relativePath", null)
         val root = DocumentFile.fromTreeUri(context, treeUri) ?: return FileCopy(FOLDER_GONE, null)
         val parts = relativePath.split('/').filter { it.isNotEmpty() }
         if (parts.isEmpty()) return FileCopy(null, null)
         var dir: DocumentFile = root
         val dirNames = ArrayList<String>()
         for (seg in parts.dropLast(1)) {
-            dir = findOrCreateSubdir(treeUri, dir, seg) ?: return FileCopy("Could not create folder $seg", null)
+            dir = findOrCreateSubdir(treeUri, dir, seg) ?: return FileCopy("无法创建文件夹：$seg", null)
             dirNames.add(dir.name ?: seg)
         }
         val dirRel = dirNames.joinToString("/")
@@ -235,7 +235,7 @@ object SafStorageManager {
         pendingKey: String? = null,
         subfolder: String? = null,
     ): CopyOutcome {
-        if (!source.exists()) return CopyOutcome("Missing file: $name", null, null)
+        if (!source.exists()) return CopyOutcome("找不到文件：$name", null, null)
         val root = DocumentFile.fromTreeUri(context, treeUri) ?: return CopyOutcome(FOLDER_GONE, null, null)
         val cleanSub = subfolder?.trim().orEmpty()
         var fellBack = false
@@ -282,16 +282,16 @@ object SafStorageManager {
             context.contentResolver.openOutputStream(doc.uri, "wt")?.use { out ->
                 source.inputStream().use { it.copyTo(out, 256 * 1024) }
                 out.flush()
-            } ?: return "Couldn't write $label in your folder."
-            if (doc.length() != source.length()) "Copy of $label didn't finish. Maglev will try again." else null
-        } catch (e: Exception) {
-            e.message ?: "Copy failed for $label"
+            } ?: return "无法在所选文件夹中写入 $label。"
+            if (doc.length() != source.length()) "$label 未复制完整，Maglev 将重试。" else null
+        } catch (_: Exception) {
+            "复制 $label 失败，请检查所选文件夹的访问权限后重试。"
         }
     }
 
     /** The old direct write: create [name] and fill it. Used when the provider can't rename. Deletes only what it made. */
     private fun writeDirect(context: Context, dir: DocumentFile, name: String, source: File): CopyOutcome {
-        val target = dir.createFile(mimeFor(name), name) ?: return CopyOutcome("Couldn't create $name in your folder.", null, null)
+        val target = dir.createFile(mimeFor(name), name) ?: return CopyOutcome("无法在所选文件夹中创建 $name。", null, null)
         val err = writeVerified(context, target, source, name)
         if (err != null) {
             try { target.delete() } catch (_: Exception) {}
@@ -325,20 +325,20 @@ object SafStorageManager {
         fun clearTarget(target: String): String? {
             if (!replaceExisting && ownName == null) return null
             val old = dir.findFile(target) ?: return null
-            if (!old.isFile) return "A folder named $target is in the way. Rename or remove it, then Maglev will try again."
-            return if (try { old.delete() } catch (_: Exception) { false }) null else "Couldn't replace $target in your folder."
+            if (!old.isFile) return "存在同名文件夹“$target”，请重命名或移除后重试。"
+            return if (try { old.delete() } catch (_: Exception) { false }) null else "无法在所选文件夹中替换 $target。"
         }
 
         val first = targetName()
         if (replaceExisting) {
             val blocker = dir.findFile(first)
             if (blocker != null && !blocker.isFile) return CopyOutcome(
-                "A folder named $first is in the way. Rename or remove it, then Maglev will try again.", null, null,
+                "存在同名文件夹“$first”，请重命名或移除后重试。", null, null,
             )
         }
         val tag = java.util.UUID.randomUUID().toString().take(8)
         val tmp = dir.createFile(mimeFor(first), SafCopyTemp.tempName(first, tag))
-            ?: return CopyOutcome("Couldn't create $first in your folder.", null, null)
+            ?: return CopyOutcome("无法在所选文件夹中创建 $first。", null, null)
         val tmpKey = tmp.uri.toString()
         StorageManager.recordTemp(context, tmpKey)
 
@@ -389,7 +389,7 @@ object SafStorageManager {
             // Neither the rename nor a direct write worked. The verified temp stays so the bytes are not lost, and it is
             // taken off the startup cleanup record so nothing deletes it behind the user's back.
             StorageManager.forgetTemp(context, tmpKey)
-            return CopyOutcome("Couldn't finish saving $target in your folder. The copy is kept as ${tmp.name}.", null, null)
+            return CopyOutcome("无法将 $target 保存到所选文件夹。副本仍保存在临时文件“${tmp.name}”中。", null, null)
         }
     }
 

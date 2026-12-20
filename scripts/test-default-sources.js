@@ -22,9 +22,9 @@ const check = (name, cond) => {
       return next(url, ctx);
     },
   });
-  const { PROVIDERS } = await import(path.join(root, 'utils/search/providers/index.ts'));
-  const { normalizeSearchPrefs } = await import(path.join(root, 'utils/prefs/search.ts'));
-  const { LATER_DEFAULTS } = await import(path.join(root, 'utils/prefs/search.ts'));
+  const { PROVIDERS } = await import('../utils/search/providers/index.ts');
+  const { normalizeSearchPrefs } = await import('../utils/prefs/search.ts');
+  const { LATER_DEFAULTS } = await import('../utils/prefs/search.ts');
   const on = PROVIDERS.filter((p) => p.enabledByDefault).map((p) => p.id).sort();
   // Defaults are only safe, trusted sources. Open-upload sites and DHT/aggregator indexes stay off.
   check('defaults are archive, gutenberg, knaben, librivox, nyaa, yts', on.join() === 'archive,gutenberg,knaben,librivox,nyaa,yts', on.join());

@@ -121,7 +121,7 @@ globalThis.__fake = { Platform: { OS: 'android' }, native };
   {
     const n = addErrorNotice({ code: 'NOT_INITIALIZED', message: "The download engine isn't running yet." });
     check('e: bare NOT_INITIALIZED gets the plain fallback body, no button without a handler',
-      n.notice.title === 'The downloader stopped' && n.notice.body === "It couldn't be started again." && !n.notice.actionLabel && !n.duplicate, n);
+      n.notice.title === '下载器已停止' && n.notice.body === '无法重新启动。' && !n.notice.actionLabel && !n.duplicate, n);
     check('e: DUPLICATE still maps', addErrorNotice({ code: 'DUPLICATE' }).duplicate === true);
   }
 
@@ -136,8 +136,8 @@ globalThis.__fake = { Platform: { OS: 'android' }, native };
     const { notice } = addErrorNotice(err, () => {
       retried = b.restart().then(async (r) => (r.ok ? b.addTorrent('x') : r));
     });
-    check('f: notice shows the real reason with a Start the downloader button',
-      notice.title === 'The downloader stopped' && notice.body === 'The folder is not available.' && notice.actionLabel === 'Start the downloader' && typeof notice.onAction === 'function', notice);
+    check('f: notice shows a localized reason with a restart button',
+      notice.title === '下载器已停止' && notice.body === '下载文件夹不可用，请重新选择文件夹。' && notice.actionLabel === '启动下载器' && typeof notice.onAction === 'function', notice);
     initResult = { ok: true }; // the user fixed the cause
     notice.onAction();
     const r = await retried;
@@ -152,9 +152,9 @@ globalThis.__fake = { Platform: { OS: 'android' }, native };
 
   // (g) unavailable-screen action mapping
   {
-    check('g: PERMISSION -> Pick folder again', engineFailureAction('PERMISSION').action === 'pickFolder' && engineFailureAction('PERMISSION').label === 'Pick folder again');
+    check('g: PERMISSION -> Pick folder again', engineFailureAction('PERMISSION').action === 'pickFolder' && engineFailureAction('PERMISSION').label === '重新选择文件夹');
     check('g: DISK_FULL and STORAGE_UNAVAILABLE -> Pick folder again', engineFailureAction('DISK_FULL').action === 'pickFolder' && engineFailureAction('STORAGE_UNAVAILABLE').action === 'pickFolder');
-    check('g: other and unknown codes -> Start the downloader', engineFailureAction('INTERNAL').label === 'Start the downloader' && engineFailureAction(undefined).action === 'startEngine' && engineFailureAction('ENGINE_UNAVAILABLE').action === 'startEngine');
+    check('g: other and unknown codes -> start the downloader', engineFailureAction('INTERNAL').label === '启动下载器' && engineFailureAction(undefined).action === 'startEngine' && engineFailureAction('ENGINE_UNAVAILABLE').action === 'startEngine');
   }
 
   // (h) boot failure: status carries the code; restart() starts the engine
@@ -194,7 +194,7 @@ globalThis.__fake = { Platform: { OS: 'android' }, native };
   const fs = require('fs');
   const path = require('path');
   const dir = path.join(__dirname, '../modules/maglev-engine/android/src/main/java/com/maglev/engine');
-  const host = fs.readFileSync(path.join(dir, 'EngineHost.kt'), 'utf8');
+  const host = fs.readFileSync(path.join(dir, 'EngineHost.kt'), 'utf8').replace(/\r\n/g, '\n');
   const ok = (name, cond) => {
     if (!cond) { console.error(`  FAIL ${name}`); process.exitCode = 1; } else console.log(`  ok   ${name}`);
   };
