@@ -141,7 +141,7 @@ export function MultiSubtitleSheet({ visible, asks, mode, onConfirm, onClose, no
               router.push('/settings/subtitles' as never);
             }}
             accessibilityRole="button"
-            accessibilityLabel={`${CHANGE_LANGUAGES} subtitle languages`}
+            accessibilityLabel="更改字幕语言"
             style={styles.change}
           >
             <Text style={styles.changeText}>{CHANGE_LANGUAGES}</Text>
