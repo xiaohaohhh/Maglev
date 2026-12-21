@@ -15,7 +15,7 @@ const fs = require('fs');
 const path = require('path');
 
 const file = path.join(__dirname, '..', 'components', 'onboarding', 'StepLayout.tsx');
-const src = fs.readFileSync(file, 'utf8');
+const src = fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
 let failed = 0;
 function check(name, ok) {
   console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}`);

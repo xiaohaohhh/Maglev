@@ -25,7 +25,7 @@ const ONLY = onlyArg ? onlyArg.split('=')[1].toUpperCase() : null;
 
 const abs = (rel) => path.join(ROOT, rel);
 const exists = (rel) => fs.existsSync(abs(rel));
-const read = (rel) => (exists(rel) ? fs.readFileSync(abs(rel), 'utf8') : '');
+const read = (rel) => (exists(rel) ? fs.readFileSync(abs(rel), 'utf8').replace(/\r\n/g, '\n') : '');
 
 /** Strip // and /* *\/ comments (and Kotlin/Rust/TS share this syntax), keeping string literals intact. */
 function stripComments(src, rust) {
@@ -77,7 +77,7 @@ function walk(relDir, exts) {
       if (e.name === 'node_modules' || e.name === 'build' || e.name.startsWith('.git')) continue;
       const p = path.join(dir, e.name);
       if (e.isDirectory()) rec(p);
-      else if (!exts || exts.includes(path.extname(e.name))) res.push(path.relative(ROOT, p));
+      else if (!exts || exts.includes(path.extname(e.name))) res.push(path.relative(ROOT, p).split(path.sep).join('/'));
     }
   })(base);
   return res;
@@ -511,8 +511,8 @@ contract('C-W3-1', 'P1', 'File priority, reannounce, free space, Live Updates', 
   assert(/admit\(/.test(add) && /'DoesntFit'/.test(add) && /doesntFit && !debridOn/.test(add) && /doAdd\(false, true\)/.test(add), 'add-torrent checks the free-space budget: Start is disabled when it does not fit, and Add to queue (paused) stays');
   assert(/file_priorities|filePriorities/.test(add), 'add-torrent sends file priorities');
   assert(/reannounce/.test(detail) && /Find more peers/.test(detail), 'detail has Find more peers (reannounce)');
-  assert(/Download first/.test(detail) && /setFilePriorities/.test(detail) && /notices\.detail\.keepOneFile/.test(detail) && /keepOneFile: 'Keep at least one file\.'/.test(read('constants/copy.ts')), 'detail has the priority sheet and blocks all-skip');
-  assert(/Platform\.Version/.test(iface) && /Live progress in status bar/.test(iface), 'Notifications settings has the Live Updates row gated by API level');
+  assert(/<PrioritySheet\b/.test(detail) && /setFilePriorities/.test(detail) && /notices\.detail\.keepOneFile/.test(detail) && /keepOneFile: '至少保留一个文件。'/.test(read('constants/copy.ts')), 'detail has the priority sheet and blocks all-skip');
+  assert(/Platform\.Version/.test(iface) && /状态栏实时进度/.test(iface), 'Notifications settings has the Live Updates row gated by API level');
 });
 
 // expo-router throws "Cannot use `href` and `tabBarButton` together" (TabsClient processScreens),
@@ -540,7 +540,7 @@ contract('C-PORT-1', 'P1', 'A busy listening port falls back to a free port with
   const host = code('modules/maglev-engine/android/src/main/java/com/maglev/engine/EngineHost.kt');
   assert(/startWarning\s*=\s*\(res\["config_warning"\]/.test(host), 'startEngine keeps Rust config_warning');
   assert(/out\["alreadyRunning"\]\s*=\s*true[\s\S]{0,120}startWarning\?\.let\s*\{\s*out\["config_warning"\]/.test(host), 'already-running init returns the kept warning');
-  assert(/fun shutdownEngineLocked\(\)[\s\S]{0,120}startWarning\s*=\s*null/.test(host), 'shutdown clears the kept warning');
+  assert(/fun shutdownEngineLocked\(\)[^{]*\{[^}]*startWarning\s*=\s*null/.test(host), 'shutdown clears the kept warning');
 });
 
 contract('C-ASSIST-8', 'P1', 'Assistant modules import neither react-native nor the engine (toolRunner.ts excepted)', () => {

@@ -52,26 +52,26 @@ async function main() {
   const MB = 1024 ** 2;
   const tight = admit({ freeBytes: 2252 * MB, pendingNeed: 1400 * MB, stagingFactor: 1, selectionBytes: 11 * MB });
   const cap = admissionCaption(tight, 1400 * MB, 1024 * MB);
-  check('tight with pending downloads says "after your other downloads finish"', /free after your other downloads finish/.test(cap || ''), String(cap));
-  check('tight caption names the pending need and the real reserve', /1\.4 GB still to come/.test(cap || '') && /1\.\d GB kept spare/.test(cap || ''), String(cap));
+  check('tight with pending downloads says "after your other downloads finish"', /其他下载完成后，可用空间将剩余/.test(cap || ''), String(cap));
+  check('tight caption names the pending need and the real reserve', /尚有 1\.4 GB 待下载/.test(cap || '') && /为系统预留 1\.\d GB/.test(cap || ''), String(cap));
   const tightAlone = admit({ freeBytes: 1000 * MB, pendingNeed: 0, stagingFactor: 1, selectionBytes: 100 * MB });
   check('tight without pending downloads does not mention them', !/other downloads/.test(admissionCaption(tightAlone, 0, 500 * MB) || ''));
   // Doesn't fit: one number, the space to free, never a "free" figure (Maglev keeps part of the phone's free space,
   // so a "free" figure disagrees with Android's Settings). Seen on a phone: "Needs 123 MB, 242 MB free" refused a
   // 123 MB torrent, because the shown figure left out what the other downloads still needed.
   const no = admit({ freeBytes: 500 * MB, pendingNeed: 100 * MB, stagingFactor: 1, selectionBytes: 900 * MB });
-  check('doesnt fit says how much to free and why', admissionCaption(no, 100 * MB, 500 * MB) === 'Free up 700 MB to download this. Your other downloads are using the rest.', String(admissionCaption(no, 100 * MB, 500 * MB)));
+  check('doesnt fit says how much to free and why', admissionCaption(no, 100 * MB, 500 * MB) === '请先腾出 700 MB 空间，再下载此内容。其他下载仍占用剩余空间。', String(admissionCaption(no, 100 * MB, 500 * MB)));
   const { noSpaceBody, shortfallBytes } = await import('../utils/admissionCopy.ts');
   const held = admit({ freeBytes: 2765 * MB, pendingNeed: 1400 * MB, stagingFactor: 1, selectionBytes: 1500 * MB });
   const heldBody = noSpaceBody(held, 1400 * MB);
-  check('no-space body with other downloads: space to free, then the reason', heldBody === 'Free up 335 MB to download this. Your other downloads are using the rest.', heldBody);
+  check('no-space body with other downloads: space to free, then the reason', heldBody === '请先腾出 335 MB 空间，再下载此内容。其他下载仍占用剩余空间。', heldBody);
   check('freeing the shortfall makes it fit', admit({ freeBytes: 2765 * MB + shortfallBytes(held), pendingNeed: 1400 * MB, stagingFactor: 1, selectionBytes: 1500 * MB }).result !== 'DoesntFit');
   const alone = admit({ freeBytes: 1000 * MB, pendingNeed: 0, stagingFactor: 1, selectionBytes: 900 * MB });
   const aloneBody = noSpaceBody(alone, 0);
-  check('no-space body alone: only the space to free', aloneBody === 'Free up 100 MB to download this.', aloneBody);
+  check('no-space body alone: only the space to free', aloneBody === '请先腾出 100 MB 空间，再下载此内容。', aloneBody);
   const hair = admit({ freeBytes: 1000 * MB, pendingNeed: 0, stagingFactor: 1, selectionBytes: 800 * MB + 1 });
   check('the shortfall rounds up to a whole MB', shortfallBytes(hair) === MB, String(shortfallBytes(hair)));
-  check('no "free" figure in a no-space line', !/ free\b/.test(heldBody + aloneBody));
+  check('no current available-space figure in a no-space line', !/ free\b|可用空间|剩余 [\d.]+ (?:MB|GB)/.test(heldBody + aloneBody));
   // The app judges space with the storage rule's reserve, as the share card does (seen on a phone: the card asked
   // to free 4.4 GB and Add torrent 3.6 GB for the same torrent, 824 MiB apart).
   const { admissionFree } = await import('../utils/admission.ts');
@@ -138,11 +138,11 @@ async function main() {
   const pend = 2 * GiB - 100 * MB + 300 * MB;
   const blocked = admit({ freeBytes: 2 * GiB, pendingNeed: pend, stagingFactor: 1, selectionBytes: 100 * MB });
   const named = noSpaceBody(blocked, pend, holders);
-  check('no-space body names the holder and the others', /Fedora ISO needs 1\.9 GB more, and 1 other download needs 300 MB\./.test(named), named);
+  check('no-space body names the holder and the others', /Fedora ISO 还需要 1\.9 GB 空间，另有 1 项下载还需要 300 MB。/.test(named), named);
   check('no "Pause it" for a holder whose state does not say a Pause would stop it', !/Pause it/.test(named), named);
   const runningLink = { ...holders, kind: 'download', pausable: true };
   const namedLink = noSpaceBody(blocked, pend, runningLink);
-  check('no-space body says pausing the holder makes room when it can be paused and that is enough', /Pause it to download this first\./.test(namedLink), namedLink);
+  check('no-space body says pausing the holder makes room when it can be paused and that is enough', /暂停该下载，可优先下载此文件。/.test(namedLink), namedLink);
   const tooBig = admit({ freeBytes: 2 * GiB, pendingNeed: pend, stagingFactor: 1, selectionBytes: 5 * GiB });
   check('no pause hint when pausing it would not be enough', !/Pause it/.test(noSpaceBody(tooBig, pend, runningLink)), noSpaceBody(tooBig, pend, runningLink));
   // The report this came from: 221 GB phone, 2.8 GB free, nothing pending, a 1-minute video (~30 MB) fits.

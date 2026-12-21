@@ -294,7 +294,7 @@ async function main() {
   for (let i = 0; i < 3; i++) await agg.searchAll('x', 'all', { enabled: ['knaben'], waitSeconds: 2 });
   const before = hcalls.length;
   const paused = await agg.searchAll('x', 'all', { enabled: ['knaben'], waitSeconds: 2 });
-  check('3 failures -> provider skipped', hcalls.length === before && paused.sources[0].state === 'error' && /Paused/.test(paused.sources[0].message), paused.sources[0].message);
+  check('3 failures -> provider skipped', hcalls.length === before && paused.sources[0].state === 'error' && /已暂停/.test(paused.sources[0].message), paused.sources[0].message);
   now += 5 * 60 * 1000 + 1;
   await agg.searchAll('x', 'all', { enabled: ['knaben'], waitSeconds: 2 });
   check('retried after 5 minutes', hcalls.length > before);
@@ -561,10 +561,10 @@ async function main() {
   check('answered: searching sources are not answered', ans.tallySources([stt('searching'), stt('done')]).answered === 1);
   const tf = ans.tallySources(['timeout', 'error', 'blocked', 'done'].map(stt));
   check('answered: timeout, error and blocked are failures, not answers', tf.answered === 1 && tf.failed === 3);
-  check('answered: note for one check', ans.unansweredNote(t7) === '1 needs a quick check');
+  check('answered: note for one check', ans.unansweredNote(t7) === '1 个来源需要快速检查');
   check(
     'answered: note for checks and failures',
-    ans.unansweredNote({ total: 5, answered: 1, needsCheck: 2, failed: 1 }) === "2 need a quick check · 1 didn't respond",
+    ans.unansweredNote({ total: 5, answered: 1, needsCheck: 2, failed: 1 }) === '2 个来源需要快速检查 · 1 个来源未响应',
   );
   check('answered: no note when all answered', ans.unansweredNote(ans.tallySources([stt('done'), stt('empty')])) === '');
 
