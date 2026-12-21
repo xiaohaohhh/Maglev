@@ -23,8 +23,8 @@ function check(name, cond, extra) {
 async function main() {
   const copy = await import('../utils/downloadCopy.ts');
 
-  const REFUSED = 'The site refused this link. Open its page again, then retry.';
-  const PROBE = "The site refused this link. Open the page in Maglev's browser and start the download from there, or paste a fresh link.";
+  const REFUSED = '站点拒绝了此链接。请重新打开网页，然后重试。';
+  const PROBE = '站点拒绝了此链接。请在 Maglev 浏览器中打开该网页并开始下载，或粘贴新链接。';
   const d = (over) => ({
     id: 'dl1', urlDisplay: 'https://x.test/a.bin', name: 'a.bin', state: 'needs_link', pausedBy: null, size: 100, downloaded: 10,
     downBps: 0, eta: -1, segmentsActive: 0, resumable: true, folder: '/d', addedAt: 1, error: null, ...over,
@@ -38,12 +38,12 @@ async function main() {
   check('LINK_REFUSED is a download error code', /Extract<[\s\S]{0,200}'LINK_REFUSED'/.test(types));
 
   console.log('card and sheet copy');
-  check('card lead mirrors the sign-in lead', copy.downloadStatus(refused).lead === 'Site refused · Paste new link', copy.downloadStatus(refused).lead);
-  check('sign-in lead is unchanged for a 401', copy.downloadStatus(auth).lead === 'Needs sign-in · Paste new link');
+  check('card lead names a refused site and a new link', copy.downloadStatus(refused).lead === '站点拒绝 · 粘贴新链接', copy.downloadStatus(refused).lead);
+  check('sign-in lead stays distinct for a 401', copy.downloadStatus(auth).lead === '需要登录 · 粘贴新链接');
   check('card is danger', JSON.stringify(copy.downloadStatus(refused)).includes('danger'));
   check('caption is the refused body', copy.downloadCaption(refused) === REFUSED, copy.downloadCaption(refused));
-  check('sign-in caption is unchanged', /sign in/.test(copy.downloadCaption(auth) || ''));
-  check('why-it-stopped block', copy.linkProblem(refused).title === 'Site refused' && copy.linkProblem(refused).body === REFUSED);
+  check('sign-in caption stays distinct', /^此站点要求登录。/.test(copy.downloadCaption(auth) || ''));
+  check('why-it-stopped block', copy.linkProblem(refused).title === '站点拒绝' && copy.linkProblem(refused).body === REFUSED);
   check('probe body is exact', copy.probeErrorView('LINK_REFUSED', 'x', 403).body === PROBE);
   check('in the browser sheet the refusal does not send people to the browser', copy.probeErrorView('LINK_REFUSED', 'x', 403, 'sheet').body === "The site refused this video. Play it for a moment, then try again.");
   check('in the browser sheet for a file the refusal says to reload, not to play', copy.probeErrorView('LINK_REFUSED', 'x', 403, 'file').body === 'The site refused this download. Reload the page, then tap the file again.');
@@ -60,20 +60,20 @@ async function main() {
   check('DownloadOptions keys are found', optKeys.length > 20, String(optKeys.length));
   check('every DownloadOptions key starts lower-case (headers hold the capitals)', lower(optKeys).length === 0, lower(optKeys).join(','));
   check('probe offers a fresh link', copy.probeErrorView('LINK_REFUSED', 'x', 403).primary === 'pasteAnother');
-  check('probe sign-in copy is unchanged', /wants you to sign in/.test(copy.probeErrorView('AUTH_REQUIRED', 'x', 401).body));
+  check('probe sign-in copy stays distinct', /^此站点要求登录。/.test(copy.probeErrorView('AUTH_REQUIRED', 'x', 401).body));
 
   console.log('action');
   const acts = copy.downloadActions(refused).map((a) => a.kind);
   check('needs_link offers Paste new link', acts.length === 1 && acts[0] === 'newLink', acts.join(','));
-  check('Paste new link opens the page (refreshDownloadUrl path)', copy.downloadActions(refused)[0].label === 'Paste new link');
+  check('Paste new link opens the page (refreshDownloadUrl path)', copy.downloadActions(refused)[0].label === '粘贴新链接');
   const asError = d({ state: 'error', error: { code: 'LINK_REFUSED', message: 'raw', httpStatus: 403 } });
   check('an error-state refusal also asks for a new link', copy.downloadActions(asError)[0].kind === 'newLink' && copy.needsNewLink(asError));
   check('an error-state refusal reads as the refused text', copy.downloadStatus(asError).lead === REFUSED, copy.downloadStatus(asError).lead);
 
   console.log('assistant');
   const runner = read('utils/assistant/toolRunner.ts');
-  check('plain error text', runner.includes("case 'LINK_REFUSED': return '" + REFUSED + "'"));
-  check('explain_error gives a fix', /LINK_REFUSED' \? \['Open the page again/.test(runner));
+  check('plain error text', runner.includes("case 'LINK_REFUSED': return '网站拒绝了此链接。请重新打开网页后重试。'"));
+  check('explain_error gives a fix', /LINK_REFUSED' \? \['重新打开网页并粘贴链接'/.test(runner));
 
   console.log('auto-retry');
   const w = read(KT + 'AutoRetryWorker.kt').replace(/\/\/.*|\/\*[\s\S]*?\*\//g, '');
