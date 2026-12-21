@@ -24,7 +24,7 @@ check('download page reads the typed field', /d\.downLimitBps/.test(sheet));
 check('download page no longer casts to read the limit', !/as \{ downLimitBps\?: number \}/.test(sheet));
 check('download page does not fall back to a session-only value', !/downLimitBps \?\? chosen/.test(sheet));
 
-const rs = readRustModule('native/maglev-core/src/http_dl/driver.rs');
+const rs = readRustModule('native/maglev-core/src/http_dl/driver.rs').replace(/\r\n/g, '\n');
 const fn = (rs.match(/pub fn snapshots\(&self\)[\s\S]*?\n    \}\n/) || [''])[0];
 check('Rust snapshot serialises down_limit_bps', /"down_limit_bps": r\.down_limit_bps/.test(fn));
 check('Rust test covers the snapshot field', /snapshot_carries_the_download_limit_and_it_survives_a_restart/.test(rs));

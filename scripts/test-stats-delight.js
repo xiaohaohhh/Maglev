@@ -41,7 +41,9 @@ async function main() {
   const D = await import('../utils/stats/delight.ts');
   const Bk = await import('../utils/stats/backup.ts');
   const Tr = await import('../components/stats/trainMath.ts');
+  const C = await import('../constants/copy.ts');
   const N = (s) => T.dayNumber(s);
+  check('estimated blocker values use Chinese copy', C.statsCopy.blocker.about === '约');
 
   // ---- migration
   console.log('migration');
@@ -197,34 +199,40 @@ async function main() {
   const dly = mkDaily([['2026-11-16', { downloaded: 10 * MBy, finished: 1 }], ['2026-11-17', { downloaded: 20 * MBy, finished: 1 }], ['2026-11-18', { downloaded: 500 * MBy, finished: 2 }]]);
   const sentence = D.summarySentence(stats(dly), wk, today, dly);
   check('sentence leads with the size', sentence && sentence.lead === '530 MB', sentence && sentence.lead);
-  check('sentence names the period', sentence.rest.startsWith(' this week.'), sentence.rest);
-  check('today the busiest day is said plainly', /Today is the busiest day so far\./.test(sentence.rest), sentence.rest);
+  check('sentence names the period', sentence.rest.startsWith(' 本周。'), sentence.rest);
+  check('today the busiest day is said plainly in Chinese', /今天是本时段下载最多的一天。/.test(sentence.rest), sentence.rest);
   const quiet = mkDaily([['2026-11-16', { downloaded: 400 * MBy, finished: 1 }], ['2026-11-17', { downloaded: 20 * MBy, finished: 1 }], ['2026-11-18', { downloaded: 5 * MBy }]]);
   const s2 = D.summarySentence(stats(quiet), wk, today, quiet);
-  check('otherwise it counts what finished', /2 downloads finished\./.test(s2.rest), s2.rest);
+  check('otherwise it counts completed downloads in Chinese', /已完成 2 个下载。/.test(s2.rest), s2.rest);
   check('nothing downloaded: no sentence', D.summarySentence(stats([]), wk, today, []) === null);
   const lastWeek = I.rangeOf('week', N('2026-11-11'));
   const s3 = D.summarySentence(stats(mkDaily([['2026-11-10', { downloaded: 2 * 1024 * MBy, finished: 3 }]]), lastWeek), lastWeek, today, mkDaily([['2026-11-10', { downloaded: 2 * 1024 * MBy, finished: 3 }]]));
-  check('a past week says "last week"', s3.lead === '2.0 GB' && s3.rest.startsWith(' last week.'), JSON.stringify(s3));
+  check('a past week names itself in Chinese', s3.lead === '2.0 GB' && s3.rest.startsWith(' 上周。'), JSON.stringify(s3));
   const oneFinish = mkDaily([['2026-11-18', { downloaded: 5 * MBy, finished: 1 }]]);
-  check('one finished reads "1 download finished"', /1 download finished\./.test(D.summarySentence(stats(oneFinish), wk, today, oneFinish).rest));
+  check('one finished uses a Chinese summary', /已完成 1 个下载。/.test(D.summarySentence(stats(oneFinish), wk, today, oneFinish).rest));
 
   // ---- vs last week
   console.log('vs last week');
   const both = mkDaily([['2026-11-09', { downloaded: 100 * MBy }], ['2026-11-10', { downloaded: 50 * MBy }], ['2026-11-12', { downloaded: 900 * MBy }], ['2026-11-16', { downloaded: 200 * MBy }], ['2026-11-17', { downloaded: 20 * MBy }]]);
   const vs = D.vsLastWeek(both, wk, today);
-  check('compares the same days of last week while this week is open', vs && vs.text === '70 MB more than last week so far' && vs.dir === 'up', vs && vs.text);
+  check('compares the same days of last week while this week is open', vs && vs.text === '比上周同期多 70 MB' && vs.dir === 'up', vs && vs.text);
   const down = mkDaily([['2026-11-09', { downloaded: 300 * MBy }], ['2026-11-16', { downloaded: 100 * MBy }]]);
-  check('less is said plainly', D.vsLastWeek(down, wk, today).text === '200 MB less than last week so far');
+  check('a lower amount is described in Chinese', D.vsLastWeek(down, wk, today).text === '比上周同期少 200 MB');
   const same = mkDaily([['2026-11-09', { downloaded: 300 * MBy }], ['2026-11-16', { downloaded: 300 * MBy }]]);
-  check('equal is said plainly', D.vsLastWeek(same, wk, today).dir === 'same');
+  check('equal totals are described in Chinese', D.vsLastWeek(same, wk, today).text === '与上周同期持平');
   check('absent without a previous week with data', D.vsLastWeek(mkDaily([['2026-11-16', { downloaded: 100 * MBy }]]), wk, today) === null);
   check('a previous week with only zeros is not data', D.vsLastWeek(mkDaily([['2026-11-09', {}], ['2026-11-16', { downloaded: 100 * MBy }]]), wk, today) === null);
   check('absent with no stats at all', D.vsLastWeek([], wk, today) === null);
   check('only for weeks', D.vsLastWeek(both, I.rangeOf('month', today), today) === null && D.vsLastWeek(both, I.rangeOf('year', today), today) === null);
   const pastWeek = I.rangeOf('week', N('2026-11-11'));
   const vp = D.vsLastWeek(mkDaily([['2026-11-02', { downloaded: 100 * MBy }], ['2026-11-10', { downloaded: 400 * MBy }]]), pastWeek, today);
-  check('a finished week compares whole weeks', vp && vp.text === '300 MB more than the week before', vp && vp.text);
+  check('a finished week compares whole weeks in Chinese', vp && vp.text === '比上周多 300 MB', vp && vp.text);
+  const monthlyCompare = D.vsPrevious(
+    mkDaily([['2026-10-10', { downloaded: 100 * MBy }], ['2026-11-10', { downloaded: 200 * MBy }]]),
+    I.rangeOf('month', today),
+    today,
+  );
+  check('month comparison names the earlier month in Chinese', monthlyCompare?.text === '比2026年10月同期多 100 MB', monthlyCompare?.text);
 
   // ---- thin data
   console.log('thin data');
@@ -269,6 +277,7 @@ async function main() {
 
   // ---- fire and the streak flag
   console.log('streak card');
+  check('5,000-download milestone progress shows both counts', C.statsCopy.streak.milestones.dl5000('4,000') === '4,000/5,000');
   check('the streak card is always on: the flag is gone', D.SHOW_STREAK_CARD === undefined);
   check('broken or no streak is an ember', D.fireStage(0) === 0);
   check('a streak starts at the flame', D.fireStage(1) === 1 && D.fireStage(2) === 1 && D.fireStage(6) === 1);
@@ -280,8 +289,8 @@ async function main() {
   console.log('settings order');
   const settings = read('app/(tabs)/settings.tsx');
   const appAt = settings.indexOf('const appRows');
-  const about = settings.indexOf("title: 'About'", appAt);
-  const updates = settings.indexOf("title: 'Updates'", appAt);
+  const about = settings.indexOf("title: '关于'", appAt);
+  const updates = settings.indexOf("title: '更新'", appAt);
   const map = settings.indexOf('appRows.map');
   const statsRow = settings.indexOf('<StatsRow />', map);
   check('App rows are About, then Updates', appAt > 0 && about > appAt && updates > about);
