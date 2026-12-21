@@ -7,11 +7,3 @@ export function feedErrorCopy(error: unknown): string {
   if (/[\u3400-\u9fff]/.test(message)) return message;
   return '无法加载此订阅源，请检查网络后重试。';
 }
-
-/** Maps errors saved by older background workers as well as current status messages. */
-export function feedBackgroundErrorCopy(message: string): string {
-  const old = /^Could not read ([\s\S]+)\.$/.exec(message);
-  if (old) return `无法读取订阅源“${old[1]}”。`;
-  if (/[\u3400-\u9fff]/.test(message)) return message;
-  return '无法读取订阅源，请检查网络后重试。';
-}

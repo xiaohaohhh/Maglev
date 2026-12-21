@@ -35,11 +35,6 @@ export interface UpdateInfo {
   mode?: 'signed' | 'backup' | 'manual';
 }
 
-/** True only for a find that came from a verified manifest. */
-export function isSigned(info: Pick<UpdateInfo, 'mode'>): boolean {
-  return info.mode === 'signed';
-}
-
 /** The base versionCode (major × 10,000 + minor × 100 + patch) of a find, or null when it can't be told. */
 export function baseCodeOf(info: Pick<UpdateInfo, 'versionCode' | 'tag'>): number | null {
   if (typeof info.versionCode === 'number' && info.versionCode > 0) return Math.floor(info.versionCode / 10);
@@ -53,17 +48,6 @@ export function baseCodeOf(info: Pick<UpdateInfo, 'versionCode' | 'tag'>): numbe
  */
 export function skipKey(info: Pick<UpdateInfo, 'versionCode' | 'version'>): string {
   return typeof info.versionCode === 'number' && info.versionCode > 0 ? String(Math.floor(info.versionCode / 10)) : info.version;
-}
-
-/**
- * True when a saved find is newer than the installed copy: by versionCode when both are known (the new updater never
- * reads the tag, which may have any shape), else by tag as 1.1.2 did.
- */
-export function isNewerFind(info: Pick<UpdateInfo, 'versionCode' | 'tag'>, installed: { version: string; versionCode: number | null }): boolean {
-  if (typeof info.versionCode === 'number' && info.versionCode > 0 && typeof installed.versionCode === 'number' && installed.versionCode > 0) {
-    return info.versionCode > installed.versionCode;
-  }
-  return isNewer(info.tag, installed.version);
 }
 
 export interface Installed {
@@ -174,14 +158,6 @@ export function pickRelease(list: readonly unknown[], installed: Installed): Upd
     if (info && (!best || isNewer(info.tag, best.version))) best = info;
   }
   return best;
-}
-
-/** Android's version number for an API level: 24 → "7", 27 → "8.1", 32 → "12L", 36 → "16". */
-export function androidName(api: number): string {
-  const names: Readonly<Record<number, string>> = {
-    21: '5', 22: '5.1', 23: '6', 24: '7', 25: '7.1', 26: '8', 27: '8.1', 28: '9', 29: '10', 30: '11', 31: '12', 32: '12L', 33: '13', 34: '14', 35: '15', 36: '16',
-  };
-  return names[api] ?? (api > 36 ? String(api - 20) : String(api));
 }
 
 /** Release notes as plain text: markdown marks removed, trimmed, at most [max] characters. */

@@ -8,6 +8,7 @@
 process.removeAllListeners('warning');
 const fs = require('node:fs');
 const path = require('node:path');
+const { pathToFileURL } = require('node:url');
 const { SCENARIOS, GENERIC } = require('./scenarios.js');
 const { createWorld, fakeSearchRows, fakeBrowseRows } = require('./fakeEngine.js');
 const RATE_LIMITED_TEXT = /rate limited|too many requests|\b429\b/i;
@@ -309,12 +310,12 @@ async function runScenario(mods, scenario) {
 // ---- main ------------------------------------------------------------------------------------------------
 async function main() {
   const [{ createChatController }, { createStreamFn }, { createToolRunner }, { defaultAssistantPrefs }, agg, browse] = await Promise.all([
-    import(path.join(ROOT, 'utils/assistantApp/chatController.ts')),
-    import(path.join(ROOT, 'utils/assistantApp/client.ts')),
-    import(path.join(ROOT, 'utils/assistant/toolRunner.ts')),
-    import(path.join(ROOT, 'utils/prefs/assistant.ts')),
-    import(path.join(ROOT, 'utils/search/aggregate.ts')),
-    import(path.join(ROOT, 'utils/search/browse.ts')),
+    import(pathToFileURL(path.join(ROOT, 'utils/assistantApp/chatController.ts')).href),
+    import(pathToFileURL(path.join(ROOT, 'utils/assistantApp/client.ts')).href),
+    import(pathToFileURL(path.join(ROOT, 'utils/assistant/toolRunner.ts')).href),
+    import(pathToFileURL(path.join(ROOT, 'utils/prefs/assistant.ts')).href),
+    import(pathToFileURL(path.join(ROOT, 'utils/search/aggregate.ts')).href),
+    import(pathToFileURL(path.join(ROOT, 'utils/search/browse.ts')).href),
   ]);
   const mods = { createChatController, createStreamFn, createToolRunner, defaultAssistantPrefs, PROVIDERS: agg.PROVIDERS, searchAll: agg.searchAll, resolveResult: agg.resolveResult, browseAll: browse.browseAll };
 

@@ -132,23 +132,6 @@ export function Fire({ stage, ink }: { stage: FireStage; ink: StatsInk }) {
   return pic(P, ink.pic, ink.hi, ["火星：当前没有连续下载记录", "火苗：已开始连续下载", "火焰：已连续下载一周或更久"][stage]);
 }
 
-/** Mobile data against the monthly limit: a battery. */
-export function Battery({ used, limit, ink }: { used: number; limit: number; ink: StatsInk }) {
-  const over = used > limit;
-  const n = over ? 5 : Math.min(5, Math.round((5 * used) / limit));
-  const P = new Pix(N);
-  P.frame(1, 5, 16, 10, 's').fill(17, 8, 2, 4, 's');
-  for (let i = 0; i < n; i++) P.fill(3 + i * 3, 7, 2, 6, 'a');
-  return pic(P, ink.pic, over ? ink.danger : ink.data, "移动数据用量与每月上限比较");
-}
-
-/** A phone, when there is no limit to measure against. */
-export function Phone({ ink }: { ink: StatsInk }) {
-  const P = new Pix(N);
-  P.frame(5, 1, 10, 18, 's').h(8, 11, 16, 'a');
-  return pic(P, ink.pic, ink.data, "移动数据");
-}
-
 /** Downloaded against uploaded: two bars under two arrows. */
 export function UpDown({ down, up, ink }: { down: number; up: number; ink: StatsInk }) {
   const hd = down > 0 ? 12 : 0;

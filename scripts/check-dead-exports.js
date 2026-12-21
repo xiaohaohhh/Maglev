@@ -40,7 +40,7 @@ function walk(dir, exts, out = []) {
   }
   return out;
 }
-const rel = (p) => path.relative(ROOT, p);
+const rel = (p) => path.relative(ROOT, p).split(path.sep).join('/');
 const stripComments = (t) => t.replace(/\/\*[\s\S]*?\*\//g, ' ').replace(/(^|[\s;,{(])\/\/.*$/gm, '$1');
 const EXPORT_LIST = /^[ \t]*export\s+(?:type\s+)?\{([^}]*)\}(?:\s*from\s*['"][^'"]+['"])?\s*;?/gm;
 const EXPORT_STAR = /^[ \t]*export\s+\*[^;\n]*;?/gm;
@@ -80,7 +80,7 @@ for (const f of defFiles) {
       found.push([exported || local, exported ? 0 : 1]);
     }
   }
-  const isRoute = file.startsWith('app' + path.sep);
+  const isRoute = file.startsWith('app/');
   for (const [name, own] of found) {
     if (isRoute && ROUTER_NAMES.has(name)) continue;
     const id = file + '#' + name;
