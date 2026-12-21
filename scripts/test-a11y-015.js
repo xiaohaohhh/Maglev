@@ -41,18 +41,18 @@ check('Transfers More sheet returns focus to its button', /returnFocusRef=\{more
 console.log('Search announcements');
 check('announces Removed', /`Removed \$\{text\}`/.test(search));
 check('announces Recent searches cleared', /Recent searches cleared/.test(search));
-check('announces Searching N sources', /Searching \$\{plural\(eligible\.length/.test(search));
-check('announces results and No results', /'No results'/.test(search) && /plural\(shown\.length, 'result', 'results'\)/.test(search));
+check('announces Searching N sources', /announce\(`正在搜索 \$\{eligible\.length\} 个来源`\)/.test(search));
+check('announces results and No results', /announce\(shown\.length === 0 \? '没有结果' : `找到 \$\{shown\.length\} 条结果`\)/.test(search));
 check('announces Hidden for a day', /Hidden for a day/.test(search));
-check('recents card is labelled', /accessibilityLabel="Recent searches"/.test(search));
+check('recents card is labelled', /accessibilityLabel="最近搜索"/.test(search));
 check('fix line is one element', /accessible accessibilityLabel=\{fixLine\}/.test(search));
 check('no live region left in search', !/accessibilityLiveRegion/.test(search));
-check('category group is a radiogroup', /accessibilityRole="radiogroup" accessibilityLabel="Category"/.test(search));
+check('category group is a radiogroup', /accessibilityRole="radiogroup" accessibilityLabel="分类"/.test(search));
 check('category chips are radios', /role="radio" label=\{CATEGORY_LABEL/.test(search));
 check('recents and fix banner use Reveal', /<Reveal visible=\{showRecents\}>/.test(search) && /<Reveal visible animate=/.test(search));
 
 console.log('Tabs, detail, ticket, chip');
-check('TabsSection announces "moved to position"', /moved to position/.test(tabs));
+check('TabsSection announces "moved to position"', /announceForAccessibility\(`已将\$\{tabsCopy\.names\[id\]\}移至第 \$\{to \+ 1\} 项，共 \$\{count\} 项。`\)/.test(tabs));
 check('peer and tracker keys do not use the render index', !/keyExtractor=\{\(item, i\)/.test(detail) && !/\}-\$\{i\}`/.test(detail));
 check('StarTicket burst hidden from a11y', /s\.burst\}[^>]*accessibilityElementsHidden[^>]*no-hide-descendants/.test(ticket));
 check('StarTicket text is full strength on light', /dark \? 0\.7 : 1/.test(shell) && /dark \? 0\.8 : 1/.test(shell));
