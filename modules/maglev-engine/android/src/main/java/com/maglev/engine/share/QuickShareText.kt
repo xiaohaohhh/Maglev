@@ -129,7 +129,7 @@ object QuickShareText {
     /** On Photo: one photo with its size when the read gave one, or every photo of a carousel. As `photoCopy` in constants/copy.ts. */
     fun youllGetPhoto(width: Int?, height: Int?) = if (width != null && height != null) "将下载照片 · $width × $height" else "将下载此照片"
     fun youllGetAllPhotos(n: Int) = "将下载全部 $n 张照片"
-    const val PHOTOS_ONE_BY_ONE = "完整大小，逐个保存。"
+    const val PHOTOS_ONE_BY_ONE = "按原始尺寸依次保存。"
     /** All, for a post of photos and videos: every item, photos as photos and videos as video. As `photoCopy` in constants/copy.ts. */
     const val ALL = "全部"
     fun youllGetEverything(photos: Int, videos: Int) =
@@ -242,7 +242,7 @@ object QuickShareText {
         "SITE_SNAPCHAT_DOWN" -> "暂时无法下载 Snapchat 内容。Maglev 会自动更新视频解析器，请稍后重试。"
         "SITE_SNAPCHAT_STORY" -> "无法保存 Snapchat 故事和个人主页。"
         "STREAM_LIVE" -> "直播结束后，Maglev 就能保存。"
-        "SITE_UPCOMING" -> "请在发布后重试。"
+        "SITE_UPCOMING" -> "请在视频发布后重试。"
         "READ_TIMEOUT" -> "网站未及时响应，请重试。"
         "NETWORK" -> "请连接互联网后重试。"
         "VIDEO_SITES_OUTDATED" -> "视频网站已拒绝应用自带的旧版解析器。Maglev 会在连接 Wi-Fi 后自动更新，你也可以点按“立即更新”。"

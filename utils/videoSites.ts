@@ -315,47 +315,47 @@ export interface VideoSiteErrorDetails {
  * and `videoSiteErrorMessage` puts the site in.
  */
 export const VIDEO_SITE_MESSAGES: Record<VideoSiteErrorCode, string> = {
-  SITE_NOT_SUPPORTED: "No video Maglev can read here. Open it in Maglev's browser to find the video.",
-  SITE_NEEDS_LOGIN: 'This site only shows this video to people who are signed in.',
-  SITE_FAILED: "Couldn't read this video. Try again.",
+  SITE_NOT_SUPPORTED: '这里没有 Maglev 可读取的视频。请在 Maglev 浏览器中打开页面查找视频。',
+  SITE_NEEDS_LOGIN: '此网站仅向已登录的用户显示此视频。',
+  SITE_FAILED: '无法读取此视频，请重试。',
   /** The page has no video (a picture or text post). Nothing to retry; Maglev's browser can still show the post. */
-  SITE_NO_VIDEO: "There's no video in this post. Open it in Maglev's browser to see it.",
+  SITE_NO_VIDEO: '此帖子中没有视频。请在 Maglev 浏览器中打开查看。',
   /** The page lists video, but none of it is a file Maglev can save. The browser may still find one. */
-  SITE_NO_FORMAT: "The site offers it in a way Maglev can't save yet. Open it in Maglev's browser to look for another copy.",
-  VIDEO_SITES_UNAVAILABLE: "Video sites aren't available in this build.",
+  SITE_NO_FORMAT: '此网站提供的视频格式暂不支持保存。请在 Maglev 浏览器中打开，查找其他可下载版本。',
+  VIDEO_SITES_UNAVAILABLE: '此版本不支持视频网站功能。',
   /**
    * The read failed while the copy that came with the app still runs (a fresh install that hasn't reached Wi-Fi yet).
    * The screen offers Update now, which may use mobile data because the person asked for it.
    */
   VIDEO_SITES_OUTDATED:
-    'Video support still runs the version that came with the app, and sites refuse it. Maglev gets the new one by itself on Wi-Fi, or tap Update now.',
+    '视频网站已拒绝应用自带的旧版解析器。Maglev 会在连接 Wi-Fi 后自动更新，你也可以点按“立即更新”。',
   /** Only HLS or DASH pieces: the browser's Find videos can save the stream. */
-  SITE_STREAM_ONLY: "This site sends the video in small pieces. Open it in Maglev's browser, play it, then tap the video in Find videos.",
-  SITE_PROTECTED: "The site locks this video, so Maglev can't save it.",
-  SITE_UNAVAILABLE: 'It may be private, removed or blocked where you are.',
-  SITE_UPCOMING: "Try again once it's out.",
-  STREAM_LIVE: 'Maglev can save it once the stream has ended.',
-  PLAYLIST_EMPTY: "It's empty, or every video in it is private or removed.",
-  READ_TIMEOUT: "The site didn't answer in time. Try again.",
-  LAN_ADDRESS: "Maglev doesn't read video from addresses on your own network.",
+  SITE_STREAM_ONLY: '此网站将视频拆成小片段传输。请在 Maglev 浏览器中打开并播放，再到“查找视频”中点按视频。',
+  SITE_PROTECTED: '此视频受到网站保护，Maglev 无法保存。',
+  SITE_UNAVAILABLE: '视频可能是私有内容、已删除，或在你所在地区被屏蔽。',
+  SITE_UPCOMING: '请在视频发布后重试。',
+  STREAM_LIVE: '直播结束后，Maglev 就能保存。',
+  PLAYLIST_EMPTY: '播放列表为空，或其中的视频均已设为私密或被移除。',
+  READ_TIMEOUT: '网站未及时响应，请重试。',
+  LAN_ADDRESS: 'Maglev 不会读取本地网络地址上的视频。',
   /** Snapchat's reader is broken until it updates itself: nothing to retry now, and the browser can't save it either. */
   SITE_SNAPCHAT_DOWN: snapchatCopy.down,
   /** A Snapchat story or profile: no reader saves these. */
   SITE_SNAPCHAT_STORY: snapchatCopy.story,
-  SITE_SIGN_IN_REFUSED: "Your account can't watch this video. It may be for members only or private.",
-  SITE_BLOCKED_WITH_SIGN_IN: "YouTube blocked this video even with your account. Signing in again won't help. Try again later.",
-  SITE_RATE_LIMITED: 'YouTube is limiting your account or connection for up to an hour. Try again later.',
+  SITE_SIGN_IN_REFUSED: '你的账号无法观看此视频。视频可能仅限会员观看或已设为私密。',
+  SITE_BLOCKED_WITH_SIGN_IN: '即使使用你的账号，YouTube 仍拒绝播放此视频。重新登录也无济于事，请稍后重试。',
+  SITE_RATE_LIMITED: 'YouTube 正在限制你的账号或连接，最长可能持续一小时。请稍后重试。',
   SIGN_IN_PRIVATE:
-    "Turn off private browsing to use your account. On this phone, turning it off also signs you out of every site in Maglev's browser.",
-  SIGN_IN_BROWSER_UNSUPPORTED: "Maglev's browser can't share its sign-in on this phone.",
-  SIGN_IN_MISSING: 'This site only shows this video to people who are signed in.',
-  SIGN_IN_FILE_UNREADABLE: "Maglev can't open the cookies file you imported any more.",
-  SIGN_IN_UNAVAILABLE: "Maglev couldn't use your account just now. Try again.",
-  NETWORK: 'Connect to the internet, then try again.',
+    '请关闭无痕浏览后再使用账号。在此手机上，关闭无痕浏览也会退出 Maglev 浏览器中的所有网站账号。',
+  SIGN_IN_BROWSER_UNSUPPORTED: '此手机上的 Maglev 浏览器无法共享登录状态。',
+  SIGN_IN_MISSING: '此网站仅向已登录的用户显示此视频。',
+  SIGN_IN_FILE_UNREADABLE: 'Maglev 无法再打开已导入的 Cookie 文件。',
+  SIGN_IN_UNAVAILABLE: 'Maglev 暂时无法使用你的账号，请重试。',
+  NETWORK: '请连接互联网后重试。',
   /** YouTube needs the JavaScript engine the app ships, and it doesn't run on this phone: a newer reader can't help. */
-  SITE_JS_ENGINE_FAILED: "YouTube needs a part of Maglev that doesn't run on this phone. Reinstalling Maglev may fix it.",
+  SITE_JS_ENGINE_FAILED: 'YouTube 所需的 Maglev 组件无法在这部手机上运行。重新安装 Maglev 可能解决此问题。',
   /** The site sent a check page that keeps programs out. Reading again gets the same page, so there is no Try again. */
-  SITE_BLOCKS_READER: "This site isn't letting Maglev read this page right now. Open it in Maglev's browser instead.",
+  SITE_BLOCKS_READER: '此网站暂时不允许 Maglev 读取此页面。请在 Maglev 浏览器中打开。',
 };
 
 /** The read failed because video support still runs the copy that came with the app: offer Update now. */
@@ -471,18 +471,18 @@ export function videoSiteErrorMessage(code: string | undefined, details?: VideoS
   const site = details?.site?.trim() || null;
   switch (known) {
     case 'SITE_NEEDS_LOGIN':
-      return `${site ?? 'This site'} only shows this ${post ? 'post' : 'video'} to people who are signed in.`;
+      return `${site ? `${site} ` : '此网站'}仅向已登录的用户显示此${post ? '帖子' : '视频'}。`;
     case 'SITE_SIGN_IN_REFUSED':
       return post
-        ? `Your ${site ? `${site} ` : ''}account can't see this post. It may be for members only or private.`
-        : `Your ${site ? `${site} ` : ''}account can't watch this video. It may be for members only or private.`;
+        ? `你的${site ? ` ${site} ` : ''}账号无法查看此帖子。帖子可能仅限会员查看或已设为私密。`
+        : `你的${site ? ` ${site} ` : ''}账号无法观看此视频。视频可能仅限会员观看或已设为私密。`;
     case 'SIGN_IN_MISSING':
       return details?.source === 'file'
-        ? `The cookies file you imported has nothing for ${site ?? 'this site'}.`
-        : `${site ?? 'This site'} only shows this ${post ? 'post' : 'video'} to people who are signed in.`;
+        ? `导入的 Cookie 文件没有 ${site ?? '此网站'} 的登录信息。`
+        : `${site ? `${site} ` : '此网站'}仅向已登录的用户显示此${post ? '帖子' : '视频'}。`;
     case 'SITE_RATE_LIMITED':
       return site && site !== 'youtube.com'
-        ? `${site} is limiting your account or connection for now. Try again later.`
+        ? `${site} 正在限制你的账号或连接，请稍后重试。`
         : VIDEO_SITE_MESSAGES.SITE_RATE_LIMITED;
     default: {
       const text = VIDEO_SITE_MESSAGES[known] ?? VIDEO_SITE_MESSAGES.SITE_FAILED;
@@ -501,7 +501,7 @@ export function isPostLink(url: string): boolean {
   return name !== null && POST_SITE_NAMES.has(name);
 }
 
-const POST_FAILED_MESSAGE = "Couldn't read this post. Try again.";
+const POST_FAILED_MESSAGE = '无法读取此帖子，请重试。';
 
 interface RawFormat {
   format_id?: string;

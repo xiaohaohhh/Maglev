@@ -117,7 +117,7 @@ function DownloadCardImpl({ download: d, onPress, onAction: onActionProp, select
         delayLongPress={SELECT_HOLD_MS}
         scaleTo={0.99}
         accessibilityRole="button"
-        accessibilityLabel={`${d.name}, ${status.text}, ${downloadProgressLabel(d)}${selectionMode && selected ? ', selected' : ''}`}
+        accessibilityLabel={`${d.name}，${status.text}，${downloadProgressLabel(d)}${selectionMode && selected ? '，已选中' : ''}`}
         accessibilityActions={[
           { name: 'activate', label: selectionMode ? (selected ? '取消选择' : '选择') : '打开' },
           ...(action && !selectionMode ? [{ name: action.kind, label: action.label }] : []),
@@ -186,6 +186,7 @@ function same(a: DownloadCardProps, b: DownloadCardProps): boolean {
     a.showFileIcon === b.showFileIcon &&
     a.nameLines === b.nameLines &&
     x.id === y.id &&
+    x.urlDisplay === y.urlDisplay &&
     x.name === y.name &&
     x.state === y.state &&
     x.pausedBy === y.pausedBy &&

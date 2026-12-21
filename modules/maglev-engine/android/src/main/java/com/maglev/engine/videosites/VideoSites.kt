@@ -105,7 +105,7 @@ object VideoSites {
      * A second read gets the same page and a newer yt-dlp doesn't change that, so it is never [FAILED] or [OUTDATED].
      */
     const val BLOCKS_READER = "SITE_BLOCKS_READER"
-    private const val BLOCKS_READER_MESSAGE = "此网站暂不允许 Maglev 读取此页面，请在 Maglev 浏览器中打开。"
+    private const val BLOCKS_READER_MESSAGE = "此网站暂时不允许 Maglev 读取此页面。请在 Maglev 浏览器中打开。"
     private const val JS_ENGINE_FAILED_MESSAGE = "此设备无法运行 YouTube 需要的 Maglev 组件。重新安装 Maglev 可能可以解决。"
 
     @Volatile
@@ -386,7 +386,7 @@ object VideoSites {
                 }
                 ReadTiming.mark("-", null, "prepare", began, "python_unpacked=$firstRun")
             } catch (t: Throwable) {
-                throw VideoSitesException(UNAVAILABLE, "当前版本无法使用视频网站功能。")
+                throw VideoSitesException(UNAVAILABLE, "此版本不支持视频网站功能。")
             }
             ready = true
         }
@@ -1644,7 +1644,7 @@ object VideoSites {
                         val use = useOf(context, clean, a, resp)
                         val out = trimPlaylist(raw, first)
                         if (first == 1 && out.getJSONArray("entries").length() == 0) {
-                            throw VideoSitesException(PLAYLIST_EMPTY, "播放列表为空，或其中的视频均为私有或已删除。")
+                            throw VideoSitesException(PLAYLIST_EMPTY, "播放列表为空，或其中的视频均已设为私密或被移除。")
                         }
                         Answer(out.toString(), use)
                     },

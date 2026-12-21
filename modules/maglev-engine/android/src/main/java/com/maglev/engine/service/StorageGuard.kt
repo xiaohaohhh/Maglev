@@ -30,6 +30,6 @@ object StorageGuard {
         (free - (reserve(total) - com.maglev.engine.storage.Admission.RESERVE_BYTES).coerceAtLeast(0L)).coerceAtLeast(0L)
 
     /** Notification title and text while storage pauses everything. */
-    const val PAUSED_TITLE = "已暂停：手机可用空间不足"
-    const val PAUSED_TEXT = "腾出空间"
+    const val PAUSED_TITLE = "已暂停：手机存储空间即将用尽"
+    const val PAUSED_TEXT = "释放空间"
 }

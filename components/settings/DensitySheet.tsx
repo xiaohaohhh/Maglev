@@ -14,8 +14,8 @@ const KINDS = [
 
 // The two names, their icons and their one line each.
 const OPTIONS: { value: TelemetryDensity; name: string; text: string; spoken: string; icon: PixelIconName }[] = [
-  { value: 'COMPACT', name: 'Compact', text: '速度与剩余时间', spoken: 'Compact, speed and time left', icon: 'card-text' },
-  { value: 'VERBOSE', name: 'Detailed', text: '增加数量、连接与耗时', spoken: 'Detailed, adds amounts, connections and timing', icon: 'grid-3x2' },
+  { value: 'COMPACT', name: '简洁', text: '速度与剩余时间', spoken: '简洁模式，显示速度和剩余时间', icon: 'card-text' },
+  { value: 'VERBOSE', name: '详细', text: '增加数量、连接与耗时', spoken: '详细模式，显示数量、连接数和耗时', icon: 'grid-3x2' },
 ];
 
 export interface DensitySheetProps {

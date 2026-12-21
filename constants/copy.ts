@@ -342,7 +342,7 @@ export const empty = {
   /** utils/addErrorNotice.ts, app/add-torrent.tsx, app/engine-error.tsx */
   engineStopped: {
     title: '下载器已停止',
-    noReason: "It couldn't be started again.",
+    noReason: '无法重新启动下载器。',
   },
 } as const;
 
@@ -555,11 +555,11 @@ export const browserTabs = {
   thisPage: {
     popupsRow: 'Pop-ups',
     blockedOnPage: (n: number | string) => `此页面已拦截 ${n} 项`,
-    clearSiteRow: "Clear this site's data",
+    clearSiteRow: '清除此站点的数据',
     clearSiteTitle: "清除此网站的数据？",
     clearSiteBody: (host: string) => `你将退出 ${host} 的登录。`,
-    clearSiteAction: 'Clear',
-    clearSiteDone: "Cleared this site's data",
+    clearSiteAction: '清除',
+    clearSiteDone: '已清除此站点的数据',
   },
   settings: {
     section: 'Pop-ups and redirects',
@@ -910,14 +910,14 @@ export const linkBatchCopy = {
  */
 export function mobileDataLine(onMetered: boolean, wifiOnly: boolean, sizeBytes: number | null, exact = true): string | null {
   if (!onMetered) return null;
-  if (wifiOnly) return 'This waits for Wi-Fi.';
+  if (wifiOnly) return '等待连接 Wi-Fi 后开始。';
   if (sizeBytes == null || !(sizeBytes > 0)) return null;
   return `你正在使用移动数据。此项大小为 ${sizeLabel(sizeBytes, exact)}。`;
 }
 /** The count form of `mobileDataLine` for a list: sizes aren't known before Add, so it says how many links and when sizes arrive. */
 export function mobileDataCountLine(onMetered: boolean, wifiOnly: boolean, n: number): string | null {
   if (!onMetered) return null;
-  if (wifiOnly) return 'This waits for Wi-Fi.';
+  if (wifiOnly) return '等待连接 Wi-Fi 后开始。';
   if (!(n > 0)) return null;
   return `你正在使用移动数据。共有 ${n} 个链接，检查后会显示各项大小。`;
 }
@@ -1332,12 +1332,12 @@ export const photoCopy = {
   videoRow: (position: number) => `视频 ${position}`,
   youllGetItems: (photos: number, videos: number) =>
     photos === 0
-      ? `将保存视频：${videos === 1 ? '1 video' : `${videos} videos`}`
+      ? `将保存 ${videos} 个视频`
       : videos === 0
-        ? `将保存照片：${photos === 1 ? '1 photo' : `${photos} photos`}`
-        : `将保存照片和视频：${photos === 1 ? '1 photo' : `${photos} photos`}、${videos === 1 ? '1 video' : `${videos} videos`}`,
+        ? `将保存 ${photos} 张照片`
+        : `将保存 ${photos} 张照片和 ${videos} 个视频`,
   allOneByOne: (quality: string) =>
-    quality === 'best' ? '逐个保存原尺寸照片和最高画质的视频。' : `照片使用原图，视频最高 ${quality}，依次保存。`,
+    quality === 'best' ? '照片使用原图，视频使用最佳画质，依次保存。' : `照片使用原图，视频最高 ${quality}，依次保存。`,
   itemNamesHint: '每张照片和视频在帖子中占其序号的位置。',
   pickOneItem: '至少选择一张照片或视频。',
 } as const;
@@ -1349,10 +1349,10 @@ export const photoCopy = {
  * `VideoSites` and `QuickShareText` hold the same words; scripts/test-video-sites.js keeps them equal.
  */
 export const snapchatCopy = {
-  downTitle: '请稍后重试 Snapchat',
-  down: "暂时无法读取 Snapchat。Maglev 会自动更新视频读取组件，请稍后重试。",
-  storyTitle: "Maglev 无法保存这项 Snapchat 内容",
-  story: "无法保存 Snapchat 快拍和个人主页。",
+  downTitle: '稍后再试 Snapchat',
+  down: '暂时无法下载 Snapchat 内容。Maglev 会自动更新视频解析器，请稍后重试。',
+  storyTitle: 'Maglev 无法保存此 Snapchat 内容',
+  story: '无法保存 Snapchat 故事和个人主页。',
 } as const;
 // endregion snapchat
 
@@ -1365,17 +1365,17 @@ export const quickShareCopy = {
   },
   gettingDetails: '正在获取详情…',
   magnetName: '磁力链接',
-  torrentName: 'Torrent 文件',
+  torrentName: '种子文件',
   adding: '正在添加…',
   sizeUnknown: '大小未知',
-  savesTo: '保存位置',
+  savesTo: '保存到',
   download: '下载',
   downloadAnyway: '仍要下载',
   openInMaglev: '在 Maglev 中打开',
-  freeUpSpace: '释放空间',
-  findVideos: '查找此页面上的视频',
+  freeUpSpace: '释放存储空间',
+  findVideos: '在此页面查找视频',
   close: '关闭',
-  webPage: '此链接指向网页，不是文件',
+  webPage: '这是网页链接，不是文件链接',
   /** A link whose name doesn't say what it is, while the card asks its server (at most 5 s). */
   checking: '正在检查链接…',
   /** The server answered 429 or 503 when the card asked what the link is. */
@@ -1418,73 +1418,73 @@ export const quickShareCopy = {
   },
   /** The Quick card for a video link (share/QuickVideoFlow.kt) and its background job's notices (VideoJobs.kt). */
   video: {
-    experimental: '实验功能',
+    experimental: '实验性功能',
     readingVideo: '正在读取视频…',
     lookingForVideo: '正在查找此页面上的视频…',
     readingPlaylist: '正在读取播放列表…',
-    stillReading: '仍在读取。部分网站需要多等一会儿。',
-    downloadAfterRead: "选择「下载」会在读取完成后立即保存。",
+    stillReading: '仍在读取，部分网站需要多等一会儿。',
+    downloadAfterRead: '读取完成后会立即下载。',
     gettingReady: '正在准备视频下载功能…',
     moreOptions: '更多选项',
     pickQuality: '选择画质',
     readThisVideo: '读取此视频',
-    pageLinkTitle: '视频页面链接',
-    partOfPlaylist: '来自播放列表',
-    getPlaylist: '下载播放列表',
+    pageLinkTitle: '这是视频页面链接',
+    partOfPlaylist: '此视频属于播放列表',
+    getPlaylist: '获取播放列表',
     chooseVideos: '选择视频',
     openInBrowser: "在 Maglev 浏览器中打开",
     updateNow: '立即更新',
     addingToMaglev: '正在添加到 Maglev',
-    slowTitle: '此网站响应超时',
+    slowTitle: '网站响应超时',
     slowBody: "Maglev 还会再尝试一会儿。你也可以在 Maglev 浏览器中打开此链接。",
-    playlistTitle: '此链接指向播放列表',
+    playlistTitle: '这是播放列表链接',
     playlistBody: '选择要下载的视频。',
     tooLongBody: "请重试，或在 Maglev 浏览器中打开。",
     noSpaceTitle: '存储空间不足，无法下载此视频',
-    alreadyBody: "可在传输列表中查看。",
+    alreadyBody: '已在传输列表中。',
     /** A background job whose add the engine refused because the download folder can't be written. */
     storageTitle: "Maglev 无法保存到你的下载文件夹",
     storageBody: '请在存储设置中重新选择文件夹。',
     openStorage: '存储设置',
-    show: '显示',
+    show: '查看',
     /** Under the quality chips when Download right away is on and Video quality is Ask each time; Change opens the setting. */
-    askHint: '视频画质已设为「每次询问」。如需跳过此卡片，请前往「设置 › 视频网站」选择画质。',
+    askHint: '视频画质设为每次询问。若要直接下载，请在「设置 › 视频网站」选择画质。',
     change: '更改',
     /** Under the title when Download right away is on but notifications are off, so the card opened. */
-    needsNotifications: '立即下载需要通知权限。请在设置中开启通知。',
+    needsNotifications: '直接下载需要通知权限，请在设置中开启。',
     upTo: (quality: string) => `最高 ${quality === '720p' ? '720p' : '1080p'}`,
     postVideos: (n: number) => `此帖子有 ${n} 个视频，Maglev 将保存第一个。`,
     tooLong: (host: string) => `${host} 响应超时`,
     freeUp: (size: string) => `请释放 ${size} 空间后再下载。`,
     /** Error titles, banner style. The bodies are VIDEO_SITE_MESSAGES' wording. */
     errorTitles: {
-      SITE_NOT_SUPPORTED: '这里没有 Maglev 能读取的视频',
-      SITE_STREAM_ONLY: "从 Maglev 浏览器保存此内容",
+      SITE_NOT_SUPPORTED: '这里没有 Maglev 可读取的视频',
+      SITE_STREAM_ONLY: '请通过 Maglev 浏览器保存此视频',
       SITE_NO_FORMAT: "Maglev 无法保存此视频",
-      SITE_PROTECTED: '此视频受访问限制',
-      SITE_UNAVAILABLE: "此视频不可用",
+      SITE_PROTECTED: '此视频受保护',
+      SITE_UNAVAILABLE: '此视频无法观看',
       SITE_NEEDS_LOGIN: '需要登录账号',
-      SITE_SIGN_IN_REFUSED: "你的账号无法观看此内容",
+      SITE_SIGN_IN_REFUSED: '你的账号无法观看此视频',
       SITE_BLOCKED_WITH_SIGN_IN: 'YouTube 拒绝了请求',
-      SITE_RATE_LIMITED: '当前待处理的视频过多',
-      SIGN_IN_PRIVATE: '已开启无痕浏览',
+      SITE_RATE_LIMITED: '请求过多，请稍后再试',
+      SIGN_IN_PRIVATE: '无痕浏览已开启',
       SIGN_IN_BROWSER_UNSUPPORTED: "无法使用 Maglev 浏览器",
       SIGN_IN_MISSING: '需要登录账号',
       /** `SIGN_IN_MISSING` from your cookies file. */
       SIGN_IN_MISSING_FILE: 'Cookie 文件中没有该站点的信息',
-      SIGN_IN_FILE_UNREADABLE: '重新导入 Cookie 文件',
+      SIGN_IN_FILE_UNREADABLE: '请重新导入 Cookie 文件',
       SIGN_IN_UNAVAILABLE: "无法使用你的账号",
-      SITE_NO_VIDEO: '这条帖子没有视频',
+      SITE_NO_VIDEO: '此帖子没有视频',
       SITE_SNAPCHAT_DOWN: snapchatCopy.downTitle,
       SITE_SNAPCHAT_STORY: snapchatCopy.storyTitle,
       STREAM_LIVE: '这是直播',
       SITE_UPCOMING: "此视频尚未开始",
-      NETWORK: "当前未连接网络",
-      VIDEO_SITES_OUTDATED: '视频支持需要更新',
-      SITE_JS_ENGINE_FAILED: "此手机无法读取 YouTube",
+      NETWORK: '未连接网络',
+      VIDEO_SITES_OUTDATED: '视频下载功能需要更新',
+      SITE_JS_ENGINE_FAILED: '这台设备无法读取 YouTube 视频',
       SITE_BLOCKS_READER: '此网站正在阻止 Maglev 访问',
-      PLAYLIST_EMPTY: '此播放列表没有可下载的内容',
-      LAN_ADDRESS: '此地址位于你的本地网络',
+      PLAYLIST_EMPTY: '此播放列表没有可下载的视频',
+      LAN_ADDRESS: '此地址位于本地网络',
       SITE_FAILED: "无法读取此视频",
     },
   },

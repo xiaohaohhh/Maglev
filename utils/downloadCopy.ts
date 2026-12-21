@@ -695,6 +695,7 @@ export function linkProblem(d: DownloadSnapshot): { title: string; body: string 
   if (d.linkNotKept === true) return { title: keptLinkCopy.title, body: keptLinkCopy.body };
   if (d.error?.code === 'AUTH_REQUIRED') return { title: '需要登录', body: AUTH_BODY };
   if (d.error?.code === 'LINK_REFUSED') return { title: '站点拒绝', body: LINK_REFUSED_TEXT };
+  if (d.error?.code === 'LINK_EXPIRED') return { title: '链接已失效', body: '此链接已过期，需要新链接才能继续。' };
   return { title: '链接已失效', body: d.error?.message || '服务器已不再接受此链接。' };
 }
 
