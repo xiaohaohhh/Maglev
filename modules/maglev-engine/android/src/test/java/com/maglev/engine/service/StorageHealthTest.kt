@@ -111,9 +111,9 @@ class StorageHealthTest {
     }
 
     @Test fun notificationCopy() {
-        assertEquals("Storage full · 1 download paused", StorageHealth.fullTitle(1))
-        assertEquals("Storage full · 3 downloads paused", StorageHealth.fullTitle(3))
-        assertEquals("SD card removed · 2 downloads paused", StorageHealth.removedTitle(2))
+        assertEquals("存储空间已满 · 1 个下载已暂停", StorageHealth.fullTitle(1))
+        assertEquals("存储空间已满 · 3 个下载已暂停", StorageHealth.fullTitle(3))
+        assertEquals("SD 卡已移除 · 2 个下载已暂停", StorageHealth.removedTitle(2))
     }
 
     @Test fun parsesSnapshotMap() {
@@ -147,11 +147,11 @@ class StorageHealthTest {
         assertFalse(ErrorNotice.shouldNotify("DOWNLOADING", "PAUSED", true, false))
 
     @Test fun errorCopyPerCode() {
-        assertEquals("Ubuntu stopped: Storage full.", ErrorNotice.title("Ubuntu", "DISK_FULL"))
-        assertEquals("Maglev can't write to this folder.", ErrorNotice.message("PERMISSION"))
-        assertEquals("Some files are missing.", ErrorNotice.message("FILES_MISSING"))
-        assertEquals("Can't reach anyone right now.", ErrorNotice.message("NETWORK"))
-        assertEquals("Something went wrong.", ErrorNotice.message("INTERNAL"))
-        assertEquals("Something went wrong.", ErrorNotice.message(null))
+        assertEquals("Ubuntu 已停止：存储空间已满。", ErrorNotice.title("Ubuntu", "DISK_FULL"))
+        assertEquals("Maglev 无法写入此文件夹。", ErrorNotice.message("PERMISSION"))
+        assertEquals("部分文件缺失。", ErrorNotice.message("FILES_MISSING"))
+        assertEquals("暂时无法连接任何节点。", ErrorNotice.message("NETWORK"))
+        assertEquals("出了点问题。", ErrorNotice.message("INTERNAL"))
+        assertEquals("出了点问题。", ErrorNotice.message(null))
     }
 }

@@ -34,9 +34,9 @@ class RestartEntryTest {
     @Test fun appOpenHasItsOwnCheck() = assertEquals(RestartPlan(false, false), plan(kind = RestartEntryKind.AppOpen))
 
     @Test fun reminderCopy() {
-        assertEquals("Tap to continue 1 download", RestartEntryPolicy.reminderTitle(1))
-        assertEquals("Tap to continue 3 downloads", RestartEntryPolicy.reminderTitle(3))
-        assertEquals("Tap to continue your downloads", RestartEntryPolicy.reminderTitle(RestartPolicy.UNKNOWN_COUNT))
+        assertEquals("点按继续 1 个下载", RestartEntryPolicy.reminderTitle(1))
+        assertEquals("点按继续 3 个下载", RestartEntryPolicy.reminderTitle(3))
+        assertEquals("点按继续下载", RestartEntryPolicy.reminderTitle(RestartPolicy.UNKNOWN_COUNT))
     }
 
     private val now = 10_000_000L

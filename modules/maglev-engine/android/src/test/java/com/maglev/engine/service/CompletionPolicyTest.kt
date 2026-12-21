@@ -90,7 +90,7 @@ class DownloadNoticeTextTest {
         assertEquals("3 个下载任务将自动继续", DownloadNoticeText.stateText(wifi))
         val vpn = TransferSummary(pausedByRules = 2, ruleReason = "vpn_required")
         assertEquals("已暂停，等待 VPN", DownloadNoticeText.stateTitle(vpn))
-        assertEquals("连接 VPN 后继续", DownloadNoticeText.stateText(vpn))
+        assertEquals("请连接 VPN 后继续", DownloadNoticeText.stateText(vpn))
     }
 
     @Test fun pausedByYouAndSeedingOnlyKeepTheirWords() {

@@ -20,7 +20,7 @@ class VideoSiteInfoTest {
         assertEquals("audio-140", info.options.last().id)
         assertEquals(9, info.options.size)
         assertEquals("1080p · 255 MB", VideoSiteInfo.line(p1080))
-        assertEquals("Audio only · 9.8 MB", VideoSiteInfo.line(info.options.last()))
+        assertEquals("仅音频 · 9.8 MB", VideoSiteInfo.line(info.options.last()))
         assertTrue(info.options.all { it.audioOnly || it.sizeExact })
         assertEquals(1080, VideoSiteInfo.pick(info, "1080p")?.height)
         assertEquals(2160, VideoSiteInfo.pick(info, "2160p")?.height)
@@ -108,7 +108,7 @@ class VideoSiteInfoTest {
         assertEquals("hls", o.stream)
         assertTrue(o.audioOnly)
         assertEquals(4_800_000L, o.estBytes)
-        assertEquals("Audio only · ~4.6 MB", VideoSiteInfo.line(o))
+        assertEquals("仅音频 · ~4.6 MB", VideoSiteInfo.line(o))
         val opts = VideoSiteInfo.addOptions(info, o, "https://soundcloud.com/forss/flickermood", null)
         assertEquals("https://soundcloud.com/", (opts["headers"] as Map<*, *>)["Referer"])
         assertTrue(opts["parts"] == null && opts["extractAudio"] == null)
@@ -201,11 +201,11 @@ class VideoSiteInfoTest {
         assertEquals(4843570L, x.options.first().estBytes)
         assertEquals("360p · ~4.6 MB", VideoSiteInfo.line(x.options.first()))
         // Taken out of a video: the number is the download, never plain.
-        assertEquals("Audio only · downloads ~1.7 MB", VideoSiteInfo.line(x.options.last()))
+        assertEquals("仅音频 · 下载 ~1.7 MB", VideoSiteInfo.line(x.options.last()))
         assertEquals(false, x.options.last().sizeExact)
         val ig = VideoSiteInfo.build(fixture("instagram"))
         // Unknown size is a dash, as the app shows it.
-        assertEquals("Video · —", VideoSiteInfo.line(ig.options.first()))
+        assertEquals("视频 · —", VideoSiteInfo.line(ig.options.first()))
         assertEquals("2,audio-extract-2", ig.options.joinToString(",") { it.id })
         assertEquals(true, VideoSiteInfo.addOptions(ig, ig.options.last(), "https://www.instagram.com/reel/a/", null)["extractAudio"])
         // One file saved as the site sent it is never rewritten, so it carries no tags to put in.
