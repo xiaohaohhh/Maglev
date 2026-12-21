@@ -13,7 +13,7 @@
 
 | 名称 | 职责 |
 | --- | --- |
-| `upstream` | `https://github.com/Kaos599/Maglev.git`，只用于 fetch，禁用 push。 |
+| `upstream` | `https://github.com/Kaos599/Maglev.git`，只用于 fetch，禁用 push；用 `git config remote.upstream.tagOpt --no-tags` 关闭自动抓取标签。 |
 | `main` | `upstream/main` 的干净镜像。 |
 | `zh-hans` | 汉化版主干。 |
 | `sync/vX.Y` | 从上游目标 Release tag 创建的临时迁移分支；补丁版使用完整版本号。 |
@@ -58,12 +58,12 @@
 
 ## 5. 同步步骤
 
-1. 执行 `git fetch upstream --tags`，核对目标是已正式发布的上游 Release。快进同步 `main`，从目标 tag 创建 `sync/vX.Y`，更新并核对 `l10n/upstream-base.json`。
+1. 执行 `git fetch upstream`，用只读的 `git ls-remote --tags upstream` 查找标签，并核对目标是已正式发布的上游 Release。附注标签使用 `^{}` 行给出的提交，轻量标签使用标签行给出的提交。快进同步 `main`，从核实过的上游提交创建 `sync/vX.Y`，更新并核对 `l10n/upstream-base.json`。若缺少该提交对象，可用 `git fetch --no-tags upstream <commit>` 单独获取，避免把上游标签写入本地 `refs/tags/`。
 2. 逐条应用 Layer A 的工程补丁。出现冲突时先报告影响文件与差异，待人工确认后继续。
 3. 运行 `l10n-apply.mjs` 回放已有译文，再用 `l10n-extract.mjs` 对新旧基线的变更文件生成 `l10n/diff-report.md`。
 4. 在本地翻译 `NEW`、`CHANGED`，更新 Layer C 与相关测试。待审清单突出 `high_risk` 和 `CHANGED`；人工确认后标为 `approved`，再次运行 `l10n-apply.mjs`。
 5. 运行 `l10n-check.mjs`、`node scripts/run-checks.js --no-models --quiet`、`npx tsc --noEmit` 和 `git diff --check`。涉及状态机或模型时另跑 `npm run models` 与 `npm run check`。记录各项结果，失败先修复。
-6. 推送同步分支，按需构建测试 APK 并完成真机冒烟。验证通过后合入 `zh-hans`，按发布规则打正式 tag 并发布。开始发布前核对上游 tag 与实际发布 ref，避免移动或覆盖已抓取的上游 tag；有重名冲突时暂停确认。
+6. 推送同步分支，按需构建测试 APK 并完成真机冒烟。验证通过后合入 `zh-hans`，按发布规则打正式 tag 并发布。推送前确认标签解引用后的提交与已推送的 `zh-hans` 最新提交一致；若 fork 远端已有同名标签且指向其他提交，暂停核实，禁止强推覆盖。
 
 ## 6. CI、签名与发布状态
 
