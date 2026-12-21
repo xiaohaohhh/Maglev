@@ -20,7 +20,7 @@ for (const e of entries) {
   byPage.get(e.page).entries.push(e);
 }
 
-const sortedPages = [...byPage.values()].sort((a, b) => a.pageTitle.localeCompare(b.pageTitle));
+const sortedPages = [...byPage.values()].sort((a, b) => a.pageTitle.localeCompare(b.pageTitle, 'zh-CN'));
 const outDir = path.join(DOCS_OUT, 'settings');
 fs.mkdirSync(outDir, { recursive: true });
 

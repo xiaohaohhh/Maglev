@@ -19,7 +19,7 @@ for (const h of hostsData.hosts) {
   if (h.music) entry.music = true;
 }
 
-const rows = [...byName.values()].sort((a, b) => a.name.localeCompare(b.name));
+const rows = [...byName.values()].sort((a, b) => a.name.localeCompare(b.name, 'en-US'));
 
 const lines = [
   '---',
