@@ -29,9 +29,6 @@ const splitsBlock = (abis) => `
             include ${abis.map((a) => `"${a}"`).join(', ')}
         }
     }
-    defaultConfig {
-        ndk { abiFilters ${abis.map((a) => `"${a}"`).join(', ')} }
-    }
 `;
 
 // One scheme for every output: versionCode = base * 10 + ABI digit. Split APKs get their ABI digit; the
@@ -102,6 +99,8 @@ function applyAbiSplits(src, abis = ['arm64-v8a', 'armeabi-v7a', 'x86_64'], labe
   return out + versionCodeBlock(label) + (label ? versionNameBlock(label) : '');
 }
 
+// React Native's finalizeDsl applies this list to ndk.abiFilters only when ABI splits are off (AAB).
+// Adding filters here as well would make AGP reject the APK configuration.
 /** Pure transform for gradle.properties entries (array of {type,key,value}). */
 function applyArchitectures(props, abis = ABIS) {
   const value = abis.join(',');

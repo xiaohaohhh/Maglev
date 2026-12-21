@@ -18,6 +18,17 @@ const arm64Only = applyAbiSplits(sample, ['arm64-v8a']);
 assert(arm64Only.includes('universalApk false'), 'a one-ABI build must not make a universal APK');
 assert(arm64Only.includes('include "arm64-v8a"'), 'a one-ABI build includes its ABI');
 assert(/enable !gradle\.startParameter\.taskNames\.any \{ it\.toLowerCase\(\)\.contains\("bundle"\) \}/.test(once), 'splits must be off for bundle tasks');
+for (const apk of [once, arm64Only]) {
+  assert(!/\babiFilters\b/.test(apk), 'APK splits must not also declare NDK ABI filters');
+}
+// Pin the installed React Native contract that filters bundles from reactNativeArchitectures.
+const rnGradle = require('path').dirname(require.resolve('@react-native/gradle-plugin/package.json'));
+const rnNdk = require('fs').readFileSync(require('path').join(rnGradle,
+  'react-native-gradle-plugin/src/main/kotlin/com/facebook/react/utils/NdkConfiguratorUtils.kt'), 'utf8');
+assert(
+  /val architectures = project\.getReactNativeArchitectures\(\)[\s\S]*?if \(architectures\.isNotEmpty\(\) && !ext\.splits\.abi\.isEnable\) \{\s*ext\.defaultConfig\.ndk\.abiFilters\.addAll\(architectures\)/.test(rnNdk),
+  'React Native must apply the selected AAB ABIs when splits are off',
+);
 for (const abi of ['arm64-v8a', 'armeabi-v7a', 'x86_64']) assert(once.includes(`"${abi}"`), abi);
 assert(!/"x86"/.test(once), 'x86 must not be present');
 assert(once.indexOf('splits {') < once.indexOf('defaultConfig'), 'splits inside android block');
