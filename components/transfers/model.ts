@@ -457,7 +457,7 @@ export function clearFinishedCopy(count: number): { title: string; body: string;
   return {
     title: `清除 ${count} 个已完成的传输任务？`,
     body: '仍在做种的任务会停止，并从列表移除。设备上的文件会保留。',
-    confirm: 'Clear',
+    confirm: '清除',
   };
 }
 

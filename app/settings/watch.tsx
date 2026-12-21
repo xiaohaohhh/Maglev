@@ -77,7 +77,7 @@ export default function WatchSettings() {
                 <Toggle
                   value={w.mobileData}
                   onValueChange={(mobileData) => updateWatchInStore(w.id, { mobileData })}
-                  accessibilityLabel={`${watchCopy.mobileData} for ${w.query}`}
+                  accessibilityLabel={watchCopy.mobileDataA11y(w.query)}
                 />
               }
             />

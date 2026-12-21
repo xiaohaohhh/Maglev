@@ -53,9 +53,9 @@ function ResultRowImpl({ name, category, sizeBytes, seeders, leechers, age, via,
   const narrow = useNarrowText();
   const size = sizeBytes ? formatBytes(sizeBytes) : '—';
   const kind = mediaKind({ name, category });
-  const seedWords = seeders === undefined ? 'seeders unknown' : `${seeders.toLocaleString('en-US')} seeding`;
-  const leechWords = leechers === undefined ? 'downloaders unknown' : `${leechers.toLocaleString('en-US')} downloading`;
-  const label = `${MEDIA_WORD[kind]}, ${size}, ${seedWords}, ${leechWords}${age ? `, uploaded ${age}` : ''}, via ${via}`;
+  const seedWords = seeders === undefined ? '分享人数未知' : `${seeders.toLocaleString('zh-CN')} 人分享`;
+  const leechWords = leechers === undefined ? '下载人数未知' : `${leechers.toLocaleString('zh-CN')} 人下载`;
+  const label = `${MEDIA_WORD[kind]}，${size}，${seedWords}，${leechWords}${age ? `，上传于 ${age}` : ''}，来源：${via}`;
   const badge = sharingBadge(seeders);
   // The whole card lights up while a finger is on it (same colour as a pressed ListRow), and stays lit while held.
   const [pressed, setPressed] = useState(false);

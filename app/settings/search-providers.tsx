@@ -218,7 +218,7 @@ export default function SearchProvidersSettings() {
                 key={p.id}
                 provider={p}
                 enabled
-                note="Tap ? to open the site once"
+                note="点按 ? 临时打开一次站点"
                 noteTone="accent"
                 first={i === 0}
                 onOpen={() => setOpenId(p.id)}

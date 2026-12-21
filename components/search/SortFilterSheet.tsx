@@ -9,14 +9,14 @@ import { SIZE_STOPS, hasSizeFilter, sizeLabel, stopLabel, stopsFor, toFilter, ty
 
 export type SortKey = 'best' | 'seeders' | 'newest' | 'size' | 'name';
 
-export const SORT_LABEL: Record<SortKey, string> = { best: '最佳匹配', seeders: '分享人数最多', newest: '最新添加', size: '最大', name: 'Name' };
+export const SORT_LABEL: Record<SortKey, string> = { best: '最佳匹配', seeders: '分享人数最多', newest: '最新添加', size: '最大', name: '名称' };
 export const SORT_ORDER: SortKey[] = ['best', 'seeders', 'newest', 'size', 'name'];
 const SORT_CAPTION: Record<SortKey, string> = {
-  best: 'Names with all your words first, then the most shared.',
-  seeders: 'Most people sharing first. Usually the fastest.',
-  newest: 'Most recently added first.',
-  size: 'Biggest files first.',
-  name: 'A to Z.',
+  best: '优先显示名称包含所有关键词的结果，再按分享人数排序。',
+  seeders: '优先显示分享人数较多的结果，通常下载更快。',
+  newest: '优先显示最近添加的结果。',
+  size: '优先显示体积较大的文件。',
+  name: '按名称从前到后排列。',
 };
 
 export interface SortFilterSheetProps {

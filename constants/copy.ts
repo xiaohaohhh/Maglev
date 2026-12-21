@@ -1508,6 +1508,7 @@ export const watchCopy = {
   alreadyNotice: '你已在追更它。',
   mobileData: '使用移动数据',
   mobileDataHint: '关闭表示仅限 Wi-Fi。',
+  mobileDataA11y: (query: string) => `追更“${query}”时使用移动数据`,
   pause: '暂停',
   resume: '继续',
   paused: '已暂停',
