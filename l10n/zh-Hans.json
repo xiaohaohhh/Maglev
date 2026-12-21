@@ -1,7 +1,7 @@
 {
   " ${n.already} already in Maglev.": {
     "zh": " Maglev 中已有 ${n.already} 项。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${n.already}"
@@ -9,7 +9,7 @@
   },
   " ${n.notAdded} couldn't be downloaded.": {
     "zh": " 有 ${n.notAdded} 项无法下载。",
-    "status": "needs_review",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${n.notAdded}"
@@ -47,7 +47,7 @@
   },
   " You picked 4K ${shown} ${count === 1 ? 'time' : 'times'}.": {
     "zh": "你选择了 ${shown} 次 4K。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${shown}"
@@ -119,13 +119,13 @@
   },
   "$s is limiting your account or connection for now. Try again later.": {
     "zh": "$s 暂时限制了你的账号或连接。请稍后重试。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "${(frac * 100).toFixed(1)} percent": {
     "zh": "${(frac * 100).toFixed(1)}%",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${(frac * 100).toFixed(1)}"
@@ -256,7 +256,7 @@
   },
   "${d} ${from}–${to} · ${n} finished${busiest ? ' · busiest' : ''}": {
     "zh": "${d} ${from}–${to} · 已完成 ${n} 项${busiest ? ' · busiest' : ''}",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${busiest ? ' · busiest' : ''}",
@@ -276,7 +276,7 @@
   },
   "${files} files": {
     "zh": "${files} 个文件",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${files}"
@@ -284,7 +284,7 @@
   },
   "${files} files · ${skipped} skipped": {
     "zh": "${files} 个文件 · 已跳过 ${skipped} 个",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${files}",
@@ -293,7 +293,7 @@
   },
   "${file}: found ${n} ${n === 1 ? 'link' : 'links'}": {
     "zh": "${file}：找到 ${n} 个链接",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${file}",
@@ -371,7 +371,7 @@
   },
   "${host} is on ${list}, a list of sites known for scams and malware.": {
     "zh": "${host} 位于 ${list}。该列表收录了已知涉及诈骗和恶意软件的站点。",
-    "status": "draft",
+    "status": "approved",
     "risk": "high_risk",
     "placeholders": [
       "${host}",
@@ -421,7 +421,7 @@
   },
   "${k} MB/s · ${shown} ${count === 1 ? 'download' : 'downloads'}": {
     "zh": "${k} MB/s · ${shown} 项下载",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${k}",
@@ -431,7 +431,7 @@
   },
   "${k} of ${n} files": {
     "zh": "${k}/${n} 个文件",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${k}",
@@ -440,7 +440,7 @@
   },
   "${k} of ${n} files${skipped > 0 ? ` · ${skipped} skipped` : ''}": {
     "zh": "${k}/${n} 个文件${skipped > 0 ? ` · ${skipped} skipped` : ''}",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${k}",
@@ -519,7 +519,7 @@
   },
   "${n.notAdded} couldn't be downloaded.": {
     "zh": "有 ${n.notAdded} 项无法下载。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${n.notAdded}"
@@ -527,7 +527,7 @@
   },
   "${name} app icon${selected ? ', selected' : ''}": {
     "zh": "${name}应用图标${selected ? ', selected' : ''}",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${name}",
@@ -650,7 +650,7 @@
   },
   "${n} downloads couldn't be restored because their links expired": {
     "zh": "有 ${n} 个下载任务的链接已过期，无法恢复",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${n}"
@@ -666,7 +666,7 @@
   },
   "${n} files": {
     "zh": "${n} 个文件",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${n}"
@@ -674,7 +674,7 @@
   },
   "${n} files already here": {
     "zh": "这里已有 ${n} 个文件",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${n}"
@@ -682,7 +682,7 @@
   },
   "${n} files are different": {
     "zh": "有 ${n} 个文件不一致",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${n}"
@@ -690,7 +690,7 @@
   },
   "${n} files missing": {
     "zh": "缺少 ${n} 个文件",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${n}"
@@ -789,7 +789,7 @@
   },
   "${n} of 5,000": {
     "zh": "${n}/5,000",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${n}"
@@ -837,7 +837,7 @@
   },
   "${n} titles": {
     "zh": "${n} 个标题",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${n}"
@@ -845,7 +845,7 @@
   },
   "${n} video ${n === 1 ? 'page is' : 'pages are'} read one at a time.": {
     "zh": "${n} 个视频页面将逐个读取。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${n}"
@@ -854,7 +854,7 @@
   },
   "${n} video downloads are being read and will show in Downloads when they are ready": {
     "zh": "正在读取 ${n} 个视频，准备好后会显示在下载列表中",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${n}"
@@ -969,7 +969,7 @@
   },
   "${s.notStarted} not started": {
     "zh": "${s.notStarted} 项未开始",
-    "status": "needs_review",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${s.notStarted}"
@@ -993,7 +993,7 @@
   },
   "${searchSources} ${searchSources === 1 ? 'source' : 'sources'} at once": {
     "zh": "同时搜索 ${searchSources} 个来源",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${searchSources}"
@@ -1091,7 +1091,7 @@
   },
   "${siteOr(site)} only shows this ${if (post) \"post\" else \"video\"} to people who are signed in.": {
     "zh": "${siteOr(site)} 仅向已登录的用户显示此${if (post) \"帖子\" else \"视频\"}。",
-    "status": "needs_review",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${if (post) \"帖子\" else \"视频\"}",
@@ -1126,7 +1126,7 @@
   },
   "${site} is limiting your account or connection for now.": {
     "zh": "${site} 暂时限制了你的账号或连接。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${site}"
@@ -1182,7 +1182,7 @@
   },
   "${size} ${more ? 'more' : 'less'} than ${what}${soFar ? ' so far' : ''}": {
     "zh": "${soFar ? '截至目前，' : ''}比${what}${more ? '多' : '少'} ${size}",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${more ? '多' : '少'}",
@@ -1278,7 +1278,7 @@
   },
   "${toName(count)} rules": {
     "zh": "${toName(count)} 条规则",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${toName(count)}"
@@ -1363,7 +1363,7 @@
   },
   "1 ${noun} added": {
     "zh": "已添加 1 项${noun}",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${noun}"
@@ -1371,7 +1371,7 @@
   },
   "1 couldn't be downloaded.": {
     "zh": "有 1 项无法下载。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -1384,7 +1384,7 @@
   },
   "1 download couldn't be restored because its link expired": {
     "zh": "有 1 个下载任务的链接已过期，无法恢复",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -1400,19 +1400,19 @@
   },
   "1 file": {
     "zh": "1 个文件",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "1 file already here": {
     "zh": "这里已有 1 个文件",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "1 file is different": {
     "zh": "有 1 个文件不一致",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -1430,19 +1430,19 @@
   },
   "1 rule": {
     "zh": "1 条规则",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "1 title": {
     "zh": "1 个标题",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "1 video download is being read and will show in Downloads when it is ready": {
     "zh": "正在读取 1 个视频，准备好后会显示在下载列表中",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -1575,7 +1575,7 @@
   },
   "A link to a video page": {
     "zh": "视频页面链接",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -1605,13 +1605,13 @@
   },
   "A rule picks which new items to download.": {
     "zh": "规则决定下载哪些新条目。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "A short card after a big update.": {
     "zh": "大版本更新后显示一张简短的介绍卡片。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -1696,7 +1696,7 @@
   },
   "Above the source, a file gets bigger, not better.": {
     "zh": "高于原始质量只会增大文件，不会改善音质。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -1762,7 +1762,7 @@
   },
   "Add ${n} ${n === 1 ? 'link' : 'links'}": {
     "zh": "添加 ${n} 个链接",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${n}"
@@ -1797,7 +1797,7 @@
   },
   "Add a feed in Feeds first, then make a rule here.": {
     "zh": "先在「订阅源」中添加订阅源，再到这里创建规则。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -1905,7 +1905,7 @@
   },
   "Add one to pause or limit speed at certain times.": {
     "zh": "添加计划，在指定时间暂停或限制速度。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -1959,7 +1959,7 @@
   },
   "Add to queue": {
     "zh": "加入队列",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -2015,7 +2015,7 @@
   },
   "Added ${added} of ${total}.": {
     "zh": "已添加 ${added}/${total} 项。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${added}",
@@ -2024,7 +2024,7 @@
   },
   "Added ${added} of ${total}. ${failed} couldn't be added.": {
     "zh": "已添加 ${added}/${total} 项。还有 ${failed} 项未能添加。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${added}",
@@ -2044,7 +2044,7 @@
   },
   "Added ${added} of ${total}.${already > 0 ? ` ${already} already in Maglev.` : ''}${notAdded > 0 ? ` ${notAdded} couldn't be downloaded.` : ''}": {
     "zh": "已添加 ${added}/${total} 项。${already > 0 ? `${already} 项已在 Maglev 中。` : ''}${notAdded > 0 ? `${notAdded} 项无法下载。` : ''}",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${added}",
@@ -2073,7 +2073,7 @@
   },
   "Added ${kept} of ${total} files. The rest couldn't be read.": {
     "zh": "已添加 ${kept}/${total} 个文件，其余文件无法读取。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${kept}",
@@ -2082,7 +2082,7 @@
   },
   "Added ${n.added} of ${n.total}. $couldnt": {
     "zh": "已添加 ${n.added}/${n.total} 项。$couldnt",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${n.added}",
@@ -2100,13 +2100,13 @@
   },
   "Added 1 $what.": {
     "zh": "已添加 1 个$what。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "Added 1 ${noun}.": {
     "zh": "已添加 1 个${noun}。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${noun}"
@@ -2114,7 +2114,7 @@
   },
   "Added all ${n.total} ${what}s.": {
     "zh": "已添加全部 ${n.total} 个${what}。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${n.total}",
@@ -2123,7 +2123,7 @@
   },
   "Added all ${n} ${noun}s.": {
     "zh": "已添加全部 ${n} 个${noun}。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${noun}",
@@ -2138,13 +2138,13 @@
   },
   "Added to Maglev": {
     "zh": "已添加到 Maglev",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "Added to Maglev. It starts when you open the app.": {
     "zh": "已添加到 Maglev，打开应用后开始下载。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -2162,7 +2162,7 @@
   },
   "Added to queue": {
     "zh": "已加入队列",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -2211,7 +2211,7 @@
   },
   "Adding ${done} of ${total}${noun ? ` ${noun}` : ''}": {
     "zh": "正在添加 ${done}/${total}${noun ? ` ${noun}` : ''}",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${done}",
@@ -2229,7 +2229,7 @@
   },
   "Adding ${total} ${noun}": {
     "zh": "正在添加 ${total} 个${noun}",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${noun}",
@@ -2238,7 +2238,7 @@
   },
   "Adding 1 ${noun === 'videos' ? 'video' : 'link'}": {
     "zh": "正在添加 1 个${noun === 'videos' ? '视频' : '链接'}",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${noun === 'videos' ? '视频' : '链接'}"
@@ -2247,13 +2247,13 @@
   },
   "Adding 1 link": {
     "zh": "正在添加 1 个链接",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "Adding 1 video": {
     "zh": "正在添加 1 个视频",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -2280,13 +2280,13 @@
   },
   "Adding to Maglev": {
     "zh": "正在添加到 Maglev",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "Adding to queue": {
     "zh": "正在加入队列",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -2298,13 +2298,13 @@
   },
   "Adding…": {
     "zh": "正在添加…",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "Address": {
     "zh": "地址",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -2316,7 +2316,7 @@
   },
   "Address, ${idleText}": {
     "zh": "地址栏，${idleText}",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${idleText}"
@@ -2324,7 +2324,7 @@
   },
   "Address, search or type an address": {
     "zh": "地址栏，搜索或输入网址",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -2426,19 +2426,19 @@
   },
   "Albums too.": {
     "zh": "也支持专辑。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "All": {
     "zh": "全部",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "All ${n} ${noun}s added": {
     "zh": "已添加全部 ${n} 个${noun}",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${noun}",
@@ -2477,13 +2477,13 @@
   },
   "All time": {
     "zh": "全部时间",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "Allow": {
     "zh": "允许",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -2545,7 +2545,7 @@
   },
   "Already adding this video": {
     "zh": "正在添加此视频",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -2565,13 +2565,13 @@
   },
   "Already in Maglev": {
     "zh": "已在 Maglev 中",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "Already in Transfers": {
     "zh": "已在传输列表中",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -2595,7 +2595,7 @@
   },
   "Also called ${entry.aka.join(', ')}": {
     "zh": "也称为 ${entry.aka.join(', ')}",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${entry.aka.join(', ')}"
@@ -2693,13 +2693,13 @@
   },
   "Android asks you to confirm the first update. After that, updates can install on their own.": {
     "zh": "首次更新时，Android 会要求你确认。此后，更新可自动安装。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "Android blocked the update. Tap to try again.": {
     "zh": "Android 阻止了更新。点按重试。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -2723,7 +2723,7 @@
   },
   "Android may stop downloads to save battery. Allow Maglev to keep running?": {
     "zh": "为节省电量，Android 可能会停止下载。允许 Maglev 在后台继续运行吗？",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -2957,7 +2957,7 @@
   },
   "Audio": {
     "zh": "音频",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -3149,7 +3149,7 @@
   },
   "Best": {
     "zh": "最高",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -3216,7 +3216,7 @@
   },
   "Block ads": {
     "zh": "拦截广告",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -3435,7 +3435,7 @@
   },
   "Books": {
     "zh": "图书",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -3754,7 +3754,7 @@
   },
   "Can't read YouTube on this phone": {
     "zh": "此手机无法读取 YouTube",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -3772,7 +3772,7 @@
   },
   "Can't use Maglev's browser": {
     "zh": "无法使用 Maglev 浏览器",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -3784,13 +3784,13 @@
   },
   "Cancel": {
     "zh": "取消",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "Canceled": {
     "zh": "已取消",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -3808,7 +3808,7 @@
   },
   "Change": {
     "zh": "更改",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -3850,7 +3850,7 @@
   },
   "Change in Settings": {
     "zh": "在设置中更改",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -3940,7 +3940,7 @@
   },
   "Changes when you leave Maglev.": {
     "zh": "离开 Maglev 时生效。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -3972,7 +3972,7 @@
   },
   "Check again": {
     "zh": "重新检查",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -4076,7 +4076,7 @@
   },
   "Checking": {
     "zh": "正在检查",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -4125,7 +4125,7 @@
   },
   "Checking the link…": {
     "zh": "正在检查链接…",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -4159,7 +4159,7 @@
   },
   "Checks can run a little late. Force-stopping Maglev pauses them.": {
     "zh": "检查可能会延迟。强行停止 Maglev 会暂停检查。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -4250,7 +4250,7 @@
   },
   "Choose songs": {
     "zh": "选择歌曲",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -4270,13 +4270,13 @@
   },
   "Choose videos": {
     "zh": "选择视频",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "Choose where to save": {
     "zh": "选择保存位置",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -4288,7 +4288,7 @@
   },
   "Choose which tabs show and their order.": {
     "zh": "选择要显示的标签页及其顺序。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -4300,7 +4300,7 @@
   },
   "Choose which videos to download.": {
     "zh": "选择要下载的视频。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -4330,7 +4330,7 @@
   },
   "Clear": {
     "zh": "清除",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -4348,7 +4348,7 @@
   },
   "Clear all saved folders?": {
     "zh": "清除所有已记住的文件夹？",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -4462,7 +4462,7 @@
   },
   "Clear slow start notes": {
     "zh": "清除启动缓慢记录",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -4498,7 +4498,7 @@
   },
   "Cleared ${n} saved folders.": {
     "zh": "已清除 ${n} 条文件夹记录。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${n}"
@@ -4506,7 +4506,7 @@
   },
   "Cleared 1 saved folder.": {
     "zh": "已清除 1 条文件夹记录。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -4524,7 +4524,7 @@
   },
   "Close": {
     "zh": "关闭",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -4698,7 +4698,7 @@
   },
   "Continue": {
     "zh": "继续",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -4740,7 +4740,7 @@
   },
   "Copied. Paste it into your bug report.": {
     "zh": "已复制，可以粘贴到问题报告中。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -4786,13 +4786,13 @@
   },
   "Copy details": {
     "zh": "复制详情",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "Copy failed for $label": {
     "zh": "无法复制 $label",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -4825,7 +4825,7 @@
   },
   "Copy slow start report": {
     "zh": "复制启动缓慢报告",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -4846,13 +4846,13 @@
   },
   "Could not download the torrent file.": {
     "zh": "无法下载种子文件。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "Could not read free space": {
     "zh": "无法读取剩余空间",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -4875,13 +4875,13 @@
   },
   "Couldn't add that. Try again.": {
     "zh": "无法添加，请重试。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "Couldn't add the trackers.": {
     "zh": "无法添加 Tracker。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -4969,13 +4969,13 @@
   },
   "Couldn't check the update again. Try again later.": {
     "zh": "无法重新检查更新，请稍后重试。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "Couldn't check this link": {
     "zh": "无法检查此链接",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -5267,13 +5267,13 @@
   },
   "Couldn't read this post": {
     "zh": "无法读取此帖子",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "Couldn't read this post. Try again.": {
     "zh": "无法读取此帖子，请重试。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -5291,7 +5291,7 @@
   },
   "Couldn't read this video": {
     "zh": "无法读取此视频",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -5349,7 +5349,7 @@
   },
   "Couldn't remove the tracker.": {
     "zh": "无法移除 Tracker。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -5370,7 +5370,7 @@
   },
   "Couldn't reset the download folder. Try again.": {
     "zh": "无法重置下载文件夹，请重试。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -5408,7 +5408,7 @@
   },
   "Couldn't save $label to your folder.": {
     "zh": "无法将 $label 保存到你的文件夹。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -5532,7 +5532,7 @@
   },
   "Couldn't start those. Try again.": {
     "zh": "无法开始这些任务，请重试。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -5580,7 +5580,7 @@
   },
   "Couldn't use your account": {
     "zh": "无法使用你的账号",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -5627,7 +5627,7 @@
   },
   "Cover, chapters and subtitles.": {
     "zh": "封面、章节和字幕。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -5806,7 +5806,7 @@
   },
   "Delete files from your phone?": {
     "zh": "要从手机中删除文件吗？",
-    "status": "draft",
+    "status": "approved",
     "risk": "high_risk",
     "placeholders": []
   },
@@ -5886,7 +5886,7 @@
   },
   "Didn't answer": {
     "zh": "未响应",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -5944,7 +5944,7 @@
   },
   "Dismiss": {
     "zh": "关闭",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -5986,7 +5986,7 @@
   },
   "Done": {
     "zh": "完成",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -6032,7 +6032,7 @@
   },
   "Download": {
     "zh": "下载",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -6046,7 +6046,7 @@
   },
   "Download ${n} ${n === 1 ? 'song' : 'songs'}": {
     "zh": "下载 ${n} 首歌曲",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${n}"
@@ -6055,7 +6055,7 @@
   },
   "Download ${n} ${n === 1 ? 'video' : 'videos'}": {
     "zh": "下载 ${n} 个视频",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${n}"
@@ -6076,13 +6076,13 @@
   },
   "Download almost any link": {
     "zh": "几乎任何链接都能下载",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "Download anyway": {
     "zh": "仍要下载",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -6106,13 +6106,13 @@
   },
   "Download folder": {
     "zh": "下载文件夹",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "Download folder updated.": {
     "zh": "下载文件夹已更新。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -6174,7 +6174,7 @@
   },
   "Download on mobile data?": {
     "zh": "使用移动数据下载？",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -6222,13 +6222,13 @@
   },
   "Download right away needs notifications. Turn them on in Settings.": {
     "zh": "立即下载需要通知权限。请在设置中开启通知。",
-    "status": "draft",
+    "status": "approved",
     "risk": "high_risk",
     "placeholders": []
   },
   "Download saves it as soon as it's read.": {
     "zh": "选择「下载」会在读取完成后立即保存。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -6252,7 +6252,7 @@
   },
   "Download the copied link": {
     "zh": "下载已复制的链接",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -6326,7 +6326,7 @@
   },
   "Downloaded": {
     "zh": "已下载",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -6347,7 +6347,7 @@
   },
   "Downloading": {
     "zh": "正在下载",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -6540,7 +6540,7 @@
   },
   "Each with its own bar, Pause and Cancel. Up to 5.": {
     "zh": "每项都有自己的进度条，可单独暂停或取消。最多 5 项。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -6608,7 +6608,7 @@
   },
   "Encrypts when the other side can. Unencrypted connections can still be spotted.": {
     "zh": "对方支持加密时才会加密。未加密的连接仍可能被发现。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -6775,7 +6775,7 @@
   },
   "Example: 01 - Title": {
     "zh": "示例：01 - 标题",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -6805,7 +6805,7 @@
   },
   "Experimental": {
     "zh": "实验功能",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -6849,7 +6849,7 @@
   },
   "Failed": {
     "zh": "失败",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -6867,7 +6867,7 @@
   },
   "Feed": {
     "zh": "订阅源",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -6957,7 +6957,7 @@
   },
   "File extension: ${probeExt}": {
     "zh": "文件扩展名：${probeExt}",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${probeExt}"
@@ -6965,7 +6965,7 @@
   },
   "File extension: ${siteExt}": {
     "zh": "文件扩展名：${siteExt}",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${siteExt}"
@@ -6991,7 +6991,7 @@
   },
   "File name lines": {
     "zh": "文件名行数",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -7061,7 +7061,7 @@
   },
   "Files missing": {
     "zh": "文件缺失",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -7099,7 +7099,7 @@
   },
   "Files · ${foundCount}": {
     "zh": "文件 · ${foundCount}",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${foundCount}"
@@ -7107,7 +7107,7 @@
   },
   "Files · ${n}": {
     "zh": "文件 · ${n}",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${n}"
@@ -7123,7 +7123,7 @@
   },
   "Files, ${foundCount} found": {
     "zh": "文件，找到 ${foundCount} 个",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${foundCount}"
@@ -7144,7 +7144,7 @@
   },
   "Filter": {
     "zh": "筛选",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -7264,7 +7264,7 @@
   },
   "Find videos on this page": {
     "zh": "查找此页面上的视频",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -7300,7 +7300,7 @@
   },
   "Finished": {
     "zh": "已完成",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -7318,7 +7318,7 @@
   },
   "Finished files are saved here. You can change it later in Settings.": {
     "zh": "下载完成的文件保存在这里。之后可以在设置中更改。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -7400,7 +7400,7 @@
   },
   "First on the list wins. Empty follows your phone.": {
     "zh": "优先使用列表中的第一项。留空则跟随手机设置。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -7442,7 +7442,7 @@
   },
   "Fixed-width titles, names and numbers.": {
     "zh": "标题、名称和数字使用等宽字体。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -7454,7 +7454,7 @@
   },
   "Floats over web pages. Hold and drag to move it. Files is always in the page's ⋮ menu too.": {
     "zh": "悬浮在网页上。长按拖动可移动。页面的 ⋮ 菜单中也始终可以打开「文件」。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -7479,7 +7479,7 @@
   },
   "Folders you picked for one download": {
     "zh": "为单个下载选过的文件夹",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -7557,7 +7557,7 @@
   },
   "For long names in a torrent's file list.": {
     "zh": "用于在种子的文件列表中显示较长的文件名。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -7593,7 +7593,7 @@
   },
   "Format": {
     "zh": "格式",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -7605,7 +7605,7 @@
   },
   "Found ${n} ${n === 1 ? 'link' : 'links'}": {
     "zh": "找到 ${n} 个链接",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${n}"
@@ -7673,7 +7673,7 @@
   },
   "Free up space": {
     "zh": "释放空间",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -7712,7 +7712,7 @@
   },
   "From": {
     "zh": "来源",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -7765,7 +7765,7 @@
   },
   "Full size, saved one after another.": {
     "zh": "按原始尺寸依次保存。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -7848,13 +7848,13 @@
   },
   "Get the playlist": {
     "zh": "下载播放列表",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "Get told when a new copy of a title shows up.": {
     "zh": "发现所关注作品的新资源时通知你。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -7888,7 +7888,7 @@
   },
   "Getting details…": {
     "zh": "正在获取详情…",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -7932,7 +7932,7 @@
   },
   "Getting video support ready…": {
     "zh": "正在准备视频下载功能…",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -8032,7 +8032,7 @@
   },
   "Grant access": {
     "zh": "授予访问权限",
-    "status": "draft",
+    "status": "approved",
     "risk": "high_risk",
     "placeholders": []
   },
@@ -8096,7 +8096,7 @@
   },
   "Hide": {
     "zh": "隐藏",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -8342,7 +8342,7 @@
   },
   "If the site has none or is slow, looks them up online by title, artist, album and length. Not for private videos.": {
     "zh": "如果网站没有提供这些信息或响应太慢，会根据标题、艺人、专辑和时长在线查找。私密视频不会查找。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -8384,7 +8384,7 @@
   },
   "Import your cookies file again": {
     "zh": "重新导入 Cookie 文件",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -8396,7 +8396,7 @@
   },
   "Imported cookies for ${n} ${n === 1 ? 'site' : 'sites'}.": {
     "zh": "已导入 ${n} 个网站的 Cookie。",
-    "status": "draft",
+    "status": "approved",
     "risk": "high_risk",
     "placeholders": [
       "${n}"
@@ -8477,7 +8477,7 @@
   },
   "Install": {
     "zh": "安装",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -8525,7 +8525,7 @@
   },
   "It doesn't hide what you download or your address from peers. Use a VPN for that.": {
     "zh": "这不会对 Peer 隐藏你的下载内容或地址。要隐藏这些信息，请使用 VPN。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -8586,7 +8586,7 @@
   },
   "It starts when you open the app.": {
     "zh": "打开应用后开始下载。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -8644,7 +8644,7 @@
   },
   "It's in Transfers.": {
     "zh": "可在传输列表中查看。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -8733,7 +8733,7 @@
   },
   "Keep running": {
     "zh": "继续运行",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -8751,7 +8751,7 @@
   },
   "Keep them": {
     "zh": "保留",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -8811,7 +8811,7 @@
   },
   "Know when it is done": {
     "zh": "下载完成时收到通知",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -8830,7 +8830,7 @@
   },
   "Large downloads can use a lot of your data plan.": {
     "zh": "下载大文件可能会消耗大量移动数据流量。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -9207,7 +9207,7 @@
   },
   "Looking for a video on this page…": {
     "zh": "正在查找此页面上的视频…",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -9368,7 +9368,7 @@
   },
   "Maglev can't save this from Snapchat": {
     "zh": "Maglev 无法保存这项 Snapchat 内容",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -9386,13 +9386,13 @@
   },
   "Maglev can't save this video": {
     "zh": "Maglev 无法保存此视频",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "Maglev can't save to your download folder": {
     "zh": "Maglev 无法保存到你的下载文件夹",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -9410,13 +9410,13 @@
   },
   "Maglev connection test": {
     "zh": "Maglev 连接测试",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "Maglev couldn't bring this link back after it closed. Paste it again, or a fresh one, to carry on from where it stopped.": {
     "zh": "Maglev 关闭后无法恢复此链接。重新粘贴原链接或新链接，即可从中断处继续。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -9470,7 +9470,7 @@
   },
   "Maglev couldn't start. Open the app and try again.": {
     "zh": "Maglev 无法启动。打开应用后重试。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -9509,13 +9509,13 @@
   },
   "Maglev doesn't read video from addresses on your own network.": {
     "zh": "Maglev 不会读取局域网地址中的视频。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "Maglev forgets these folders. Your files stay where they are.": {
     "zh": "Maglev 将清除这些文件夹的记录。你的文件会保留在原处。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -9559,7 +9559,7 @@
   },
   "Maglev keeps trying for a little longer. You can also open it in Maglev's browser.": {
     "zh": "Maglev 还会再尝试一会儿。你也可以在 Maglev 浏览器中打开此链接。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -9643,7 +9643,7 @@
   },
   "Maglev tells you when a download finishes, and shows progress while it runs in the background.": {
     "zh": "下载完成时，Maglev 会通知你；后台下载时也会显示进度。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -9656,7 +9656,7 @@
   },
   "Maglev was shut down": {
     "zh": "Maglev 已退出",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -9696,7 +9696,7 @@
   },
   "Maglev's browser can't share its sign-in on this phone.": {
     "zh": "在此手机上，Maglev 浏览器无法共享登录状态。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -9728,7 +9728,7 @@
   },
   "Magnet link": {
     "zh": "磁力链接",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -9758,7 +9758,7 @@
   },
   "Magnets, torrent files and file links from other apps start at once, with all their files. With a default debrid service, magnets go there instead. Web pages still ask.": {
     "zh": "从其他应用分享的磁力链接、种子文件和文件链接会立即下载其中的全部文件。设置了默认 Debrid 服务后，磁力链接会交给该服务处理。分享网页时仍会询问。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -9842,7 +9842,7 @@
   },
   "Message bar, ${n} ${n === 1 ? 'item' : 'items'}. ${line}": {
     "zh": "消息栏，${n} 条消息。${line}",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${line}",
@@ -10040,7 +10040,7 @@
   },
   "More options": {
     "zh": "更多选项",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -10217,7 +10217,7 @@
   },
   "Name found files after the page": {
     "zh": "用网页标题命名找到的文件",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -10280,7 +10280,7 @@
   },
   "Needs your account": {
     "zh": "需要登录账号",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -10322,7 +10322,7 @@
   },
   "Never encrypts. Some peers won't connect.": {
     "zh": "始终不加密。部分 Peer 将无法连接。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -10455,13 +10455,13 @@
   },
   "No": {
     "zh": "否",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "No access to this folder": {
     "zh": "无法访问此文件夹",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -10529,7 +10529,7 @@
   },
   "No feeds followed": {
     "zh": "尚未关注任何订阅源",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -10577,7 +10577,7 @@
   },
   "No history or tabs kept. Cookies are cleared when you leave. Site storage and third-party cookies can stay.": {
     "zh": "不会保留浏览记录或标签页。离开时会清除 Cookie。网站存储的数据和第三方 Cookie 可能仍会保留。",
-    "status": "needs_review",
+    "status": "approved",
     "risk": "high_risk",
     "placeholders": []
   },
@@ -10595,7 +10595,7 @@
   },
   "No language found": {
     "zh": "未找到语言",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -10615,7 +10615,7 @@
   },
   "No link in what you shared": {
     "zh": "分享的内容中没有链接",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -10627,7 +10627,7 @@
   },
   "No matches": {
     "zh": "没有匹配结果",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -10705,7 +10705,7 @@
   },
   "No rules yet": {
     "zh": "暂无规则",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -10723,7 +10723,7 @@
   },
   "No saved folders yet": {
     "zh": "暂无保存的文件夹",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -10785,7 +10785,7 @@
   },
   "No source that's on covers ${category}.": {
     "zh": "当前启用的来源均不支持${category}。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${category}"
@@ -10799,7 +10799,7 @@
   },
   "No sources on": {
     "zh": "未启用任何来源",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -10842,7 +10842,7 @@
   },
   "No video Maglev can read here": {
     "zh": "这里没有 Maglev 能读取的视频",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -10861,7 +10861,7 @@
   },
   "No video in this post": {
     "zh": "这条帖子没有视频",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -10965,7 +10965,7 @@
   },
   "Not enough space for this video": {
     "zh": "存储空间不足，无法下载此视频",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -11012,7 +11012,7 @@
   },
   "Not enough space. Free up ${shortfall} to download this.${othersPending ? ' Your other downloads are using the rest.' : ''}": {
     "zh": "存储空间不足。请释放 ${shortfall} 空间以下载此内容。${othersPending ? ' Your other downloads are using the rest.' : ''}",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${othersPending ? ' Your other downloads are using the rest.' : ''}",
@@ -11033,13 +11033,13 @@
   },
   "Not in your cookies file": {
     "zh": "Cookie 文件中没有该站点的信息",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "Not now": {
     "zh": "暂不",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -11051,13 +11051,13 @@
   },
   "Not started": {
     "zh": "未开始",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "Not started · ${n}": {
     "zh": "未开始 · ${n}",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${n}"
@@ -11083,7 +11083,7 @@
   },
   "Not watching anything": {
     "zh": "尚未追踪任何内容",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -11095,13 +11095,13 @@
   },
   "Nothing covers this": {
     "zh": "没有来源支持此内容",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "Nothing downloaded ${period}": {
     "zh": "${period}没有下载记录",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${period}"
@@ -11175,7 +11175,7 @@
   },
   "Nothing to download in this playlist": {
     "zh": "此播放列表没有可下载的内容",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -11214,7 +11214,7 @@
   },
   "Number": {
     "zh": "数量",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -11238,7 +11238,7 @@
   },
   "Off": {
     "zh": "关闭",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -11268,7 +11268,7 @@
   },
   "Off: a copy found only on a risky source opens in Search first, with its warning.": {
     "zh": "关闭后，如果仅在有风险的来源中找到资源，Maglev 会先在搜索页打开并显示警告。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -11298,7 +11298,7 @@
   },
   "Off: stops after 3 tries.": {
     "zh": "关闭后，尝试 3 次便停止。",
-    "status": "needs_review",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -11350,7 +11350,7 @@
   },
   "On this phone, signing in only lasts until you leave the browser.": {
     "zh": "在这部手机上，登录状态仅保留到你离开浏览器为止。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -11368,7 +11368,7 @@
   },
   "On · ${n}": {
     "zh": "已开启 · ${n}",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${n}"
@@ -11384,7 +11384,7 @@
   },
   "Once a day on Wi-Fi.": {
     "zh": "连接 Wi-Fi 时每天检查一次。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -11396,13 +11396,13 @@
   },
   "Once a day.": {
     "zh": "每天一次。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "One account works with many AI models. You sign in on openrouter.ai, then paste the code it shows you.": {
     "zh": "一个账号可使用多种 AI 模型。请先在 openrouter.ai 登录，然后粘贴页面上显示的代码。",
-    "status": "needs_review",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -11426,7 +11426,7 @@
   },
   "One notification and one bar for everything.": {
     "zh": "用一条通知和一个进度条显示所有下载。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -11550,7 +11550,7 @@
   },
   "Only new downloads. Files you have stay where they are.": {
     "zh": "仅对新下载生效。现有文件保留在原位置。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -11568,7 +11568,7 @@
   },
   "Only the first ${limit.toLocaleString('en-US')} of ${picked.toLocaleString('en-US')} songs are added at once. Pick the rest again afterwards.": {
     "zh": "一次最多添加 ${limit.toLocaleString('en-US')} 首，你选了 ${picked.toLocaleString('en-US')} 首。之后请重新选择剩余的歌曲。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${limit.toLocaleString('en-US')}",
@@ -11577,7 +11577,7 @@
   },
   "Only the first ${limit.toLocaleString('en-US')} of ${picked.toLocaleString('en-US')} videos are added at once. Pick the rest again afterwards.": {
     "zh": "一次最多添加 ${limit.toLocaleString('en-US')} 个，你选了 ${picked.toLocaleString('en-US')} 个。之后请重新选择剩余的视频。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${limit.toLocaleString('en-US')}",
@@ -11619,7 +11619,7 @@
   },
   "Open": {
     "zh": "打开",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -11732,7 +11732,7 @@
   },
   "Open Feeds": {
     "zh": "打开订阅",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -11909,7 +11909,7 @@
   },
   "Open cookies file": {
     "zh": "打开 Cookie 文件",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -11951,13 +11951,13 @@
   },
   "Open in Maglev": {
     "zh": "在 Maglev 中打开",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "Open in Maglev's browser": {
     "zh": "在 Maglev 浏览器中打开",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -12018,7 +12018,7 @@
   },
   "Open settings": {
     "zh": "打开设置",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -12179,7 +12179,7 @@
   },
   "Opens Maglev's browser. Come back here when you're done.": {
     "zh": "将打开 Maglev 浏览器。完成后请回到这里。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -12233,7 +12233,7 @@
   },
   "Opens the secure version of a site first, and falls back to http if it fails.": {
     "zh": "优先通过 HTTPS 打开网站，失败后改用 HTTP。",
-    "status": "needs_review",
+    "status": "approved",
     "risk": "high_risk",
     "placeholders": []
   },
@@ -12260,13 +12260,13 @@
   },
   "Or the closest one below it.": {
     "zh": "没有时选择低于且最接近该画质的选项。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "Or the closest one below it. Picks a normal (SDR) version when there is one.": {
     "zh": "没有时选择低于且最接近该画质的选项。有普通（SDR）版本时优先选择。",
-    "status": "needs_review",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -12278,7 +12278,7 @@
   },
   "Original": {
     "zh": "原始格式",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -12300,7 +12300,7 @@
   },
   "Original keeps the site's file. M4A and MP3 play everywhere.": {
     "zh": "原始格式会保留网站提供的文件。M4A 和 MP3 兼容大多数播放器。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -12406,7 +12406,7 @@
   },
   "Pages load with ads and trackers.": {
     "zh": "打开网页时会加载广告和跟踪器。",
-    "status": "needs_review",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -12436,7 +12436,7 @@
   },
   "Part of a playlist": {
     "zh": "来自播放列表",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -12492,7 +12492,7 @@
   },
   "Paste a link to a video page, or share it to Maglev. Maglev lists the qualities and you pick one. Some sites may fail.": {
     "zh": "粘贴视频页面链接，或将链接分享到 Maglev。Maglev 会列出画质供你选择。部分网站可能无法下载。",
-    "status": "needs_review",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -12516,7 +12516,7 @@
   },
   "Paste another link": {
     "zh": "粘贴其他链接",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -12558,13 +12558,13 @@
   },
   "Paste the link again": {
     "zh": "重新粘贴链接",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "Paste the link again to continue": {
     "zh": "重新粘贴链接以继续",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -12590,13 +12590,13 @@
   },
   "Pause": {
     "zh": "暂停",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "Pause all": {
     "zh": "全部暂停",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -12638,7 +12638,7 @@
   },
   "Paused": {
     "zh": "已暂停",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -12667,7 +12667,7 @@
   },
   "Paused: phone storage is almost full": {
     "zh": "已暂停：手机存储空间即将用尽",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -12766,7 +12766,7 @@
   },
   "Photo": {
     "zh": "照片",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -12813,7 +12813,7 @@
   },
   "Photos full size, videos at their best, saved one after another.": {
     "zh": "逐个保存原尺寸照片和最高画质的视频。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -12886,7 +12886,7 @@
   },
   "Pick a folder from More when you add a download. Maglev keeps your last ones here.": {
     "zh": "添加下载时，在「更多」中选择文件夹。Maglev 会在这里保留最近选过的文件夹。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -12898,13 +12898,13 @@
   },
   "Pick a quality": {
     "zh": "选择画质",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "Pick a quality or tap Download.": {
     "zh": "选择画质或点按「下载」。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -12958,7 +12958,7 @@
   },
   "Pick another one.": {
     "zh": "请选择其他选项。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -13036,7 +13036,7 @@
   },
   "Pick the folder again in Storage settings.": {
     "zh": "请在存储设置中重新选择文件夹。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -13103,7 +13103,7 @@
   },
   "Pixel titles, like an old terminal.": {
     "zh": "像素风标题，仿老式终端。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -13262,7 +13262,7 @@
   },
   "Pop-ups never open.": {
     "zh": "不打开任何弹出窗口。",
-    "status": "needs_review",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -13298,7 +13298,7 @@
   },
   "Port, encryption, proxy, peer finding and blocked addresses.": {
     "zh": "端口、加密、代理、Peer 发现和已屏蔽的地址。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -13311,7 +13311,7 @@
   },
   "Position ${n} of ${total}": {
     "zh": "位置 ${n}/${total}",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${n}",
@@ -13410,7 +13410,7 @@
   },
   "Private browsing is on": {
     "zh": "已开启无痕浏览",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -13600,7 +13600,7 @@
   },
   "Read this video": {
     "zh": "读取此视频",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -13620,13 +13620,13 @@
   },
   "Reading the playlist…": {
     "zh": "正在读取播放列表…",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "Reading the video…": {
     "zh": "正在读取视频…",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -13798,7 +13798,7 @@
   },
   "Remove": {
     "zh": "移除",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -13812,7 +13812,7 @@
   },
   "Remove ${removing?.name ?? 'feed'}?": {
     "zh": "移除 ${removing?.name ?? '订阅源'}？",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${removing?.name ?? '订阅源'}"
@@ -13855,7 +13855,7 @@
   },
   "Remove and delete ${n} ${n === 1 ? 'item' : 'items'}": {
     "zh": "移除并删除 ${n} 项",
-    "status": "draft",
+    "status": "approved",
     "risk": "high_risk",
     "placeholders": [
       "${n}"
@@ -13864,7 +13864,7 @@
   },
   "Remove and delete files": {
     "zh": "移除并删除文件",
-    "status": "draft",
+    "status": "approved",
     "risk": "high_risk",
     "placeholders": []
   },
@@ -13959,7 +13959,7 @@
   },
   "Removed ${count} ${count === 1 ? 'item' : 'items'}.": {
     "zh": "已移除 ${count} 项。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${count}"
@@ -14050,7 +14050,7 @@
   },
   "Removing a folder only takes it off this list. Your files stay where they are.": {
     "zh": "移除文件夹只会将它从此列表中移除，文件仍保留在原位置。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -14094,7 +14094,7 @@
   },
   "Reorder tabs": {
     "zh": "调整标签页顺序",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -14118,7 +14118,7 @@
   },
   "Report a bug": {
     "zh": "报告问题",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -14218,7 +14218,7 @@
   },
   "Restored. Some folder names weren't valid, so ${defaults.join(', ')} went back to their defaults.": {
     "zh": "已恢复。部分文件夹名称无效，${defaults.join(', ')} 已恢复为默认值。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${defaults.join(', ')}"
@@ -14256,7 +14256,7 @@
   },
   "Resume": {
     "zh": "继续",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -14268,7 +14268,7 @@
   },
   "Resume all": {
     "zh": "全部继续",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -14349,13 +14349,13 @@
   },
   "Retry with no limit": {
     "zh": "无限重试",
-    "status": "needs_review",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "Review ${n} ${n === 1 ? 'link' : 'links'}": {
     "zh": "查看 ${n} 个链接",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${n}"
@@ -14384,7 +14384,7 @@
   },
   "Risky source: ${risky.join(', ')}": {
     "zh": "有风险的来源：${risky.join(', ')}",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${risky.join(', ')}"
@@ -14545,7 +14545,7 @@
   },
   "Save extras in the video": {
     "zh": "将附加内容保存到视频中",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -14599,13 +14599,13 @@
   },
   "Save this one from Maglev's browser": {
     "zh": "从 Maglev 浏览器保存此内容",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "Save to": {
     "zh": "保存到",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -14633,7 +14633,7 @@
   },
   "Saved": {
     "zh": "已保存",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -14645,7 +14645,7 @@
   },
   "Saved folders": {
     "zh": "已保存的文件夹",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -14723,13 +14723,13 @@
   },
   "Saves lyrics with the song.": {
     "zh": "保存歌曲时一并保存歌词。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "Saves to": {
     "zh": "保存位置",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -14819,7 +14819,7 @@
   },
   "Search for a title and tap Watch.": {
     "zh": "搜索标题并点按「追踪」。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -14855,13 +14855,13 @@
   },
   "Search many sources at once, find videos in the browser, and follow feeds for new releases.": {
     "zh": "同时搜索多个来源，在浏览器中查找视频，或关注订阅源获取最新发布的内容。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "Search or type an address": {
     "zh": "搜索或输入网址",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -15087,7 +15087,7 @@
   },
   "Select several files": {
     "zh": "选择多个文件",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -15302,7 +15302,7 @@
   },
   "Share it to Maglev, or paste it here. Torrents work too.": {
     "zh": "将链接分享到 Maglev，或直接粘贴到这里。也支持 Torrent。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -15338,7 +15338,7 @@
   },
   "Share or paste a song, album or playlist link from YouTube Music, SoundCloud, Bandcamp, Audiomack or JioSaavn. It saves as audio. For an album or playlist, tick the songs you want.": {
     "zh": "分享或粘贴来自 YouTube Music、SoundCloud、Bandcamp、Audiomack 或 JioSaavn 的歌曲、专辑或播放列表链接，即可保存为音频。下载专辑或播放列表时，可勾选想保存的歌曲。",
-    "status": "needs_review",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -15356,7 +15356,7 @@
   },
   "Share until I have uploaded this many times the size": {
     "zh": "上传到文件大小的指定倍数后停止",
-    "status": "needs_review",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -15416,7 +15416,7 @@
   },
   "Show": {
     "zh": "显示",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -15442,7 +15442,7 @@
   },
   "Show Files button": {
     "zh": "显示「文件」按钮",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -15472,13 +15472,13 @@
   },
   "Show details": {
     "zh": "显示详情",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "Show file options": {
     "zh": "显示文件选项",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -15766,7 +15766,7 @@
   },
   "Sign in with another account": {
     "zh": "使用其他账号登录",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -15842,7 +15842,7 @@
   },
   "Signs you out of sites and resets site checks passed in Search.": {
     "zh": "退出所有网站的登录状态，并重置在搜索中已通过的网站验证。",
-    "status": "needs_review",
+    "status": "approved",
     "risk": "high_risk",
     "placeholders": []
   },
@@ -15892,7 +15892,7 @@
   },
   "Sites with blocking off. Remove one to block it again.": {
     "zh": "这些网站已关闭拦截。从列表中移除某个网站即可重新拦截。",
-    "status": "needs_review",
+    "status": "approved",
     "risk": "high_risk",
     "placeholders": []
   },
@@ -15928,7 +15928,7 @@
   },
   "Size unknown": {
     "zh": "大小未知",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -16006,7 +16006,7 @@
   },
   "Skips peers that can't encrypt. Some torrents may find no one.": {
     "zh": "跳过不支持加密的 Peer。部分 Torrent 可能找不到可连接的 Peer。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -16030,7 +16030,7 @@
   },
   "Smallest": {
     "zh": "最小",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -16054,7 +16054,7 @@
   },
   "Smooth and easy to read.": {
     "zh": "字形平滑，易于阅读。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -16066,13 +16066,13 @@
   },
   "Snapchat isn't working right now. Maglev updates its video reader on its own, so try again later.": {
     "zh": "暂时无法读取 Snapchat。Maglev 会自动更新视频读取组件，请稍后重试。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "Snapchat stories and profiles can't be saved.": {
     "zh": "无法保存 Snapchat 快拍和个人主页。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -16108,7 +16108,7 @@
   },
   "Some video links can fail. If this one does,": {
     "zh": "部分视频链接可能下载失败。若此链接无法下载，",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -16126,7 +16126,7 @@
   },
   "Something went wrong on the site's side. Try again.": {
     "zh": "网站出错了，请重试。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -16355,7 +16355,7 @@
   },
   "Start": {
     "zh": "开始",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -16367,7 +16367,7 @@
   },
   "Start all ${n} downloads that have not started": {
     "zh": "开始全部 ${n} 个尚未开始的下载",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${n}"
@@ -16435,13 +16435,13 @@
   },
   "Start shared links right away": {
     "zh": "立即下载分享的链接",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "Start the 1 download that has not started": {
     "zh": "开始这 1 个尚未开始的下载",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -16580,7 +16580,7 @@
   },
   "Still reading. Some sites take a while.": {
     "zh": "仍在读取。部分网站需要多等一会儿。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -16605,7 +16605,7 @@
   },
   "Stop Maglev": {
     "zh": "停止 Maglev",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -16617,13 +16617,13 @@
   },
   "Stop a stuck torrent after": {
     "zh": "Torrent 停滞多久后停止",
-    "status": "needs_review",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "Stop adding": {
     "zh": "停止添加",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -16719,7 +16719,7 @@
   },
   "Stopped. Added ${added} of ${total}.${already > 0 ? ` ${already} already in Maglev.` : ''}": {
     "zh": "已停止。已添加 ${added}/${total} 项。${already > 0 ? ` ${already} already in Maglev.` : ''}",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${added}",
@@ -16801,7 +16801,7 @@
   },
   "Storage full. Added ${added} of ${total}.${already > 0 ? ` ${already} already in Maglev.` : ''}": {
     "zh": "存储空间已满。已添加 ${added}/${total} 项。${already > 0 ? ` ${already} already in Maglev.` : ''}",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${added}",
@@ -16811,13 +16811,13 @@
   },
   "Storage settings": {
     "zh": "存储设置",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "Storage was removed": {
     "zh": "存储设备已移除",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -16861,7 +16861,7 @@
   },
   "Subtitles": {
     "zh": "字幕",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -16964,7 +16964,7 @@
   },
   "System follows your phone.": {
     "zh": "选择「跟随系统」时使用手机的设置。",
-    "status": "needs_review",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -16988,7 +16988,7 @@
   },
   "Taller sizes won't play on this phone": {
     "zh": "分辨率更高的视频无法在这部手机上播放",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -17090,7 +17090,7 @@
   },
   "Tells every site you visit. Some only see it on pages you open yourself.": {
     "zh": "向你访问的每个网站发送此信号。有些网站只会在你亲自打开页面时收到。",
-    "status": "needs_review",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -17121,7 +17121,7 @@
   },
   "Test this download's connection": {
     "zh": "测试此下载的连接",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -17214,13 +17214,13 @@
   },
   "That link is not valid.": {
     "zh": "此链接无效。",
-    "status": "needs_review",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "That link sent Maglev to a device on your own network or to this phone, so it was not followed.": {
     "zh": "此链接将 Maglev 指向本地网络中的设备或这部手机，因此 Maglev 没有继续访问。",
-    "status": "needs_review",
+    "status": "approved",
     "risk": "high_risk",
     "placeholders": []
   },
@@ -17292,7 +17292,7 @@
   },
   "The app isn't ready": {
     "zh": "应用尚未就绪",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -17334,7 +17334,7 @@
   },
   "The card still opens until notifications are on.": {
     "zh": "开启通知前，仍会打开下载卡片。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -17348,7 +17348,7 @@
   },
   "The cookies file you imported has nothing for ${site ?: \"this site\"}.": {
     "zh": "你导入的 Cookie 文件中没有 ${site ?: \"此网站\"} 的信息。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${site ?: \"此网站\"}"
@@ -17357,7 +17357,7 @@
   },
   "The day your plan renews, from 1 to 31.": {
     "zh": "套餐续期的日期，可填 1 到 31。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -17403,7 +17403,7 @@
   },
   "The engine is not running": {
     "zh": "下载引擎未运行",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -17439,7 +17439,7 @@
   },
   "The folder was moved or deleted, or access was removed.": {
     "zh": "文件夹已移动或删除，或者访问权限已被撤销。",
-    "status": "draft",
+    "status": "approved",
     "risk": "high_risk",
     "placeholders": []
   },
@@ -17503,7 +17503,7 @@
   },
   "The newest video reader didn't run on this phone, so Maglev kept the one that works.": {
     "zh": "最新版视频读取组件无法在这部手机上运行，Maglev 保留了可用的版本。",
-    "status": "needs_review",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -17561,7 +17561,7 @@
   },
   "The server is busy": {
     "zh": "服务器繁忙",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -17573,7 +17573,7 @@
   },
   "The server took too long to answer.": {
     "zh": "服务器响应超时。",
-    "status": "needs_review",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -17648,7 +17648,7 @@
   },
   "The sites your downloads came from. Torrents have no site and are left out.": {
     "zh": "显示下载来源网站。不统计没有来源网站的 Torrent。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -17688,7 +17688,7 @@
   },
   "The test failed": {
     "zh": "测试失败",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -17719,7 +17719,7 @@
   },
   "The video reader is up to date${version ? ` (${version})` : ''}": {
     "zh": "视频读取组件已是最新版本${version ? ` (${version})` : ''}",
-    "status": "needs_review",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${version ? ` (${version})` : ''}"
@@ -17752,7 +17752,7 @@
   },
   "There's no video in this post. Open it in Maglev's browser to see it.": {
     "zh": "这条帖子没有视频。可在 Maglev 浏览器中查看帖子。",
-    "status": "needs_review",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -17788,7 +17788,7 @@
   },
   "This address is on your own network": {
     "zh": "此地址位于你的本地网络",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -17867,13 +17867,13 @@
   },
   "This is a live stream": {
     "zh": "这是直播",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "This is a web page, not a file": {
     "zh": "此链接指向网页，不是文件",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -17932,7 +17932,7 @@
   },
   "This link is a playlist": {
     "zh": "此链接指向播放列表",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -18004,7 +18004,7 @@
   },
   "This phone's player can't play this format.": {
     "zh": "这部手机的播放器不支持此格式。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -18045,7 +18045,7 @@
   },
   "This removes ${count} ${count === 1 ? 'item' : 'items'} and deletes ${size} from your phone. There is no undo.": {
     "zh": "将移除 ${count} 个任务，并从手机中删除 ${size} 的文件。此操作无法撤销。",
-    "status": "draft",
+    "status": "approved",
     "risk": "high_risk",
     "placeholders": [
       "${count}",
@@ -18055,7 +18055,7 @@
   },
   "This removes every recorded download, day and month. Your downloaded files stay. This can't be undone.": {
     "zh": "将清除所有下载统计，包括每日和每月记录。已下载的文件会保留。此操作无法撤销。",
-    "status": "draft",
+    "status": "approved",
     "risk": "high_risk",
     "placeholders": []
   },
@@ -18098,7 +18098,7 @@
   },
   "This site is blocking Maglev": {
     "zh": "此网站正在阻止 Maglev 访问",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -18110,13 +18110,13 @@
   },
   "This site is taking too long": {
     "zh": "此网站响应超时",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "This site isn't letting Maglev read this page right now. Open it in Maglev's browser instead.": {
     "zh": "此网站暂不允许 Maglev 读取该页面，请改用 Maglev 浏览器打开。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -18218,7 +18218,7 @@
   },
   "This update can't install on this phone.": {
     "zh": "此更新无法在这部手机上安装。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -18264,13 +18264,13 @@
   },
   "This video hasn't started yet": {
     "zh": "此视频尚未开始",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "This video is locked": {
     "zh": "此视频受访问限制",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -18288,7 +18288,7 @@
   },
   "This video isn't available": {
     "zh": "此视频不可用",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -18392,7 +18392,7 @@
   },
   "To install updates, allow Maglev to install apps.": {
     "zh": "要安装更新，请允许 Maglev 安装应用。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -18467,7 +18467,7 @@
   },
   "Too many videos for now": {
     "zh": "当前待处理的视频过多",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -18514,7 +18514,7 @@
   },
   "Top sites": {
     "zh": "主要来源网站",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -18544,7 +18544,7 @@
   },
   "TorBox Free doesn't work in apps. A paid plan does.": {
     "zh": "TorBox 免费套餐不支持在应用内使用，付费套餐支持。",
-    "status": "needs_review",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -18556,7 +18556,7 @@
   },
   "Torrent file": {
     "zh": "Torrent 文件",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -18620,7 +18620,7 @@
   },
   "Total speed and Pause all, above Transfers.": {
     "zh": "在传输列表上方显示总速度和「全部暂停」。",
-    "status": "needs_review",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -18695,7 +18695,7 @@
   },
   "Try Snapchat again later": {
     "zh": "请稍后重试 Snapchat",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -18719,7 +18719,7 @@
   },
   "Try again": {
     "zh": "重试",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -18753,19 +18753,19 @@
   },
   "Try again once it's out.": {
     "zh": "请在发布后重试。",
-    "status": "needs_review",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "Try again with my account": {
     "zh": "使用我的账号重试",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "Try again, or open it in Maglev's browser.": {
     "zh": "请重试，或在 Maglev 浏览器中打开。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -18856,7 +18856,7 @@
   },
   "Turn it off and new files show in gallery apps at once. Older ones can take a while to appear.": {
     "zh": "关闭后，新文件会立即显示在相册应用中。旧文件可能需要等一会儿才会出现。",
-    "status": "needs_review",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -18880,7 +18880,7 @@
   },
   "Turn off private browsing to use your account. On this phone, turning it off also signs you out of every site in Maglev's browser.": {
     "zh": "请关闭无痕浏览以使用你的账号。在这部手机上，关闭无痕浏览也会退出 Maglev 浏览器中所有已登录的网站。",
-    "status": "needs_review",
+    "status": "approved",
     "risk": "high_risk",
     "placeholders": []
   },
@@ -18934,7 +18934,7 @@
   },
   "Turn on a source below.": {
     "zh": "请在下方启用一个来源。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -19053,7 +19053,7 @@
   },
   "Undo": {
     "zh": "撤销",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -19201,7 +19201,7 @@
   },
   "Update automatically": {
     "zh": "自动更新",
-    "status": "needs_review",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -19225,7 +19225,7 @@
   },
   "Update now": {
     "zh": "立即更新",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -19243,7 +19243,7 @@
   },
   "Update the video reader automatically": {
     "zh": "自动更新视频读取组件",
-    "status": "needs_review",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -19263,7 +19263,7 @@
   },
   "Updated the video reader to ${version ?? 'the newest version'}": {
     "zh": "已将视频读取组件更新到 ${version ?? '最新版本'}",
-    "status": "needs_review",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${version ?? '最新版本'}"
@@ -19292,7 +19292,7 @@
   },
   "Updates": {
     "zh": "更新",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -19420,7 +19420,7 @@
   },
   "Use a cookies file": {
     "zh": "使用 Cookie 文件",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -19486,7 +19486,7 @@
   },
   "Use https when possible": {
     "zh": "尽可能使用 HTTPS",
-    "status": "needs_review",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -19585,7 +19585,7 @@
   },
   "Used only when a video needs it, for that site only. The downloader gets a copy of your sign-in, deleted after.": {
     "zh": "仅在视频需要登录时使用，且只用于对应的网站。下载器会取得一份登录信息副本，用完后删除。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -19627,7 +19627,7 @@
   },
   "Uses more battery. Stops at your limit, while roaming and on a VPN.": {
     "zh": "会消耗更多电量。达到你设置的上限、处于漫游状态或连接 VPN 时会停止。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -19639,19 +19639,19 @@
   },
   "Uses the settings below. Playlists still open the card.": {
     "zh": "使用下方设置。播放列表仍会打开下载卡片。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "Using the default download folder.": {
     "zh": "正在使用默认下载文件夹。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "Using your account for lots of downloads can get it limited or banned by YouTube.": {
     "zh": "使用你的账号大量下载，可能导致 YouTube 限制或封禁你的账号。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -19710,7 +19710,7 @@
   },
   "Version ${version ?? 'built in'} · ${checked ? `checked ${checked}` : 'not checked yet'}": {
     "zh": "版本 ${version ?? '内置'} · ${checked ? `上次检查 ${checked}` : '尚未检查'}",
-    "status": "needs_review",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${checked ? `上次检查 ${checked}` : '尚未检查'}",
@@ -19726,13 +19726,13 @@
   },
   "Video": {
     "zh": "视频",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "Video ${position}": {
     "zh": "视频 ${position}",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${position}"
@@ -19740,7 +19740,7 @@
   },
   "Video and audio under 1 MB, images under 50 KB.": {
     "zh": "视频和音频小于 1 MB，图片小于 50 KB。",
-    "status": "needs_review",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -19790,7 +19790,7 @@
   },
   "Video quality is Ask each time, so the card still opens.": {
     "zh": "视频画质设为「每次询问」，因此仍会打开下载卡片。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -19802,7 +19802,7 @@
   },
   "Video reader": {
     "zh": "视频读取组件",
-    "status": "needs_review",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -19820,13 +19820,13 @@
   },
   "Video sites aren't available": {
     "zh": "视频网站功能不可用",
-    "status": "needs_review",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "Video sites aren't available in this build.": {
     "zh": "此版本不支持视频网站功能。",
-    "status": "needs_review",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -19850,25 +19850,25 @@
   },
   "Video stream parts at once": {
     "zh": "同时下载的视频片段数",
-    "status": "needs_review",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "Video support": {
     "zh": "视频支持",
-    "status": "needs_review",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "Video support needs an update": {
     "zh": "视频支持需要更新",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "Video support still runs the version that came with the app, and sites refuse it. Maglev gets the new one by itself on Wi-Fi, or tap Update now.": {
     "zh": "视频读取组件仍在使用应用自带的版本，网站已拒绝访问。Maglev 会在连接 Wi-Fi 时自动获取新版，你也可以点按「立即更新」。",
-    "status": "needs_review",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -19924,7 +19924,7 @@
   },
   "Waiting": {
     "zh": "等待中",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -19954,7 +19954,7 @@
   },
   "Waiting for Wi-Fi": {
     "zh": "等待 Wi-Fi",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -20035,7 +20035,7 @@
   },
   "Watch": {
     "zh": "追踪",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -20065,7 +20065,7 @@
   },
   "Watches": {
     "zh": "追踪",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -20091,7 +20091,7 @@
   },
   "Web pages open in Maglev's browser. File and video links open a download card.": {
     "zh": "网页会在 Maglev 浏览器中打开。文件和视频链接会打开下载卡片。",
-    "status": "needs_review",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -20175,7 +20175,7 @@
   },
   "What you copied isn't a link.": {
     "zh": "复制的内容不是链接。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -20207,13 +20207,13 @@
   },
   "When a download finishes, its building goes up": {
     "zh": "每完成一个下载，就会建起一栋楼",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "When a file's own name means nothing.": {
     "zh": "适用于文件原名无法说明内容的情况。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -20333,7 +20333,7 @@
   },
   "Without signing in, you get 5 downloads a day.": {
     "zh": "未登录时，每天可下载 5 次。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -20363,7 +20363,7 @@
   },
   "Yes": {
     "zh": "是",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -20435,7 +20435,7 @@
   },
   "You chose Ask each time for video quality. To download without this card, pick a quality in Settings › Video sites.": {
     "zh": "视频画质已设为「每次询问」。如需跳过此卡片，请前往「设置 › 视频网站」选择画质。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -20474,7 +20474,7 @@
   },
   "You'll get ${n} photos": {
     "zh": "将保存 ${n} 张照片",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${n}"
@@ -20482,7 +20482,7 @@
   },
   "You'll get ${photos === 1 ? '1 photo' : `${photos} photos`}": {
     "zh": "将保存照片：${photos === 1 ? '1 photo' : `${photos} photos`}",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${photos === 1 ? '1 photo' : `${photos} photos`}"
@@ -20490,7 +20490,7 @@
   },
   "You'll get ${photos === 1 ? '1 photo' : `${photos} photos`} and ${videos === 1 ? '1 video' : `${videos} videos`}": {
     "zh": "将保存照片和视频：${photos === 1 ? '1 photo' : `${photos} photos`}、${videos === 1 ? '1 video' : `${videos} videos`}",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${photos === 1 ? '1 photo' : `${photos} photos`}",
@@ -20499,7 +20499,7 @@
   },
   "You'll get ${videos === 1 ? '1 video' : `${videos} videos`}": {
     "zh": "将保存视频：${videos === 1 ? '1 video' : `${videos} videos`}",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${videos === 1 ? '1 video' : `${videos} videos`}"
@@ -20507,7 +20507,7 @@
   },
   "You'll get 1 photo": {
     "zh": "将保存 1 张照片",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -20530,7 +20530,7 @@
   },
   "You'll get the photo": {
     "zh": "将保存这张照片",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -20561,7 +20561,7 @@
   },
   "You're offline": {
     "zh": "当前未连接网络",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -20609,7 +20609,7 @@
   },
   "YouTube blocked it": {
     "zh": "YouTube 拒绝了请求",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -20628,13 +20628,13 @@
   },
   "YouTube is limiting your account or connection for up to an hour. Try again later.": {
     "zh": "YouTube 正在限制你的账号或连接，最长可能持续一小时。请稍后重试。",
-    "status": "needs_review",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "YouTube needs a part of Maglev that doesn't run on this phone. Reinstalling Maglev may fix it.": {
     "zh": "YouTube 所需的 Maglev 组件无法在这部手机上运行。重新安装 Maglev 可能解决此问题。",
-    "status": "needs_review",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -20723,7 +20723,7 @@
   },
   "Your account can't watch this": {
     "zh": "你的账号无法观看此内容",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -20754,7 +20754,7 @@
   },
   "Your folder couldn't hold all of $label, so it stays on the phone.": {
     "zh": "所选文件夹无法保存完整的 $label，文件仍保留在手机上。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -20800,7 +20800,7 @@
   },
   "Your network settings block this download right now.": {
     "zh": "当前网络设置阻止了此下载。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -21023,7 +21023,7 @@
   },
   "app/(tabs)/settings.tsx::/FunctionDeclaration:NeedsAttention[0]/Block[0]/FirstStatement[3]/VariableDeclarationList[0]/VariableDeclaration:attention[0]/CallExpression[0]/ArrowFunction[0]/Block[0]/IfStatement[3]/Block[0]/ExpressionStatement[0]/CallExpression[0]/JsxSelfClosingElement:Banner[0]/JsxAttributes[0]/JsxAttribute:actionLabel[0]/StringLiteral[0]/jsx-attribute::Grant access": {
     "zh": "授予访问权限",
-    "status": "draft",
+    "status": "approved",
     "risk": "high_risk",
     "placeholders": []
   },
@@ -21447,7 +21447,7 @@
   },
   "app/settings/assistant.tsx::/FunctionDeclaration:AssistantSettings[0]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxElement:SettingsPage[0]/JsxElement:Card[0]/JsxSelfClosingElement:ListRow[0]/JsxAttributes[0]/JsxAttribute:subtitle[0]/StringLiteral[0]/jsx-attribute::Adds an Assistant tab. Nothing is sent while it's off.": {
     "zh": "添加「助手」标签页。关闭时不会发送任何内容。",
-    "status": "draft",
+    "status": "approved",
     "risk": "high_risk",
     "placeholders": []
   },
@@ -21489,13 +21489,13 @@
   },
   "app/settings/interface.tsx::/FunctionDeclaration:InterfaceSettings[0]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxElement:SettingsPage[0]/JsxElement:Card[0]/JsxSelfClosingElement:ChipGroup[0]/JsxAttributes[0]/JsxAttribute:caption[0]/StringLiteral[0]/jsx-attribute::For long names in Transfers.": {
     "zh": "适用于「传输」中的长名称。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "app/settings/interface.tsx::/FunctionDeclaration:InterfaceSettings[0]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxElement:SettingsPage[0]/JsxElement:Card[0]/JsxSelfClosingElement:ListRow[2]/JsxAttributes[0]/JsxAttribute:subtitle[0]/StringLiteral[0]/jsx-attribute::In Transfers. Files are kept.": {
     "zh": "仅影响「传输」列表，文件会保留。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -21537,7 +21537,7 @@
   },
   "app/settings/storage.tsx::/FirstStatement[0]/VariableDeclarationList[0]/VariableDeclaration:hideCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:subtitle[0]/StringLiteral[0]/copy-field::Gallery apps won't list Maglev's downloads.": {
     "zh": "图库应用不会显示 Maglev 下载的文件。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -21579,7 +21579,7 @@
   },
   "app/settings/video-sites.tsx::/FunctionDeclaration:VideoSitesSettings[0]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxElement:SettingsPage[0]/JsxElement:Card[1]/JsxSelfClosingElement:ChipGroup[0]/JsxAttributes[0]/JsxAttribute:caption[0]/StringLiteral[0]/jsx-attribute::Music sites always start on Audio.": {
     "zh": "音乐网站始终默认选择「音频」。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -21591,7 +21591,7 @@
   },
   "app/settings/video-sites.tsx::/FunctionDeclaration:VideoSitesSettings[0]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxElement:SettingsPage[0]/JsxElement:Card[3]/JsxSelfClosingElement:ChipGroup[0]/JsxAttributes[0]/JsxAttribute:caption[0]/StringLiteral[0]/jsx-attribute::For videos with more than one. Falls back to the original.": {
     "zh": "适用于有多条音轨的视频。找不到所选语言时，使用原始音轨。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -21975,7 +21975,7 @@
   },
   "components/detail/TorrentMoreSheet.tsx::/FunctionDeclaration:TorrentMoreSheet[0]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxElement:Sheet[0]/JsxSelfClosingElement:IconActionRow[0]/JsxAttributes[0]/JsxAttribute:actions[0]/JsxExpression[0]/ArrayLiteralExpression[0]/ObjectLiteralExpression[1]/PropertyAssignment:label[0]/StringLiteral[0]/copy-field::Copy magnet": {
     "zh": "复制磁力链接",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -22157,7 +22157,7 @@
   },
   "components/detail/sheets.tsx::remove-data::Deletes ${formatBytes(bytes)} from your phone and stops downloading ${count === 1 ? 'it' : 'them'}. Other files keep going.": {
     "zh": "将从手机中删除 ${formatBytes(bytes)} 的数据，并停止下载所选文件。其他文件将继续下载。",
-    "status": "draft",
+    "status": "approved",
     "risk": "high_risk",
     "placeholders": [
       "${formatBytes(bytes)}"
@@ -22361,25 +22361,25 @@
   },
   "components/settings/DensitySheet.tsx::/FunctionDeclaration:DensitySheet[0]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxElement:Sheet[0]/JsxOpeningElement:Sheet[0]/JsxAttributes[0]/JsxAttribute:subtitle[0]/StringLiteral[0]/jsx-attribute::How much a download's page shows.": {
     "zh": "选择下载详情页显示多少信息。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "components/settings/PartsSection.tsx::/FunctionDeclaration:PartsSection[0]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxElement:Card[0]/JsxSelfClosingElement:SliderSetting[0]/JsxAttributes[0]/JsxAttribute:caption[0]/StringLiteral[0]/jsx-attribute::More can be faster. Some servers allow only one.": {
     "zh": "增加分段数可能加快下载速度。有些服务器只允许单段下载。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "components/settings/PartsSection.tsx::/FunctionDeclaration:PartsSection[0]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxElement:Card[0]/JsxSelfClosingElement:SliderSetting[1]/JsxAttributes[0]/JsxAttribute:caption[0]/StringLiteral[0]/jsx-attribute::For videos saved from sites. Faster on a fast connection. Uses more memory.": {
     "zh": "适用于从网站下载的视频。在高速网络下可以加快下载，但会占用更多内存。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "components/settings/QueueSection.tsx::/FunctionDeclaration:QueueSection[0]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxFragment[0]/JsxElement:Card[0]/JsxSelfClosingElement:ChipGroup[0]/JsxAttributes[0]/JsxAttribute:caption[0]/StringLiteral[0]/jsx-attribute::It frees its place in the queue and is tried again every hour. Or tap Keep trying.": {
     "zh": "任务会让出队列位置，此后每小时重试一次。也可以点「继续尝试」。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -22397,13 +22397,13 @@
   },
   "components/settings/VideoSiteUpdates.tsx::/FunctionDeclaration:VideoSiteUpdates[0]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxFragment[0]/JsxElement:Card[0]/JsxSelfClosingElement:ListRow[2]/JsxAttributes[0]/JsxAttribute:accessory[0]/JsxExpression[0]/JsxSelfClosingElement:Button[0]/JsxAttributes[0]/JsxAttribute:accessibilityLabel[0]/StringLiteral[0]/jsx-attribute::Check now: Video reader": {
     "zh": "立即检查视频读取组件",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "components/subtitles/MultiSubtitleSheet.tsx::subtitle-language-a11y::Change subtitle languages": {
     "zh": "更改字幕语言",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [],
     "sourceOnly": true
@@ -22658,67 +22658,67 @@
   },
   "constants/aboutCopy.ts::/FirstStatement[5]/VariableDeclarationList[0]/VariableDeclaration:aboutExtrasCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:licence[0]/ObjectLiteralExpression[0]/PropertyAssignment:hint[0]/StringLiteral[0]/copy-field::Opens the license page": {
     "zh": "打开许可证页面",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "constants/aboutCopy.ts::/FirstStatement[5]/VariableDeclarationList[0]/VariableDeclaration:aboutExtrasCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:licence[0]/ObjectLiteralExpression[0]/PropertyAssignment:title[0]/StringLiteral[0]/copy-field::Open-source license": {
     "zh": "开源许可证",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "constants/aboutCopy.ts::/FirstStatement[5]/VariableDeclarationList[0]/VariableDeclaration:aboutExtrasCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:licences[0]/ObjectLiteralExpression[0]/PropertyAssignment:builtWith[0]/StringLiteral[0]/copy-object::Built with": {
     "zh": "使用的开源项目",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "constants/aboutCopy.ts::/FirstStatement[5]/VariableDeclarationList[0]/VariableDeclaration:aboutExtrasCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:licences[0]/ObjectLiteralExpression[0]/PropertyAssignment:intro[0]/StringLiteral[0]/copy-object::Maglev is free software under the GNU General Public License v3.0.": {
     "zh": "Maglev 是按 GNU 通用公共许可证 v3.0 发布的自由软件。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "constants/aboutCopy.ts::/FirstStatement[5]/VariableDeclarationList[0]/VariableDeclaration:aboutExtrasCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:licences[0]/ObjectLiteralExpression[0]/PropertyAssignment:readHint[0]/StringLiteral[0]/copy-object::Opens the license text on GitHub": {
     "zh": "在 GitHub 上打开许可证全文",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "constants/aboutCopy.ts::/FirstStatement[5]/VariableDeclarationList[0]/VariableDeclaration:aboutExtrasCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:licences[0]/ObjectLiteralExpression[0]/PropertyAssignment:read[0]/StringLiteral[0]/copy-object::Read the license": {
     "zh": "查看许可证",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "constants/aboutCopy.ts::/FirstStatement[5]/VariableDeclarationList[0]/VariableDeclaration:aboutExtrasCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:licences[0]/ObjectLiteralExpression[0]/PropertyAssignment:rowHint[0]/StringLiteral[0]/copy-object::Opens the project page": {
     "zh": "打开项目页面",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "constants/aboutCopy.ts::/FirstStatement[5]/VariableDeclarationList[0]/VariableDeclaration:aboutExtrasCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:licences[0]/ObjectLiteralExpression[0]/PropertyAssignment:title[0]/StringLiteral[0]/copy-field::Licenses": {
     "zh": "许可证",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "constants/aboutCopy.ts::/FirstStatement[5]/VariableDeclarationList[0]/VariableDeclaration:aboutExtrasCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:notes[0]/ObjectLiteralExpression[0]/PropertyAssignment:noneTitle[0]/StringLiteral[0]/copy-field::No release notes": {
     "zh": "暂无版本说明",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "constants/aboutCopy.ts::/FirstStatement[5]/VariableDeclarationList[0]/VariableDeclaration:aboutExtrasCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:notes[0]/ObjectLiteralExpression[0]/PropertyAssignment:none[0]/StringLiteral[0]/copy-object::There are no notes for this version.": {
     "zh": "此版本没有说明。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "constants/aboutCopy.ts::/FirstStatement[5]/VariableDeclarationList[0]/VariableDeclaration:aboutExtrasCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:releaseNotesFor[0]/ArrowFunction[0]/TemplateExpression[0]/copy-object::Release notes for ${version}": {
     "zh": "${version} 版本说明",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${version}"
@@ -22726,7 +22726,7 @@
   },
   "constants/aboutCopy.ts::/FirstStatement[5]/VariableDeclarationList[0]/VariableDeclaration:aboutExtrasCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:releaseNotes[0]/StringLiteral[0]/copy-object::Release notes": {
     "zh": "版本说明",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -22774,7 +22774,7 @@
   },
   "constants/browserSettingsCopy.ts::/FirstStatement[2]/VariableDeclarationList[0]/VariableDeclaration:browserSettingsCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:general[0]/ObjectLiteralExpression[0]/PropertyAssignment:openLinksDefaultNote[0]/StringLiteral[0]/copy-object::Maglev is your default browser.": {
     "zh": "Maglev 是你的默认浏览器。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -22816,7 +22816,7 @@
   },
   "constants/browserSettingsCopy.ts::/FirstStatement[2]/VariableDeclarationList[0]/VariableDeclaration:browserSettingsCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:siteRules[0]/ObjectLiteralExpression[0]/PropertyAssignment:addDestinationHint[0]/ArrowFunction[0]/TemplateExpression[0]/copy-object::Let ${host} send you to this address.": {
     "zh": "允许 ${host} 将你跳转到此地址。",
-    "status": "draft",
+    "status": "approved",
     "risk": "high_risk",
     "placeholders": [
       "${host}"
@@ -22842,13 +22842,13 @@
   },
   "constants/clipboardCopy.ts::/FirstStatement[0]/VariableDeclarationList[0]/VariableDeclaration:clipboardCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:settingSubtitle[0]/StringLiteral[0]/copy-object::Maglev reads the clipboard when you open it. Android 12+ shows a notice.": {
     "zh": "打开 Maglev 时，它会读取剪贴板。Android 12 及以上版本会显示提示。",
-    "status": "draft",
+    "status": "approved",
     "risk": "high_risk",
     "placeholders": []
   },
   "constants/clipboardCopy.ts::/FirstStatement[0]/VariableDeclarationList[0]/VariableDeclaration:clipboardCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:settingTitle[0]/StringLiteral[0]/copy-field::Ask about copied links": {
     "zh": "复制链接后询问",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -22932,7 +22932,7 @@
   },
   "constants/copy.ts::/FirstStatement[20]/VariableDeclarationList[0]/VariableDeclaration:saveToCard[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:missingBody[0]/StringLiteral[0]/copy-field::The folder was moved or deleted, or access was removed.": {
     "zh": "文件夹已移动或删除，或者访问权限已被撤销。",
-    "status": "draft",
+    "status": "approved",
     "risk": "high_risk",
     "placeholders": []
   },
@@ -23076,67 +23076,67 @@
   },
   "constants/copy.ts::/FirstStatement[23]/VariableDeclarationList[0]/VariableDeclaration:onboarding[0]/ObjectLiteralExpression[0]/PropertyAssignment:background[0]/ObjectLiteralExpression[0]/PropertyAssignment:body[0]/StringLiteral[0]/copy-field::Android may stop downloads to save battery. Allow Maglev to keep running?": {
     "zh": "Android 可能会为节省电量而停止下载。是否允许 Maglev 保持后台运行？",
-    "status": "draft",
+    "status": "approved",
     "risk": "high_risk",
     "placeholders": []
   },
   "constants/copy.ts::/FirstStatement[23]/VariableDeclarationList[0]/VariableDeclaration:onboarding[0]/ObjectLiteralExpression[0]/PropertyAssignment:background[0]/ObjectLiteralExpression[0]/PropertyAssignment:title[0]/StringLiteral[0]/copy-field::Keep running": {
     "zh": "保持后台运行",
-    "status": "draft",
+    "status": "approved",
     "risk": "high_risk",
     "placeholders": []
   },
   "constants/copy.ts::/FirstStatement[23]/VariableDeclarationList[0]/VariableDeclaration:onboarding[0]/ObjectLiteralExpression[0]/PropertyAssignment:folder[0]/ObjectLiteralExpression[0]/PropertyAssignment:body[0]/StringLiteral[0]/copy-field::Finished files are saved here. You can change it later in Settings.": {
     "zh": "下载完成的文件会保存在这里。之后可以在设置中更改。",
-    "status": "draft",
+    "status": "approved",
     "risk": "high_risk",
     "placeholders": []
   },
   "constants/copy.ts::/FirstStatement[23]/VariableDeclarationList[0]/VariableDeclaration:onboarding[0]/ObjectLiteralExpression[0]/PropertyAssignment:folder[0]/ObjectLiteralExpression[0]/PropertyAssignment:title[0]/StringLiteral[0]/copy-field::Download folder": {
     "zh": "下载文件夹",
-    "status": "draft",
+    "status": "approved",
     "risk": "high_risk",
     "placeholders": []
   },
   "constants/copy.ts::/FirstStatement[23]/VariableDeclarationList[0]/VariableDeclaration:onboarding[0]/ObjectLiteralExpression[0]/PropertyAssignment:mobileData[0]/ObjectLiteralExpression[0]/PropertyAssignment:body[0]/StringLiteral[0]/copy-field::Large downloads can use a lot of your data plan.": {
     "zh": "下载大文件可能会消耗大量移动数据。",
-    "status": "draft",
+    "status": "approved",
     "risk": "high_risk",
     "placeholders": []
   },
   "constants/copy.ts::/FirstStatement[23]/VariableDeclarationList[0]/VariableDeclaration:onboarding[0]/ObjectLiteralExpression[0]/PropertyAssignment:mobileData[0]/ObjectLiteralExpression[0]/PropertyAssignment:title[0]/StringLiteral[0]/copy-field::Download on mobile data?": {
     "zh": "使用移动数据下载？",
-    "status": "draft",
+    "status": "approved",
     "risk": "high_risk",
     "placeholders": []
   },
   "constants/copy.ts::/FirstStatement[23]/VariableDeclarationList[0]/VariableDeclaration:onboarding[0]/ObjectLiteralExpression[0]/PropertyAssignment:notifications[0]/ObjectLiteralExpression[0]/PropertyAssignment:body[0]/StringLiteral[0]/copy-field::Maglev tells you when a download finishes, and shows progress while it runs in the background.": {
     "zh": "Maglev 会在下载完成时提醒你，也会在后台下载时显示进度。",
-    "status": "draft",
+    "status": "approved",
     "risk": "high_risk",
     "placeholders": []
   },
   "constants/copy.ts::/FirstStatement[23]/VariableDeclarationList[0]/VariableDeclaration:onboarding[0]/ObjectLiteralExpression[0]/PropertyAssignment:notifications[0]/ObjectLiteralExpression[0]/PropertyAssignment:title[0]/StringLiteral[0]/copy-field::Know when it is done": {
     "zh": "接收下载完成提醒",
-    "status": "draft",
+    "status": "approved",
     "risk": "high_risk",
     "placeholders": []
   },
   "constants/copy.ts::/FirstStatement[23]/VariableDeclarationList[0]/VariableDeclaration:onboarding[0]/ObjectLiteralExpression[0]/PropertyAssignment:welcome[0]/ObjectLiteralExpression[0]/PropertyAssignment:body[0]/StringLiteral[0]/copy-field::Share it to Maglev, or paste it here. Torrents work too.": {
     "zh": "将链接分享给 Maglev，或粘贴到这里。也支持种子。",
-    "status": "draft",
+    "status": "approved",
     "risk": "high_risk",
     "placeholders": []
   },
   "constants/copy.ts::/FirstStatement[23]/VariableDeclarationList[0]/VariableDeclaration:onboarding[0]/ObjectLiteralExpression[0]/PropertyAssignment:welcome[0]/ObjectLiteralExpression[0]/PropertyAssignment:detail[0]/StringLiteral[0]/copy-field::Search many sources at once, find videos in the browser, and follow feeds for new releases.": {
     "zh": "同时搜索多个来源，在浏览器中查找视频，或通过订阅源追踪更新。",
-    "status": "draft",
+    "status": "approved",
     "risk": "high_risk",
     "placeholders": []
   },
   "constants/copy.ts::/FirstStatement[23]/VariableDeclarationList[0]/VariableDeclaration:onboarding[0]/ObjectLiteralExpression[0]/PropertyAssignment:welcome[0]/ObjectLiteralExpression[0]/PropertyAssignment:title[0]/StringLiteral[0]/copy-field::Download almost any link": {
     "zh": "下载来自各种链接的内容",
-    "status": "draft",
+    "status": "approved",
     "risk": "high_risk",
     "placeholders": []
   },
@@ -23354,7 +23354,7 @@
   },
   "constants/copy.ts::/FirstStatement[34]/VariableDeclarationList[0]/VariableDeclaration:storageCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:confirmBody[0]/ArrowFunction[0]/TemplateExpression[0]/copy-object::This removes ${count} items and deletes ${size} from your phone. There is no undo.": {
     "zh": "将移除 ${count} 个任务，并从手机中删除 ${size} 的文件。此操作无法撤销。",
-    "status": "draft",
+    "status": "approved",
     "risk": "high_risk",
     "placeholders": [
       "${count}",
@@ -23363,13 +23363,13 @@
   },
   "constants/copy.ts::/FirstStatement[34]/VariableDeclarationList[0]/VariableDeclaration:storageCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:confirmTitle[0]/StringLiteral[0]/copy-field::Delete files from your phone?": {
     "zh": "要从手机中删除文件吗？",
-    "status": "draft",
+    "status": "approved",
     "risk": "high_risk",
     "placeholders": []
   },
   "constants/copy.ts::/FirstStatement[34]/VariableDeclarationList[0]/VariableDeclaration:storageCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:removeAction[0]/StringLiteral[0]/copy-object::Remove and delete files": {
     "zh": "移除并删除文件",
-    "status": "draft",
+    "status": "approved",
     "risk": "high_risk",
     "placeholders": []
   },
@@ -23921,13 +23921,13 @@
   },
   "constants/copy.ts::/FirstStatement[37]/VariableDeclarationList[0]/VariableDeclaration:statsCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:forget[0]/ObjectLiteralExpression[0]/PropertyAssignment:body[0]/StringLiteral[0]/copy-field::This removes every recorded download, day and month. Your downloaded files stay. This can't be undone.": {
     "zh": "将清除所有下载统计，包括每日和每月记录。已下载的文件会保留。此操作无法撤销。",
-    "status": "draft",
+    "status": "approved",
     "risk": "high_risk",
     "placeholders": []
   },
   "constants/copy.ts::/FirstStatement[37]/VariableDeclarationList[0]/VariableDeclaration:statsCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:speed[0]/ObjectLiteralExpression[0]/PropertyAssignment:histRead[0]/ArrowFunction[0]/TemplateExpression[0]/copy-object::${k} MB/s · ${shown} downloads": {
     "zh": "${k} MB/s · ${shown} 个下载",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${k}",
@@ -24032,7 +24032,7 @@
   },
   "constants/copy.ts::/FirstStatement[40]/VariableDeclarationList[0]/VariableDeclaration:quickShareCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:video[0]/ObjectLiteralExpression[0]/PropertyAssignment:needsNotifications[0]/StringLiteral[0]/copy-object::Download right away needs notifications. Turn them on in Settings.": {
     "zh": "立即下载需要通知权限。请在设置中开启通知。",
-    "status": "draft",
+    "status": "approved",
     "risk": "high_risk",
     "placeholders": []
   },
@@ -24044,7 +24044,7 @@
   },
   "constants/copy.ts::/FirstStatement[42]/VariableDeclarationList[0]/VariableDeclaration:updateCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:notices[0]/ObjectLiteralExpression[0]/PropertyAssignment:needsPermission[0]/StringLiteral[0]/copy-object::To install updates, allow Maglev to install apps.": {
     "zh": "要安装更新，请允许 Maglev 安装应用。",
-    "status": "draft",
+    "status": "approved",
     "risk": "high_risk",
     "placeholders": []
   },
@@ -24266,7 +24266,7 @@
   },
   "constants/copy.ts::/FirstStatement[54]/VariableDeclarationList[0]/VariableDeclaration:blockedPageCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:scamBody[0]/ArrowFunction[0]/TemplateExpression[0]/copy-object::${host} is on ${list}, a list of sites known for scams and malware.": {
     "zh": "${host} 位于 ${list}。该列表收录了已知涉及诈骗和恶意软件的站点。",
-    "status": "draft",
+    "status": "approved",
     "risk": "high_risk",
     "placeholders": [
       "${host}",
@@ -24731,59 +24731,59 @@
   },
   "constants/copy.ts::clear-site-complete::Cleared this site's data": {
     "zh": "已清除此站点的数据",
-    "status": "draft",
+    "status": "approved",
     "risk": "high_risk",
     "placeholders": [],
     "sourceOnly": true
   },
   "constants/copy.ts::clear-site-confirm::Clear": {
     "zh": "清除",
-    "status": "draft",
+    "status": "approved",
     "risk": "high_risk",
     "placeholders": [],
     "sourceOnly": true
   },
   "constants/copy.ts::clear-site-data::Clear this site's data": {
     "zh": "清除此站点的数据",
-    "status": "draft",
+    "status": "approved",
     "risk": "high_risk",
     "placeholders": [],
     "sourceOnly": true
   },
   "constants/copy.ts::engine-restart::It couldn't be started again.": {
     "zh": "无法重新启动下载器。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "constants/copy.ts::existing-file-restart::Maglev saved this part earlier. Start over deletes it and downloads again.": {
     "zh": "Maglev 之前已保存这部分内容。重新开始会删除这部分内容并重新下载。",
-    "status": "draft",
+    "status": "approved",
     "risk": "high_risk",
     "placeholders": [],
     "sourceOnly": true
   },
   "constants/copy.ts::existing-other-folder::Another app saved it. Android will ask you to open this folder for Maglev. Start over saves a copy under a new name.": {
     "zh": "此文件由其他应用保存。Android 会请你允许 Maglev 访问此文件夹。重新开始会用新名称保存一份副本。",
-    "status": "draft",
+    "status": "approved",
     "risk": "high_risk",
     "placeholders": []
   },
   "constants/copy.ts::existing-other::Another app saved it, so Maglev can't check it. Download again saves a copy under a new name.": {
     "zh": "此文件由其他应用保存，Maglev 无法检查。重新下载会用新名称保存一份副本。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "constants/copy.ts::existing-own::Maglev couldn't check it. Download again saves a copy under a new name.": {
     "zh": "Maglev 无法检查此文件。重新下载会用新名称保存一份副本。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "constants/copy.ts::wifi-wait::This waits for Wi-Fi.": {
     "zh": "等待连接 Wi-Fi 后开始。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -24795,7 +24795,7 @@
   },
   "constants/debridSettingsCopy.ts::/FirstStatement[0]/VariableDeclarationList[0]/VariableDeclaration:debridSettingsCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:experimentalNote[0]/StringLiteral[0]/copy-object::Experimental. Each needs a paid plan and may not work for every account.": {
     "zh": "实验功能。每项服务都需要付费套餐，部分账号可能无法使用。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -24807,7 +24807,7 @@
   },
   "constants/debridSettingsCopy.ts::/FirstStatement[0]/VariableDeclarationList[0]/VariableDeclaration:debridSettingsCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:intro[0]/StringLiteral[0]/copy-object::A paid service that downloads torrents for you, then sends the files over a fast link. Optional.": {
     "zh": "付费服务，可代你下载种子，再提供高速链接传输文件。可以不使用。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -24849,7 +24849,7 @@
   },
   "constants/selfUpdateCopy.ts::/FirstStatement[0]/VariableDeclarationList[0]/VariableDeclaration:videoSitesCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:notices[0]/ObjectLiteralExpression[0]/PropertyAssignment:failed[0]/StringLiteral[0]/copy-object::Couldn't update the video reader. Check your connection.": {
     "zh": "无法更新视频读取组件。请检查网络连接。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -24891,7 +24891,7 @@
   },
   "constants/tipsCopy.ts::/FirstStatement[2]/VariableDeclarationList[0]/VariableDeclaration:TIPS[0]/ArrayLiteralExpression[0]/ObjectLiteralExpression[67]/PropertyAssignment:body[0]/StringLiteral[0]/copy-field::Downloads pause on mobile data and continue on Wi-Fi.": {
     "zh": "使用移动数据时暂停下载，连接 Wi-Fi 后继续。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -24929,13 +24929,13 @@
   },
   "download": {
     "zh": "下载",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "download boosted": {
     "zh": "下载已加速",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -24991,7 +24991,7 @@
   },
   "downloads": {
     "zh": "下载",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -25046,7 +25046,7 @@
   },
   "in ${n} ${count === 1 ? 'album or playlist' : 'albums or playlists'}": {
     "zh": "来自 ${n} 个专辑或播放列表",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [
       "${n}"
@@ -26203,7 +26203,7 @@
   },
   "modules/maglev-engine/android/src/main/java/com/maglev/engine/util/TorrentFetcher.kt::fetchNow:Json.failure[1]#5::That link sent Maglev to a device on your own network or to this phone, so it was not followed.": {
     "zh": "此链接将 Maglev 指向本地网络中的设备或这部手机，因此 Maglev 没有继续访问。",
-    "status": "draft",
+    "status": "approved",
     "risk": "high_risk",
     "placeholders": []
   },
@@ -26458,13 +26458,13 @@
   },
   "photo": {
     "zh": "照片",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "photos": {
     "zh": "照片",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -26482,7 +26482,7 @@
   },
   "report it.": {
     "zh": "请报告问题。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -26544,7 +26544,7 @@
   },
   "top": {
     "zh": "最多",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -26568,13 +26568,13 @@
   },
   "track": {
     "zh": "音轨",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "tracks": {
     "zh": "音轨",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -26802,35 +26802,35 @@
   },
   "utils/downloadCopy.ts::lan-allow::If it's your own server, allow this device. Only do this for devices you trust.": {
     "zh": "如果这是你自己的服务器，可以允许访问此设备。仅对你信任的设备执行此操作。",
-    "status": "draft",
+    "status": "approved",
     "risk": "high_risk",
     "placeholders": [],
     "sourceOnly": true
   },
   "utils/downloadCopy.ts::lan-device::This address points to a device on your network.": {
     "zh": "此地址指向你所在网络内的设备。",
-    "status": "draft",
+    "status": "approved",
     "risk": "high_risk",
     "placeholders": [],
     "sourceOnly": true
   },
   "utils/downloadCopy.ts::link-expired::The server no longer accepts this link.": {
     "zh": "此链接已过期，需要新链接才能继续。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": [],
     "sourceOnly": true
   },
   "utils/downloadCopy.ts::local-blocked::A redirect tried to send Maglev to a device on your network, so it stopped.": {
     "zh": "跳转试图让 Maglev 访问你所在网络内的设备，Maglev 已停止访问。",
-    "status": "draft",
+    "status": "approved",
     "risk": "high_risk",
     "placeholders": [],
     "sourceOnly": true
   },
   "utils/downloadCopy.ts::wifi-once::Just this one. Wi-Fi only stays on.": {
     "zh": "仅对此下载生效。「仅 Wi-Fi」设置仍会开启。",
-    "status": "draft",
+    "status": "approved",
     "risk": "high_risk",
     "placeholders": [],
     "sourceOnly": true
@@ -26969,14 +26969,14 @@
   },
   "utils/subtitles/copy.ts::disclosure-1::Looking up subtitles sends the video's file name and a short code that identifies the exact file to the source you use. The source can see what you're watching. Nothing is sent until you tap Find subtitles.": {
     "zh": "查找字幕会向你使用的字幕来源发送视频文件名和一段可识别该文件的短代码。字幕来源可以知道你在看什么。点按「查找字幕」前不会发送任何信息。",
-    "status": "draft",
+    "status": "approved",
     "risk": "high_risk",
     "placeholders": [],
     "sourceOnly": true
   },
   "utils/subtitles/copy.ts::disclosure-2::Finding subtitles sends this video's file name and a short code that identifies the exact file to the sources you have on (${names.join(', ')}). They can see what you're watching.": {
     "zh": "查找字幕会向你已开启的字幕来源（${names.join(', ')}）发送此视频的文件名和一段可识别该文件的短代码。这些来源可以知道你在看什么。",
-    "status": "draft",
+    "status": "approved",
     "risk": "high_risk",
     "placeholders": [
       "${names.join(', ')}"
@@ -26985,81 +26985,81 @@
   },
   "utils/subtitles/copy.ts::disclosure-3::While Maglev is open, it sends the names of new videos you add to your subtitle sources, and saves a subtitle when one fits. Close matches wait for you.": {
     "zh": "Maglev 打开时，会把你新添加的视频名称发送给你的字幕来源，并在找到匹配的字幕时保存。只有相近结果时，会等你选择。",
-    "status": "draft",
+    "status": "approved",
     "risk": "high_risk",
     "placeholders": [],
     "sourceOnly": true
   },
   "utils/videoSites.ts::/FirstStatement[10]/VariableDeclarationList[0]/VariableDeclaration:VIDEO_SITE_MESSAGES[0]/ObjectLiteralExpression[0]/PropertyAssignment:PLAYLIST_EMPTY[0]/StringLiteral[0]/copy-object::It's empty, or every video in it is private or removed.": {
     "zh": "播放列表为空，或其中的视频均已设为私密或被移除。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "utils/videoSites.ts::/FirstStatement[10]/VariableDeclarationList[0]/VariableDeclaration:VIDEO_SITE_MESSAGES[0]/ObjectLiteralExpression[0]/PropertyAssignment:READ_TIMEOUT[0]/StringLiteral[0]/copy-object::The site didn't answer in time. Try again.": {
     "zh": "网站未及时响应，请重试。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "utils/videoSites.ts::/FirstStatement[10]/VariableDeclarationList[0]/VariableDeclaration:VIDEO_SITE_MESSAGES[0]/ObjectLiteralExpression[0]/PropertyAssignment:SIGN_IN_FILE_UNREADABLE[0]/StringLiteral[0]/copy-object::Maglev can't open the cookies file you imported any more.": {
     "zh": "Maglev 无法再打开已导入的 Cookie 文件。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "utils/videoSites.ts::/FirstStatement[10]/VariableDeclarationList[0]/VariableDeclaration:VIDEO_SITE_MESSAGES[0]/ObjectLiteralExpression[0]/PropertyAssignment:SIGN_IN_UNAVAILABLE[0]/StringLiteral[0]/copy-object::Maglev couldn't use your account just now. Try again.": {
     "zh": "Maglev 暂时无法使用你的账号，请重试。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "utils/videoSites.ts::/FirstStatement[10]/VariableDeclarationList[0]/VariableDeclaration:VIDEO_SITE_MESSAGES[0]/ObjectLiteralExpression[0]/PropertyAssignment:SITE_BLOCKED_WITH_SIGN_IN[0]/StringLiteral[0]/copy-object::YouTube blocked this video even with your account. Signing in again won't help. Try again later.": {
     "zh": "即使使用你的账号，YouTube 仍拒绝播放此视频。重新登录也无济于事，请稍后重试。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "utils/videoSites.ts::/FirstStatement[10]/VariableDeclarationList[0]/VariableDeclaration:VIDEO_SITE_MESSAGES[0]/ObjectLiteralExpression[0]/PropertyAssignment:SITE_BLOCKS_READER[0]/StringLiteral[0]/copy-object::This site isn't letting Maglev read this page right now. Open it in Maglev's browser instead.": {
     "zh": "此网站暂时不允许 Maglev 读取此页面。请在 Maglev 浏览器中打开。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "utils/videoSites.ts::/FirstStatement[10]/VariableDeclarationList[0]/VariableDeclaration:VIDEO_SITE_MESSAGES[0]/ObjectLiteralExpression[0]/PropertyAssignment:SITE_NEEDS_LOGIN[0]/StringLiteral[0]/copy-object::This site only shows this video to people who are signed in.": {
     "zh": "此网站仅向已登录的用户显示此视频。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "utils/videoSites.ts::/FirstStatement[10]/VariableDeclarationList[0]/VariableDeclaration:VIDEO_SITE_MESSAGES[0]/ObjectLiteralExpression[0]/PropertyAssignment:SITE_SIGN_IN_REFUSED[0]/StringLiteral[0]/copy-object::Your account can't watch this video. It may be for members only or private.": {
     "zh": "你的账号无法观看此视频。视频可能仅限会员观看或已设为私密。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "utils/videoSites.ts::/FirstStatement[10]/VariableDeclarationList[0]/VariableDeclaration:VIDEO_SITE_MESSAGES[0]/ObjectLiteralExpression[0]/PropertyAssignment:SITE_UPCOMING[0]/StringLiteral[0]/copy-object::Try again once it's out.": {
     "zh": "请在视频发布后重试。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "utils/videoSites.ts::/FirstStatement[10]/VariableDeclarationList[0]/VariableDeclaration:VIDEO_SITE_MESSAGES[0]/ObjectLiteralExpression[0]/PropertyAssignment:VIDEO_SITES_OUTDATED[0]/StringLiteral[0]/copy-object::Video support still runs the version that came with the app, and sites refuse it. Maglev gets the new one by itself on Wi-Fi, or tap Update now.": {
     "zh": "视频网站已拒绝应用自带的旧版解析器。Maglev 会在连接 Wi-Fi 后自动更新，你也可以点按“立即更新”。",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
   "utils/videoSites.ts::local-network-video::Maglev doesn't read video from addresses on your own network.": {
     "zh": "Maglev 不会读取本地网络地址上的视频。",
-    "status": "draft",
+    "status": "approved",
     "risk": "high_risk",
     "placeholders": [],
     "sourceOnly": true
   },
   "utils/videoSites.ts::private-sign-in::Turn off private browsing to use your account. On this phone, turning it off also signs you out of every site in Maglev's browser.": {
     "zh": "请关闭无痕浏览后再使用账号。在此手机上，关闭无痕浏览也会退出 Maglev 浏览器中的所有网站账号。",
-    "status": "draft",
+    "status": "approved",
     "risk": "high_risk",
     "placeholders": [],
     "sourceOnly": true
@@ -27074,7 +27074,7 @@
   },
   "video": {
     "zh": "视频",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -27092,7 +27092,7 @@
   },
   "videos": {
     "zh": "视频",
-    "status": "draft",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   },
@@ -27104,7 +27104,7 @@
   },
   "×1 means one full copy, ×2 means two.": {
     "zh": "×1 表示上传一份完整副本，×2 表示上传两份。",
-    "status": "needs_review",
+    "status": "approved",
     "risk": "normal",
     "placeholders": []
   }
