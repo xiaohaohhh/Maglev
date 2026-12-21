@@ -49,10 +49,10 @@ async function main() {
   const parts = read('components/settings/PartsSection.tsx');
   check('exports PartsSection', /export function PartsSection\(\s*\)/.test(parts));
   check('takes no props', /PartsSection\(\s*\)\s*\{/.test(parts));
-  check('uses the Parts per download label', parts.includes('label="Parts per download"'));
+  check('uses the per-download parts label', parts.includes('label="每个下载的分卷数"'));
   check('uses SliderSetting', /SliderSetting/.test(parts) && /from '\.\/SliderSetting'/.test(parts));
   check('offers the PART_CHOICES values (1, 2, 4, 8, 16, 32)', /stops=\{PART_CHOICES\}/.test(parts) && /PART_CHOICES/.test(read('utils/prefs/linkDownloads.ts')));
-  check('caption is the agreed copy', parts.includes('More can be faster. Some servers allow only one.'));
+  check('caption is the agreed copy', parts.includes('增加分段数可能加快下载速度。有些服务器只允许单段下载。'));
   check('caption is passed to the slider', /caption=/.test(parts));
   check('writes through the pref hook updater', /useLinkDownloadPrefs\(\)/.test(parts) && /update\(\{ downloadParts: v as DownloadParts \}\)/.test(parts));
   check('no hex colours outside constants', !/#[0-9a-fA-F]{3,8}\b/.test(parts));
@@ -62,7 +62,7 @@ async function main() {
   check('imports the parts pref', /from '\.\.\/utils\/prefs\/linkDownloads'/.test(add));
   check('passes segments to startDownload', /startDownload\([\s\S]*?segments:/.test(add));
   check('segments comes from the effective parts value', /segments:\s*parts\b/.test(add) || /segments:\s*effectiveParts\b/.test(add));
-  check('has a Parts row near the destination', /<PartsRow /.test(add) && read('constants/copy.ts').includes("title: 'Parts'"));
+  check('has a Parts row near the destination', /<PartsRow /.test(add) && read('constants/copy.ts').includes("title: '下载分段数'"));
   check('override chips come from PART_CHOICES', read('components/add/PartsRow.tsx').includes('PART_CHOICES'));
   check('stream path does not get a parts control', (() => {
     const streamStart = add.indexOf('<StreamSheet');
@@ -101,7 +101,7 @@ async function main() {
   const host = addDl;
   check('addDownload body found before its native call', addDl.length > 0 && addDl.startsWith('fun addDownload('));
   check('addTorrent no longer gives the link-download defaults', addTor.length > 0 && !/QuickSharePrefs\.(downloadParts|streamChunks)/.test(addTor));
-  check('Kotlin gives every add with no count the setting (Quick card, playlists, feeds)', /!opts\.containsKey\("segments"\)[\s\S]{0,120}QuickSharePrefs\.downloadParts\(c\)/.test(host));
+  check('Kotlin gives unsplit link adds the setting (Quick card, playlists, feeds)', /if \(c != null && !opts\.containsKey\("segments"\) && !opts\.containsKey\("stream"\) && !opts\.containsKey\("parts"\)\) \{\s*opts\["segments"\] = com\.maglev\.engine\.share\.QuickSharePrefs\.downloadParts\(c\)/.test(host));
   check('Kotlin reads 8 before the app has pushed one', /DEFAULT_DOWNLOAD_PARTS = 8/.test(read('modules/maglev-engine/android/src/main/java/com/maglev/engine/share/QuickSharePrefs.kt')));
   check('the mock engine accepts 32 and refuses 33', /o\.segments > 32/.test(read('modules/maglev-engine/src/MaglevMockDownloads.ts')));
   const idx = await import('../utils/settingsIndex.ts');
@@ -119,7 +119,7 @@ async function main() {
   check('update with a bad chunk count is coerced to 6', (P.updateLinkDownloadPrefs({ streamChunks: 5 }), P.getLinkDownloadPrefs().streamChunks === 6));
   check('changing chunks leaves parts alone', (P.updateLinkDownloadPrefs({ downloadParts: 32, streamChunks: 9 }), P.getLinkDownloadPrefs().downloadParts === 32 && P.getLinkDownloadPrefs().streamChunks === 9));
   P.updateLinkDownloadPrefs({ downloadParts: 8, streamChunks: 6 });
-  check('PartsSection offers the chunk choices with a plain label and caption', /stops=\{STREAM_CHUNK_CHOICES\}/.test(parts) && parts.includes('label="Video stream parts at once"') && /update\(\{ streamChunks: v as StreamChunks \}\)/.test(parts) && /Uses more memory/.test(parts));
+  check('PartsSection offers the chunk choices with a plain label and caption', /stops=\{STREAM_CHUNK_CHOICES\}/.test(parts) && parts.includes('label="同时下载的视频片段数"') && /update\(\{ streamChunks: v as StreamChunks \}\)/.test(parts) && /会占用更多内存/.test(parts));
   check('both settings are sliders', (parts.match(/<SliderSetting/g) || []).length === 2);
   check('the chunk setting is pushed to Kotlin', /setStreamChunks\(p\.streamChunks\)/.test(read('context/SettingsContext.tsx')));
   check('Kotlin gives streams and joined pairs the chunk setting', /containsKey\("stream"\) \|\| opts\.containsKey\("parts"\)[\s\S]{0,160}QuickSharePrefs\.streamChunks\(c\)/.test(host));
@@ -127,7 +127,7 @@ async function main() {
   const sm = read('native/maglev-core/src/http_dl/stream/mod.rs');
   check('Rust: default 6 in flight, at most 12, 192 MiB hard cap', /DEFAULT_IN_FLIGHT: usize = 6/.test(sm) && /MAX_IN_FLIGHT: usize = 12/.test(sm) && /MAX_IN_FLIGHT_BYTES: u64 = 192 \* 1024 \* 1024/.test(sm));
   check('Rust: the byte cap scales by 16 MiB a chunk', /IN_FLIGHT_BYTES_PER_CHUNK: u64 = 16 \* 1024 \* 1024/.test(sm));
-  check('settings search finds the chunk setting', idx.SETTINGS_INDEX.some((e) => e.id === 'downloads-stream-chunks' && e.title === 'Video stream parts at once'));
+  check('settings search finds the chunk setting', idx.SETTINGS_INDEX.some((e) => e.id === 'downloads-stream-chunks' && e.title === '同时下载的视频片段数'));
 
   check('settings search has the Parts entry', idx.SETTINGS_INDEX.some((e) => e.id === 'downloads-parts'));
 

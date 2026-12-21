@@ -18,15 +18,15 @@ check('wrapper is provided', /^\s+setDownloadLimits,$/m.test(ctx));
 const sheet = read('components/detail/SpeedLimitSheet.tsx');
 check('SpeedLimitSheet has a mode prop', /mode\?: 'both' \| 'download'/.test(sheet));
 check('upload group hidden in download mode', /mode !== 'download'|mode === 'both'/.test(sheet));
-check('download mode says link, torrent copy kept', /Only for this download/.test(sheet) && /Only for this torrent/.test(sheet));
+check('download mode says link, torrent copy kept', /mode === 'download' \? '仅用于此下载' : '仅用于此种子'/.test(sheet));
 // The per-transfer limit is the Settings slider (same stops, No limit at the right end), not a row of preset chips.
 check('limit is the shared SliderSetting, no chips', /<SliderSetting/.test(sheet) && !/ChipGroup/.test(sheet) && /SPEED_STOPS/.test(sheet));
-check('Custom opens the exact-value field', /customLabel="Custom"/.test(sheet) && /onCustom=\{\(\) => setCustom\('down'\)\}/.test(sheet) && /parseMb\(raw\)/.test(sheet));
+check('Custom opens the exact-value field', /customLabel="自定义"/.test(sheet) && /onCustom=\{\(\) => setCustom\('down'\)\}/.test(sheet) && /parseMb\(raw\)/.test(sheet));
 check('SliderSetting Custom can be handled by its owner', /onCustom \? onCustom\(\) : setOpen\(true\)/.test(read('components/settings/SliderSetting.tsx')));
 
 const ds = read('app/download/[id].tsx');
 check('download page imports SpeedLimitSheet', /SpeedLimitSheet/.test(ds));
-check('download page has Speed limit row', /label="Speed limit"/.test(ds));
+check('download page has Speed limit row', /label="速度限制"/.test(ds));
 check('row shows No limit or formatted limit', /No limit/.test(ds) && /formatLimit\(/.test(ds));
 check('row reads downLimitBps', /downLimitBps/.test(ds));
 check('page sets the limit through the shared handler', /await actions\.setLimit\(downId, bps\)/.test(ds) && /onChange=\{\(l\) => setLimit\(d\.id, l\.downBps\)\}/.test(ds));

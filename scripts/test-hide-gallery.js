@@ -47,18 +47,20 @@ async function main() {
   const host = read(KT + 'EngineHost.kt');
   check('scanPaths skips when hidden', /private fun scanPaths[\s\S]{0,400}GalleryHide\.hidden\(c\)/.test(host));
   check('torrent export scan skips when hidden', /GalleryHide\.hidden\(c\)[\s\S]{0,200}application\/x-bittorrent|if \(!GalleryHide\.hidden\(c\)\)[\s\S]{0,300}x-bittorrent/.test(host));
-  check('checked at engine start', /startEngine[\s\S]{0,2500}GalleryHide\.apply\(/.test(host));
+  const start = host.slice(host.indexOf('private fun startEngine('));
+  const startBody = start.slice(0, start.search(/\r?\n    }\r?\n/));
+  check('checked at engine start', start.startsWith('private fun startEngine(') && /ioScope\.launch \{ GalleryHide\.apply\(c\) \}/.test(startBody));
   check('checked when the folder changes', /GalleryHide\.apply\(/.test(read(KT + 'MaglevEngineModule.kt')) || /GalleryHide\.apply\(/.test(read(KT + 'storage/StorageManager.kt')));
 
   console.log('UI');
   const ui = read('app/settings/storage.tsx');
-  check('row title', /Hide from gallery/.test(ui));
-  check('subtitle', /Gallery apps won't list Maglev's downloads\./.test(ui));
-  check('caption says only new files change', /new files/i.test(ui));
+  check('row title', /从图库隐藏/.test(ui));
+  check('subtitle', /图库应用不会显示 Maglev 下载的文件。/.test(ui));
+  check('caption says only 新文件 change', /新文件/i.test(ui));
   check('toggle writes settings.storage.hideFromGallery', /hideFromGallery: v/.test(ui));
   {
     const dl = read('app/settings/downloads.tsx');
-    check('clipboard setting under Adding downloads (Downloads page since 0.25)', /SectionHeader title="Adding downloads"/.test(dl) && /<ClipboardSetting \/>/.test(dl));
+    check('clipboard setting under 添加下载 (Downloads page since 0.25)', /SectionHeader title="添加下载"/.test(dl) && /<ClipboardSetting \/>/.test(dl));
   }
 
   if (failed) {
