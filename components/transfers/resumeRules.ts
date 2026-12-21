@@ -19,8 +19,7 @@ export interface ResumeNotice {
 }
 
 /**
- * The toast for a resume that failed. A file-health hold shows the engine's own message ("Files were changed after
- * downloading. Recheck them first.") with Open. Any other failure keeps the generic text.
+ * A file-health hold explains the recovery action and opens the torrent page. Other failures keep the generic text.
  */
 export function resumeFailureNotice(
   res: { code?: string; debugMessage?: string },
@@ -29,8 +28,18 @@ export function resumeFailureNotice(
 ): ResumeNotice {
   // FILES_MISSING always leads to the page: the engine tags the torrent in the same call, so the row may not show
   // the tag yet when the toast appears.
-  if (res.code === 'FILES_MISSING' && res.debugMessage) return { message: res.debugMessage, openTorrent: true };
-  if (res.code === 'UNSUPPORTED' && torrent && isHeldByFiles(torrent) && res.debugMessage) return { message: res.debugMessage, openTorrent: true };
+  const copy = (fallback: string): ResumeNotice => ({
+    message: res.debugMessage && /\p{Script=Han}/u.test(res.debugMessage) ? res.debugMessage : fallback,
+    openTorrent: true,
+  });
+  if (res.code === 'FILES_MISSING') return copy('部分文件缺失，请修复后重试。');
+  if (res.code === 'UNSUPPORTED' && torrent && isHeldByFiles(torrent)) {
+    const holds = [torrent.health, torrent.pausedBy];
+    if (holds.includes('files_missing')) return copy('部分文件缺失，请修复后重试。');
+    if (holds.includes('files_foreign')) return copy('此文件夹中的文件由旧版 Maglev 创建，请选择文件夹。');
+    if (holds.includes('files_mismatch')) return copy('已有文件与此种子不匹配，请选择如何处理。');
+    return copy('文件已变更，请先重新校验。');
+  }
   return { message: notices.engine.resumeFailed(label), openTorrent: false };
 }
 

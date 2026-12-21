@@ -2629,35 +2629,35 @@ export const torrentLinkCopy = {
  */
 export const existingFile = {
   /** The card's status line, and its one button. */
-  status: 'Already here · choose',
-  choose: 'Choose',
+  status: '文件已存在 · 请选择',
+  choose: '选择',
   /** Keep file on a file Maglev can't open adds nothing to Transfers; this says so. */
   keptNotice: 'Kept the file already there.',
   failed: "Couldn't do that. Try again.",
   notNow: 'Not now',
   finished: {
-    titleChecked: 'Already downloaded',
-    titleUnchecked: 'Same name already here',
+    titleChecked: '已下载过',
+    titleUnchecked: '同名已存在',
     keep: 'Keep file',
     again: 'Download again',
     /** What the check found, in the closed Details row. */
-    detailsLink: 'Same size as the link, and samples of it match. Download again saves a copy under a new name.',
-    detailsVideo: 'Same length and picture size as this video. Download again saves a copy under a new name.',
-    detailsOther: "Another app saved it, so Maglev can't check it. Download again saves a copy under a new name.",
-    detailsOwn: "Maglev couldn't check it. Download again saves a copy under a new name.",
+    detailsLink: '文件大小相同，抽样检查也相符。重新下载会用新名称保存一份副本。',
+    detailsVideo: '时长和画面尺寸相同。重新下载会用新名称保存一份副本。',
+    detailsOther: '此文件由其他应用保存，Maglev 无法检查。重新下载会用新名称保存一份副本。',
+    detailsOwn: 'Maglev 无法检查此文件。重新下载会用新名称保存一份副本。',
   },
   part: {
     title: '此分卷已存在',
     continue: 'Continue',
     startOver: 'Start over',
-    picture: 'Picture',
-    sound: 'Sound',
-    whole: 'Downloaded',
+    picture: '画面',
+    sound: '声音',
+    whole: '已下载',
     /** A stream track counts whole parts, not bytes. */
     parts: (done: number, total: number) => `${done} / ${total} 个分段`,
-    details: 'Maglev saved this part earlier. Start over deletes it and downloads again.',
+    details: 'Maglev 之前已保存这部分内容。重新开始会删除这部分内容并重新下载。',
     // Another downloader's shorter file of the same name: Continue takes it over once the folder is allowed.
-    detailsOther: 'Another app saved it. Android will ask you to open this folder for Maglev. Start over saves a copy under a new name.',
+    detailsOther: '此文件由其他应用保存。Android 会请你允许 Maglev 访问此文件夹。重新开始会用新名称保存一份副本。',
   },
   details: 'Details',
   percent: (n: number) => `${n}%`,
