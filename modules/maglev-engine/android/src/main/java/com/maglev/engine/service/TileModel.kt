@@ -35,7 +35,7 @@ data class TileModel(val state: TileUiState, val subtitle: String, val tapAction
                     else -> "等待 Wi-Fi"
                 }
                 s.pausedByUser == 0 && s.pausedBySchedule > 0 -> "按计划暂停"
-                else -> "Paused"
+                else -> "已暂停"
             }
             return TileModel(TileUiState.INACTIVE, subtitle, TileTap.RESUME_ALL)
         }

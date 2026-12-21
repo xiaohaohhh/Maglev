@@ -113,7 +113,7 @@ class MaglevEngineModule : Module() {
                 promise.reject(e.code, e.message ?: e.code, null)
                 return@launch
             } catch (t: Throwable) {
-                promise.reject("IO", t.message ?: "The subtitle call failed", null)
+                promise.reject("IO", t.message ?: "字幕操作失败。", null)
                 return@launch
             }
             promise.resolve(result)
@@ -125,14 +125,14 @@ class MaglevEngineModule : Module() {
     private fun videoWork(promise: Promise, block: (android.content.Context) -> Map<String, Any?>) {
         val c = context
         if (c == null) {
-            promise.resolve(Json.failure(VideoSites.UNAVAILABLE, "Video sites aren't available in this build."))
+            promise.resolve(Json.failure(VideoSites.UNAVAILABLE, "当前版本无法使用视频网站功能。"))
             return
         }
         EngineHost.ioScope.launch {
             val result = try {
                 block(c)
             } catch (t: Throwable) {
-                Json.failure("INTERNAL", t.message ?: "Video work failed")
+                Json.failure("INTERNAL", t.message ?: "视频网站任务失败。")
             }
             promise.resolve(Json.camelize(result))
         }
@@ -145,7 +145,7 @@ class MaglevEngineModule : Module() {
     private fun videoSitesLookup(promise: Promise, readAtOf: String? = null, lookup: (android.content.Context) -> VideoSites.Answer) {
         val c = context
         if (c == null) {
-            promise.resolve(Json.failure(VideoSites.UNAVAILABLE, "Video sites aren't available in this build."))
+            promise.resolve(Json.failure(VideoSites.UNAVAILABLE, "当前版本无法使用视频网站功能。"))
             return
         }
         val arrived = com.maglev.engine.videosites.ReadTiming.now()
@@ -180,7 +180,7 @@ class MaglevEngineModule : Module() {
     private fun signInWork(promise: Promise, block: (android.content.Context) -> Map<String, Any?>) {
         val c = context
         if (c == null) {
-            promise.resolve(Json.failure(VideoSites.UNAVAILABLE, "Video sites aren't available in this build."))
+            promise.resolve(Json.failure(VideoSites.UNAVAILABLE, "当前版本无法使用视频网站功能。"))
             return
         }
         EngineHost.ioScope.launch {
@@ -513,13 +513,13 @@ class MaglevEngineModule : Module() {
                     val view = appContext.findView<android.view.View>(viewTag)
                     val file = if (view == null) null else com.maglev.engine.storage.ViewPng.write(ctx, view, widthPx, fileName)
                     if (file == null) {
-                        Json.failure("NOT_FOUND", "The ticket couldn't be drawn.")
+                        Json.failure("NOT_FOUND", "无法生成年度回顾卡片。")
                     } else {
                         val err = com.maglev.engine.storage.FileActions.shareLocalFile(ctx, file, "image/png")
                         if (err == null) linkedMapOf<String, Any?>("ok" to true) else Json.failure("UNSUPPORTED", err)
                     }
                 } catch (t: Throwable) {
-                    Json.failure("INTERNAL", t.message ?: "The ticket couldn't be drawn.")
+                    Json.failure("INTERNAL", t.message ?: "无法生成年度回顾卡片。")
                 }
                 promise.resolve(Json.camelize(result))
             }
@@ -1283,7 +1283,7 @@ class MaglevEngineModule : Module() {
                 if (running && com.maglev.engine.videosites.signin.SignInGrants.revokeQueue(c, id)) {
                     mapOf("ok" to true)
                 } else {
-                    Json.failure("INVALID_STATE", "That list isn't using your account.")
+                    Json.failure("INVALID_STATE", "此列表未使用你的账号。")
                 }
             }
         }
@@ -1292,7 +1292,7 @@ class MaglevEngineModule : Module() {
         AsyncFunction("videoSitesUpdate") { promise: Promise ->
             val c = context
             if (c == null) {
-                promise.resolve(Json.failure(VideoSites.UNAVAILABLE, "Video sites aren't available in this build."))
+                promise.resolve(Json.failure(VideoSites.UNAVAILABLE, "当前版本无法使用视频网站功能。"))
             } else {
                 EngineHost.ioScope.launch {
                     val r = VideoSites.update(c, true)
@@ -1544,12 +1544,12 @@ class MaglevEngineModule : Module() {
 
     private fun startFolderPicker(promise: Promise, saveAsDefault: Boolean, initialPath: String? = null) {
         if (pendingPick != null) {
-            promise.resolve(Json.failure("INTERNAL", "A folder picker is already open"))
+            promise.resolve(Json.failure("INTERNAL", "文件夹选择器已打开。"))
             return
         }
         val activity: Activity? = appContext.currentActivity
         if (activity == null) {
-            promise.resolve(Json.failure("INTERNAL", "No visible screen to show the folder picker"))
+            promise.resolve(Json.failure("INTERNAL", "请返回 Maglev 后重新选择文件夹。"))
             return
         }
         val intent = Intent(Intent.ACTION_OPEN_DOCUMENT_TREE).addFlags(
@@ -1569,7 +1569,7 @@ class MaglevEngineModule : Module() {
             activity.startActivityForResult(intent, REQ_PICK_FOLDER)
         } catch (e: Exception) {
             pendingPick = null
-            promise.resolve(Json.failure("INTERNAL", e.message ?: "No folder picker available"))
+            promise.resolve(Json.failure("INTERNAL", e.message ?: "无法打开文件夹选择器。"))
         }
     }
 
