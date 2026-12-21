@@ -106,93 +106,93 @@ Related: [Debrid services](/maglev/docs/guides/debrid)
 
 ## Messages
 
-### TorBox signed you out
+### TorBox 已退出你的登录
 
-Sign in again to keep going.
+重新登录才能继续。
 
 Code: DEBRID_SIGN_IN
 
-### TorBox wants to confirm this sign-in
+### TorBox 需要确认此次登录
 
-Open the email TorBox sent you, then try again.
+打开 TorBox 发给你的邮件，再试。
 
 Code: DEBRID_CONFIRM
 
-### TorBox has closed this account
+### TorBox 已关闭此账号
 
-Disconnect it, or download it directly instead.
+断开它，或改为直接下载。
 
 Code: DEBRID_ACCOUNT_CLOSED
 
-### Your TorBox plan doesn't allow this
+### TorBox 方案不支持此操作
 
-Download it directly instead.
+改为直接下载。
 
 Code: DEBRID_PLAN
 
-### Your TorBox plan can't be used from apps
+### 无法在应用中使用你的 TorBox 方案
 
-Download it directly, or switch to a paid TorBox plan.
+直接下载，或切换到 TorBox 的付费方案。
 
 Code: DEBRID_PLAN_NO_APPS
 
-### Too big for your TorBox plan
+### 超出你的 TorBox 方案
 
-This torrent is over your TorBox plan's size limit. Download it directly instead.
+此种子超过 TorBox 方案的大小限制，请改为直接下载。
 
 Code: DEBRID_TOO_LARGE
 
-### Your TorBox account is full
+### 你的 TorBox 账号已满
 
-All its active downloads are in use. Try again when one finishes.
+它的活动下载全在占用。等其中一个完成再试。
 
 Code: DEBRID_LIMIT
 
-### You've used today's TorBox download allowance
+### 已用完今天的 TorBox 下载额度
 
-Try again later, or download it directly.
+稍后再试，或直接下载。
 
 Code: DEBRID_QUOTA
 
-### TorBox isn't answering
+### TorBox 暂无响应
 
-Maglev will try again by itself.
+Maglev 会自动重试。
 
 Code: DEBRID_UNAVAILABLE
 
-### TorBox couldn't fetch this torrent
+### TorBox 无法获取此种子
 
-It may have no one sharing it.
+可能已无人分享。
 
 Code: DEBRID_FAILED
 
-### TorBox refused this torrent
+### TorBox 拒绝此种子
 
-Download it directly instead.
+改为直接下载。
 
 Code: DEBRID_REFUSED
 
-### TorBox doesn't allow this network
+### TorBox 不允许使用此网络
 
-Turn off your VPN or try another network.
+请关闭 VPN 或尝试其他网络。
 
 Code: DEBRID_NETWORK_REFUSED
 
-### This torrent is no longer on TorBox
+### 此种子已不在 TorBox 上
 
-It was removed there.
+它在那边被移除了。
 
 Code: DEBRID_GONE
 
-### This was sent with another TorBox account
+### 这是用另一个 TorBox 账号发送的
 
-Send it again with the account you use now.
+用你当前账号重新发送。
 
 Code: DEBRID_OTHER_ACCOUNT
 
-### TorBox had a problem
+### TorBox 项有问题
 
-Something went wrong. Try again, or download it directly.
+出了点问题。重试，或直接下载。
 
 Code: DEBRID_UNKNOWN
 
@@ -507,7 +507,7 @@ Related: [Videos and audio](/maglev/docs/guides/video-and-audio) · [Sign in for
 
 ## Messages
 
-### No video Maglev can read here. Open it in Maglev's browser to find the video.
+### 这里没有 Maglev 可读取的视频。请在 Maglev 浏览器中打开页面查找视频。
 
 Maglev's video reader did not recognize a supported video on this link.
 
@@ -515,7 +515,7 @@ Maglev's video reader did not recognize a supported video on this link.
 
 Code: SITE_NOT_SUPPORTED
 
-### This site only shows this video to people who are signed in.
+### 此网站仅向已登录的用户显示此视频。
 
 The site hides this video behind an account check.
 
@@ -523,7 +523,7 @@ The site hides this video behind an account check.
 
 Code: SITE_NEEDS_LOGIN
 
-### Couldn't read this video. Try again.
+### 无法读取此视频，请重试。
 
 Maglev could not finish reading the video details from this site.
 
@@ -531,7 +531,7 @@ Maglev could not finish reading the video details from this site.
 
 Code: SITE_FAILED
 
-### There's no video in this post. Open it in Maglev's browser to see it.
+### 此帖子中没有视频。请在 Maglev 浏览器中打开查看。
 
 This link points to a post without a downloadable video (for example text or images only).
 
@@ -539,7 +539,7 @@ This link points to a post without a downloadable video (for example text or ima
 
 Code: SITE_NO_VIDEO
 
-### The site offers it in a way Maglev can't save yet. Open it in Maglev's browser to look for another copy.
+### 此网站提供的视频格式暂不支持保存。请在 Maglev 浏览器中打开，查找其他可下载版本。
 
 The site only offered video formats Maglev cannot save right now.
 
@@ -547,7 +547,7 @@ The site only offered video formats Maglev cannot save right now.
 
 Code: SITE_NO_FORMAT
 
-### Video sites aren't available in this build.
+### 此版本不支持视频网站功能。
 
 Video site support is missing or disabled in this build of Maglev.
 
@@ -555,7 +555,7 @@ Video site support is missing or disabled in this build of Maglev.
 
 Code: VIDEO_SITES_UNAVAILABLE
 
-### Video support still runs the version that came with the app, and sites refuse it. Maglev gets the new one by itself on Wi-Fi, or tap Update now.
+### 视频网站已拒绝应用自带的旧版解析器。Maglev 会在连接 Wi-Fi 后自动更新，你也可以点按“立即更新”。
 
 The bundled video reader is older than what the site currently requires.
 
@@ -563,7 +563,7 @@ The bundled video reader is older than what the site currently requires.
 
 Code: VIDEO_SITES_OUTDATED
 
-### This site sends the video in small pieces. Open it in Maglev's browser, play it, then tap the video in Find videos.
+### 此网站将视频拆成小片段传输。请在 Maglev 浏览器中打开并播放，再到“查找视频”中点按视频。
 
 This site delivers the video in small stream pieces instead of one direct file.
 
@@ -571,7 +571,7 @@ This site delivers the video in small stream pieces instead of one direct file.
 
 Code: SITE_STREAM_ONLY
 
-### The site locks this video, so Maglev can't save it.
+### 此视频受到网站保护，Maglev 无法保存。
 
 The video uses DRM protection so it cannot be saved.
 
@@ -579,7 +579,7 @@ The video uses DRM protection so it cannot be saved.
 
 Code: SITE_PROTECTED
 
-### It may be private, removed or blocked where you are.
+### 视频可能是私有内容、已删除，或在你所在地区被屏蔽。
 
 The video may be private, deleted, or blocked in your region.
 
@@ -587,7 +587,7 @@ The video may be private, deleted, or blocked in your region.
 
 Code: SITE_UNAVAILABLE
 
-### Try again once it's out.
+### 请在视频发布后重试。
 
 This video or premiere has not started yet.
 
@@ -595,7 +595,7 @@ This video or premiere has not started yet.
 
 Code: SITE_UPCOMING
 
-### Maglev can save it once the stream has ended.
+### 直播结束后，Maglev 就能保存。
 
 This is an active live stream.
 
@@ -603,7 +603,7 @@ This is an active live stream.
 
 Code: STREAM_LIVE
 
-### It's empty, or every video in it is private or removed.
+### 播放列表为空，或其中的视频均已设为私密或被移除。
 
 The playlist has no public videos Maglev can read.
 
@@ -611,7 +611,7 @@ The playlist has no public videos Maglev can read.
 
 Code: PLAYLIST_EMPTY
 
-### The site didn't answer in time. Try again.
+### 网站未及时响应，请重试。
 
 The website took too long to respond.
 
@@ -619,7 +619,7 @@ The website took too long to respond.
 
 Code: READ_TIMEOUT
 
-### Maglev doesn't read video from addresses on your own network.
+### Maglev 不会读取本地网络地址上的视频。
 
 Maglev does not fetch video pages from addresses on your home network.
 
@@ -627,7 +627,7 @@ Maglev does not fetch video pages from addresses on your home network.
 
 Code: LAN_ADDRESS
 
-### Snapchat isn't working right now. Maglev updates its video reader on its own, so try again later.
+### 暂时无法下载 Snapchat 内容。Maglev 会自动更新视频解析器，请稍后重试。
 
 Snapchat changed its site and the reader cannot read it right now.
 
@@ -635,7 +635,7 @@ Snapchat changed its site and the reader cannot read it right now.
 
 Code: SITE_SNAPCHAT_DOWN
 
-### Snapchat stories and profiles can't be saved.
+### 无法保存 Snapchat 故事和个人主页。
 
 Snapchat stories and profiles are not supported.
 
@@ -643,7 +643,7 @@ Snapchat stories and profiles are not supported.
 
 Code: SITE_SNAPCHAT_STORY
 
-### Your account can't watch this video. It may be for members only or private.
+### 你的账号无法观看此视频。视频可能仅限会员观看或已设为私密。
 
 Your signed-in account does not have permission to view this video.
 
@@ -651,7 +651,7 @@ Your signed-in account does not have permission to view this video.
 
 Code: SITE_SIGN_IN_REFUSED
 
-### YouTube blocked this video even with your account. Signing in again won't help. Try again later.
+### 即使使用你的账号，YouTube 仍拒绝播放此视频。重新登录也无济于事，请稍后重试。
 
 The site blocked the request even with your account signed in.
 
@@ -659,7 +659,7 @@ The site blocked the request even with your account signed in.
 
 Code: SITE_BLOCKED_WITH_SIGN_IN
 
-### YouTube is limiting your account or connection for up to an hour. Try again later.
+### YouTube 正在限制你的账号或连接，最长可能持续一小时。请稍后重试。
 
 The site temporarily slowed down requests from your account or network.
 
@@ -667,7 +667,7 @@ The site temporarily slowed down requests from your account or network.
 
 Code: SITE_RATE_LIMITED
 
-### Turn off private browsing to use your account. On this phone, turning it off also signs you out of every site in Maglev's browser.
+### 请关闭无痕浏览后再使用账号。在此手机上，关闭无痕浏览也会退出 Maglev 浏览器中的所有网站账号。
 
 Private browsing tabs never send or save account cookies.
 
@@ -675,7 +675,7 @@ Private browsing tabs never send or save account cookies.
 
 Code: SIGN_IN_PRIVATE
 
-### Maglev's browser can't share its sign-in on this phone.
+### 此手机上的 Maglev 浏览器无法共享登录状态。
 
 Maglev could not complete sign-in for this site in its built-in browser.
 
@@ -683,7 +683,7 @@ Maglev could not complete sign-in for this site in its built-in browser.
 
 Code: SIGN_IN_BROWSER_UNSUPPORTED
 
-### This site only shows this video to people who are signed in.
+### 此网站仅向已登录的用户显示此视频。
 
 No saved sign-in session was found for this site.
 
@@ -691,7 +691,7 @@ No saved sign-in session was found for this site.
 
 Code: SIGN_IN_MISSING
 
-### Maglev can't open the cookies file you imported any more.
+### Maglev 无法再打开已导入的 Cookie 文件。
 
 The selected cookies file could not be read.
 
@@ -699,7 +699,7 @@ The selected cookies file could not be read.
 
 Code: SIGN_IN_FILE_UNREADABLE
 
-### Maglev couldn't use your account just now. Try again.
+### Maglev 暂时无法使用你的账号，请重试。
 
 Account sign-in support is not available right now.
 
@@ -707,7 +707,7 @@ Account sign-in support is not available right now.
 
 Code: SIGN_IN_UNAVAILABLE
 
-### Connect to the internet, then try again.
+### 请连接互联网后重试。
 
 Maglev could not reach the site over your current connection.
 
@@ -715,7 +715,7 @@ Maglev could not reach the site over your current connection.
 
 Code: NETWORK
 
-### YouTube needs a part of Maglev that doesn't run on this phone. Reinstalling Maglev may fix it.
+### YouTube 所需的 Maglev 组件无法在这部手机上运行。重新安装 Maglev 可能解决此问题。
 
 The helper needed to read this site's page stopped unexpectedly.
 
@@ -723,7 +723,7 @@ The helper needed to read this site's page stopped unexpectedly.
 
 Code: SITE_JS_ENGINE_FAILED
 
-### This site isn't letting Maglev read this page right now. Open it in Maglev's browser instead.
+### 此网站暂时不允许 Maglev 读取此页面。请在 Maglev 浏览器中打开。
 
 Code: SITE_BLOCKS_READER
 
@@ -2070,7 +2070,7 @@ Tap a finished torrent in **Transfers** to open its files right away. For an act
 
 - Turn on **Stop when done** or cap upload speed under [Speed and sharing](/maglev/docs/settings#speed).
 - Turn on **Only download over a VPN** or **Wi-Fi only** under [Network](/maglev/docs/settings#network).
-- Configure ports, DHT, and encryption under [Advanced network](/maglev/docs/settings#advanced-network).
+- Configure ports, DHT, and encryption under [Advanced network](/maglev/docs/settings#network-advanced-screen).
 
 New to any of these words? Check the [Glossary](/maglev/docs/reference/glossary).
 
@@ -2440,89 +2440,89 @@ Every tip shown inside Maglev, grouped by topic.
 
 ## Make it yours
 
-### Pick a font style
+### 选择字体风格
 
-Clean, Retro or Mono. Retro gives Maglev a pixel look.
+可选简洁、复古或等宽。复古风格让 Maglev 呈现像素外观。
 
 **Where:** Settings › Appearance › Font
 
-### Choose an accent color
+### 选择强调色
 
 Eight colors. Maglev's buttons and highlights take the one you pick.
 
 **Where:** Settings › Appearance › Accent
 
-### Change the app icon
+### 更换应用图标
 
-Pick another icon for your home screen. It changes when you leave Maglev.
+为主屏幕选择另一个图标。离开 Maglev 后生效。
 
 **Where:** Settings › Appearance › App icon
 
-### Choose light, dark or system
+### 选择浅色、深色或跟随系统
 
 System follows your phone. OLED and Dim keep Maglev dark.
 
 **Where:** Settings › Appearance › Mode
 
-### Choose your tabs
+### 选择标签页
 
-Show the tabs you use, hide the rest, and drag them into your order.
+显示常用标签页，隐藏其他标签页，并拖动调整顺序。
 
 **Where:** Settings › Appearance › Tabs
 
-### Compact or detailed
+### 紧凑或详细显示
 
-Compact shows speed and time left. Detailed adds amounts, connections and timing.
+紧凑模式显示速度和剩余时间。详细模式还显示数据量、连接数和时间信息。
 
 **Where:** Settings › Appearance › Download page look
 
-### Set your video defaults
+### 设置视频默认选项
 
-Choose whether a video link saves as Video or Audio, the quality, and the sound language. The video card uses them.
+选择将视频链接保存为视频还是音频，并设置画质和音轨语言。视频卡片会采用这些选项。
 
 **Where:** Settings › Video sites › Save as
 
-### Set your audio defaults
+### 设置音频默认选项
 
-Audio quality, Audio format and MP3 bitrate are the starting choices for the video card, Download options and playlists. You can change them for each video.
+音质、音频格式和 MP3 比特率是视频卡片、下载选项和播放列表的初始选项。每个视频都可以单独调整。
 
 **Where:** Settings › Video sites › Audio quality
 
 ## Getting links in
 
-### Share a link to Maglev
+### 将链接分享到 Maglev
 
-In any app, tap Share and pick Maglev. A small card opens over the app, so you stay where you were.
+在任意应用中点击分享并选择 Maglev。下载卡片会浮在当前应用上方，无需切换应用。
 
 **Where:** Any app › Share › Maglev
 
-### Download with Maglev
+### 使用 Maglev 下载
 
-Select a link anywhere. "Download with Maglev" is in the text menu, sometimes under ⋮.
+选中链接后，在文字菜单中选择“使用 Maglev 下载”，有时需要先点击 ⋮。
 
 **Where:** Any app › select a link › text menu
 
 ### Copy a link, Maglev offers it
 
-Copy a link in any app, then open Maglev. One tap downloads it. Android shows a notice when it reads the link.
+在任意应用中复制链接，再打开 Maglev，即可一键下载。读取链接时 Android 会显示剪贴板访问提示。
 
 **Where:** Settings › Adding and finishing › Ask about copied links
 
-### Magnets and .torrent files
+### 磁力链接与种子文件
 
-Tap a magnet link or a .torrent file in another app. Maglev opens Add torrent, where you pick files and tap Add.
+在其他应用中点击磁力链接或 .torrent 文件，即可打开 Maglev 的添加种子页面，选择文件并点击添加。
 
 **Where:** Any app › tap a magnet or .torrent link
 
-### Download videos from YouTube, X, Instagram and more
+### 下载 YouTube、X、Instagram 等网站的视频
 
-Paste a link to a video page, or share it to Maglev. Maglev lists the qualities and you pick one. Some sites may fail.
+粘贴视频页面链接，或将链接分享到 Maglev。Maglev 会列出画质供你选择。部分网站可能无法下载。
 
 **Where:** Transfers › + › Type a link
 
-### The video card from Share
+### 分享后直接下载视频
 
-Share a video link to Maglev and a card opens over your app. Tap Download to save it at your usual quality, or More options to choose.
+将视频链接分享到 Maglev，当前应用上方就会出现卡片。点击下载可使用默认画质，也可点击更多选项自行选择。
 
 **Where:** Any app › Share › Maglev
 
@@ -2532,39 +2532,39 @@ Maglev can look for a video on almost any page. It stops after about 20 seconds.
 
 **Where:** Transfers › + › Type a link
 
-### Add multiple links at once
+### 一次添加多个链接
 
-Paste a list of links, or import a .txt file. Maglev finds every link, you tick the ones you want, and one tap adds them.
+粘贴链接列表或导入 .txt 文件。Maglev 会识别所有链接，勾选需要的链接即可一键添加。
 
 **Where:** Transfers › + › Add multiple links
 
-### Pick videos from a playlist
+### 选择播放列表中的视频
 
-Share or paste a playlist link. Tick the videos you want and Maglev adds them one at a time in the background. Tap Stop adding when you have enough.
+分享或粘贴播放列表链接，勾选需要的视频。Maglev 会在后台逐个添加，随时可点击停止添加。
 
 **Where:** Any app › Share › Maglev › Choose videos
 
-### Songs and albums from music sites
+### 下载音乐网站的歌曲和专辑
 
-Share or paste a song, album or playlist link from YouTube Music, SoundCloud, Bandcamp, Audiomack or JioSaavn. It saves as audio. For an album or playlist, tick the songs you want.
+分享或粘贴来自 YouTube Music、SoundCloud、Bandcamp、Audiomack 或 JioSaavn 的歌曲、专辑或播放列表链接，即可保存为音频。下载专辑或播放列表时，可勾选想保存的歌曲。
 
 **Where:** Any app › Share › Maglev
 
-### Snapchat Spotlight videos
+### Snapchat Spotlight 视频
 
-Share a Spotlight link to Maglev and save the video like any other.
+将 Spotlight 链接分享到 Maglev，即可像其他视频一样保存。
 
 **Where:** Snapchat › Share › Maglev
 
-### Open web links in Maglev
+### 在 Maglev 中打开网页链接
 
 Choose Maglev when your phone asks which app should open a web link. Maglev opens the page in its browser and lists the videos and files on it.
 
 **Where:** Settings › Browser › General › Open links from other apps
 
-### Downloads from Firefox
+### 接收 Firefox 的下载
 
-Firefox and browsers built on it can hand a file to Maglev when they ask which app should manage the download.
+Firefox 及基于它的浏览器询问使用哪个应用管理下载时，可以将文件交给 Maglev。
 
 **Where:** Firefox › a file to download › the app list
 
@@ -2572,153 +2572,153 @@ Firefox and browsers built on it can hand a file to Maglev when they ask which a
 
 ### Maglev has a browser
 
-Open a page and Maglev lists the videos and files on it.
+打开网页后，Maglev 会列出其中的视频和文件。
 
 **Where:** The Browser tab
 
-### Long-press a video
+### 长按视频下载
 
-On any page, long-press a video to download it or its stream.
+在网页中长按视频，即可下载视频或视频流。
 
 **Where:** Browser › any page with a video
 
-### Swipe the header to switch tabs
+### 滑动顶部切换标签页
 
-Swipe left or right on the header to change tabs. Swipe down to see them all.
+左右滑动顶部栏可切换标签页，向下滑动可查看全部标签页。
 
 **Where:** Browser › swipe the header
 
-### Private browsing
+### 无痕浏览
 
-Keeps no history or open tabs. Cookies and cached pages from sites you visit are cleared when you leave. Site storage and third-party cookies can stay.
+不保留历史记录和已打开的标签页。离开时会清除访问网站的 Cookie 和网页缓存。网站存储和第三方 Cookie 可能仍会保留。
 
 **Where:** Settings › Browser › Privacy and site data
 
-### Bookmarks
+### 书签
 
-Choose Add bookmark in the page menu. Bookmarks show on the start page and when you type an address.
+在网页菜单中选择添加书签。书签会显示在起始页和地址输入建议中。
 
 **Where:** Browser › ⋮ page menu › Add bookmark
 
-### Dark pages
+### 深色网页
 
-Darkens pages that only have a light look, while Maglev is dark.
+Maglev 使用深色外观时，将仅支持浅色的网站转为深色。
 
 **Where:** Settings › Browser › General › Dark pages
 
-### Ads blocked, your call
+### 自行决定是否拦截广告
 
-Ads and trackers are blocked. Let the sites you want to support show ads.
+默认拦截广告和跟踪器。你也可以允许想支持的网站展示广告。
 
 **Where:** Settings › Browser › Ads and pop-ups
 
-### Choose your filter lists
+### 选择过滤规则列表
 
 Pick which lists of ads and trackers Maglev blocks. A list you turn on downloads at once.
 
 **Where:** Settings › Browser › Ads and pop-ups › Filter lists
 
-### Fewer cookie pop-ups
+### 减少 Cookie 提示弹窗
 
-Cookie notices and "open in app" banners are hidden to start with. If a site stops working, turn that list off.
+默认隐藏 Cookie 提示和“在应用中打开”横幅。如果网站无法正常使用，可关闭这类规则。
 
 **Where:** Settings › Browser › Filter lists › Annoyances
 
-### Turn blocking off for one site
+### 为单个网站关闭拦截
 
-A site that does not work with blocking on can be let through. Other sites stay blocked.
+如果拦截导致网站无法使用，可以将该网站放行，其他网站仍正常拦截。
 
 **Where:** Browser › ⋮ page menu › Site settings › Blocking on this site
 
-### Page looks broken?
+### 网页显示异常？
 
-Reload it once without blocking. Blocking comes back on the next page.
+尝试关闭拦截重新加载一次。下一个网页会恢复拦截。
 
 **Where:** Browser › ⋮ page menu › Reload without blocking
 
-### Block pop-ups, site by site
+### 按网站管理弹窗
 
-Pop-ups from a site ask first. Block a site, or allow it once, from the pop-up card. Undo for five seconds.
+网站弹窗会先征求你的意见。可在弹窗卡片中屏蔽网站或仅允许一次，操作后五秒内可以撤销。
 
 **Where:** Browser › padlock or ⋮ page menu › Site settings
 
-### Pull down to reload
+### 下拉刷新
 
-Pull down at the top of a page to reload it.
+在网页顶部向下拉动即可重新加载。
 
 **Where:** Browser › top of any page
 
-### Block cookies from other sites
+### 拦截第三方 Cookie
 
-Stops other sites from setting cookies while you browse, which limits how much they can track you.
+浏览时阻止其他网站设置 Cookie，减少跨站跟踪。
 
 **Where:** Settings › Browser › Privacy and site data
 
-### Use https when possible
+### 尽可能使用 HTTPS
 
-Opens the secure version of a site first, and falls back to http if it fails.
+优先通过 HTTPS 打开网站，失败后改用 HTTP。
 
 **Where:** Settings › Browser › More
 
-### Add your own search engine
+### 添加自定义搜索引擎
 
-Use a site such as SearXNG or Kagi for the words you type in the address bar.
+使用 SearXNG、Kagi 等网站搜索地址栏中输入的内容。
 
 **Where:** Settings › Browser › General › Add search engine
 
 ## Finding things
 
-### Search many sources at once
+### 同时搜索多个来源
 
-The Search tab asks many torrent sources together and sorts what they find. Adult sources stay hidden until you turn them on.
+搜索标签页会同时查询多个种子来源，并对结果排序。成人内容来源默认隐藏，开启后才会使用。
 
 **Where:** The Search tab
 
-### Watch for a title
+### 关注想找的资源
 
-Watch a search and Maglev checks in the background. It tells you when a new copy shows up.
+关注搜索后，Maglev 会在后台检查，有新版本时通知你。
 
 **Where:** Search › Watch. Saved: Settings › Watches
 
-### New episodes on their own
+### 自动下载新剧集
 
-Add a feed and a rule, and new episodes download by themselves.
+添加订阅源和规则，新剧集就会自动下载。
 
 **Where:** The Feeds tab. Turn it on in Settings › Appearance › Tabs
 
-### Share without adding
+### 无需添加也能分享
 
-Tap a search result, then Share or Copy to pass on its magnet link.
+点击搜索结果，再点击分享或复制，即可分享磁力链接。
 
 **Where:** Search › tap a result
 
-### Bring Jackett or Prowlarr
+### 连接 Jackett 或 Prowlarr
 
-Already run Jackett or Prowlarr? Connect it and its results join Search.
+已经在使用 Jackett 或 Prowlarr？连接后，它们的结果也会出现在搜索中。
 
 **Where:** Settings › Search sources
 
 ## Subtitles
 
-### Subtitles in one tap
+### 一键获取字幕
 
-Find subtitles from free sources, with a couple turned on to start. No account needed. Turn on Get subtitles for new videos and Maglev looks as each one finishes.
+从免费来源查找字幕，默认已开启部分来源，无需账号。开启为新视频获取字幕后，Maglev 会在视频下载完成时自动查找。
 
 **Where:** Settings › Subtitles
 
-### A whole season at once
+### 一次获取整季字幕
 
-One row per episode. "Use the best match for N" saves every episode it has a match for, in one tap.
+每集单独显示一行。点击“为 N 项使用最佳匹配”，即可保存所有已匹配剧集的字幕。
 
 **Where:** Transfers › open the season › Subtitles
 
-### Save a video's own subtitles
+### 保存视频自带的字幕
 
-Turn on Save subtitles in Download options and pick languages. Each one is saved as its own file next to the video.
+在下载选项中开启保存字幕，并选择语言。每种语言都会保存为视频旁的独立文件。
 
 **Where:** Video card › More options › Subtitles
 
-### Add OpenSubtitles
+### 添加 OpenSubtitles
 
 Add a free key from opensubtitles.com and Maglev can search its library too. It matches a finished video by its contents, not only its name.
 
@@ -2726,205 +2726,205 @@ Add a free key from opensubtitles.com and Maglev can search its library too. It 
 
 ## Downloads
 
-### Swipe a download
+### 滑动下载项
 
-Swipe right to pause or resume, left to remove it from the list. Files are kept.
+右滑暂停或继续，左滑从列表中移除。文件会保留。
 
 **Where:** Settings › Appearance › Swipe to pause or remove
 
-### Limit one download
+### 为单个下载限速
 
-Give one download its own speed limit, from its page.
+在下载详情中为该任务设置独立的速度上限。
 
 **Where:** Transfers › open a download › ⋮ › Speed limit
 
-### Pick files in a torrent
+### 选择种子中的文件
 
-Download only the files you want, and choose which come first.
+只下载需要的文件，并选择优先下载哪些文件。
 
 **Where:** Transfers › open a torrent › Files
 
-### Play while it downloads
+### 边下边播
 
-Start watching a video before the download finishes. Works for torrents with a video or audio file.
+无需等待下载完成即可播放视频。适用于包含视频或音频文件的种子。
 
 **Where:** Transfers › open a torrent › Play
 
-### Filter a torrent's files
+### 筛选种子中的文件
 
-Type part of a name in the Filter files box. All and None then act only on the files that match. It shows when a torrent has more than one file.
+在筛选文件框中输入部分名称，全选和全不选将仅作用于匹配的文件。种子包含多个文件时会显示此功能。
 
 **Where:** Add torrent, and a torrent's Files tab › Filter files
 
-### Change many files at once
+### 批量修改文件
 
-On the Files tab, filter by name and tap Select these. First, Normal, Skip or Remove then apply to every match.
+在文件标签页中按名称筛选，再点击选择这些文件，即可对所有匹配文件设置优先、普通、跳过或移除。
 
 **Where:** Transfers › open a torrent › Files › Filter files › Select these
 
-### Faster links in parts
+### 通过分段加速下载
 
-Links download in several parts at once. Choose how many.
+将链接分为多个部分同时下载，可自行选择分段数。
 
 **Where:** Settings › Adding and finishing › Parts per download
 
-### Retry on its own
+### 自动重试
 
-A download that fails on a bad connection or a busy server tries again by itself, with a pause between tries.
+网络不稳定或服务器繁忙导致下载失败时，会间隔一段时间自动重试。
 
 **Where:** Settings › Adding and finishing › Retry failed downloads
 
-### Move a finished download
+### 移动已完成的下载
 
-Move a torrent's files to another folder.
+将种子文件移动到其他文件夹。
 
 **Where:** Transfers › open a torrent › ⋮ › Move to…
 
-### A link stopped working?
+### 链接失效了？
 
-Open the download and tap Change beside Link. Paste a new link, or use Find it on the page.
+打开下载项，点击链接旁的更改。粘贴新链接，或使用在网页中查找。
 
 **Where:** Transfers › open a download › Link › Change
 
-### Download through a debrid service
+### 通过离线下载服务下载
 
-Connect TorBox, AllDebrid, Real-Debrid or Offcloud, then pick Direct or Debrid when you add a torrent. It needs a paid plan with that service. Experimental.
+连接 TorBox、AllDebrid、Real-Debrid 或 Offcloud，添加种子时可选择直接下载或离线下载服务。需要对应服务的付费套餐。此功能处于实验阶段。
 
 **Where:** Settings › Debrid services
 
-### Streams save as MP4
+### 将视频流保存为 MP4
 
-A video stream now saves as an MP4 file that plays and shares anywhere. The quality stays the same.
+视频流会保存为便于播放和分享的 MP4 文件，并保持原有画质。
 
 **Where:** Browser › Find videos › Download
 
-### Slow? Try another link
+### 速度慢？换个链接试试
 
-A download that is slow or stuck for 30 seconds offers Slow? Try another link. Tap it to paste a new one. If it is the same file, you keep your progress.
+下载缓慢或停滞 30 秒后，会提示更换链接。点击后可粘贴新链接，如果是同一个文件，已有进度会保留。
 
 **Where:** Transfers › a slow download › Slow? Try another link.
 
-### Save only the sound
+### 只保存声音
 
-Pick Audio in Download options to keep just the sound of a video. It works on sites that give picture and sound together, too.
+在下载选项中选择音频，即可只保存视频的声音。音画合一的网站也支持。
 
 **Where:** Video card › More options › Audio
 
-### Choose an audio format
+### 选择音频格式
 
-Best quality is the default. Original keeps the site's file. Opus is the best sound for its size. M4A and MP3 play everywhere.
+默认使用最佳音质。原始格式保留网站提供的文件，Opus 兼顾体积和音质，M4A 和 MP3 兼容广泛。
 
 **Where:** Download options › Audio › Format
 
-### Make an MP3
+### 保存为 MP3
 
-Pick MP3, then Variable or a rate from 96 to 320 kbps. Maglev adds the title, artist and cover. A rate above the source makes a bigger file, not a better one.
+选择 MP3 后，可选择可变比特率或 96 至 320 kbps。Maglev 会添加标题、艺术家和封面。超过音源的比特率只会增大文件体积，音质保持原样。
 
 **Where:** Download options › Audio › MP3 bitrate
 
-### Sort new downloads by type
+### 按类型整理新下载
 
-New downloads go into a folder for their type, like Videos or Music. Files you already have stay where they are.
+新下载会保存到对应类型的文件夹，例如视频或音乐。已有文件保留在原位置。
 
 **Where:** Settings › Storage › Sort by type
 
-### Back to the default folder
+### 恢复默认文件夹
 
-Picked another download folder? Use default folder goes back to the one Maglev started with.
+选择过其他下载文件夹？点击使用默认文件夹，即可恢复 Maglev 最初的下载位置。
 
 **Where:** Settings › Storage › Use default folder
 
-### A video that needs your account
+### 下载需要登录的视频
 
 Maglev tells you when a video needs your account. Sign in to that site in Maglev's browser and try again. It uses your account for that site only. You can stop at any time.
 
 **Where:** Settings › Video sites › Sites that use your account
 
-### A site that will not let you sign in
+### 网站不允许登录？
 
-Bring your sign-in from a computer as a cookies file. Maglev keeps it encrypted on the phone and never backs it up.
+可通过 Cookie 文件导入电脑上的登录状态。Maglev 会在手机上加密保存，并排除在备份之外。
 
 **Where:** Settings › Video sites › Sites that use your account › Import a cookies file
 
-### Get a fresh link
+### 获取新链接
 
-When a site refuses a video link, Maglev asks for a newer video reader or a fresh link, then tries again. Experimental: some sites may fail.
+网站拒绝视频链接时，Maglev 会尝试更新视频解析器或获取新链接后重试。此功能处于实验阶段，部分网站可能失败。
 
 **Where:** Transfers › the download marked "Video sites need an update" or "Link expired"
 
 ## Data and battery
 
-### Wi-Fi only
+### 仅 Wi-Fi
 
-Downloads pause on mobile data and continue on Wi-Fi.
+使用移动数据时暂停下载，连接 Wi-Fi 后继续。
 
 **Where:** Settings › Network › Wi-Fi only
 
-### Boost mode: Wi-Fi and mobile data
+### 加速模式：Wi-Fi 与移动数据
 
-Boost mode uses Wi-Fi and mobile data together for faster downloads. It stops at the mobile data limit you set. Turn the limit off if your plan has unlimited data. It uses more battery.
+同时使用 Wi-Fi 和移动数据加速下载，达到设定的移动数据上限后停止。如果套餐流量不限量，可关闭上限。此模式会增加耗电。
 
 **Where:** Settings › Speed and sharing › Boost mode
 
-### Download at night
+### 夜间下载
 
-Set your hours, and downloads pause outside them. A night preset is 01:00 to 07:00.
+设置允许下载的时段，其余时间暂停下载。夜间预设为 01:00 至 07:00。
 
 **Where:** Settings › Scheduling › Only download at night
 
-### Save battery
+### 节省电量
 
-Download only while plugged in, or pause when the battery runs low.
+设置仅充电时下载，或电量不足时暂停。
 
 **Where:** Settings › Power
 
-### Only over a VPN
+### 仅通过 VPN 下载
 
-Downloads wait until a VPN is connected.
+连接 VPN 后才开始下载。
 
 **Where:** Settings › Network › Only download over a VPN
 
 ## Around the phone
 
-### Quick settings tile
+### 快捷设置磁贴
 
-Pause or resume every download from your phone's quick settings.
+在手机快捷设置中暂停或继续所有下载。
 
 **Where:** Your phone's quick settings › Maglev tile
 
-### Progress in the status bar
+### 在状态栏查看进度
 
-See how a download is going without opening Maglev.
+无需打开 Maglev，即可了解下载进度。
 
 **Where:** Settings › Notifications › Live progress in status bar
 
-### Your downloads as a city
+### 用城市呈现下载记录
 
-Stats draws a pixel city from what you downloaded. Each building is a day in a week or month, or a week in the year view.
+统计页面会根据下载记录绘制像素城市。在周或月视图中，每栋楼代表一天；在年视图中，每栋楼代表一周。
 
 **Where:** Settings › App › Stats
 
-### Back up your settings
+### 备份设置
 
-Settings, bookmarks, feeds, schedule and your torrent and download lists in one file. Downloaded files, browsing history, chat history and API keys are not included.
+将设置、书签、订阅、定时计划、种子和下载列表保存到一个文件中。备份不包含已下载文件、浏览历史、聊天记录和 API 密钥。
 
 **Where:** Settings › Backup and restore › Export backup
 
-### Ask the Assistant
+### 向助手提问
 
-It can search for a torrent and suggest one. You tap to add it. Experimental, off until you turn it on. You need your own key from an AI provider, and some providers charge.
+助手可以搜索和推荐种子，由你点击添加。此功能处于实验阶段，默认关闭。需要自行提供 AI 服务商的密钥，部分服务商会收费。
 
 **Where:** Settings › Assistant
 
-### Updates inside Maglev
+### 在 Maglev 内更新
 
-Maglev can check for updates by itself and offers one only when its signed update information checks out. You can also check any time.
+Maglev 可以自动检查更新，仅在更新信息的签名验证通过后提供更新。也可随时手动检查。
 
 **Where:** Settings › Updates › Check automatically
 
-### Support Maglev
+### 支持 Maglev
 
-One row lists the ways to support the app. Maglev is free and has no ads.
+在此查看支持应用的方式。Maglev 免费且无广告。
 
 **Where:** Settings › About › Support Maglev
 
@@ -2934,449 +2934,445 @@ One row lists the ways to support the app. Maglev is free and has no ads.
 
 URL: https://harshdayal.dev/maglev/docs/settings
 
-Index of all 39 Settings screens and 245 options in Maglev for Android.
+Index of all 39 Settings screens and 241 options in Maglev for Android.
 
-Use the search box at the top of the **Settings** tab in Maglev to jump directly to any option and highlight it. This page lists all 245 options across 39 screens.
+Use the search box at the top of the **Settings** tab in Maglev to jump directly to any option and highlight it. This page lists all 241 options across 39 screens.
 
-## About
+## 版本说明
+
+| Option | Section | Notes |
+|---|---|---|
+| 版本说明 | General | The release notes for the version you have installed, one card per heading. Open it after an update to see what changed. |
+
+## 备份与恢复
+
+| Option | Section | Notes |
+|---|---|---|
+| 导出备份 | General | Saves your settings, bookmarks, lists, torrents and downloads to one backup file, without passwords, API keys or tokens. Do it before changing phones or after setting things up the way you like. |
+| 从备份恢复 | General | Opens a backup file and shows what it holds so you can pick what to restore. |
+| 设置 | 恢复内容 | Restores your settings, browser preferences, bookmarks and your update and list choices. It replaces the settings on this phone after you confirm. |
+| 搜索来源 | 恢复内容 | Restores your search sources and which ones are on. |
+| 订阅源、规则与追更标题 | 恢复内容 | Restores your feeds, their auto-download rules and the titles you watch. |
+| 计划 | 恢复内容 | Restores your scheduled downloads and their rules. |
+| 助手 | 恢复内容 | Restores your assistant preferences. |
+| 种子 | 恢复内容 | Adds the backup's torrents again, paused. Files are not in the backup, so Maglev checks the saved folder first. |
+| 下载 | 恢复内容 | Adds the backup's downloads again, paused. Files are not in the backup, so Maglev checks the saved folder first. |
+| 包含统计数据 | General | Adds your download stats to the backup, including the names of what you downloaded and the sites they came from. Default: Off. |
+| 统计 | 恢复内容 | Restores the stats saved in the backup file. It only shows when the file has stats. |
+
+## 存储
+
+| Option | Section | Notes |
+|---|---|---|
+| 下载文件夹 | General | Shows where finished downloads are saved. Default: Download/Maglev. |
+| 更换文件夹 | General | Opens Android's folder picker to choose another download folder. New downloads go there; files already saved stay where they are. |
+| 使用默认文件夹 | General | Switches back to the default download folder. It only shows when you have picked a custom folder. |
+| 按类型排序 | General | Puts new downloads into a folder for their type, such as Videos or Music. Default: On. |
+| 按类型分文件夹 | 按类型分文件夹 | Lets you rename the folder each type saves into: Videos, Music, Documents, Archives, Apps, Images and Other. The rows are disabled while Sort by type is off. |
+| 已保存的文件夹 | General | The folders you picked for one download, kept ready on the Save to card. Removing one leaves its files where they are. To re-pick one or clear the list. |
+| 从图库隐藏 | General | Keeps Maglev's downloads out of the phone's Photos and video apps. Default: Off. |
+
+## 电源
+
+| Option | Section | Notes |
+|---|---|---|
+| 仅充电时 | General | Downloads only while the phone is plugged in. Default: Off. |
+| 低于时暂停 | General | Pauses downloads when the battery drops below this level. Default: 20%. Set it to Off to let downloads run at any battery level. |
+
+## 定时计划
+
+| Option | Section | Notes |
+|---|---|---|
+| 使用计划 | General | Turns the schedule on, so your rules pause or slow downloads at set times. Default: Off. The line below shows the active rule or when the next change happens. |
+| 仅在夜间下载 | General | Adds a rule that pauses downloads from 07:00 to 01:00, so they only run between 01:00 and 07:00. The button disappears once that rule exists. |
+| 添加规则 | 规则 | Opens a new rule, where you pick the days, times and whether it pauses downloads or limits their speed. The sheet opens on Pause from 09:00 to 17:00 on every day; change any of it before saving. |
+
+## 高级网络设置
+
+| Option | Section | Notes |
+|---|---|---|
+| 入站端口 | 连接 | The port Maglev listens on for incoming peer connections, from 1024 to 65535. Default: 6881. |
+| UPnP | 连接 | Asks your router to open the incoming port automatically. Default: On. |
+| DHT | 连接 | Finds peers without a tracker through the distributed hash table. Default: On. |
+| 本地节点发现 | 连接 | Finds peers for the same torrent on your local network. Default: On. |
+| SOCKS5 代理 | 代理 | Sends peer and web traffic through a SOCKS5 proxy. Default: Off. |
+| 主机 | 代理 | The address of the SOCKS5 proxy. Default: 127.0.0.1. |
+| 端口 | 代理 | The port the SOCKS5 proxy listens on. Default: 1080. |
+| 用户名 | 代理 | The user name for a proxy that needs a login. Default: None. |
+| 密码 | 代理 | The password for a proxy that needs a login. Default: None. |
+| 加密节点连接 | 加密 | Chooses whether peer connections are encrypted when possible, always, or never. Default: When possible. |
+| 拦截不良地址 | IP 黑名单 | Blocks peers whose addresses are on the blocklist file you choose. Default: Off. |
+
+## 更新
+
+| Option | Section | Notes |
+|---|---|---|
+| App version | 应用 | Shows the version of Maglev on this phone. |
+| 查看中文版发布 | 应用 | Opens the Maglev Chinese edition Releases page on GitHub. Open it to check for a newer version and download it manually. |
+| 自动更新列表 | 列表 | Updates the filter lists, search sources and trackers once a day. Default: On. |
+| 过滤列表 | 列表 | Shows when the ad and tracker filter list last updated, with a Check now button. Check now if ads get through or a page looks broken. |
+| 搜索来源与追踪器 | 列表 | Shows when the search sources and tracker list last updated, with a Check now button. Check now if searches miss sources or a torrent finds no peers. |
+| 更新后显示新功能 | 应用 | Shows a short card about a new feature after an update. Default: On. |
+
+## 关于
 
 | Option | Section | Notes |
 |---|---|---|
 | Help and guides | General | Opens the Maglev user guide in your browser. |
-| Report a bug | General | Opens GitHub's bug form with the app version and phone details filled in. Include the debug log or crash report when you can. |
+| 报告问题 | General | Opens GitHub's bug form with the app version and phone details filled in. Include the debug log or crash report when you can. |
 | Export debug log | General | Makes a debug log and opens the share sheet, after a warning that it can include file names and website addresses. Use it when you report a bug, and share it only with someone you trust. |
-| Built by Kaos | General | Credits the developer, Kaos, and opens the Maglev source code on GitHub. |
+| 由 Kaos 构建 | General | Credits the developer, Kaos, and opens the Maglev source code on GitHub. |
 | Reddit community | General | Opens r/MaglevDownloader, the Maglev community on Reddit. |
 | Support Maglev | General | Opens the ways to support Maglev: GitHub Sponsors, Ko-fi and UPI. Use it if you want to help keep Maglev free and ad-free. |
-| Clear crash log | General | Deletes the saved crash log from this phone. It only shows when a crash log exists. |
+| 清除崩溃日志 | General | Deletes the saved crash log from this phone. It only shows when a crash log exists. |
 | Website | General | Opens the Maglev website in your browser. It only appears when the build includes a website address. |
 | Privacy policy | General | Opens the privacy policy in your browser. It only appears when the build includes a privacy policy address. |
-| Open-source license | General | Shows GPL-3.0 and opens the licenses page. |
-| Source code on GitHub | General | Opens the Maglev source code on GitHub. |
-| Copy crash report | General | Copies the crash report so you can paste it into a bug report. It only shows when a crash log exists. |
-| Clear slow start notes | General | Removes the recorded slow start notes. |
-| Copy slow start report | General | Copies the slow start report to the clipboard, ready to paste into a bug report. |
+| 开源许可证 | General | Shows GPL-3.0 and opens the licenses page. |
+| GitHub 上的源代码 | General | Opens the Maglev source code on GitHub. |
+| 复制崩溃报告 | General | Copies the crash report so you can paste it into a bug report. It only shows when a crash log exists. |
+| 清除启动缓慢记录 | General | Removes the recorded slow start notes. |
+| 复制启动缓慢报告 | General | Copies the slow start report to the clipboard, ready to paste into a bug report. |
 
-## Adding and finishing
-
-| Option | Section | Notes |
-|---|---|---|
-| Close when done | When downloads finish | Closes Maglev after the last download finishes. Default: Off. |
-| Resume after restart | When downloads finish | Continues downloads after the phone restarts or Maglev updates. Default: On. |
-| Start shared links right away | Adding downloads | Starts shared magnets, torrent files and file links at once with all their files, with no card. Default: Off. A torrent file from a file manager still asks which files, and web pages still show the card. |
-| Ask about copied links | Adding downloads | Asks whether to download a link on your clipboard when you open Maglev. Default: On. Android shows a notice when Maglev reads the clipboard. |
-| Parts per download | Link downloads | Sets how many connections a link download uses. Default: 8. More parts can be faster; some servers refuse many at once and Maglev then uses one. |
-| Video stream parts at once | Link downloads | Sets how many pieces of a video stream are fetched at once. Default: 6. More can be faster on a fast connection and uses more memory. |
-| Retry failed downloads | Link downloads | Sets the wait before a failed link download tries again by itself, from 1 to 1440 minutes, or Off. Default: 5 min. Only downloads that failed on a bad connection or a busy server try again. |
-| Retry with no limit | Link downloads | Keeps retrying a failed download at the same wait instead of stopping after three tries. Default: Off. Only shown when Retry failed downloads is not Off. |
-
-## Advanced network
+## 关注
 
 | Option | Section | Notes |
 |---|---|---|
-| Incoming port | Connection | The port Maglev listens on for incoming peer connections, from 1024 to 65535. Default: 6881. |
-| UPnP | Connection | Asks your router to open the incoming port automatically. Default: On. |
-| DHT | Connection | Finds peers without a tracker through the distributed hash table. Default: On. |
-| Local peer discovery | Connection | Finds peers for the same torrent on your local network. Default: On. |
-| SOCKS5 proxy | Proxy | Sends peer and web traffic through a SOCKS5 proxy. Default: Off. |
-| Host | Proxy | The address of the SOCKS5 proxy. Default: 127.0.0.1. |
-| Port | Proxy | The port the SOCKS5 proxy listens on. Default: 1080. |
-| Username | Proxy | The user name for a proxy that needs a login. Default: None. |
-| Password | Proxy | The password for a proxy that needs a login. Default: None. |
-| Encrypt peer connections | Encryption | Chooses whether peer connections are encrypted when possible, always, or never. Default: When possible. |
-| Block bad addresses | IP blocklist | Blocks peers whose addresses are on the blocklist file you choose. Default: Off. |
+| 从风险来源下载 | General | Lets a watch's notification offer Download for a new copy that only risky sources list. Off opens Search instead, where the copy carries its warning, and the switch stays disabled unless Warn about risky sources is on. |
+| 使用移动数据 | General | Lets this watch check over mobile data; off means Wi-Fi only. Default: Off. |
+| 检查间隔 | General | How often this watch is checked for new copies of the title. Default: 6 hours. |
+| 追更 | General | Your watches, each with its filters, last check and last new copy, plus Pause and Delete. Search for a title and tap Watch to add one. |
 
-## Appearance
+## 离线下载服务
 
 | Option | Section | Notes |
 |---|---|---|
-| Mode | General | Sets the look of the app: OLED, Dim, Light or System. Default: OLED. Pick System to follow your phone's dark or light setting. |
-| Accent | General | Picks the highlight color used for buttons, active states and progress. Default: Lime. |
-| Font | General | Picks the font style for the interface: Clean, Retro or Mono. Default: Clean. It applies as soon as you pick it. |
-| Download page look | General | Chooses how much each download shows on the download page: Compact or Detailed. Default: Compact. Detailed adds amounts, connections and timing. |
-| Transfer name lines | General | Sets how many lines a long transfer name can use on its card, or Full name to show all of it. Default: 2. |
-| File name lines | General | Sets how many lines a long file or folder name can use in a torrent's file list, or Full name to show all of it. Default: 2. |
-| Speed totals | General | Shows total download and upload speed above your transfers, with Pause all. Default: Off. |
-| Tabs | General | Chooses which tabs appear in the bar and their order; Transfers and Settings always show. Default: Feeds is hidden. The Assistant tab only appears while the Assistant is on in Settings. |
-| Reorder tabs | General | Opens a sheet where you move tabs up or down to change their order. |
-| App icon | General | Picks the launcher icon Maglev uses on your home screen. Default: Teal. Android only; the change appears after you leave Maglev. |
-| Swipe to pause or remove | General | Lets you swipe a download right to pause or resume it, or left to remove it from the list. Default: On. Removing a download from the list keeps its files. |
-| Vibration | General | Turns short buzzes on taps, on downloads that start and on downloads that finish on or off. Default: On. Notification vibration is set in Android settings instead. |
-| Show file type icons in Transfers | General | Shows an icon for the kind of file on each download in Transfers. Default: On. |
+| 离线下载服务 | General | Connects a paid debrid service that downloads torrents on its servers and sends you the files over a direct link. Maglev works the same without one. |
+| 使用离线下载服务 | General | Shows a Direct or Debrid choice when you add a torrent. Default: Off. |
+| TorBox | 服务 | Opens TorBox's sheet to sign in with a code or paste an API key, and to disconnect. A Free plan cannot be used from apps, so it needs a paid plan. |
+| AllDebrid | 服务 | Opens AllDebrid's sheet to sign in with a PIN or paste an API key, and to disconnect. It is experimental and needs a paid plan. |
+| Real-Debrid | 服务 | Opens Real-Debrid's sheet to sign in with a code or paste an API token, and to disconnect. It is experimental and needs a paid plan. |
+| Offcloud | 服务 | Opens Offcloud's sheet to paste an API key and to disconnect. It is experimental and needs a paid plan. |
+| 新种子的默认方式 | 添加种子 | Sets what Add torrent starts on, Direct or a connected service. Default: Direct. |
+| 服务中没有缓存时 | 添加种子 | Chooses what happens when the service doesn't have a torrent cached: ask, fetch it there, or download directly. Default: Ask. |
+| 下载后从服务端移除 | 添加种子 | Removes the torrent from your debrid account once the files are on your phone, which frees space. Default: On. |
 
-## Assistant
+## 浏览器
 
 | Option | Section | Notes |
 |---|---|---|
-| Assistant | General | Adds the Assistant tab; when off, the tab is hidden and nothing is sent anywhere. Default: Off. |
-| Tokens used | General | The tokens the Assistant has sent and received on this phone, with input and output on the second line. It appears only after the first use. |
-| Show the usage notice again | General | Brings back the usage notice the next time you open the Assistant tab. It shows only after you have accepted the notice once. |
-| Address | Provider | The address of the computer running your own OpenAI-compatible server, such as Ollama. It appears for the Custom provider, where http is allowed on a private address. |
-| Use another provider or paste a key | Provider | Opens the provider form to choose a provider, paste its API key, pick a model and test it. The key is kept in secure storage. |
+| 书签 | 你的页面 | Opens your saved pages, where you can search, rename or remove them. |
+| 导入书签 | 你的页面 | Adds bookmarks from an HTML file or a Safari ZIP. |
+| 导出书签 | 你的页面 | Saves your bookmarks as an HTML file that other browsers can import. |
+| 历史记录 | 你的页面 | Opens the pages you visited, grouped by day. |
+| 常规 | 浏览 | Opens the browser's general settings: search engine, text size, pages, links and tabs. |
+| 起始页 | 浏览 | Opens the start page settings for often visited sites and bookmarks. |
+| 隐私与站点数据 | 隐私与安全 | Opens private browsing, history, cookie and clear-data settings. |
+| 广告与弹窗 | 隐私与安全 | Opens ad blocking, filter lists, allowed sites and pop-up settings. |
+| 找到的文件与安全 | 更多 | Opens the found-files and security switches. |
 
-## Auto-download
-
-| Option | Section | Notes |
-|---|---|---|
-| Download new items automatically | General | Checks your feeds in the background and adds matching torrents. Default: Off. |
-| Check every | General | How often the background check runs while auto-download is on. Default: 30 min. |
-| Add rule | Rules | Opens the rule editor to choose which new feed items are downloaded and from which feeds. |
-| Check now | Status | Runs a feed check right away instead of waiting for the next one; the status above shows what it found. |
-| Open Feeds | Rules | Opens the Feeds tab, where you follow feeds; it replaces Add rule until you follow one. |
-| Skip episodes I already have | Rules | Adds each episode once, even when other qualities of it appear; off adds every matching item. Default: On. |
-| Start paused | Rules | Added torrents wait until you resume them. Default: Off. |
-| Rule is on | Rules | Whether this rule runs; off keeps it in the list but it adds nothing. Default: On. |
-
-## Backup and restore
+## 浏览器 · 被拦截的弹窗
 
 | Option | Section | Notes |
 |---|---|---|
-| Export backup | General | Saves your settings, bookmarks, lists, torrents and downloads to one backup file, without passwords, API keys or tokens. Do it before changing phones or after setting things up the way you like. |
-| Restore from backup | General | Opens a backup file and shows what it holds so you can pick what to restore. |
-| Settings | What to restore | Restores your settings, browser preferences, bookmarks and your update and list choices. It replaces the settings on this phone after you confirm. |
-| Search sources | What to restore | Restores your search sources and which ones are on. |
-| Feeds, rules and watched titles | What to restore | Restores your feeds, their auto-download rules and the titles you watch. |
-| Schedule | What to restore | Restores your scheduled downloads and their rules. |
-| Assistant | What to restore | Restores your assistant preferences. |
-| Torrents | What to restore | Adds the backup's torrents again, paused. Files are not in the backup, so Maglev checks the saved folder first. |
-| Downloads | What to restore | Adds the backup's downloads again, paused. Files are not in the backup, so Maglev checks the saved folder first. |
-| Include stats | General | Adds your download stats to the backup, including the names of what you downloaded and the sites they came from. Default: Off. |
-| Stats | What to restore | Restores the stats saved in the backup file. It only shows when the file has stats. |
+| 搜索站点 | General | Filters the blocked pop-ups list by site or by the address of a blocked link. |
 
-## Browser
+## 浏览器 · 常规
 
 | Option | Section | Notes |
 |---|---|---|
-| Bookmarks | Your pages | Opens your saved pages, where you can search, rename or remove them. |
-| Import bookmarks | Your pages | Adds bookmarks from an HTML file or a Safari ZIP. |
-| Export bookmarks | Your pages | Saves your bookmarks as an HTML file that other browsers can import. |
-| History | Your pages | Opens the pages you visited, grouped by day. |
-| General | Browsing | Opens the browser's general settings: search engine, text size, pages, links and tabs. |
-| Start page | Browsing | Opens the start page settings for often visited sites and bookmarks. |
-| Privacy and site data | Privacy and safety | Opens private browsing, history, cookie and clear-data settings. |
-| Ads and pop-ups | Privacy and safety | Opens ad blocking, filter lists, allowed sites and pop-up settings. |
-| Found files and security | More | Opens the found-files and security switches. |
+| DuckDuckGo | 搜索引擎 | The default engine: searches with DuckDuckGo when you type words instead of an address. |
+| 添加搜索引擎 | 搜索引擎 | Adds your own search engine, up to eight, with %s where the search words go. Use it for an engine such as SearXNG or Kagi that isn't in the list. |
+| Google | 搜索引擎 | Searches with Google when you type words instead of an address. |
+| Bing | 搜索引擎 | Searches with Bing when you type words instead of an address. |
+| Brave | 搜索引擎 | Searches with Brave when you type words instead of an address. |
+| 打开其他应用的链接 | 其他应用中的链接 | Makes Maglev your default browser for links that other apps open. Default: On. Turn it off to let Android use another browser or ask you each time. |
+| 默认桌面版网站 | 网页 | Asks sites for their desktop version by default. Default: Off. |
+| 文字大小 | 文字大小 | Sets the text size for pages, from 50% to 200%. Default: 100%. Raise it when text is hard to read on small pages. |
+| Open links in this group | 标签页 | Puts a link that a tab opens into that tab's group. Default: Off. Turn it on if you keep your tabs in groups. |
+| Dark pages | 网页 | Darkens pages that only have a light look while Maglev is dark. Default: On. |
 
-## Browser · Ads and pop-ups
-
-| Option | Section | Notes |
-|---|---|---|
-| Ad blocking | Ads | Blocks ads and trackers on the pages you open. Default: On. Turn it off only when a site won't work with blocking on. |
-| Allowed sites | Ads | Sites where blocking is off, so their ads and trackers load. Remove a site here to block on it again. |
-| Ask me | Pop-ups and redirects | Asks with a card before a pop-up opens; this is the default. |
-| Always block | Pop-ups and redirects | Blocks pop-ups and redirects without asking. |
-| Always allow | Pop-ups and redirects | Lets pop-ups open in a new tab without asking. |
-| Sites with their own setting | Pop-ups and redirects | Every site where you set pop-up or redirect rules just for that site. |
-| Filter lists | Ads | Opens the lists that decide what is blocked, with a switch for each. Open it to turn a list on or off, or to update them. |
-| Blocked pop-ups | Pop-ups and redirects | Lists the pop-ups blocked for each site, where you can unblock them or allow them instead. |
-
-## Browser · Allowed sites
+## 浏览器 · 广告与弹窗
 
 | Option | Section | Notes |
 |---|---|---|
-| Search sites | General | Filters the allowed sites as you type part of an address. |
-| Blocking on this site | General | The sites where Blocking on this site is off, so their ads load. Turn it off for a site from the page's ⋮ menu, and remove it here to block on it again. |
+| 广告拦截 | 广告 | Blocks ads and trackers on the pages you open. Default: On. Turn it off only when a site won't work with blocking on. |
+| 允许站点 | 广告 | Sites where blocking is off, so their ads and trackers load. Remove a site here to block on it again. |
+| 询问 | 弹窗与重定向 | Asks with a card before a pop-up opens; this is the default. |
+| 始终拦截 | 弹窗与重定向 | Blocks pop-ups and redirects without asking. |
+| 始终允许 | 弹窗与重定向 | Lets pop-ups open in a new tab without asking. |
+| 有独立设置的站点 | 弹窗与重定向 | Every site where you set pop-up or redirect rules just for that site. |
+| 过滤列表 | 广告 | Opens the lists that decide what is blocked, with a switch for each. Open it to turn a list on or off, or to update them. |
+| 被拦截的弹窗 | 弹窗与重定向 | Lists the pop-ups blocked for each site, where you can unblock them or allow them instead. |
 
-## Browser · Blocked pop-ups
+## 浏览器 · 过滤列表
 
 | Option | Section | Notes |
 |---|---|---|
-| Search sites | General | Filters the blocked pop-ups list by site or by the address of a blocked link. |
-
-## Browser · Filter lists
-
-| Option | Section | Notes |
-|---|---|---|
-| EasyList | Built in | Blocks ads on most websites. Default: On. |
-| uBlock Origin filters | Built in | Blocks more ads and pop-ups that EasyList misses. Default: On. |
-| EasyPrivacy | Built in | Blocks trackers that follow you from site to site. Default: On. |
-| uBlock Origin privacy | Built in | Blocks more trackers, including tracking added to links. Default: On. |
-| uBlock Origin badware | Built in | Blocks sites known for scams and malware. Default: On. |
-| uBlock Origin unbreak | Built in | Lets through what sites need so pages keep working. Default: On. |
-| uBlock Origin quick fixes | Built in | Applies same-day fixes for sites that the other lists break. Default: On. |
-| Adblock Warning Removal List | Built in | Turns off the “turn off your ad blocker” walls some sites show. Default: On. |
-| Maglev fixes | Built in | Catches sign-in pop-ups and open-in-app banners that other lists miss. Default: On. |
-| HaGeZi Pro: trackers and telemetry | Built in | Blocks tracking, telemetry and ad servers that DNS blockers catch. Default: On. |
-| StevenBlack hosts | Built in | Adds a large hosts list of ad and malware addresses. Default: Off. Turn it on if you want extra coverage beyond the built-in lists. |
-| Malware | Malware | The Malware group of uBlock Origin lists, for sites that spread scams, phishing and malicious downloads. |
-| Multipurpose | Multipurpose | The Multipurpose group of general hosts lists that block ad and tracking servers. |
-| Annoyances | Annoyances | The Annoyances group of lists that hide cookie notices, social widgets and pop-up overlays. |
-| Regions | Regions | Shows the lists for languages and countries, and how many of them are on. |
-| Add list address | Built in | Adds your own hosts or filter list from an https address. Use it for a list that a site or a friend gives you as a link. |
+| EasyList | 内置列表 | Blocks ads on most websites. Default: On. |
+| uBlock Origin filters | 内置列表 | Blocks more ads and pop-ups that EasyList misses. Default: On. |
+| EasyPrivacy | 内置列表 | Blocks trackers that follow you from site to site. Default: On. |
+| uBlock Origin privacy | 内置列表 | Blocks more trackers, including tracking added to links. Default: On. |
+| uBlock Origin badware | 内置列表 | Blocks sites known for scams and malware. Default: On. |
+| uBlock Origin unbreak | 内置列表 | Lets through what sites need so pages keep working. Default: On. |
+| uBlock Origin quick fixes | 内置列表 | Applies same-day fixes for sites that the other lists break. Default: On. |
+| Adblock Warning Removal List | 内置列表 | Turns off the “turn off your ad blocker” walls some sites show. Default: On. |
+| Maglev fixes | 内置列表 | Catches sign-in pop-ups and open-in-app banners that other lists miss. Default: On. |
+| HaGeZi Pro: trackers and telemetry | 内置列表 | Blocks tracking, telemetry and ad servers that DNS blockers catch. Default: On. |
+| StevenBlack hosts | 内置列表 | Adds a large hosts list of ad and malware addresses. Default: Off. Turn it on if you want extra coverage beyond the built-in lists. |
+| Malware | 恶意软件 | The Malware group of uBlock Origin lists, for sites that spread scams, phishing and malicious downloads. |
+| Multipurpose | 综合规则 | The Multipurpose group of general hosts lists that block ad and tracking servers. |
+| Annoyances | 干扰内容 | The Annoyances group of lists that hide cookie notices, social widgets and pop-up overlays. |
+| 地区 | 地区 | Shows the lists for languages and countries, and how many of them are on. |
+| Add list address | 内置列表 | Adds your own hosts or filter list from an https address. Use it for a list that a site or a friend gives you as a link. |
 | Update now | General | Downloads the newest version of every list that is on. Tap it when a list looks out of date or blocking misses something. |
 
-## Browser · Found files and security
+## 浏览器 · 起始页
 
 | Option | Section | Notes |
 |---|---|---|
-| Hide small files in Find videos | Found files | Hides video and audio under 1 MB and images under 50 KB in the list of found files. Default: On. |
-| Name found files after the page | Found files | Names a found file after the page when the site gives it a meaningless name. Default: On. |
-| Show Files button | Found files | Shows a Files button over web pages. Hold and drag it to move it; Files is always in the page's ⋮ menu too. Default: On. |
-| Use https when possible | Security | Tries the secure https address of a page before the plain http one. Default: On. |
+| 显示常访问站点 | 空白标签页 | Shows the sites you open most, from your history, on a blank tab. Default: On. |
+| 显示书签栏 | 空白标签页 | Shows your bookmarks as tiles on a blank tab. Default: On. |
 
-## Browser · General
+## 浏览器 · 隐私与站点数据
 
 | Option | Section | Notes |
 |---|---|---|
-| DuckDuckGo | Search engine | The default engine: searches with DuckDuckGo when you type words instead of an address. |
-| Add search engine | Search engine | Adds your own search engine, up to eight, with %s where the search words go. Use it for an engine such as SearXNG or Kagi that isn't in the list. |
-| Google | Search engine | Searches with Google when you type words instead of an address. |
-| Bing | Search engine | Searches with Bing when you type words instead of an address. |
-| Brave | Search engine | Searches with Brave when you type words instead of an address. |
-| Open links from other apps | Links from other apps | Makes Maglev your default browser for links that other apps open. Default: On. Turn it off to let Android use another browser or ask you each time. |
-| Desktop site by default | Pages | Asks sites for their desktop version by default. Default: Off. |
-| Text size | Text size | Sets the text size for pages, from 50% to 200%. Default: 100%. Raise it when text is hard to read on small pages. |
-| Open links in this group | Tabs | Puts a link that a tab opens into that tab's group. Default: Off. Turn it on if you keep your tabs in groups. |
-| Dark pages | Pages | Darkens pages that only have a light look while Maglev is dark. Default: On. |
+| 清除浏览数据 | Cookie 与网站数据 | Clears history, cookies, site data and cached pages, each with its own checkbox. Use it when you want to sign out of sites or free space. |
+| 无痕浏览 | 历史记录 | Keeps no history or open tabs and clears cookies and cached pages when you leave the browser. Default: Off. Turn it on for browsing you don't want saved. |
+| 保留无痕标签页的弹窗和广告设置 | 历史记录 | Keeps the pop-up and ad choices you make in private tabs after private browsing ends. Default: Off. Turn it on if you want those choices to stick. |
+| 保存历史记录 | 历史记录 | Keeps the pages you open on this phone. Default: On. |
+| 根据历史记录提供建议 | 历史记录 | Shows matching pages under the address bar as you type. Default: On. |
+| 关闭 Maglev 时清除历史记录 | 历史记录 | Clears history when Maglev closes and again when it next starts. Default: Off. |
+| 清除历史记录 | 历史记录 | Removes saved history for a range you choose, from the last hour to all time. |
+| 拦截其他站点的 Cookie | Cookie 与网站数据 | Refuses cookies set by sites other than the one in the address bar. Default: On. |
+| 要求站点不卖不共享我的数据 | Cookie 与网站数据 | Sends the Global Privacy Control signal that asks sites not to sell or share your data. Default: On. |
 
-## Browser · Privacy and site data
-
-| Option | Section | Notes |
-|---|---|---|
-| Clear browsing data | Cookies and site data | Clears history, cookies, site data and cached pages, each with its own checkbox. Use it when you want to sign out of sites or free space. |
-| Private browsing | History | Keeps no history or open tabs and clears cookies and cached pages when you leave the browser. Default: Off. Turn it on for browsing you don't want saved. |
-| Keep pop-up and ad choices from private tabs | History | Keeps the pop-up and ad choices you make in private tabs after private browsing ends. Default: Off. Turn it on if you want those choices to stick. |
-| Save history | History | Keeps the pages you open on this phone. Default: On. |
-| Suggest from history | History | Shows matching pages under the address bar as you type. Default: On. |
-| Clear history when Maglev closes | History | Clears history when Maglev closes and again when it next starts. Default: Off. |
-| Clear history | History | Removes saved history for a range you choose, from the last hour to all time. |
-| Block cookies from other sites | Cookies and site data | Refuses cookies set by sites other than the one in the address bar. Default: On. |
-| Ask sites not to sell or share my data | Cookies and site data | Sends the Global Privacy Control signal that asks sites not to sell or share your data. Default: On. |
-
-## Browser · Sites with their own setting
+## 浏览器 · 有独立设置的站点
 
 | Option | Section | Notes |
 |---|---|---|
-| Block automatic redirects | General | Stops this site from moving you to another site by itself. Default: Off. Turn it on for a site that keeps redirecting you somewhere. |
-| Add destination | General | Adds an address that this site may redirect you to, even on its own. |
-| Pop-ups | General | Chooses this site's pop-ups: browser default, always allow or always block. Default: Use browser default. |
-| Add site | General | Opens a site's own settings after you type its address. Use it when one site needs its own pop-up or redirect rules. |
-| Search sites | General | Filters the site list as you type part of an address. |
+| 拦截自动跳转 | General | Stops this site from moving you to another site by itself. Default: Off. Turn it on for a site that keeps redirecting you somewhere. |
+| 添加目标 | General | Adds an address that this site may redirect you to, even on its own. |
+| 弹窗 | General | Chooses this site's pop-ups: browser default, always allow or always block. Default: Use browser default. |
+| 添加站点 | General | Opens a site's own settings after you type its address. Use it when one site needs its own pop-up or redirect rules. |
+| 搜索站点 | General | Filters the site list as you type part of an address. |
 
-## Browser · Start page
-
-| Option | Section | Notes |
-|---|---|---|
-| Show often visited sites | On a blank tab | Shows the sites you open most, from your history, on a blank tab. Default: On. |
-| Show bookmarks | On a blank tab | Shows your bookmarks as tiles on a blank tab. Default: On. |
-
-## Debrid services
+## 浏览器 · 允许站点
 
 | Option | Section | Notes |
 |---|---|---|
-| Debrid services | General | Connects a paid debrid service that downloads torrents on its servers and sends you the files over a direct link. Maglev works the same without one. |
-| Use debrid | General | Shows a Direct or Debrid choice when you add a torrent. Default: Off. |
-| TorBox | Services | Opens TorBox's sheet to sign in with a code or paste an API key, and to disconnect. A Free plan cannot be used from apps, so it needs a paid plan. |
-| AllDebrid | Services | Opens AllDebrid's sheet to sign in with a PIN or paste an API key, and to disconnect. It is experimental and needs a paid plan. |
-| Real-Debrid | Services | Opens Real-Debrid's sheet to sign in with a code or paste an API token, and to disconnect. It is experimental and needs a paid plan. |
-| Offcloud | Services | Opens Offcloud's sheet to paste an API key and to disconnect. It is experimental and needs a paid plan. |
-| Default for new torrents | Adding torrents | Sets what Add torrent starts on, Direct or a connected service. Default: Direct. |
-| If the service doesn't have it | Adding torrents | Chooses what happens when the service doesn't have a torrent cached: ask, fetch it there, or download directly. Default: Ask. |
-| Remove from the service after download | Adding torrents | Removes the torrent from your debrid account once the files are on your phone, which frees space. Default: On. |
+| 搜索站点 | General | Filters the allowed sites as you type part of an address. |
 
-## Languages
+## 浏览器 · 找到的文件与安全
 
 | Option | Section | Notes |
 |---|---|---|
-| Your languages | Your languages | The languages Maglev tries, first to last, with arrows to reorder and a close button to remove each. Default: Empty, following your phone. |
-| All languages | All languages | Search every language and tap one to add it to your list. |
+| 在找视频中隐藏小文件 | 找到的文件 | Hides video and audio under 1 MB and images under 50 KB in the list of found files. Default: On. |
+| 用网页标题命名找到的文件 | 找到的文件 | Names a found file after the page when the site gives it a meaningless name. Default: On. |
+| 显示「文件」按钮 | 找到的文件 | Shows a Files button over web pages. Hold and drag it to move it; Files is always in the page's ⋮ menu too. Default: On. |
+| 尽可能使用 HTTPS | 安全 | Tries the secure https address of a page before the plain http one. Default: On. |
 
-## Licenses
-
-| Option | Section | Notes |
-|---|---|---|
-| Read the license | General | Opens the full GNU General Public License v3.0 text, the license Maglev uses, on GitHub. |
-| Built with | General | The open-source projects Maglev is built with, each with its license; tap one to open its page. |
-
-## Network
+## 设置
 
 | Option | Section | Notes |
 |---|---|---|
-| Wi-Fi only | General | Pauses downloads while you are on mobile data. Default: Off. |
-| Share on mobile data | General | Lets finished torrents keep uploading on mobile data; with it off, sharing waits for Wi-Fi. Default: Off. |
-| Only download over a VPN | General | Pauses downloads while no VPN is connected. Default: Off. |
-| Advanced | General | Opens the advanced network settings for port, peer finding, proxy, encryption and the IP blocklist. |
+| 停止 Maglev | General | Stops every download and closes Maglev after you confirm. Downloads stay stopped until you open Maglev again. |
 
-## Notifications
+## 使用技巧
 
 | Option | Section | Notes |
 |---|---|---|
-| Finished-download alerts | General | Opens Android's settings for finished-download alerts, where you choose their sound and banners. |
-| Live progress in status bar | General | Shows download progress at the top of your screen on Android 16 and later. The row opens Android's live update settings for Maglev. |
-| How downloads look in notifications | General | Chooses whether downloads share one summary notification or get one each, up to five. Default: One summary. |
-| Own notification for big downloads | General | Gives downloads over 1 GB their own notification while the summary is used. Default: Off. Only shown when downloads use one summary. |
+| 使用技巧 | 应用 | Opens the Tips deck: short how-to cards by topic, one at a time, and it remembers where you stopped. |
+
+## 使用你账号的站点
+
+| Option | Section | Notes |
+|---|---|---|
+| 添加站点 | General | Adds a site whose sign-in Maglev can use for downloads; enter an address like youtube.com. |
+| 使用 Cookie 文件 | General | Expands the cookies-file import: export cookies.txt on a computer, send it to your phone and import it here for sites that will not sign in in Maglev's browser. The file is kept encrypted on this phone and never backed up. |
+
+## 视频网站
+
+| Option | Section | Notes |
+|---|---|---|
+| 自动更新 | Video support | Updates the video site reader in the background once a day on Wi-Fi. Default: On. Some sites stop working when the reader is old. |
+| 移动数据下更新 | Video support | Lets the daily reader update use mobile data as well as Wi-Fi. Default: Off. Leave it off to keep updates on Wi-Fi. |
+| 视频读取组件 | Video support | Shows the reader's version and last check, with Check now to update it. The line under it says why the last check did not update. |
+| 你分享链接时 | General | Chooses what sharing a video link does: show the card or download right away. Default: Show the card. With Ask each time for video quality, video links still open the card. |
+| 另存为 | General | Chooses whether video links save as Video or Audio. Default: Video. Links from music sites always start on Audio. |
+| 音频质量 | General | Sets the highest audio bitrate Maglev takes; Best and Smallest sit at the ends. Default: Best. |
+| 音频格式 | General | Sets how audio saves are written: Best quality, Original, Opus, M4A or MP3. Default: Best quality. |
+| MP3 比特率 | General | Sets the bitrate for MP3 saves, or Variable to adapt to the sound. Default: Variable. Only shown when the audio format is MP3. |
+| 歌词 | General | Saves song lyrics next to the audio file and inside it when they can be found. Default: On. When the site has none, the song's name, artist, album and length go to LRCLIB, never for private videos. |
+| 视频画质 | General | Sets the tallest video height Maglev takes, or Ask each time. Default: 1080p. Maglev takes this height or the closest one below it; HDR versions are never picked for you. |
+| 声音语言 | General | Chooses the sound track for videos with more than one: Original or your phone's language. Default: Original. If there is no track in your language, you get the original. |
+| 将附加内容保存到视频中 | General | Puts the title, channel, date, cover, chapters and chosen subtitles inside saved videos. Default: On. Subtitles are still saved as their own file too. |
+| 为播放列表创建独立文件夹 | General | Saves a playlist or album in a folder named after it. Default: On. |
+| 按播放列表顺序为文件编号 | General | Starts each file with its place in the playlist, like 01 - Title. Default: On. |
+| 使用你账号的站点 | General | Opens the sites you have signed in to, so Maglev can use your account for videos that need it. |
+| 视频网站 | General | The defaults for links from video and music sites, from sharing and quality to playlists and the reader. |
+
+## 搜索来源
+
+| Option | Section | Notes |
+|---|---|---|
+| 显示成人来源 | 显示哪些来源 | Lists adult sources under Off so you can turn them on; turning it off switches them all off and drops the Adult category. Default: Off. |
+| 在全部中包含成人结果 | 显示哪些来源 | With adult sources on, also mixes their results into All; off keeps them under the Adult chip only. Default: Off. |
+| 警示风险来源 | 显示哪些来源 | Marks results from sources known for fake or harmful uploads. Default: On. |
+| 清除机器人验证记录 | 显示哪些来源 | Forgets the robot-check passes saved for each site, so you are asked again. It appears only after you pass one. |
+| 等待慢速来源 | 搜索行为 | How long Maglev waits for a slow source before giving up on it for that search. Default: 8 s. |
+| 每个来源的结果数 | 搜索行为 | The most results taken from each source in one search. Default: 50. |
+| 仅可信上传者 | 搜索行为 | Hides Pirate Bay uploads from ordinary members. Default: On. |
+| 隐藏无效种子 | 搜索行为 | Leaves out results no one is sharing. Default: On. |
+| 显示来源 | 显示来源 | Filters the On and Off lists to the sources for one kind of content, such as Movies or TV. Default: All. |
+| 结果名称行数 | 结果 | How many lines a long result name can use in Search; Full name shows all of it. Default: 2 lines. |
+| 连接 Jackett 或 Prowlarr | 你自己的搜索站 | Adds a Jackett or Prowlarr server you already run as a Torznab source, so you can search the trackers it supports, private ones included. |
+
+## 速度与做种
+
+| Option | Section | Notes |
+|---|---|---|
+| 加速模式 | 加速模式 | Uses Wi-Fi and mobile data together to speed up downloads. Default: Off. It uses more battery and mobile data, and stops at your limit, while roaming or while a VPN is on. |
+| 移动数据限制 | 加速模式 | Sets how much mobile data Boost mode may use before it stops. Default: 1 GB. Pick between 50 MB and 1 TB, or turn the limit off for No limit. |
+| 统计流量 | 加速模式 | Chooses whether the mobile data limit counts per day or per month. Default: Per day. Only shown when a limit is set. |
+| 每月计量的开始日 | 加速模式 | Sets the day of the month your plan renews, so the monthly count resets on that day. Default: 1. Only shown when the limit counts per month. |
+| 仅在充电时 | 加速模式 | Pauses Boost mode while the phone is not charging. Default: Off. |
+| 下载限制 | 速度 | Caps the download speed, or leaves it at No limit. Default: No limit. |
+| 上传限制 | 速度 | Caps the upload speed used for sharing, or leaves it at No limit. Default: No limit. |
+| 每个种子的连接数 | 速度 | Sets how many peer connections one torrent may use. Default: 60. Enter a whole number from 10 to 500. |
+| 进行中的下载 | 队列 | Sets how many torrents download at once; extra torrents wait in the queue. Default: 3. Enter a number from 1 to 100. |
+| Torrent 停滞多久后停止 | 队列 | Stops a torrent that finds no one after this long and frees its place in the queue. Default: 10 min. Pick Never to wait with no time limit. |
+| 同时做种数量 | 队列 | Sets how many finished torrents share at once. Default: 3. Enter a number from 1 to 100. |
+| 完成后停止 | 队列 | Stops a finished torrent instead of sharing it. Default: Off. The two limits below still apply to torrents set to keep sharing in their own options. |
+| 上传到文件大小的指定倍数后停止 | 队列 | Stops sharing after you upload this many times the torrent's size. Default: ×1.5. Unlimited turns the ratio limit off, and 1 means one full copy. |
+| 做种时长上限 | 队列 | Stops sharing a torrent after this long. Default: 6 hours. Unlimited turns the time limit off. |
+
+## 添加与完成
+
+| Option | Section | Notes |
+|---|---|---|
+| 完成后关闭 | 下载完成后 | Closes Maglev after the last download finishes. Default: Off. |
+| 重启后继续 | 下载完成后 | Continues downloads after the phone restarts or Maglev updates. Default: On. |
+| 立即下载分享的链接 | 添加下载 | Starts shared magnets, torrent files and file links at once with all their files, with no card. Default: Off. A torrent file from a file manager still asks which files, and web pages still show the card. |
+| 复制链接后询问 | 添加下载 | Asks whether to download a link on your clipboard when you open Maglev. Default: On. Android shows a notice when Maglev reads the clipboard. |
+| 每个下载的分卷数 | 链接下载 | Sets how many connections a link download uses. Default: 8. More parts can be faster; some servers refuse many at once and Maglev then uses one. |
+| 同时下载的视频片段数 | 链接下载 | Sets how many pieces of a video stream are fetched at once. Default: 6. More can be faster on a fast connection and uses more memory. |
+| 重试失败的下载 | 链接下载 | Sets the wait before a failed link download tries again by itself, from 1 to 1440 minutes, or Off. Default: 5 min. Only downloads that failed on a bad connection or a busy server try again. |
+| 无限重试 | 链接下载 | Keeps retrying a failed download at the same wait instead of stopping after three tries. Default: Off. Only shown when Retry failed downloads is not Off. |
+
+## 通知
+
+| Option | Section | Notes |
+|---|---|---|
+| 下载完成提醒 | General | Opens Android's settings for finished-download alerts, where you choose their sound and banners. |
+| 状态栏实时进度 | General | Shows download progress at the top of your screen on Android 16 and later. The row opens Android's live update settings for Maglev. |
+| 下载通知样式 | General | Chooses whether downloads share one summary notification or get one each, up to five. Default: One summary. |
+| 大下载的专属通知 | General | Gives downloads over 1 GB their own notification while the summary is used. Default: Off. Only shown when downloads use one summary. |
+
+## 统计
+
+| Option | Section | Notes |
+|---|---|---|
+| 统计 | 应用 | Opens Stats: what you downloaded by week, month, year or all time, across Overview, Cargo, Saved, Speed, Blocker and Records. |
+| 清除历史 | 应用 | Removes every recorded download, day and month from Stats; your downloaded files stay. It can't be undone. |
+| 年度回顾 | 应用 | The Year in review card, offered from 1 December to 31 January, where you pick what it shows and share it. It needs at least one finished download that year. |
+| 分享年度卡片 | 应用 | Shares the year card as an image through Android's share sheet, after you pick what it shows. |
+| 记录统计 | 应用 | Keeps counting new downloads in Stats on this phone; off stops new counting, and what is kept stays until you forget it. Default: On. |
+
+## 外观
+
+| Option | Section | Notes |
+|---|---|---|
+| 模式 | General | Sets the look of the app: OLED, Dim, Light or System. Default: OLED. Pick System to follow your phone's dark or light setting. |
+| 主题色 | General | Picks the highlight color used for buttons, active states and progress. Default: Lime. |
+| 字体 | General | Picks the font style for the interface: Clean, Retro or Mono. Default: Clean. It applies as soon as you pick it. |
+| 下载页样式 | General | Chooses how much each download shows on the download page: Compact or Detailed. Default: Compact. Detailed adds amounts, connections and timing. |
+| 传输名称行数 | General | Sets how many lines a long transfer name can use on its card, or Full name to show all of it. Default: 2. |
+| 文件名行数 | General | Sets how many lines a long file or folder name can use in a torrent's file list, or Full name to show all of it. Default: 2. |
+| 速度合计 | General | Shows total download and upload speed above your transfers, with Pause all. Default: Off. |
+| 标签页 | General | Chooses which tabs appear in the bar and their order; Transfers and Settings always show. Default: Feeds is hidden. The Assistant tab only appears while the Assistant is on in Settings. |
+| 调整标签页顺序 | General | Opens a sheet where you move tabs up or down to change their order. |
+| 应用图标 | General | Picks the launcher icon Maglev uses on your home screen. Default: Teal. Android only; the change appears after you leave Maglev. |
+| 滑动暂停或移除 | General | Lets you swipe a download right to pause or resume it, or left to remove it from the list. Default: On. Removing a download from the list keeps its files. |
+| 振动 | General | Turns short buzzes on taps, on downloads that start and on downloads that finish on or off. Default: On. Notification vibration is set in Android settings instead. |
+| 在传输中显示文件类型图标 | General | Shows an icon for the kind of file on each download in Transfers. Default: On. |
+
+## 网络
+
+| Option | Section | Notes |
+|---|---|---|
+| 仅 Wi-Fi | General | Pauses downloads while you are on mobile data. Default: Off. |
+| 移动数据下做种 | General | Lets finished torrents keep uploading on mobile data; with it off, sharing waits for Wi-Fi. Default: Off. |
+| 仅通过 VPN 下载 | General | Pauses downloads while no VPN is connected. Default: Off. |
+| 高级 | General | Opens the advanced network settings for port, peer finding, proxy, encryption and the IP blocklist. |
+
+## 许可证
+
+| Option | Section | Notes |
+|---|---|---|
+| 查看许可证 | General | Opens the full GNU General Public License v3.0 text, the license Maglev uses, on GitHub. |
+| 使用的开源项目 | General | The open-source projects Maglev is built with, each with its license; tap one to open its page. |
+
+## 语言
+
+| Option | Section | Notes |
+|---|---|---|
+| 你的语言 | 你的语言 | The languages Maglev tries, first to last, with arrows to reorder and a close button to remove each. Default: Empty, following your phone. |
+| 所有语言 | 所有语言 | Search every language and tap one to add it to your list. |
+
+## 助手
+
+| Option | Section | Notes |
+|---|---|---|
+| 助手 | General | Adds the Assistant tab; when off, the tab is hidden and nothing is sent anywhere. Default: Off. |
+| 文本用量 | General | The tokens the Assistant has sent and received on this phone, with input and output on the second line. It appears only after the first use. |
+| 再次显示收费提示 | General | Brings back the usage notice the next time you open the Assistant tab. It shows only after you have accepted the notice once. |
+| 地址 | 提供商 | The address of the computer running your own OpenAI-compatible server, such as Ollama. It appears for the Custom provider, where http is allowed on a private address. |
+| 换提供商或粘贴密钥 | 提供商 | Opens the provider form to choose a provider, paste its API key, pick a model and test it. The key is kept in secure storage. |
+
+## 字幕
+
+| Option | Section | Notes |
+|---|---|---|
+| 字幕 | General | Shows Find subtitles on videos; off dims every option below and stops lookups. Default: On. |
+| 为新视频找字幕 | General | Gets subtitles for new videos in your languages while Maglev is open; turning it on asks first, because video names go to your sources. Default: Off. |
+| 语言 | 正在查找 | The languages Maglev looks for, in order, on the Languages screen. Default: Empty, following your phone. |
+| 听障字幕 | 正在查找 | Chooses what to do with subtitles that describe sounds: show them next to the others, prefer them, or avoid them. Default: Show both. |
+| 字幕来源 | 来源 | Opens the list of subtitle sources, where each one can be turned on or off. |
+| OpenSubtitles | 来源 | Opens OpenSubtitles, where you add an API key and can sign in to raise your daily download limit. |
+| 字幕隐私 | General | A note that a subtitle lookup sends the video's file name and a fingerprint of the file to the sources you use, and nothing is sent before you tap Find subtitles. |
+
+## 字幕来源
+
+| Option | Section | Notes |
+|---|---|---|
+| 字幕来源 | General | Each subtitle source with its switch, the languages it finds, and a note when Maglev turned it off. |
+
+## 自动下载
+
+| Option | Section | Notes |
+|---|---|---|
+| 自动下载新条目 | General | Checks your feeds in the background and adds matching torrents. Default: Off. |
+| 检查间隔 | General | How often the background check runs while auto-download is on. Default: 30 min. |
+| 添加规则 | 规则 | Opens the rule editor to choose which new feed items are downloaded and from which feeds. |
+| 立即检查 | 状态 | Runs a feed check right away instead of waiting for the next one; the status above shows what it found. |
+| 打开订阅源 | 规则 | Opens the Feeds tab, where you follow feeds; it replaces Add rule until you follow one. |
+| 跳过我已有的剧集 | 规则 | Adds each episode once, even when other qualities of it appear; off adds every matching item. Default: On. |
+| 以暂停开始 | 规则 | Added torrents wait until you resume them. Default: Off. |
+| 规则已开启 | 规则 | Whether this rule runs; off keeps it in the list but it adds nothing. Default: On. |
 
 ## OpenSubtitles
 
 | Option | Section | Notes |
 |---|---|---|
-| Use OpenSubtitles | General | Searches OpenSubtitles by file fingerprint and title. Default: Off until you add an API key. |
-| Use for automatic subtitles | Today's allowance | Lets automatic subtitle searches for new videos use your OpenSubtitles downloads, up to your daily limit. Default: Off. |
-
-## Power
-
-| Option | Section | Notes |
-|---|---|---|
-| Charging only | General | Downloads only while the phone is plugged in. Default: Off. |
-| Pause below | General | Pauses downloads when the battery drops below this level. Default: 20%. Set it to Off to let downloads run at any battery level. |
-
-## Release notes
-
-| Option | Section | Notes |
-|---|---|---|
-| Release notes | General | The release notes for the version you have installed, one card per heading. Open it after an update to see what changed. |
-
-## Scheduling
-
-| Option | Section | Notes |
-|---|---|---|
-| Use a schedule | General | Turns the schedule on, so your rules pause or slow downloads at set times. Default: Off. The line below shows the active rule or when the next change happens. |
-| Only download at night | General | Adds a rule that pauses downloads from 07:00 to 01:00, so they only run between 01:00 and 07:00. The button disappears once that rule exists. |
-| Add rule | Rules | Opens a new rule, where you pick the days, times and whether it pauses downloads or limits their speed. The sheet opens on Pause from 09:00 to 17:00 on every day; change any of it before saving. |
-
-## Search sources
-
-| Option | Section | Notes |
-|---|---|---|
-| Show adult sources | What sources to show | Lists adult sources under Off so you can turn them on; turning it off switches them all off and drops the Adult category. Default: Off. |
-| Include adult results in All | What sources to show | With adult sources on, also mixes their results into All; off keeps them under the Adult chip only. Default: Off. |
-| Warn about risky sources | What sources to show | Marks results from sources known for fake or harmful uploads. Default: On. |
-| Clear robot-check passes | What sources to show | Forgets the robot-check passes saved for each site, so you are asked again. It appears only after you pass one. |
-| Wait for slow sources | How search behaves | How long Maglev waits for a slow source before giving up on it for that search. Default: 8 s. |
-| Results per source | How search behaves | The most results taken from each source in one search. Default: 50. |
-| Trusted uploaders only | How search behaves | Hides Pirate Bay uploads from ordinary members. Default: On. |
-| Hide dead torrents | How search behaves | Leaves out results no one is sharing. Default: On. |
-| Show sources for | Show sources for | Filters the On and Off lists to the sources for one kind of content, such as Movies or TV. Default: All. |
-| Result name lines | Results | How many lines a long result name can use in Search; Full name shows all of it. Default: 2 lines. |
-| Connect Jackett or Prowlarr | Your own indexer | Adds a Jackett or Prowlarr server you already run as a Torznab source, so you can search the trackers it supports, private ones included. |
-
-## Settings
-
-| Option | Section | Notes |
-|---|---|---|
-| Stop Maglev | General | Stops every download and closes Maglev after you confirm. Downloads stay stopped until you open Maglev again. |
-
-## Sites that use your account
-
-| Option | Section | Notes |
-|---|---|---|
-| Add a site | General | Adds a site whose sign-in Maglev can use for downloads; enter an address like youtube.com. |
-| Use a cookies file | General | Expands the cookies-file import: export cookies.txt on a computer, send it to your phone and import it here for sites that will not sign in in Maglev's browser. The file is kept encrypted on this phone and never backed up. |
-
-## Speed and sharing
-
-| Option | Section | Notes |
-|---|---|---|
-| Boost mode | Boost | Uses Wi-Fi and mobile data together to speed up downloads. Default: Off. It uses more battery and mobile data, and stops at your limit, while roaming or while a VPN is on. |
-| Mobile data limit | Boost mode | Sets how much mobile data Boost mode may use before it stops. Default: 1 GB. Pick between 50 MB and 1 TB, or turn the limit off for No limit. |
-| Count data used | Boost mode | Chooses whether the mobile data limit counts per day or per month. Default: Per day. Only shown when a limit is set. |
-| Month starts on | Boost mode | Sets the day of the month your plan renews, so the monthly count resets on that day. Default: 1. Only shown when the limit counts per month. |
-| Only while charging | Boost mode | Pauses Boost mode while the phone is not charging. Default: Off. |
-| Download limit | Speed | Caps the download speed, or leaves it at No limit. Default: No limit. |
-| Upload limit | Speed | Caps the upload speed used for sharing, or leaves it at No limit. Default: No limit. |
-| Connections per torrent | Speed | Sets how many peer connections one torrent may use. Default: 60. Enter a whole number from 10 to 500. |
-| Active downloads | Queue | Sets how many torrents download at once; extra torrents wait in the queue. Default: 3. Enter a number from 1 to 100. |
-| Stop a stuck torrent after | Queue | Stops a torrent that finds no one after this long and frees its place in the queue. Default: 10 min. Pick Never to wait with no time limit. |
-| Sharing at once | Queue | Sets how many finished torrents share at once. Default: 3. Enter a number from 1 to 100. |
-| Stop when done | Queue | Stops a finished torrent instead of sharing it. Default: Off. The two limits below still apply to torrents set to keep sharing in their own options. |
-| Share until I have uploaded this many times the size | Queue | Stops sharing after you upload this many times the torrent's size. Default: ×1.5. Unlimited turns the ratio limit off, and 1 means one full copy. |
-| Share for at most | Queue | Stops sharing a torrent after this long. Default: 6 hours. Unlimited turns the time limit off. |
-
-## Stats
-
-| Option | Section | Notes |
-|---|---|---|
-| Stats | App | Opens Stats: what you downloaded by week, month, year or all time, across Overview, Cargo, Saved, Speed, Blocker and Records. |
-| Forget Stats history | App | Removes every recorded download, day and month from Stats; your downloaded files stay. It can't be undone. |
-| Year in review | App | The Year in review card, offered from 1 December to 31 January, where you pick what it shows and share it. It needs at least one finished download that year. |
-| Share year card | App | Shares the year card as an image through Android's share sheet, after you pick what it shows. |
-| Keep stats | App | Keeps counting new downloads in Stats on this phone; off stops new counting, and what is kept stays until you forget it. Default: On. |
-
-## Storage
-
-| Option | Section | Notes |
-|---|---|---|
-| Download folder | General | Shows where finished downloads are saved. Default: Download/Maglev. |
-| Change folder | General | Opens Android's folder picker to choose another download folder. New downloads go there; files already saved stay where they are. |
-| Use default folder | General | Switches back to the default download folder. It only shows when you have picked a custom folder. |
-| Sort by type | General | Puts new downloads into a folder for their type, such as Videos or Music. Default: On. |
-| Type folders | Type folders | Lets you rename the folder each type saves into: Videos, Music, Documents, Archives, Apps, Images and Other. The rows are disabled while Sort by type is off. |
-| Saved folders | General | The folders you picked for one download, kept ready on the Save to card. Removing one leaves its files where they are. To re-pick one or clear the list. |
-| Hide from gallery | General | Keeps Maglev's downloads out of the phone's Photos and video apps. Default: Off. |
+| 使用 OpenSubtitles | General | Searches OpenSubtitles by file fingerprint and title. Default: Off until you add an API key. |
+| 用于自动字幕 | 今日额度 | Lets automatic subtitle searches for new videos use your OpenSubtitles downloads, up to your daily limit. Default: Off. |
 
 ## Storage · Saved folders
 
 | Option | Section | Notes |
 |---|---|---|
-| Clear all | General | Empties the saved folder list after you confirm. Your files stay where they are. |
-
-## Subtitle sources
-
-| Option | Section | Notes |
-|---|---|---|
-| Subtitle sources | General | Each subtitle source with its switch, the languages it finds, and a note when Maglev turned it off. |
-
-## Subtitles
-
-| Option | Section | Notes |
-|---|---|---|
-| Subtitles | General | Shows Find subtitles on videos; off dims every option below and stops lookups. Default: On. |
-| Get subtitles for new videos | General | Gets subtitles for new videos in your languages while Maglev is open; turning it on asks first, because video names go to your sources. Default: Off. |
-| Languages | Looking for | The languages Maglev looks for, in order, on the Languages screen. Default: Empty, following your phone. |
-| Hearing impaired | Looking for | Chooses what to do with subtitles that describe sounds: show them next to the others, prefer them, or avoid them. Default: Show both. |
-| Subtitle sources | Where from | Opens the list of subtitle sources, where each one can be turned on or off. |
-| OpenSubtitles | Where from | Opens OpenSubtitles, where you add an API key and can sign in to raise your daily download limit. |
-| Subtitle privacy | General | A note that a subtitle lookup sends the video's file name and a fingerprint of the file to the sources you use, and nothing is sent before you tap Find subtitles. |
-
-## Tips
-
-| Option | Section | Notes |
-|---|---|---|
-| Tips | App | Opens the Tips deck: short how-to cards by topic, one at a time, and it remembers where you stopped. |
-
-## Updates
-
-| Option | Section | Notes |
-|---|---|---|
-| App version | App | Shows the version of Maglev on this phone, with an Update available badge when a newer one is known. |
-| Check for updates | App | Checks GitHub for a newer version now and shows the result under the row. Use it when you don't want to wait for the daily check. |
-| When an update is found | App | Chooses what happens when a new version is found: tell you, download it on Wi-Fi and ask, or install it automatically. Default: Download on Wi-Fi, then ask. |
-| Check for updates another way | App | Checks GitHub's release list directly when the normal signed check fails. Use it only if the usual check fails; Maglev asks first and remembers nothing it finds. |
-| Check automatically | App | Asks GitHub for the latest version once a day. Default: On. |
-| Update lists automatically | Lists | Updates the filter lists, search sources and trackers once a day. Default: On. |
-| Filter lists | Lists | Shows when the ad and tracker filter list last updated, with a Check now button. Check now if ads get through or a page looks broken. |
-| Search sources and trackers | Lists | Shows when the search sources and tracker list last updated, with a Check now button. Check now if searches miss sources or a torrent finds no peers. |
-| Show new features after updates | App | Shows a short card about a new feature after an update. Default: On. |
-
-## Video sites
-
-| Option | Section | Notes |
-|---|---|---|
-| Update automatically | Video support | Updates the video site reader in the background once a day on Wi-Fi. Default: On. Some sites stop working when the reader is old. |
-| Update on mobile data | Video support | Lets the daily reader update use mobile data as well as Wi-Fi. Default: Off. Leave it off to keep updates on Wi-Fi. |
-| Video reader | Video support | Shows the reader's version and last check, with Check now to update it. The line under it says why the last check did not update. |
-| When you share a link | General | Chooses what sharing a video link does: show the card or download right away. Default: Show the card. With Ask each time for video quality, video links still open the card. |
-| Save as | General | Chooses whether video links save as Video or Audio. Default: Video. Links from music sites always start on Audio. |
-| Audio quality | General | Sets the highest audio bitrate Maglev takes; Best and Smallest sit at the ends. Default: Best. |
-| Audio format | General | Sets how audio saves are written: Best quality, Original, Opus, M4A or MP3. Default: Best quality. |
-| MP3 bitrate | General | Sets the bitrate for MP3 saves, or Variable to adapt to the sound. Default: Variable. Only shown when the audio format is MP3. |
-| Lyrics | General | Saves song lyrics next to the audio file and inside it when they can be found. Default: On. When the site has none, the song's name, artist, album and length go to LRCLIB, never for private videos. |
-| Video quality | General | Sets the tallest video height Maglev takes, or Ask each time. Default: 1080p. Maglev takes this height or the closest one below it; HDR versions are never picked for you. |
-| Sound language | General | Chooses the sound track for videos with more than one: Original or your phone's language. Default: Original. If there is no track in your language, you get the original. |
-| Save extras in the video | General | Puts the title, channel, date, cover, chapters and chosen subtitles inside saved videos. Default: On. Subtitles are still saved as their own file too. |
-| Playlists get their own folder | General | Saves a playlist or album in a folder named after it. Default: On. |
-| Number files in playlist order | General | Starts each file with its place in the playlist, like 01 - Title. Default: On. |
-| Sites that use your account | General | Opens the sites you have signed in to, so Maglev can use your account for videos that need it. |
-| Video sites | General | The defaults for links from video and music sites, from sharing and quality to playlists and the reader. |
-
-## Watches
-
-| Option | Section | Notes |
-|---|---|---|
-| Download from risky sources | General | Lets a watch's notification offer Download for a new copy that only risky sources list. Off opens Search instead, where the copy carries its warning, and the switch stays disabled unless Warn about risky sources is on. |
-| Use mobile data | General | Lets this watch check over mobile data; off means Wi-Fi only. Default: Off. |
-| Check every | General | How often this watch is checked for new copies of the title. Default: 6 hours. |
-| Watches | General | Your watches, each with its filters, last check and last new copy, plus Pause and Delete. Search for a title and tap Watch to add one. |
+| 全部清空 | General | Empties the saved folder list after you confirm. Your files stay where they are. |
 
 ---
 

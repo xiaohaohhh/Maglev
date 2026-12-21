@@ -14,89 +14,89 @@ Every tip shown inside Maglev, grouped by topic.
 
 <h2 id="yours">Make it yours</h2>
 
-### Pick a font style
+### 选择字体风格
 
-Clean, Retro or Mono. Retro gives Maglev a pixel look.
+可选简洁、复古或等宽。复古风格让 Maglev 呈现像素外观。
 
 **Where:** Settings › Appearance › Font
 
-### Choose an accent color
+### 选择强调色
 
 Eight colors. Maglev's buttons and highlights take the one you pick.
 
 **Where:** Settings › Appearance › Accent
 
-### Change the app icon
+### 更换应用图标
 
-Pick another icon for your home screen. It changes when you leave Maglev.
+为主屏幕选择另一个图标。离开 Maglev 后生效。
 
 **Where:** Settings › Appearance › App icon
 
-### Choose light, dark or system
+### 选择浅色、深色或跟随系统
 
 System follows your phone. OLED and Dim keep Maglev dark.
 
 **Where:** Settings › Appearance › Mode
 
-### Choose your tabs
+### 选择标签页
 
-Show the tabs you use, hide the rest, and drag them into your order.
+显示常用标签页，隐藏其他标签页，并拖动调整顺序。
 
 **Where:** Settings › Appearance › Tabs
 
-### Compact or detailed
+### 紧凑或详细显示
 
-Compact shows speed and time left. Detailed adds amounts, connections and timing.
+紧凑模式显示速度和剩余时间。详细模式还显示数据量、连接数和时间信息。
 
 **Where:** Settings › Appearance › Download page look
 
-### Set your video defaults
+### 设置视频默认选项
 
-Choose whether a video link saves as Video or Audio, the quality, and the sound language. The video card uses them.
+选择将视频链接保存为视频还是音频，并设置画质和音轨语言。视频卡片会采用这些选项。
 
 **Where:** Settings › Video sites › Save as
 
-### Set your audio defaults
+### 设置音频默认选项
 
-Audio quality, Audio format and MP3 bitrate are the starting choices for the video card, Download options and playlists. You can change them for each video.
+音质、音频格式和 MP3 比特率是视频卡片、下载选项和播放列表的初始选项。每个视频都可以单独调整。
 
 **Where:** Settings › Video sites › Audio quality
 
 <h2 id="links">Getting links in</h2>
 
-### Share a link to Maglev
+### 将链接分享到 Maglev
 
-In any app, tap Share and pick Maglev. A small card opens over the app, so you stay where you were.
+在任意应用中点击分享并选择 Maglev。下载卡片会浮在当前应用上方，无需切换应用。
 
 **Where:** Any app › Share › Maglev
 
-### Download with Maglev
+### 使用 Maglev 下载
 
-Select a link anywhere. "Download with Maglev" is in the text menu, sometimes under ⋮.
+选中链接后，在文字菜单中选择“使用 Maglev 下载”，有时需要先点击 ⋮。
 
 **Where:** Any app › select a link › text menu
 
 ### Copy a link, Maglev offers it
 
-Copy a link in any app, then open Maglev. One tap downloads it. Android shows a notice when it reads the link.
+在任意应用中复制链接，再打开 Maglev，即可一键下载。读取链接时 Android 会显示剪贴板访问提示。
 
 **Where:** Settings › Adding and finishing › Ask about copied links
 
-### Magnets and .torrent files
+### 磁力链接与种子文件
 
-Tap a magnet link or a .torrent file in another app. Maglev opens Add torrent, where you pick files and tap Add.
+在其他应用中点击磁力链接或 .torrent 文件，即可打开 Maglev 的添加种子页面，选择文件并点击添加。
 
 **Where:** Any app › tap a magnet or .torrent link
 
-### Download videos from YouTube, X, Instagram and more
+### 下载 YouTube、X、Instagram 等网站的视频
 
-Paste a link to a video page, or share it to Maglev. Maglev lists the qualities and you pick one. Some sites may fail.
+粘贴视频页面链接，或将链接分享到 Maglev。Maglev 会列出画质供你选择。部分网站可能无法下载。
 
 **Where:** Transfers › + › Type a link
 
-### The video card from Share
+### 分享后直接下载视频
 
-Share a video link to Maglev and a card opens over your app. Tap Download to save it at your usual quality, or More options to choose.
+将视频链接分享到 Maglev，当前应用上方就会出现卡片。点击下载可使用默认画质，也可点击更多选项自行选择。
 
 **Where:** Any app › Share › Maglev
 
@@ -106,39 +106,39 @@ Maglev can look for a video on almost any page. It stops after about 20 seconds.
 
 **Where:** Transfers › + › Type a link
 
-### Add multiple links at once
+### 一次添加多个链接
 
-Paste a list of links, or import a .txt file. Maglev finds every link, you tick the ones you want, and one tap adds them.
+粘贴链接列表或导入 .txt 文件。Maglev 会识别所有链接，勾选需要的链接即可一键添加。
 
 **Where:** Transfers › + › Add multiple links
 
-### Pick videos from a playlist
+### 选择播放列表中的视频
 
-Share or paste a playlist link. Tick the videos you want and Maglev adds them one at a time in the background. Tap Stop adding when you have enough.
+分享或粘贴播放列表链接，勾选需要的视频。Maglev 会在后台逐个添加，随时可点击停止添加。
 
 **Where:** Any app › Share › Maglev › Choose videos
 
-### Songs and albums from music sites
+### 下载音乐网站的歌曲和专辑
 
-Share or paste a song, album or playlist link from YouTube Music, SoundCloud, Bandcamp, Audiomack or JioSaavn. It saves as audio. For an album or playlist, tick the songs you want.
+分享或粘贴来自 YouTube Music、SoundCloud、Bandcamp、Audiomack 或 JioSaavn 的歌曲、专辑或播放列表链接，即可保存为音频。下载专辑或播放列表时，可勾选想保存的歌曲。
 
 **Where:** Any app › Share › Maglev
 
-### Snapchat Spotlight videos
+### Snapchat Spotlight 视频
 
-Share a Spotlight link to Maglev and save the video like any other.
+将 Spotlight 链接分享到 Maglev，即可像其他视频一样保存。
 
 **Where:** Snapchat › Share › Maglev
 
-### Open web links in Maglev
+### 在 Maglev 中打开网页链接
 
 Choose Maglev when your phone asks which app should open a web link. Maglev opens the page in its browser and lists the videos and files on it.
 
 **Where:** Settings › Browser › General › Open links from other apps
 
-### Downloads from Firefox
+### 接收 Firefox 的下载
 
-Firefox and browsers built on it can hand a file to Maglev when they ask which app should manage the download.
+Firefox 及基于它的浏览器询问使用哪个应用管理下载时，可以将文件交给 Maglev。
 
 **Where:** Firefox › a file to download › the app list
 
@@ -146,153 +146,153 @@ Firefox and browsers built on it can hand a file to Maglev when they ask which a
 
 ### Maglev has a browser
 
-Open a page and Maglev lists the videos and files on it.
+打开网页后，Maglev 会列出其中的视频和文件。
 
 **Where:** The Browser tab
 
-### Long-press a video
+### 长按视频下载
 
-On any page, long-press a video to download it or its stream.
+在网页中长按视频，即可下载视频或视频流。
 
 **Where:** Browser › any page with a video
 
-### Swipe the header to switch tabs
+### 滑动顶部切换标签页
 
-Swipe left or right on the header to change tabs. Swipe down to see them all.
+左右滑动顶部栏可切换标签页，向下滑动可查看全部标签页。
 
 **Where:** Browser › swipe the header
 
-### Private browsing
+### 无痕浏览
 
-Keeps no history or open tabs. Cookies and cached pages from sites you visit are cleared when you leave. Site storage and third-party cookies can stay.
+不保留历史记录和已打开的标签页。离开时会清除访问网站的 Cookie 和网页缓存。网站存储和第三方 Cookie 可能仍会保留。
 
 **Where:** Settings › Browser › Privacy and site data
 
-### Bookmarks
+### 书签
 
-Choose Add bookmark in the page menu. Bookmarks show on the start page and when you type an address.
+在网页菜单中选择添加书签。书签会显示在起始页和地址输入建议中。
 
 **Where:** Browser › ⋮ page menu › Add bookmark
 
-### Dark pages
+### 深色网页
 
-Darkens pages that only have a light look, while Maglev is dark.
+Maglev 使用深色外观时，将仅支持浅色的网站转为深色。
 
 **Where:** Settings › Browser › General › Dark pages
 
-### Ads blocked, your call
+### 自行决定是否拦截广告
 
-Ads and trackers are blocked. Let the sites you want to support show ads.
+默认拦截广告和跟踪器。你也可以允许想支持的网站展示广告。
 
 **Where:** Settings › Browser › Ads and pop-ups
 
-### Choose your filter lists
+### 选择过滤规则列表
 
 Pick which lists of ads and trackers Maglev blocks. A list you turn on downloads at once.
 
 **Where:** Settings › Browser › Ads and pop-ups › Filter lists
 
-### Fewer cookie pop-ups
+### 减少 Cookie 提示弹窗
 
-Cookie notices and "open in app" banners are hidden to start with. If a site stops working, turn that list off.
+默认隐藏 Cookie 提示和“在应用中打开”横幅。如果网站无法正常使用，可关闭这类规则。
 
 **Where:** Settings › Browser › Filter lists › Annoyances
 
-### Turn blocking off for one site
+### 为单个网站关闭拦截
 
-A site that does not work with blocking on can be let through. Other sites stay blocked.
+如果拦截导致网站无法使用，可以将该网站放行，其他网站仍正常拦截。
 
 **Where:** Browser › ⋮ page menu › Site settings › Blocking on this site
 
-### Page looks broken?
+### 网页显示异常？
 
-Reload it once without blocking. Blocking comes back on the next page.
+尝试关闭拦截重新加载一次。下一个网页会恢复拦截。
 
 **Where:** Browser › ⋮ page menu › Reload without blocking
 
-### Block pop-ups, site by site
+### 按网站管理弹窗
 
-Pop-ups from a site ask first. Block a site, or allow it once, from the pop-up card. Undo for five seconds.
+网站弹窗会先征求你的意见。可在弹窗卡片中屏蔽网站或仅允许一次，操作后五秒内可以撤销。
 
 **Where:** Browser › padlock or ⋮ page menu › Site settings
 
-### Pull down to reload
+### 下拉刷新
 
-Pull down at the top of a page to reload it.
+在网页顶部向下拉动即可重新加载。
 
 **Where:** Browser › top of any page
 
-### Block cookies from other sites
+### 拦截第三方 Cookie
 
-Stops other sites from setting cookies while you browse, which limits how much they can track you.
+浏览时阻止其他网站设置 Cookie，减少跨站跟踪。
 
 **Where:** Settings › Browser › Privacy and site data
 
-### Use https when possible
+### 尽可能使用 HTTPS
 
-Opens the secure version of a site first, and falls back to http if it fails.
+优先通过 HTTPS 打开网站，失败后改用 HTTP。
 
 **Where:** Settings › Browser › More
 
-### Add your own search engine
+### 添加自定义搜索引擎
 
-Use a site such as SearXNG or Kagi for the words you type in the address bar.
+使用 SearXNG、Kagi 等网站搜索地址栏中输入的内容。
 
 **Where:** Settings › Browser › General › Add search engine
 
 <h2 id="finding">Finding things</h2>
 
-### Search many sources at once
+### 同时搜索多个来源
 
-The Search tab asks many torrent sources together and sorts what they find. Adult sources stay hidden until you turn them on.
+搜索标签页会同时查询多个种子来源，并对结果排序。成人内容来源默认隐藏，开启后才会使用。
 
 **Where:** The Search tab
 
-### Watch for a title
+### 关注想找的资源
 
-Watch a search and Maglev checks in the background. It tells you when a new copy shows up.
+关注搜索后，Maglev 会在后台检查，有新版本时通知你。
 
 **Where:** Search › Watch. Saved: Settings › Watches
 
-### New episodes on their own
+### 自动下载新剧集
 
-Add a feed and a rule, and new episodes download by themselves.
+添加订阅源和规则，新剧集就会自动下载。
 
 **Where:** The Feeds tab. Turn it on in Settings › Appearance › Tabs
 
-### Share without adding
+### 无需添加也能分享
 
-Tap a search result, then Share or Copy to pass on its magnet link.
+点击搜索结果，再点击分享或复制，即可分享磁力链接。
 
 **Where:** Search › tap a result
 
-### Bring Jackett or Prowlarr
+### 连接 Jackett 或 Prowlarr
 
-Already run Jackett or Prowlarr? Connect it and its results join Search.
+已经在使用 Jackett 或 Prowlarr？连接后，它们的结果也会出现在搜索中。
 
 **Where:** Settings › Search sources
 
 <h2 id="subtitles">Subtitles</h2>
 
-### Subtitles in one tap
+### 一键获取字幕
 
-Find subtitles from free sources, with a couple turned on to start. No account needed. Turn on Get subtitles for new videos and Maglev looks as each one finishes.
+从免费来源查找字幕，默认已开启部分来源，无需账号。开启为新视频获取字幕后，Maglev 会在视频下载完成时自动查找。
 
 **Where:** Settings › Subtitles
 
-### A whole season at once
+### 一次获取整季字幕
 
-One row per episode. "Use the best match for N" saves every episode it has a match for, in one tap.
+每集单独显示一行。点击“为 N 项使用最佳匹配”，即可保存所有已匹配剧集的字幕。
 
 **Where:** Transfers › open the season › Subtitles
 
-### Save a video's own subtitles
+### 保存视频自带的字幕
 
-Turn on Save subtitles in Download options and pick languages. Each one is saved as its own file next to the video.
+在下载选项中开启保存字幕，并选择语言。每种语言都会保存为视频旁的独立文件。
 
 **Where:** Video card › More options › Subtitles
 
-### Add OpenSubtitles
+### 添加 OpenSubtitles
 
 Add a free key from opensubtitles.com and Maglev can search its library too. It matches a finished video by its contents, not only its name.
 
@@ -300,204 +300,204 @@ Add a free key from opensubtitles.com and Maglev can search its library too. It 
 
 <h2 id="downloads">Downloads</h2>
 
-### Swipe a download
+### 滑动下载项
 
-Swipe right to pause or resume, left to remove it from the list. Files are kept.
+右滑暂停或继续，左滑从列表中移除。文件会保留。
 
 **Where:** Settings › Appearance › Swipe to pause or remove
 
-### Limit one download
+### 为单个下载限速
 
-Give one download its own speed limit, from its page.
+在下载详情中为该任务设置独立的速度上限。
 
 **Where:** Transfers › open a download › ⋮ › Speed limit
 
-### Pick files in a torrent
+### 选择种子中的文件
 
-Download only the files you want, and choose which come first.
+只下载需要的文件，并选择优先下载哪些文件。
 
 **Where:** Transfers › open a torrent › Files
 
-### Play while it downloads
+### 边下边播
 
-Start watching a video before the download finishes. Works for torrents with a video or audio file.
+无需等待下载完成即可播放视频。适用于包含视频或音频文件的种子。
 
 **Where:** Transfers › open a torrent › Play
 
-### Filter a torrent's files
+### 筛选种子中的文件
 
-Type part of a name in the Filter files box. All and None then act only on the files that match. It shows when a torrent has more than one file.
+在筛选文件框中输入部分名称，全选和全不选将仅作用于匹配的文件。种子包含多个文件时会显示此功能。
 
 **Where:** Add torrent, and a torrent's Files tab › Filter files
 
-### Change many files at once
+### 批量修改文件
 
-On the Files tab, filter by name and tap Select these. First, Normal, Skip or Remove then apply to every match.
+在文件标签页中按名称筛选，再点击选择这些文件，即可对所有匹配文件设置优先、普通、跳过或移除。
 
 **Where:** Transfers › open a torrent › Files › Filter files › Select these
 
-### Faster links in parts
+### 通过分段加速下载
 
-Links download in several parts at once. Choose how many.
+将链接分为多个部分同时下载，可自行选择分段数。
 
 **Where:** Settings › Adding and finishing › Parts per download
 
-### Retry on its own
+### 自动重试
 
-A download that fails on a bad connection or a busy server tries again by itself, with a pause between tries.
+网络不稳定或服务器繁忙导致下载失败时，会间隔一段时间自动重试。
 
 **Where:** Settings › Adding and finishing › Retry failed downloads
 
-### Move a finished download
+### 移动已完成的下载
 
-Move a torrent's files to another folder.
+将种子文件移动到其他文件夹。
 
 **Where:** Transfers › open a torrent › ⋮ › Move to…
 
-### A link stopped working?
+### 链接失效了？
 
-Open the download and tap Change beside Link. Paste a new link, or use Find it on the page.
+打开下载项，点击链接旁的更改。粘贴新链接，或使用在网页中查找。
 
 **Where:** Transfers › open a download › Link › Change
 
-### Download through a debrid service
+### 通过离线下载服务下载
 
-Connect TorBox, AllDebrid, Real-Debrid or Offcloud, then pick Direct or Debrid when you add a torrent. It needs a paid plan with that service. Experimental.
+连接 TorBox、AllDebrid、Real-Debrid 或 Offcloud，添加种子时可选择直接下载或离线下载服务。需要对应服务的付费套餐。此功能处于实验阶段。
 
 **Where:** Settings › Debrid services
 
-### Streams save as MP4
+### 将视频流保存为 MP4
 
-A video stream now saves as an MP4 file that plays and shares anywhere. The quality stays the same.
+视频流会保存为便于播放和分享的 MP4 文件，并保持原有画质。
 
 **Where:** Browser › Find videos › Download
 
-### Slow? Try another link
+### 速度慢？换个链接试试
 
-A download that is slow or stuck for 30 seconds offers Slow? Try another link. Tap it to paste a new one. If it is the same file, you keep your progress.
+下载缓慢或停滞 30 秒后，会提示更换链接。点击后可粘贴新链接，如果是同一个文件，已有进度会保留。
 
 **Where:** Transfers › a slow download › Slow? Try another link.
 
-### Save only the sound
+### 只保存声音
 
-Pick Audio in Download options to keep just the sound of a video. It works on sites that give picture and sound together, too.
+在下载选项中选择音频，即可只保存视频的声音。音画合一的网站也支持。
 
 **Where:** Video card › More options › Audio
 
-### Choose an audio format
+### 选择音频格式
 
-Best quality is the default. Original keeps the site's file. Opus is the best sound for its size. M4A and MP3 play everywhere.
+默认使用最佳音质。原始格式保留网站提供的文件，Opus 兼顾体积和音质，M4A 和 MP3 兼容广泛。
 
 **Where:** Download options › Audio › Format
 
-### Make an MP3
+### 保存为 MP3
 
-Pick MP3, then Variable or a rate from 96 to 320 kbps. Maglev adds the title, artist and cover. A rate above the source makes a bigger file, not a better one.
+选择 MP3 后，可选择可变比特率或 96 至 320 kbps。Maglev 会添加标题、艺术家和封面。超过音源的比特率只会增大文件体积，音质保持原样。
 
 **Where:** Download options › Audio › MP3 bitrate
 
-### Sort new downloads by type
+### 按类型整理新下载
 
-New downloads go into a folder for their type, like Videos or Music. Files you already have stay where they are.
+新下载会保存到对应类型的文件夹，例如视频或音乐。已有文件保留在原位置。
 
 **Where:** Settings › Storage › Sort by type
 
-### Back to the default folder
+### 恢复默认文件夹
 
-Picked another download folder? Use default folder goes back to the one Maglev started with.
+选择过其他下载文件夹？点击使用默认文件夹，即可恢复 Maglev 最初的下载位置。
 
 **Where:** Settings › Storage › Use default folder
 
-### A video that needs your account
+### 下载需要登录的视频
 
 Maglev tells you when a video needs your account. Sign in to that site in Maglev's browser and try again. It uses your account for that site only. You can stop at any time.
 
 **Where:** Settings › Video sites › Sites that use your account
 
-### A site that will not let you sign in
+### 网站不允许登录？
 
-Bring your sign-in from a computer as a cookies file. Maglev keeps it encrypted on the phone and never backs it up.
+可通过 Cookie 文件导入电脑上的登录状态。Maglev 会在手机上加密保存，并排除在备份之外。
 
 **Where:** Settings › Video sites › Sites that use your account › Import a cookies file
 
-### Get a fresh link
+### 获取新链接
 
-When a site refuses a video link, Maglev asks for a newer video reader or a fresh link, then tries again. Experimental: some sites may fail.
+网站拒绝视频链接时，Maglev 会尝试更新视频解析器或获取新链接后重试。此功能处于实验阶段，部分网站可能失败。
 
 **Where:** Transfers › the download marked "Video sites need an update" or "Link expired"
 
 <h2 id="data">Data and battery</h2>
 
-### Wi-Fi only
+### 仅 Wi-Fi
 
-Downloads pause on mobile data and continue on Wi-Fi.
+使用移动数据时暂停下载，连接 Wi-Fi 后继续。
 
 **Where:** Settings › Network › Wi-Fi only
 
-### Boost mode: Wi-Fi and mobile data
+### 加速模式：Wi-Fi 与移动数据
 
-Boost mode uses Wi-Fi and mobile data together for faster downloads. It stops at the mobile data limit you set. Turn the limit off if your plan has unlimited data. It uses more battery.
+同时使用 Wi-Fi 和移动数据加速下载，达到设定的移动数据上限后停止。如果套餐流量不限量，可关闭上限。此模式会增加耗电。
 
 **Where:** Settings › Speed and sharing › Boost mode
 
-### Download at night
+### 夜间下载
 
-Set your hours, and downloads pause outside them. A night preset is 01:00 to 07:00.
+设置允许下载的时段，其余时间暂停下载。夜间预设为 01:00 至 07:00。
 
 **Where:** Settings › Scheduling › Only download at night
 
-### Save battery
+### 节省电量
 
-Download only while plugged in, or pause when the battery runs low.
+设置仅充电时下载，或电量不足时暂停。
 
 **Where:** Settings › Power
 
-### Only over a VPN
+### 仅通过 VPN 下载
 
-Downloads wait until a VPN is connected.
+连接 VPN 后才开始下载。
 
 **Where:** Settings › Network › Only download over a VPN
 
 <h2 id="phone">Around the phone</h2>
 
-### Quick settings tile
+### 快捷设置磁贴
 
-Pause or resume every download from your phone's quick settings.
+在手机快捷设置中暂停或继续所有下载。
 
 **Where:** Your phone's quick settings › Maglev tile
 
-### Progress in the status bar
+### 在状态栏查看进度
 
-See how a download is going without opening Maglev.
+无需打开 Maglev，即可了解下载进度。
 
 **Where:** Settings › Notifications › Live progress in status bar
 
-### Your downloads as a city
+### 用城市呈现下载记录
 
-Stats draws a pixel city from what you downloaded. Each building is a day in a week or month, or a week in the year view.
+统计页面会根据下载记录绘制像素城市。在周或月视图中，每栋楼代表一天；在年视图中，每栋楼代表一周。
 
 **Where:** Settings › App › Stats
 
-### Back up your settings
+### 备份设置
 
-Settings, bookmarks, feeds, schedule and your torrent and download lists in one file. Downloaded files, browsing history, chat history and API keys are not included.
+将设置、书签、订阅、定时计划、种子和下载列表保存到一个文件中。备份不包含已下载文件、浏览历史、聊天记录和 API 密钥。
 
 **Where:** Settings › Backup and restore › Export backup
 
-### Ask the Assistant
+### 向助手提问
 
-It can search for a torrent and suggest one. You tap to add it. Experimental, off until you turn it on. You need your own key from an AI provider, and some providers charge.
+助手可以搜索和推荐种子，由你点击添加。此功能处于实验阶段，默认关闭。需要自行提供 AI 服务商的密钥，部分服务商会收费。
 
 **Where:** Settings › Assistant
 
-### Updates inside Maglev
+### 在 Maglev 内更新
 
-Maglev can check for updates by itself and offers one only when its signed update information checks out. You can also check any time.
+Maglev 可以自动检查更新，仅在更新信息的签名验证通过后提供更新。也可随时手动检查。
 
 **Where:** Settings › Updates › Check automatically
 
-### Support Maglev
+### 支持 Maglev
 
-One row lists the ways to support the app. Maglev is free and has no ads.
+在此查看支持应用的方式。Maglev 免费且无广告。
 
 **Where:** Settings › About › Support Maglev

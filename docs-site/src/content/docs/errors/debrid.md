@@ -13,92 +13,92 @@ Related: [Debrid services](/maglev/docs/guides/debrid)
 
 ## Messages
 
-<h3 id="debrid-sign-in">TorBox signed you out</h3>
+<h3 id="debrid-sign-in">TorBox 已退出你的登录</h3>
 
-Sign in again to keep going.
+重新登录才能继续。
 
 <p class="maglev-err-code">Code: <code>DEBRID_SIGN_IN</code></p>
 
-<h3 id="debrid-confirm">TorBox wants to confirm this sign-in</h3>
+<h3 id="debrid-confirm">TorBox 需要确认此次登录</h3>
 
-Open the email TorBox sent you, then try again.
+打开 TorBox 发给你的邮件，再试。
 
 <p class="maglev-err-code">Code: <code>DEBRID_CONFIRM</code></p>
 
-<h3 id="debrid-account-closed">TorBox has closed this account</h3>
+<h3 id="debrid-account-closed">TorBox 已关闭此账号</h3>
 
-Disconnect it, or download it directly instead.
+断开它，或改为直接下载。
 
 <p class="maglev-err-code">Code: <code>DEBRID_ACCOUNT_CLOSED</code></p>
 
-<h3 id="debrid-plan">Your TorBox plan doesn't allow this</h3>
+<h3 id="debrid-plan">TorBox 方案不支持此操作</h3>
 
-Download it directly instead.
+改为直接下载。
 
 <p class="maglev-err-code">Code: <code>DEBRID_PLAN</code></p>
 
-<h3 id="debrid-plan-no-apps">Your TorBox plan can't be used from apps</h3>
+<h3 id="debrid-plan-no-apps">无法在应用中使用你的 TorBox 方案</h3>
 
-Download it directly, or switch to a paid TorBox plan.
+直接下载，或切换到 TorBox 的付费方案。
 
 <p class="maglev-err-code">Code: <code>DEBRID_PLAN_NO_APPS</code></p>
 
-<h3 id="debrid-too-large">Too big for your TorBox plan</h3>
+<h3 id="debrid-too-large">超出你的 TorBox 方案</h3>
 
-This torrent is over your TorBox plan's size limit. Download it directly instead.
+此种子超过 TorBox 方案的大小限制，请改为直接下载。
 
 <p class="maglev-err-code">Code: <code>DEBRID_TOO_LARGE</code></p>
 
-<h3 id="debrid-limit">Your TorBox account is full</h3>
+<h3 id="debrid-limit">你的 TorBox 账号已满</h3>
 
-All its active downloads are in use. Try again when one finishes.
+它的活动下载全在占用。等其中一个完成再试。
 
 <p class="maglev-err-code">Code: <code>DEBRID_LIMIT</code></p>
 
-<h3 id="debrid-quota">You've used today's TorBox download allowance</h3>
+<h3 id="debrid-quota">已用完今天的 TorBox 下载额度</h3>
 
-Try again later, or download it directly.
+稍后再试，或直接下载。
 
 <p class="maglev-err-code">Code: <code>DEBRID_QUOTA</code></p>
 
-<h3 id="debrid-unavailable">TorBox isn't answering</h3>
+<h3 id="debrid-unavailable">TorBox 暂无响应</h3>
 
-Maglev will try again by itself.
+Maglev 会自动重试。
 
 <p class="maglev-err-code">Code: <code>DEBRID_UNAVAILABLE</code></p>
 
-<h3 id="debrid-failed">TorBox couldn't fetch this torrent</h3>
+<h3 id="debrid-failed">TorBox 无法获取此种子</h3>
 
-It may have no one sharing it.
+可能已无人分享。
 
 <p class="maglev-err-code">Code: <code>DEBRID_FAILED</code></p>
 
-<h3 id="debrid-refused">TorBox refused this torrent</h3>
+<h3 id="debrid-refused">TorBox 拒绝此种子</h3>
 
-Download it directly instead.
+改为直接下载。
 
 <p class="maglev-err-code">Code: <code>DEBRID_REFUSED</code></p>
 
-<h3 id="debrid-network-refused">TorBox doesn't allow this network</h3>
+<h3 id="debrid-network-refused">TorBox 不允许使用此网络</h3>
 
-Turn off your VPN or try another network.
+请关闭 VPN 或尝试其他网络。
 
 <p class="maglev-err-code">Code: <code>DEBRID_NETWORK_REFUSED</code></p>
 
-<h3 id="debrid-gone">This torrent is no longer on TorBox</h3>
+<h3 id="debrid-gone">此种子已不在 TorBox 上</h3>
 
-It was removed there.
+它在那边被移除了。
 
 <p class="maglev-err-code">Code: <code>DEBRID_GONE</code></p>
 
-<h3 id="debrid-other-account">This was sent with another TorBox account</h3>
+<h3 id="debrid-other-account">这是用另一个 TorBox 账号发送的</h3>
 
-Send it again with the account you use now.
+用你当前账号重新发送。
 
 <p class="maglev-err-code">Code: <code>DEBRID_OTHER_ACCOUNT</code></p>
 
-<h3 id="debrid-unknown">TorBox had a problem</h3>
+<h3 id="debrid-unknown">TorBox 项有问题</h3>
 
-Something went wrong. Try again, or download it directly.
+出了点问题。重试，或直接下载。
 
 <p class="maglev-err-code">Code: <code>DEBRID_UNKNOWN</code></p>

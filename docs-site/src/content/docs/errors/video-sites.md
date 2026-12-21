@@ -13,7 +13,7 @@ Related: [Videos and audio](/maglev/docs/guides/video-and-audio) · [Sign in for
 
 ## Messages
 
-<h3 id="site-not-supported">No video Maglev can read here. Open it in Maglev's browser to find the video.</h3>
+<h3 id="site-not-supported">这里没有 Maglev 可读取的视频。请在 Maglev 浏览器中打开页面查找视频。</h3>
 
 Maglev's video reader did not recognize a supported video on this link.
 
@@ -21,7 +21,7 @@ Maglev's video reader did not recognize a supported video on this link.
 
 <p class="maglev-err-code">Code: <code>SITE_NOT_SUPPORTED</code></p>
 
-<h3 id="site-needs-login">This site only shows this video to people who are signed in.</h3>
+<h3 id="site-needs-login">此网站仅向已登录的用户显示此视频。</h3>
 
 The site hides this video behind an account check.
 
@@ -29,7 +29,7 @@ The site hides this video behind an account check.
 
 <p class="maglev-err-code">Code: <code>SITE_NEEDS_LOGIN</code></p>
 
-<h3 id="site-failed">Couldn't read this video. Try again.</h3>
+<h3 id="site-failed">无法读取此视频，请重试。</h3>
 
 Maglev could not finish reading the video details from this site.
 
@@ -37,7 +37,7 @@ Maglev could not finish reading the video details from this site.
 
 <p class="maglev-err-code">Code: <code>SITE_FAILED</code></p>
 
-<h3 id="site-no-video">There's no video in this post. Open it in Maglev's browser to see it.</h3>
+<h3 id="site-no-video">此帖子中没有视频。请在 Maglev 浏览器中打开查看。</h3>
 
 This link points to a post without a downloadable video (for example text or images only).
 
@@ -45,7 +45,7 @@ This link points to a post without a downloadable video (for example text or ima
 
 <p class="maglev-err-code">Code: <code>SITE_NO_VIDEO</code></p>
 
-<h3 id="site-no-format">The site offers it in a way Maglev can't save yet. Open it in Maglev's browser to look for another copy.</h3>
+<h3 id="site-no-format">此网站提供的视频格式暂不支持保存。请在 Maglev 浏览器中打开，查找其他可下载版本。</h3>
 
 The site only offered video formats Maglev cannot save right now.
 
@@ -53,7 +53,7 @@ The site only offered video formats Maglev cannot save right now.
 
 <p class="maglev-err-code">Code: <code>SITE_NO_FORMAT</code></p>
 
-<h3 id="video-sites-unavailable">Video sites aren't available in this build.</h3>
+<h3 id="video-sites-unavailable">此版本不支持视频网站功能。</h3>
 
 Video site support is missing or disabled in this build of Maglev.
 
@@ -61,7 +61,7 @@ Video site support is missing or disabled in this build of Maglev.
 
 <p class="maglev-err-code">Code: <code>VIDEO_SITES_UNAVAILABLE</code></p>
 
-<h3 id="video-sites-outdated">Video support still runs the version that came with the app, and sites refuse it. Maglev gets the new one by itself on Wi-Fi, or tap Update now.</h3>
+<h3 id="video-sites-outdated">视频网站已拒绝应用自带的旧版解析器。Maglev 会在连接 Wi-Fi 后自动更新，你也可以点按“立即更新”。</h3>
 
 The bundled video reader is older than what the site currently requires.
 
@@ -69,7 +69,7 @@ The bundled video reader is older than what the site currently requires.
 
 <p class="maglev-err-code">Code: <code>VIDEO_SITES_OUTDATED</code></p>
 
-<h3 id="site-stream-only">This site sends the video in small pieces. Open it in Maglev's browser, play it, then tap the video in Find videos.</h3>
+<h3 id="site-stream-only">此网站将视频拆成小片段传输。请在 Maglev 浏览器中打开并播放，再到“查找视频”中点按视频。</h3>
 
 This site delivers the video in small stream pieces instead of one direct file.
 
@@ -77,7 +77,7 @@ This site delivers the video in small stream pieces instead of one direct file.
 
 <p class="maglev-err-code">Code: <code>SITE_STREAM_ONLY</code></p>
 
-<h3 id="site-protected">The site locks this video, so Maglev can't save it.</h3>
+<h3 id="site-protected">此视频受到网站保护，Maglev 无法保存。</h3>
 
 The video uses DRM protection so it cannot be saved.
 
@@ -85,7 +85,7 @@ The video uses DRM protection so it cannot be saved.
 
 <p class="maglev-err-code">Code: <code>SITE_PROTECTED</code></p>
 
-<h3 id="site-unavailable">It may be private, removed or blocked where you are.</h3>
+<h3 id="site-unavailable">视频可能是私有内容、已删除，或在你所在地区被屏蔽。</h3>
 
 The video may be private, deleted, or blocked in your region.
 
@@ -93,7 +93,7 @@ The video may be private, deleted, or blocked in your region.
 
 <p class="maglev-err-code">Code: <code>SITE_UNAVAILABLE</code></p>
 
-<h3 id="site-upcoming">Try again once it's out.</h3>
+<h3 id="site-upcoming">请在视频发布后重试。</h3>
 
 This video or premiere has not started yet.
 
@@ -101,7 +101,7 @@ This video or premiere has not started yet.
 
 <p class="maglev-err-code">Code: <code>SITE_UPCOMING</code></p>
 
-<h3 id="stream-live">Maglev can save it once the stream has ended.</h3>
+<h3 id="stream-live">直播结束后，Maglev 就能保存。</h3>
 
 This is an active live stream.
 
@@ -109,7 +109,7 @@ This is an active live stream.
 
 <p class="maglev-err-code">Code: <code>STREAM_LIVE</code></p>
 
-<h3 id="playlist-empty">It's empty, or every video in it is private or removed.</h3>
+<h3 id="playlist-empty">播放列表为空，或其中的视频均已设为私密或被移除。</h3>
 
 The playlist has no public videos Maglev can read.
 
@@ -117,7 +117,7 @@ The playlist has no public videos Maglev can read.
 
 <p class="maglev-err-code">Code: <code>PLAYLIST_EMPTY</code></p>
 
-<h3 id="read-timeout">The site didn't answer in time. Try again.</h3>
+<h3 id="read-timeout">网站未及时响应，请重试。</h3>
 
 The website took too long to respond.
 
@@ -125,7 +125,7 @@ The website took too long to respond.
 
 <p class="maglev-err-code">Code: <code>READ_TIMEOUT</code></p>
 
-<h3 id="lan-address">Maglev doesn't read video from addresses on your own network.</h3>
+<h3 id="lan-address">Maglev 不会读取本地网络地址上的视频。</h3>
 
 Maglev does not fetch video pages from addresses on your home network.
 
@@ -133,7 +133,7 @@ Maglev does not fetch video pages from addresses on your home network.
 
 <p class="maglev-err-code">Code: <code>LAN_ADDRESS</code></p>
 
-<h3 id="site-snapchat-down">Snapchat isn't working right now. Maglev updates its video reader on its own, so try again later.</h3>
+<h3 id="site-snapchat-down">暂时无法下载 Snapchat 内容。Maglev 会自动更新视频解析器，请稍后重试。</h3>
 
 Snapchat changed its site and the reader cannot read it right now.
 
@@ -141,7 +141,7 @@ Snapchat changed its site and the reader cannot read it right now.
 
 <p class="maglev-err-code">Code: <code>SITE_SNAPCHAT_DOWN</code></p>
 
-<h3 id="site-snapchat-story">Snapchat stories and profiles can't be saved.</h3>
+<h3 id="site-snapchat-story">无法保存 Snapchat 故事和个人主页。</h3>
 
 Snapchat stories and profiles are not supported.
 
@@ -149,7 +149,7 @@ Snapchat stories and profiles are not supported.
 
 <p class="maglev-err-code">Code: <code>SITE_SNAPCHAT_STORY</code></p>
 
-<h3 id="site-sign-in-refused">Your account can't watch this video. It may be for members only or private.</h3>
+<h3 id="site-sign-in-refused">你的账号无法观看此视频。视频可能仅限会员观看或已设为私密。</h3>
 
 Your signed-in account does not have permission to view this video.
 
@@ -157,7 +157,7 @@ Your signed-in account does not have permission to view this video.
 
 <p class="maglev-err-code">Code: <code>SITE_SIGN_IN_REFUSED</code></p>
 
-<h3 id="site-blocked-with-sign-in">YouTube blocked this video even with your account. Signing in again won't help. Try again later.</h3>
+<h3 id="site-blocked-with-sign-in">即使使用你的账号，YouTube 仍拒绝播放此视频。重新登录也无济于事，请稍后重试。</h3>
 
 The site blocked the request even with your account signed in.
 
@@ -165,7 +165,7 @@ The site blocked the request even with your account signed in.
 
 <p class="maglev-err-code">Code: <code>SITE_BLOCKED_WITH_SIGN_IN</code></p>
 
-<h3 id="site-rate-limited">YouTube is limiting your account or connection for up to an hour. Try again later.</h3>
+<h3 id="site-rate-limited">YouTube 正在限制你的账号或连接，最长可能持续一小时。请稍后重试。</h3>
 
 The site temporarily slowed down requests from your account or network.
 
@@ -173,7 +173,7 @@ The site temporarily slowed down requests from your account or network.
 
 <p class="maglev-err-code">Code: <code>SITE_RATE_LIMITED</code></p>
 
-<h3 id="sign-in-private">Turn off private browsing to use your account. On this phone, turning it off also signs you out of every site in Maglev's browser.</h3>
+<h3 id="sign-in-private">请关闭无痕浏览后再使用账号。在此手机上，关闭无痕浏览也会退出 Maglev 浏览器中的所有网站账号。</h3>
 
 Private browsing tabs never send or save account cookies.
 
@@ -181,7 +181,7 @@ Private browsing tabs never send or save account cookies.
 
 <p class="maglev-err-code">Code: <code>SIGN_IN_PRIVATE</code></p>
 
-<h3 id="sign-in-browser-unsupported">Maglev's browser can't share its sign-in on this phone.</h3>
+<h3 id="sign-in-browser-unsupported">此手机上的 Maglev 浏览器无法共享登录状态。</h3>
 
 Maglev could not complete sign-in for this site in its built-in browser.
 
@@ -189,7 +189,7 @@ Maglev could not complete sign-in for this site in its built-in browser.
 
 <p class="maglev-err-code">Code: <code>SIGN_IN_BROWSER_UNSUPPORTED</code></p>
 
-<h3 id="sign-in-missing">This site only shows this video to people who are signed in.</h3>
+<h3 id="sign-in-missing">此网站仅向已登录的用户显示此视频。</h3>
 
 No saved sign-in session was found for this site.
 
@@ -197,7 +197,7 @@ No saved sign-in session was found for this site.
 
 <p class="maglev-err-code">Code: <code>SIGN_IN_MISSING</code></p>
 
-<h3 id="sign-in-file-unreadable">Maglev can't open the cookies file you imported any more.</h3>
+<h3 id="sign-in-file-unreadable">Maglev 无法再打开已导入的 Cookie 文件。</h3>
 
 The selected cookies file could not be read.
 
@@ -205,7 +205,7 @@ The selected cookies file could not be read.
 
 <p class="maglev-err-code">Code: <code>SIGN_IN_FILE_UNREADABLE</code></p>
 
-<h3 id="sign-in-unavailable">Maglev couldn't use your account just now. Try again.</h3>
+<h3 id="sign-in-unavailable">Maglev 暂时无法使用你的账号，请重试。</h3>
 
 Account sign-in support is not available right now.
 
@@ -213,7 +213,7 @@ Account sign-in support is not available right now.
 
 <p class="maglev-err-code">Code: <code>SIGN_IN_UNAVAILABLE</code></p>
 
-<h3 id="network">Connect to the internet, then try again.</h3>
+<h3 id="network">请连接互联网后重试。</h3>
 
 Maglev could not reach the site over your current connection.
 
@@ -221,7 +221,7 @@ Maglev could not reach the site over your current connection.
 
 <p class="maglev-err-code">Code: <code>NETWORK</code></p>
 
-<h3 id="site-js-engine-failed">YouTube needs a part of Maglev that doesn't run on this phone. Reinstalling Maglev may fix it.</h3>
+<h3 id="site-js-engine-failed">YouTube 所需的 Maglev 组件无法在这部手机上运行。重新安装 Maglev 可能解决此问题。</h3>
 
 The helper needed to read this site's page stopped unexpectedly.
 
@@ -229,6 +229,6 @@ The helper needed to read this site's page stopped unexpectedly.
 
 <p class="maglev-err-code">Code: <code>SITE_JS_ENGINE_FAILED</code></p>
 
-<h3 id="site-blocks-reader">This site isn't letting Maglev read this page right now. Open it in Maglev's browser instead.</h3>
+<h3 id="site-blocks-reader">此网站暂时不允许 Maglev 读取此页面。请在 Maglev 浏览器中打开。</h3>
 
 <p class="maglev-err-code">Code: <code>SITE_BLOCKS_READER</code></p>

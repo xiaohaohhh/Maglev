@@ -159,10 +159,6 @@ browser-block-lists:
   when: Open it to turn a list on or off, or to update them.
 browser-blocked-popups-search:
   summary: Filters the blocked pop-ups list by site or by the address of a blocked link.
-browser-blocking-this-site:
-  summary: The sites where Blocking on this site is off, so their ads load. Turn
-    it off for a site from the page's ⋮ menu, and remove it here to block on it
-    again.
 browser-clear-data:
   summary: Clears history, cookies, site data and cached pages, each with its own
     checkbox.
@@ -699,33 +695,21 @@ updates-ad-list:
   summary: Shows when the ad and tracker filter list last updated, with a Check
     now button.
   when: Check now if ads get through or a page looks broken.
-updates-auto-check:
-  summary: Asks GitHub for the latest version once a day.
-  default: On
 updates-check:
-  summary: Checks GitHub for a newer version now and shows the result under the row.
-  when: Use it when you don't want to wait for the daily check.
+  summary: Opens the Maglev Chinese edition Releases page on GitHub.
+  when: Open it to check for a newer version and download it manually.
 updates-highlights:
   summary: Shows a short card about a new feature after an update.
   default: On
 updates-lists-auto:
   summary: Updates the filter lists, search sources and trackers once a day.
   default: On
-updates-mode:
-  summary: "Chooses what happens when a new version is found: tell you, download
-    it on Wi-Fi and ask, or install it automatically."
-  default: Download on Wi-Fi, then ask
 updates-sources:
   summary: Shows when the search sources and tracker list last updated, with a
     Check now button.
   when: Check now if searches miss sources or a torrent finds no peers.
-updates-unsigned:
-  summary: Checks GitHub's release list directly when the normal signed check fails.
-  when: Use it only if the usual check fails; Maglev asks first and remembers
-    nothing it finds.
 updates-version:
-  summary: Shows the version of Maglev on this phone, with an Update available
-    badge when a newer one is known.
+  summary: Shows the version of Maglev on this phone.
 video-sites-audio-format:
   summary: "Sets how audio saves are written: Best quality, Original, Opus, M4A or MP3."
   default: Best quality

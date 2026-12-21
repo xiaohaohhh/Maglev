@@ -8,92 +8,92 @@ Related: [Debrid services](/maglev/docs/guides/debrid)
 
 ## Messages
 
-### TorBox signed you out
+### TorBox 已退出你的登录
 
-Sign in again to keep going.
+重新登录才能继续。
 
 Code: DEBRID_SIGN_IN
 
-### TorBox wants to confirm this sign-in
+### TorBox 需要确认此次登录
 
-Open the email TorBox sent you, then try again.
+打开 TorBox 发给你的邮件，再试。
 
 Code: DEBRID_CONFIRM
 
-### TorBox has closed this account
+### TorBox 已关闭此账号
 
-Disconnect it, or download it directly instead.
+断开它，或改为直接下载。
 
 Code: DEBRID_ACCOUNT_CLOSED
 
-### Your TorBox plan doesn't allow this
+### TorBox 方案不支持此操作
 
-Download it directly instead.
+改为直接下载。
 
 Code: DEBRID_PLAN
 
-### Your TorBox plan can't be used from apps
+### 无法在应用中使用你的 TorBox 方案
 
-Download it directly, or switch to a paid TorBox plan.
+直接下载，或切换到 TorBox 的付费方案。
 
 Code: DEBRID_PLAN_NO_APPS
 
-### Too big for your TorBox plan
+### 超出你的 TorBox 方案
 
-This torrent is over your TorBox plan's size limit. Download it directly instead.
+此种子超过 TorBox 方案的大小限制，请改为直接下载。
 
 Code: DEBRID_TOO_LARGE
 
-### Your TorBox account is full
+### 你的 TorBox 账号已满
 
-All its active downloads are in use. Try again when one finishes.
+它的活动下载全在占用。等其中一个完成再试。
 
 Code: DEBRID_LIMIT
 
-### You've used today's TorBox download allowance
+### 已用完今天的 TorBox 下载额度
 
-Try again later, or download it directly.
+稍后再试，或直接下载。
 
 Code: DEBRID_QUOTA
 
-### TorBox isn't answering
+### TorBox 暂无响应
 
-Maglev will try again by itself.
+Maglev 会自动重试。
 
 Code: DEBRID_UNAVAILABLE
 
-### TorBox couldn't fetch this torrent
+### TorBox 无法获取此种子
 
-It may have no one sharing it.
+可能已无人分享。
 
 Code: DEBRID_FAILED
 
-### TorBox refused this torrent
+### TorBox 拒绝此种子
 
-Download it directly instead.
+改为直接下载。
 
 Code: DEBRID_REFUSED
 
-### TorBox doesn't allow this network
+### TorBox 不允许使用此网络
 
-Turn off your VPN or try another network.
+请关闭 VPN 或尝试其他网络。
 
 Code: DEBRID_NETWORK_REFUSED
 
-### This torrent is no longer on TorBox
+### 此种子已不在 TorBox 上
 
-It was removed there.
+它在那边被移除了。
 
 Code: DEBRID_GONE
 
-### This was sent with another TorBox account
+### 这是用另一个 TorBox 账号发送的
 
-Send it again with the account you use now.
+用你当前账号重新发送。
 
 Code: DEBRID_OTHER_ACCOUNT
 
-### TorBox had a problem
+### TorBox 项有问题
 
-Something went wrong. Try again, or download it directly.
+出了点问题。重试，或直接下载。
 
 Code: DEBRID_UNKNOWN
