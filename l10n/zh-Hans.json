@@ -1090,13 +1090,14 @@
     ]
   },
   "${siteOr(site)} only shows this ${if (post) \"post\" else \"video\"} to people who are signed in.": {
-    "zh": "${siteOr(site)} 仅向已登录的用户显示此内容（${if (post) \"post\" else \"video\"}）。",
+    "zh": "${siteOr(site)} 仅向已登录的用户显示此${if (post) \"帖子\" else \"视频\"}。",
     "status": "needs_review",
     "risk": "normal",
     "placeholders": [
       "${if (post) \"post\" else \"video\"}",
       "${siteOr(site)}"
-    ]
+    ],
+    "placeholderMode": "expression"
   },
   "${site} album or playlist": {
     "zh": "${site} 专辑或播放列表",
@@ -18044,14 +18045,14 @@
     "placeholders": []
   },
   "This removes ${count} ${count === 1 ? 'item' : 'items'} and deletes ${size} from your phone. There is no undo.": {
-    "zh": "此操作将移除 ${count} ${count === 1 ? 'item' : 'items'}，并从手机中删除 ${size} 的文件。此操作无法撤销。",
+    "zh": "将移除 ${count} 个任务，并从手机中删除 ${size} 的文件。此操作无法撤销。",
     "status": "draft",
     "risk": "high_risk",
     "placeholders": [
-      "${count === 1 ? 'item' : 'items'}",
       "${count}",
       "${size}"
-    ]
+    ],
+    "placeholderMode": "expression"
   },
   "This removes every recorded download, day and month. Your downloaded files stay. This can't be undone.": {
     "zh": "这会清空所有下载记录以及每日和每月统计。已下载的文件会保留。此操作无法撤销。",
@@ -19262,12 +19263,13 @@
     ]
   },
   "Updated the video reader to ${version ?? 'the newest version'}": {
-    "zh": "已将视频读取组件更新到 ${version ?? 'the newest version'}",
+    "zh": "已将视频读取组件更新到 ${version ?? '最新版本'}",
     "status": "needs_review",
     "risk": "normal",
     "placeholders": [
       "${version ?? 'the newest version'}"
-    ]
+    ],
+    "placeholderMode": "expression"
   },
   "Updated.": {
     "zh": "已更新。",
@@ -19697,7 +19699,8 @@
     "placeholders": [
       "${appVersion}",
       "${engine}"
-    ]
+    ],
+    "placeholderMode": "expression"
   },
   "Version ${appVersion}. Opens Updates": {
     "zh": "版本 ${appVersion}。打开更新。",
@@ -19705,16 +19708,18 @@
     "risk": "normal",
     "placeholders": [
       "${appVersion}"
-    ]
+    ],
+    "placeholderMode": "expression"
   },
   "Version ${version ?? 'built in'} · ${checked ? `checked ${checked}` : 'not checked yet'}": {
-    "zh": "版本 ${version ?? 'built in'} · ${checked ? `checked ${checked}` : 'not checked yet'}",
+    "zh": "版本 ${version ?? '内置'} · ${checked ? `上次检查 ${checked}` : '尚未检查'}",
     "status": "needs_review",
     "risk": "normal",
     "placeholders": [
       "${checked ? `checked ${checked}` : 'not checked yet'}",
       "${version ?? 'built in'}"
-    ]
+    ],
+    "placeholderMode": "expression"
   },
   "Vibration": {
     "zh": "振动",

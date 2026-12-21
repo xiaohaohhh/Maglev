@@ -805,10 +805,10 @@ object SafStorageManager {
     }
 
     /** A copy that is cut off: the folder (a FAT32 card stops at 4 GB) couldn't hold it, and the phone copy stays. */
-    private fun notWhole(label: String) = "Your folder couldn't hold all of $label, so it stays on the phone."
+    private fun notWhole(label: String) = "所选文件夹未能完整保存 $label，文件仍保留在手机上。"
 
     /** A copy that can't be read back: nothing says why, so the words don't blame the folder's space. */
-    private fun unreadable(label: String) = "Couldn't save $label to your folder."
+    private fun unreadable(label: String) = "无法将 $label 保存到所选文件夹。"
 
     /** What [landed] found. */
     enum class Landed { WHOLE, SHORT, UNREADABLE }
@@ -960,7 +960,7 @@ object SafStorageManager {
             } else {
                 dir.findFile(target)?.let { SafTreeCache.Entry(it, it.name ?: target) }
             } ?: return null
-            if (!oldEntry.node.isFile) return "A folder named $target is in the way. Rename or remove it, then Maglev will try again."
+            if (!oldEntry.node.isFile) return "存在同名文件夹“$target”。请重命名或移除该文件夹，Maglev 会自动重试。"
             return if (try { oldEntry.node.delete() } catch (_: Exception) { false }) {
                 cache?.removeChild(dirKey, oldEntry.name)
                 null
@@ -973,7 +973,7 @@ object SafStorageManager {
         if (replaceExisting) {
             val blocker = if (cache != null) cache.findChildExact(context, dir, dirKey, first)?.node else dir.findFile(first)
             if (blocker != null && !blocker.isFile) return CopyOutcome(
-                "A folder named $first is in the way. Rename or remove it, then Maglev will try again.", null, null,
+                "存在同名文件夹“$first”。请重命名或移除该文件夹，Maglev 会自动重试。", null, null,
             )
         }
         val tag = java.util.UUID.randomUUID().toString().take(8)

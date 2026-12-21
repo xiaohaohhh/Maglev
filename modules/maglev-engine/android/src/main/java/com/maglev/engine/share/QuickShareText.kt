@@ -9,7 +9,7 @@ object QuickShareText {
     const val SIZE_UNKNOWN = "大小未知"
     const val SAVES_TO = "保存到"
     const val DOWNLOAD = "下载"
-    const val DOWNLOAD_ANYWAY = "Download anyway"
+    const val DOWNLOAD_ANYWAY = "仍要下载"
     const val OPEN_IN_MAGLEV = "在 Maglev 中打开"
     const val FREE_UP_SPACE = "释放存储空间"
     const val FIND_VIDEOS = "在此页面查找视频"
@@ -41,7 +41,7 @@ object QuickShareText {
     const val ADDED = "已添加到 Maglev"
     const val ADDED_SERVICE_LATER = "已添加到 Maglev，打开应用后开始下载。"
     const val COULD_NOT_ADD = "无法添加，请重试。"
-    const val ENGINE_FAILED = "Maglev 无法启动，请打开应用后重试。"
+    const val ENGINE_FAILED = "Maglev 无法启动。打开应用后重试。"
 
     /** The low-space line: the space to free, as formatted by the card. Mirrors `quickShareCopy.notEnoughSpace`. */
     fun notEnoughSpace(shortfall: String, othersPending: Boolean) =
@@ -73,7 +73,7 @@ object QuickShareText {
     const val UPDATE_NOW = "立即更新"
     const val ADDING_TO_MAGLEV = "正在添加到 Maglev"
     const val SLOW_TITLE = "网站响应超时"
-    const val SLOW_BODY = "Maglev keeps trying for a little longer. You can also open it in Maglev's browser."
+    const val SLOW_BODY = "Maglev 还会再尝试一会儿。你也可以在 Maglev 浏览器中打开此链接。"
     const val PLAYLIST_TITLE = "这是播放列表链接"
     const val PLAYLIST_BODY = "选择要下载的视频。"
     const val TOO_LONG_BODY = "请重试，或在 Maglev 浏览器中打开。"
@@ -91,7 +91,7 @@ object QuickShareText {
     const val NEEDS_NOTIFICATIONS = "直接下载需要通知权限，请在设置中开启。"
     /** The bar's muted line before anything is read: the site and what will be saved, never a claim about the video. */
     fun barLine(site: String, what: String) = "$site · $what"
-    const val STORAGE_TITLE = "Maglev 无法保存到下载文件夹"
+    const val STORAGE_TITLE = "Maglev 无法保存到你的下载文件夹"
     const val STORAGE_BODY = "请在存储设置中重新选择文件夹。"
     const val OPEN_STORAGE = "存储设置"
 
@@ -150,9 +150,9 @@ object QuickShareText {
     const val NO_AUDIO = "此视频没有可供 Maglev 保存的音频。"
     const val TALLEST = "此视频的最高画质"
     /** The picked height has no decoder on this phone (every other height is the same, or it was picked by hand). */
-    const val WONT_PLAY = "This phone's player can't play this format."
+    const val WONT_PLAY = "此手机的播放器不支持这种格式。"
     /** The Video quality setting reaches a taller height, but this phone can't play it, so a shorter one is picked. */
-    const val TALLER_WONT_PLAY = "Taller sizes won't play on this phone"
+    const val TALLER_WONT_PLAY = "此手机无法播放更高分辨率的视频"
 
     /** "You'll get 1080p video · 252 MB", "You'll get 1080p video · ~252 MB", "You'll get M4A audio · size unknown": what the read says the file will be. */
     /** [size] is already a size label from `VideoSiteInfo.sizeLabel`, null when the site gave none. */
@@ -176,18 +176,18 @@ object QuickShareText {
      * matters for a missing sign-in: the cookies file has nothing for the site, or the browser isn't signed in.
      */
     fun errorTitle(code: String?, source: String? = null, post: Boolean = false): String = when (code) {
-        "SITE_NOT_SUPPORTED" -> "No video Maglev can read here"
+        "SITE_NOT_SUPPORTED" -> "这里没有 Maglev 可读取的视频"
         "SITE_STREAM_ONLY" -> "请通过 Maglev 浏览器保存此视频"
         "SITE_NO_FORMAT" -> "Maglev 无法保存此视频"
         "SITE_PROTECTED" -> "此视频受保护"
         "SITE_UNAVAILABLE" -> "此视频无法观看"
         "SITE_NEEDS_LOGIN" -> "需要你的账号"
         "SITE_SIGN_IN_REFUSED" -> "你的账号无法观看此视频"
-        "SITE_BLOCKED_WITH_SIGN_IN" -> "YouTube 已拦截"
+        "SITE_BLOCKED_WITH_SIGN_IN" -> "YouTube 拒绝了请求"
         "SITE_RATE_LIMITED" -> "请求过多，请稍后再试"
         "SIGN_IN_PRIVATE" -> "无痕浏览已开启"
         "SIGN_IN_BROWSER_UNSUPPORTED" -> "无法使用 Maglev 浏览器"
-        "SIGN_IN_MISSING" -> if (source == "file") "不在你的 Cookies 文件中" else "需要登录账号"
+        "SIGN_IN_MISSING" -> if (source == "file") "Cookie 文件中没有该站点的信息" else "需要登录账号"
         "SIGN_IN_FILE_UNREADABLE" -> "请重新导入 Cookie 文件"
         "SIGN_IN_UNAVAILABLE" -> "无法使用你的账号"
         "SITE_NO_VIDEO" -> "此帖子没有视频"
@@ -198,12 +198,12 @@ object QuickShareText {
         "NETWORK" -> "未连接网络"
         "VIDEO_SITES_OUTDATED" -> "视频下载功能需要更新"
         "SITE_JS_ENGINE_FAILED" -> "这台设备无法读取 YouTube 视频"
-        "SITE_BLOCKS_READER" -> "This site is blocking Maglev"
-        "VIDEO_SITES_UNAVAILABLE" -> "Video sites aren't available"
-        "PLAYLIST_EMPTY" -> "Nothing to download in this playlist"
-        "LAN_ADDRESS" -> "This address is on your own network"
+        "SITE_BLOCKS_READER" -> "此网站正在阻止 Maglev 访问"
+        "VIDEO_SITES_UNAVAILABLE" -> "视频网站功能不可用"
+        "PLAYLIST_EMPTY" -> "此播放列表没有可下载的视频"
+        "LAN_ADDRESS" -> "此地址位于本地网络"
         // A photo post is not a video: the general title names the post instead. As `videoReadErrorTitle` in constants/copy.ts.
-        else -> if (post) "Couldn't read this post" else "Couldn't read this video"
+        else -> if (post) "无法读取此帖子" else "无法读取此视频"
     }
 
     /**
@@ -214,39 +214,39 @@ object QuickShareText {
         // [post] is a link to a post site (`VideoHosts.isPostLink`): its words say "post", as `videoSiteErrorMessage` does.
         "SITE_NOT_SUPPORTED" -> "这里没有 Maglev 可读取的视频。请在 Maglev 浏览器中打开页面查找视频。"
         "SITE_STREAM_ONLY" -> "此网站将视频拆成小片段传输。请在 Maglev 浏览器中打开并播放，再到“查找视频”中点按视频。"
-        "SITE_NO_FORMAT" -> "The site offers it in a way Maglev can't save yet. Open it in Maglev's browser to look for another copy."
+        "SITE_NO_FORMAT" -> "此网站提供的视频格式暂不支持保存。请在 Maglev 浏览器中打开，查找其他可下载版本。"
         "SITE_PROTECTED" -> "此视频受到网站保护，Maglev 无法保存。"
         "SITE_UNAVAILABLE" -> "视频可能是私有内容、已删除，或在你所在地区被屏蔽。"
-        "SITE_NEEDS_LOGIN" -> "${siteOr(site)} only shows this ${if (post) "post" else "video"} to people who are signed in."
+        "SITE_NEEDS_LOGIN" -> "${siteOr(site)} 仅向已登录的用户显示此${if (post) "帖子" else "视频"}。"
         "SITE_SIGN_IN_REFUSED" ->
-            if (post) "Your ${if (site != null) "$site " else ""}account can't see this post. It may be for members only or private."
-            else "Your ${if (site != null) "$site " else ""}account can't watch this video. It may be for members only or private."
-        "SITE_BLOCKED_WITH_SIGN_IN" -> "YouTube blocked this video even with your account. Signing in again won't help. Try again later."
+            if (post) "你的${if (site != null) " $site " else ""}账号无法查看此帖子。帖子可能仅限会员查看或已设为私密。"
+            else "你的${if (site != null) " $site " else ""}账号无法观看此视频。视频可能仅限会员观看或已设为私密。"
+        "SITE_BLOCKED_WITH_SIGN_IN" -> "即使使用你的账号，YouTube 仍拒绝播放此视频。重新登录也无济于事，请稍后重试。"
         "SITE_RATE_LIMITED" -> {
             val s = site?.trim()?.ifEmpty { null }
-            if (s != null && s != "youtube.com") "$s is limiting your account or connection for now. Try again later."
-            else "YouTube is limiting your account or connection for up to an hour. Try again later."
+            if (s != null && s != "youtube.com") "$s 正在限制你的账号或连接，请稍后重试。"
+            else "YouTube 正在限制你的账号或连接，最长可能持续一小时。请稍后重试。"
         }
-        "SIGN_IN_PRIVATE" -> "Turn off private browsing to use your account. On this phone, turning it off also signs you out of every site in Maglev's browser."
-        "SIGN_IN_BROWSER_UNSUPPORTED" -> "Maglev's browser can't share its sign-in on this phone."
+        "SIGN_IN_PRIVATE" -> "请关闭无痕浏览后再使用账号。在此手机上，关闭无痕浏览也会退出 Maglev 浏览器中的所有网站账号。"
+        "SIGN_IN_BROWSER_UNSUPPORTED" -> "此手机上的 Maglev 浏览器无法共享登录状态。"
         "SIGN_IN_MISSING" ->
-            if (source == "file") "The cookies file you imported has nothing for ${site ?: "this site"}." else "${siteOr(site)} only shows this ${if (post) "post" else "video"} to people who are signed in."
+            if (source == "file") "导入的 Cookie 文件没有 ${site ?: "此网站"} 的登录信息。" else "${siteOr(site)} 仅向已登录的用户显示此${if (post) "帖子" else "视频"}。"
         "SIGN_IN_FILE_UNREADABLE" -> "Maglev 无法再打开已导入的 Cookie 文件。"
         "SIGN_IN_UNAVAILABLE" -> "Maglev 暂时无法使用你的账号，请重试。"
         "SITE_NO_VIDEO" -> "此帖子中没有视频。请在 Maglev 浏览器中打开查看。"
-        "SITE_SNAPCHAT_DOWN" -> "Snapchat isn't working right now. Maglev updates its video reader on its own, so try again later."
-        "SITE_SNAPCHAT_STORY" -> "Snapchat stories and profiles can't be saved."
-        "STREAM_LIVE" -> "Maglev can save it once the stream has ended."
-        "SITE_UPCOMING" -> "Try again once it's out."
+        "SITE_SNAPCHAT_DOWN" -> "暂时无法下载 Snapchat 内容。Maglev 会自动更新视频解析器，请稍后重试。"
+        "SITE_SNAPCHAT_STORY" -> "无法保存 Snapchat 故事和个人主页。"
+        "STREAM_LIVE" -> "直播结束后，Maglev 就能保存。"
+        "SITE_UPCOMING" -> "请在发布后重试。"
         "READ_TIMEOUT" -> "网站未及时响应，请重试。"
         "NETWORK" -> "请连接互联网后重试。"
-        "VIDEO_SITES_OUTDATED" -> "Video support still runs the version that came with the app, and sites refuse it. Maglev gets the new one by itself on Wi-Fi, or tap Update now."
-        "SITE_JS_ENGINE_FAILED" -> "YouTube needs a part of Maglev that doesn't run on this phone. Reinstalling Maglev may fix it."
-        "SITE_BLOCKS_READER" -> "This site isn't letting Maglev read this page right now. Open it in Maglev's browser instead."
-        "VIDEO_SITES_UNAVAILABLE" -> "Video sites aren't available in this build."
-        "PLAYLIST_EMPTY" -> "It's empty, or every video in it is private or removed."
-        "LAN_ADDRESS" -> "Maglev doesn't read video from addresses on your own network."
-        else -> if (post) "Couldn't read this post. Try again." else "Something went wrong on the site's side. Try again."
+        "VIDEO_SITES_OUTDATED" -> "视频网站已拒绝应用自带的旧版解析器。Maglev 会在连接 Wi-Fi 后自动更新，你也可以点按“立即更新”。"
+        "SITE_JS_ENGINE_FAILED" -> "YouTube 所需的 Maglev 组件无法在这部手机上运行。重新安装 Maglev 可能解决此问题。"
+        "SITE_BLOCKS_READER" -> "此网站暂时不允许 Maglev 读取此页面。请在 Maglev 浏览器中打开。"
+        "VIDEO_SITES_UNAVAILABLE" -> "此版本不支持视频网站功能。"
+        "PLAYLIST_EMPTY" -> "播放列表为空，或其中的视频均已设为私密或被移除。"
+        "LAN_ADDRESS" -> "Maglev 不会读取本地网络地址上的视频。"
+        else -> if (post) "无法读取此帖子，请重试。" else "网站暂时出错，请重试。"
     }
 }
 

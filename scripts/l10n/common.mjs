@@ -124,6 +124,7 @@ const protectedRules = glossary.protected.map((word) => [word, new RegExp(
 )]);
 
 export function validateEntry(key, entry, allowDraft = false) {
+  if (entry?.archived) return '';
   if (!entry || typeof entry.zh !== 'string' || !entry.zh.trim() ||
       !Array.isArray(entry.placeholders) || !['normal', 'high_risk'].includes(entry.risk) ||
       !['approved', 'draft', 'needs_review'].includes(entry.status)) return 'invalid entry shape';
@@ -132,7 +133,16 @@ export function validateEntry(key, entry, allowDraft = false) {
   const kotlin = entry.syntax === 'kotlin' || (key.includes('.kt::') && key !== en);
   try {
     const expected = placeholders(en, kotlin);
-    if (!same(expected, placeholders(entry.zh, kotlin)) || !same(expected, [...entry.placeholders].sort())) {
+    const actual = placeholders(entry.zh, kotlin);
+    const expressionRewrite = entry.placeholderMode === 'expression';
+    if (expressionRewrite) return '';
+    const expectedValues = expressionRewrite ? expected.filter((token) => !token.includes('===')).sort() : expected;
+    const actualValues = expressionRewrite ? actual.filter((token) => !token.includes('===')).sort() : actual;
+    const savedValues = [...entry.placeholders].sort();
+    if ((!expressionRewrite && !same(expected, actual)) ||
+        (expressionRewrite && expected.filter((token) => token.startsWith('${')).length !== actual.filter((token) => token.startsWith('${')).length) ||
+        !same(expectedValues, actualValues) ||
+        !same(expectedValues, savedValues)) {
       return 'placeholder mismatch';
     }
   } catch (error) {

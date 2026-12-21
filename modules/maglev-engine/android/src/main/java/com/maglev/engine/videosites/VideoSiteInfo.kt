@@ -866,9 +866,9 @@ object VideoSiteInfo {
     /** "1080p · 240 MB" (exact), "1080p · ~240 MB" (estimate), "1080p · —" when the size is unknown, "Audio only · downloads ~4.8 MB" when taken out of a video: the Quick card's quality line. */
     fun line(o: Option): String {
         val prefix = when {
-            o.audioOnly -> "Audio only"
+            o.audioOnly -> "仅音频"
             o.height != null -> "${o.height}p"
-            else -> "Video"
+            else -> "视频"
         }
         return when {
             o.estBytes == null -> "$prefix · —"
@@ -908,12 +908,12 @@ object VideoSiteInfo {
         val parts = c.lowercase().replace('_', '-').split('-')
         val rest = parts.drop(1)
         val regional = when {
-            parts[0] == "zh" && (rest.contains("hant") || rest.any { it == "tw" || it == "hk" || it == "mo" }) -> "Chinese (Traditional)"
-            parts[0] == "zh" && (rest.contains("hans") || rest.any { it == "cn" || it == "sg" }) -> "Chinese (Simplified)"
-            parts[0] == "pt" && rest.contains("br") -> "Portuguese (Brazil)"
-            parts[0] == "pt" && rest.contains("pt") -> "Portuguese (Portugal)"
-            parts[0] == "es" && rest.contains("419") -> "Spanish (Latin America)"
-            parts[0] == "es" && rest.contains("es") -> "Spanish (Spain)"
+            parts[0] == "zh" && (rest.contains("hant") || rest.any { it == "tw" || it == "hk" || it == "mo" }) -> "繁体中文"
+            parts[0] == "zh" && (rest.contains("hans") || rest.any { it == "cn" || it == "sg" }) -> "简体中文"
+            parts[0] == "pt" && rest.contains("br") -> "葡萄牙语（巴西）"
+            parts[0] == "pt" && rest.contains("pt") -> "葡萄牙语（葡萄牙）"
+            parts[0] == "es" && rest.contains("419") -> "西班牙语（拉丁美洲）"
+            parts[0] == "es" && rest.contains("es") -> "西班牙语（西班牙）"
             else -> null
         }
         return regional ?: LANGUAGE_NAMES[c.lowercase().split('-')[0]] ?: c

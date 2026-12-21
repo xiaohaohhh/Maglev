@@ -268,7 +268,7 @@ object VideoSites {
             if (got != latest.sha256) {
                 tmp.delete()
                 Log.w(TAG, "yt-dlp ${latest.tag}: the download's SHA-256 doesn't match SHA2-256SUMS; deleted")
-                note(context, RESULT_FAILED, "The download didn't match its published checksum.", checked = true)
+                note(context, RESULT_FAILED, "下载文件与发布的校验值不匹配。", checked = true)
                 return UpdateResult(UPDATE_FAILED, versionLabel(context))
             }
             val version = try {
@@ -288,7 +288,7 @@ object VideoSites {
                     // Every failed run marks the release. The run holds the swap lock for up to a minute, so a timeout is
                     // retried automatically once, an error not at all; after that only Check now tries again.
                     val kind = if (install.timedOut) KIND_TIMEOUT else KIND_ERROR
-                    val reason = "yt-dlp ${version ?: latest.tag}: ${install.reason ?: "didn't run"}"
+                    val reason = "yt-dlp ${version ?: latest.tag}：${install.reason ?: "未能运行"}"
                     YtDlpInstall.writeStatus(context) { it.put("badSha", latest.sha256).put("badReason", reason).put("badKind", kind).put("badTries", priorTries + 1) }
                     note(context, RESULT_ROLLED_BACK, reason, checked = true, kind = kind)
                     UpdateResult(UPDATE_FAILED, versionLabel(context))
@@ -296,17 +296,17 @@ object VideoSites {
                 YtDlpInstall.Outcome.STOPPED -> {
                     // The old copy is back and the release isn't marked: the run ended for a reason that isn't its fault.
                     tmp.delete()
-                    note(context, RESULT_FAILED, "The test run was stopped before it finished. It tries again later.", checked = true)
+                    note(context, RESULT_FAILED, "测试运行未完成就被停止，稍后会重试。", checked = true)
                     UpdateResult(UPDATE_FAILED, versionLabel(context))
                 }
                 YtDlpInstall.Outcome.BUSY -> {
                     tmp.delete()
-                    note(context, RESULT_FAILED, "A video was being read the whole time. It tries again later.", checked = true)
+                    note(context, RESULT_FAILED, "一直有视频正在读取，稍后会重试。", checked = true)
                     UpdateResult(UPDATE_FAILED, versionLabel(context))
                 }
                 YtDlpInstall.Outcome.FAILED -> {
                     tmp.delete()
-                    note(context, RESULT_FAILED, "Couldn't save the new copy.", checked = true)
+                    note(context, RESULT_FAILED, "无法保存新版本。", checked = true)
                     UpdateResult(UPDATE_FAILED, versionLabel(context))
                 }
             }
@@ -1273,7 +1273,7 @@ object VideoSites {
             val aboutAccount = ACCOUNT_HINTS.any { m.contains(it) }
             val blocked = site == SignInSites.YOUTUBE && SignInCookies.hasYoutubeAuth(use.cookies) && !stale && !aboutAccount
             return if (blocked) {
-                VideoSitesException(BLOCKED_WITH_SIGN_IN, "YouTube blocked this video even with your account.", site, null, stale)
+                VideoSitesException(BLOCKED_WITH_SIGN_IN, "即使使用你的账号，YouTube 仍拒绝播放此视频。", site, null, stale)
             } else {
                 VideoSitesException(SIGN_IN_REFUSED, "你的账号无法观看此视频。视频可能仅限会员观看或设为私有。", site, null, stale)
             }

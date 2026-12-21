@@ -14,7 +14,7 @@ object DownloadNoticeText {
     /** Longest name shown in a row before it is cut in the middle. */
     const val NAME_MAX = 40
 
-    const val STOP_MAGLEV = "Stop Maglev"
+    const val STOP_MAGLEV = "停止 Maglev"
     const val OPEN = "打开"
     const val PAUSE_ALL = "全部暂停"
     const val RESUME_ALL = "全部继续"
@@ -157,7 +157,7 @@ object DownloadNoticeText {
         s.downloading > 1 -> "${s.downloading} 个正在下载$SEP$DOWN ${speed(s.downBps)}"
         s.seeding > 0 -> "$UP ${speed(s.upBps)}"
         rulesOnly(s) && s.ruleReason == "storage_full" -> StorageGuard.PAUSED_TEXT
-        rulesOnly(s) && s.ruleReason == "vpn_required" -> "Turn on your VPN to go on"
+        rulesOnly(s) && s.ruleReason == "vpn_required" -> "请连接 VPN 后继续"
         rulesOnly(s) -> goOnByThemselves(s.pausedByRules)
         s.busy == 0 && s.pausedBySchedule > 0 -> s.scheduleResumeAt?.let { "$it 恢复下载" } ?: ""
         s.lookingForInfo -> "正在获取种子信息$ELLIPSIS"
