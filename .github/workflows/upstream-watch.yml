@@ -1,0 +1,177 @@
+name: Watch upstream releases
+
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: maglev-upstream-release-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    if: github.repository == 'xiaohaohhh/Maglev'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Checkout the localization baseline and trusted scan tools
+        uses: actions/checkout@v7
+        with:
+          ref: zh-hans
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Locate a new stable release
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          pattern='^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(\.(0|[1-9][0-9]*))?$'
+          tag=$(gh api repos/Kaos599/Maglev/releases/latest \
+            --jq 'select(.draft == false and .prerelease == false) | .tag_name')
+          if [[ ! $tag =~ $pattern ]]; then
+            echo '::notice::Upstream latest is not a supported stable release tag.'
+            exit 0
+          fi
+          base_tag=$(jq -er '.tag' l10n/upstream-base.json)
+          base=$(jq -er '.commit' l10n/upstream-base.json)
+          if [[ ! $base_tag =~ $pattern || ! $base =~ ^[0-9a-f]{40}$ ]]; then
+            echo '::error::Invalid localization baseline in l10n/upstream-base.json.'
+            exit 1
+          fi
+          # Use an isolated ref, even when the fork has a tag of the same name.
+          git fetch --no-tags https://github.com/Kaos599/Maglev.git \
+            "refs/tags/$tag:refs/remotes/watch-upstream/release"
+          target=$(git rev-parse --verify 'refs/remotes/watch-upstream/release^{commit}')
+          if [[ $tag == "$base_tag" ]]; then
+            if [[ $target != "$base" ]]; then
+              echo '::error::Upstream moved the current baseline tag. Review the new commit manually.'
+              exit 1
+            fi
+            echo "Already synchronized at $tag ($target)."
+            exit 0
+          fi
+          if [[ $target == "$base" ]] || git merge-base --is-ancestor "$target" "$base"; then
+            echo '::notice::The latest upstream release contains no newer commits than the localization baseline.'
+            exit 0
+          fi
+          if ! git merge-base --is-ancestor "$base" "$target"; then
+            echo '::error::The new tag does not descend from the localization baseline. Review manually.'
+            exit 1
+          fi
+          if git merge-base --is-ancestor "$target" HEAD; then
+            echo '::notice::zh-hans already contains the target commit; check the baseline metadata manually.'
+            exit 0
+          fi
+          branch="sync/$tag"
+          if git show-ref --verify --quiet "refs/remotes/origin/$branch"; then
+            echo "::notice::$branch already exists; the monitor will not overwrite it."
+            exit 0
+          fi
+          existing=$(gh api --method GET "repos/$GITHUB_REPOSITORY/pulls" \
+            -f state=all -f "head=$GITHUB_REPOSITORY_OWNER:$branch" -f base=zh-hans --jq 'length')
+          if [[ $existing != 0 ]]; then
+            echo "::notice::A PR from $branch to zh-hans already exists."
+            exit 0
+          fi
+          {
+            echo "tag=$tag"
+            echo "base_tag=$base_tag"
+            echo "base=$base"
+            echo "target=$target"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Set up Node for the trusted localization scanner
+        if: steps.release.outputs.tag != ''
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22.18'
+
+      - name: Prepare scan summary and migration checklist
+        if: steps.release.outputs.tag != ''
+        env:
+          RELEASE_TAG: ${{ steps.release.outputs.tag }}
+          BASE_TAG: ${{ steps.release.outputs.base_tag }}
+          BASE_SHA: ${{ steps.release.outputs.base }}
+          TARGET_SHA: ${{ steps.release.outputs.target }}
+        run: |
+          set -euo pipefail
+          changed=$(git diff --no-ext-diff --no-textconv --name-only --no-renames -z "$BASE_SHA" "$TARGET_SHA" \
+            | tr -cd '\000' | wc -c)
+          conflict='Git 预演未发现文本冲突；移植 fork 补丁时仍需核对语义。'
+          if ! git merge-tree --write-tree HEAD "$TARGET_SHA" > "$RUNNER_TEMP/maglev-upstream-merge-preview.txt"; then
+            conflict='Git 预演未通过，可能有冲突。请在本地检查，工作流没有解决冲突。'
+          fi
+          report="$RUNNER_TEMP/maglev-upstream-scan.json"
+          body="$RUNNER_TEMP/maglev-upstream-pr.md"
+          cat > "$body" <<EOF
+          ## 上游正式版
+
+          - 上游发布：[${RELEASE_TAG}](https://github.com/Kaos599/Maglev/releases/tag/${RELEASE_TAG})
+          - 汉化基线：\`${BASE_TAG}\`（\`${BASE_SHA}\`）
+          - 上游 tag 指向的提交：\`${TARGET_SHA}\`
+          - 上游变更文件：${changed}（重命名按删除和新增分别计数）
+
+          ## 待译扫描
+          EOF
+          # Install only from the checked-out zh-hans lockfile. The new tag is never checked out.
+          if npm ci --ignore-scripts --no-audit --no-fund &&
+            node scripts/l10n/l10n-extract.mjs --from "$BASE_SHA" --to "$TARGET_SHA" --dry-run --plan-only > "$report" &&
+            jq -e 'all(.planned.NEW, .planned.CHANGED, .planned.REUSED, .planned.ORPHANED; (.unique | type) == "number" and (.positions | type) == "number")' "$report" > /dev/null; then
+            jq -r '.planned | to_entries[] | "- \(.key)：\(.value.unique) 条、\(.value.positions) 处（静态候选，需本地核实）"' "$report" >> "$body"
+          else
+            echo '::warning::Localization scan unavailable; the Draft PR will include a Git-only estimate.'
+            printf '%s\n' '- 静态待译统计不可用。请在本地安装可信基线依赖后重跑扫描；这里只报告 Git 文件变更数，不将其当作待译条数。' >> "$body"
+          fi
+          cat >> "$body" <<EOF
+
+          ## 冲突与下一步
+
+          此 Draft PR 的源分支直接指向上游 tag 所在提交，尚未移植汉化资产或补丁，也没有解决合并冲突。不要直接合并或尝试用上游代码覆盖汉化分支。
+
+          - ${conflict}
+
+          1. 按 \`docs/agents/zh-hans-workflow.md\` 在本地取回该分支并核对 tag 与提交。
+          2. 逐条应用 fork 工程补丁，处理冲突；更新基线并回放已审译文。
+          3. 运行 \`l10n-extract.mjs\`，在本地完成增量翻译与人工审校。
+          4. 跑严格汉化门禁和 CI；构建 \`com.maglev.pr\` 并真机冒烟，再转为可审阅状态。
+          EOF
+
+      - name: Create a branch only if absent and open a draft PR
+        if: steps.release.outputs.tag != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ steps.release.outputs.tag }}
+          TARGET_SHA: ${{ steps.release.outputs.target }}
+        run: |
+          set -euo pipefail
+          branch="sync/$RELEASE_TAG"
+          ref="refs/heads/$branch"
+          # Prefer a ref-only operation on the fork network. The fallback can create a
+          # branch, but an empty lease can never replace an existing branch.
+          if ! gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" \
+            -f "ref=$ref" -f "sha=$TARGET_SHA" --silent; then
+            if git ls-remote --exit-code origin "$ref" > /dev/null; then
+              echo "::notice::$branch appeared during the scan; leaving it untouched."
+              exit 0
+            else
+              status=$?
+              if [[ $status != 2 ]]; then
+                echo '::error::Could not verify that the sync branch is absent.'
+                exit "$status"
+              fi
+            fi
+            gh auth setup-git
+            git push --force-with-lease="$ref:" origin "$TARGET_SHA:$ref"
+          fi
+          gh pr create --repo "$GITHUB_REPOSITORY" --base zh-hans --head "$branch" --draft \
+            --title "同步上游 Maglev $RELEASE_TAG" --body-file "$RUNNER_TEMP/maglev-upstream-pr.md" \
+            || { echo "::error::Draft PR could not be created. Check the fork's Actions PR permissions; the sync branch was left intact."; exit 1; }

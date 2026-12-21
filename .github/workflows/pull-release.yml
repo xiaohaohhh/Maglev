@@ -33,6 +33,7 @@ permissions:
 jobs:
   pull:
     name: Pull ${{ inputs.tag }}
+    if: github.repository == 'Kaos599/Maglev'
     runs-on: ubuntu-latest
     permissions:
       contents: write

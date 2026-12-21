@@ -17,8 +17,9 @@ on:
   # Pull requests (forks included) and every other branch build com.maglev.pr ("Maglev PR", plugins/withPrBuild.js),
   # which installs next to the real app. A pull request into main builds com.maglev so main can re-sign its bytes.
   push:
-    branches: [main, dev]
+    branches: [main, dev, zh-hans]
     paths-ignore: ['**/*.md', 'docs/**', 'screens/**', 'LICENSE']
+  # The localization fork validates pushes to zh-hans and builds a test APK on sync/* PRs into zh-hans.
   # An APK is built on a pull request into dev (or any base but main) only when the pull request carries the label
   # `build-apk`; adding the label starts a run (`labeled`). Without it the Rust Android build and Build APK skip, and
   # CI result counts them as fine. Everything else always builds: pushes, the nightly run, and pull requests into main
@@ -52,7 +53,7 @@ permissions:
 
 env:
   # What the jobs check out: dev for the nightly run, else the commit that triggered the run.
-  SOURCE_REF: ${{ github.event_name == 'schedule' && 'dev' || '' }}
+  SOURCE_REF: ${{ github.event_name == 'schedule' && (github.repository == 'xiaohaohhh/Maglev' && 'zh-hans' || 'dev') || '' }}
   # Which runs write the Gradle, ccache and npm caches (about 3 GB a scope; the Cargo caches keep to pushes, see Rust
   # tests): pushes to dev and main, runs by hand on dev or main, and the nightly run (ref main). The nightly run is what keeps main's caches warm: main itself almost never builds (it
   # re-signs the pull request's APKs), and a pull request into main, a run by hand on another branch and the nightly
@@ -256,6 +257,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           ref: ${{ env.SOURCE_REF }}
+          fetch-depth: ${{ github.repository == 'xiaohaohhh/Maglev' && (github.base_ref == 'zh-hans' || github.ref == 'refs/heads/zh-hans' || startsWith(github.ref, 'refs/heads/sync/')) && '0' || '1' }}
 
       - name: Setup Node.js
         uses: actions/setup-node@v7
@@ -294,6 +296,21 @@ jobs:
         # One runner, four checks at a time, and it reads the output as well as the exit code. The models have their own
         # job above.
         run: node scripts/run-checks.js --no-models --quiet
+
+      - name: Check Simplified Chinese localization
+        if: github.repository == 'xiaohaohhh/Maglev' && (github.base_ref == 'zh-hans' || github.ref == 'refs/heads/zh-hans' || startsWith(github.ref, 'refs/heads/sync/'))
+        env:
+          PREVIOUS: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          set -euo pipefail
+          if [ -n "$PREVIOUS" ] && [[ ! "$PREVIOUS" =~ ^0+$ ]]; then
+            git diff --check "$PREVIOUS" HEAD
+            FROM=$(git show "$PREVIOUS:l10n/upstream-base.json" | node -p 'JSON.parse(require("node:fs").readFileSync(0, "utf8")).commit')
+            TO=$(node -p 'require("./l10n/upstream-base.json").commit')
+            node scripts/l10n/l10n-check.mjs --from "$FROM" --to "$TO"
+          else
+            node scripts/l10n/l10n-check.mjs
+          fi
 
       - name: Native bridge names agree (Kotlin, Rust, TypeScript)
         run: npm run check:bridge
@@ -347,6 +364,8 @@ jobs:
           key: ${{ steps.docs-npm-cache.outputs.cache-primary-key }}
 
       - name: Docs pages match the app copy
+        # The fork translates the app while retaining the upstream docs site.
+        if: github.repository != 'xiaohaohhh/Maglev' || (github.base_ref != 'zh-hans' && github.ref != 'refs/heads/zh-hans' && !startsWith(github.ref, 'refs/heads/sync/'))
         working-directory: docs-site
         run: npm run gen:check
 
@@ -361,7 +380,7 @@ jobs:
   reuse:
     name: Reuse pull request APKs
     # Runs before Models (it only looks, in seconds): when it finds the pull request's run, Models is skipped.
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.repository == 'Kaos599/Maglev' && github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       actions: read
@@ -409,10 +428,17 @@ jobs:
     # Runs whenever reuse didn't happen (reuse is skipped off main, or found nothing), side by side with Models, unless
     # the pull request changed only docs, or nobody asked for an APK (a pull request into dev without the label
     # `build-apk`; a run by hand with apk off). Skipping it skips Build APK too. The Accrescent trial needs the libraries.
-    if: ${{ !cancelled() && needs.reuse.outputs.found != 'true' && needs.changes.outputs.code != 'false' && ((github.event_name == 'workflow_dispatch' && inputs.apk) || (github.event_name != 'workflow_dispatch' && (github.event_name != 'pull_request' || github.base_ref == 'main' || contains(github.event.pull_request.labels.*.name, 'build-apk'))) || (github.event_name == 'workflow_dispatch' && inputs.accrescent)) }}
+    if: >-
+      !cancelled() && needs.reuse.outputs.found != 'true' &&
+      ((github.event_name == 'pull_request' && github.repository == 'xiaohaohhh/Maglev' && github.base_ref == 'zh-hans' && startsWith(github.head_ref, 'sync/')) ||
+       (needs.changes.outputs.code != 'false' &&
+        ((github.event_name == 'workflow_dispatch' && (inputs.apk || inputs.accrescent)) ||
+         (github.event_name == 'push' && github.ref != 'refs/heads/zh-hans') ||
+         github.event_name == 'schedule' ||
+         (github.event_name == 'pull_request' && (github.base_ref == 'main' || contains(github.event.pull_request.labels.*.name, 'build-apk'))))))
     uses: ./.github/workflows/_rust-android.yml
     with:
-      ref: ${{ github.event_name == 'schedule' && 'dev' || '' }}
+      ref: ${{ github.event_name == 'schedule' && (github.repository == 'xiaohaohhh/Maglev' && 'zh-hans' || 'dev') || '' }}
       # Reuse a library built from exactly these sources (each ABI's .so, by a hash of native/ and the build workflow).
       cache-so: true
       # The Cargo caches: pushes to dev and main only, as in Rust tests (the 10 GB cap).
@@ -426,7 +452,7 @@ jobs:
     needs: rust-android
     # Explicit: rust-android's own `needs` (reuse) is skipped off main, which would otherwise skip this job too. Skips
     # with the label rule above (a run by hand with only accrescent builds the libraries but no APK).
-    if: ${{ !cancelled() && needs.rust-android.result == 'success' && ((github.event_name == 'workflow_dispatch' && inputs.apk) || (github.event_name != 'workflow_dispatch' && (github.event_name != 'pull_request' || github.base_ref == 'main' || contains(github.event.pull_request.labels.*.name, 'build-apk')))) }}
+    if: ${{ !cancelled() && needs.rust-android.result == 'success' && (github.event_name != 'workflow_dispatch' || inputs.apk) }}
     runs-on: ubuntu-latest
     env:
       ANDROID_HOME: /usr/local/lib/android/sdk
@@ -980,7 +1006,7 @@ jobs:
     needs: [models, reuse, apk]
     # models is listed so a failing model blocks signing even if the other jobs' conditions change. It is skipped only
     # when reuse found the pull request's run, whose Models passed on this same tree.
-    if: ${{ !cancelled() && (needs.models.result == 'success' || (needs.models.result == 'skipped' && needs.reuse.outputs.found == 'true')) && github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev') && (needs.reuse.outputs.found == 'true' || needs.apk.result == 'success') }}
+    if: ${{ github.repository == 'Kaos599/Maglev' && !cancelled() && (needs.models.result == 'success' || (needs.models.result == 'skipped' && needs.reuse.outputs.found == 'true')) && github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev') && (needs.reuse.outputs.found == 'true' || needs.apk.result == 'success') }}
     runs-on: ubuntu-latest
     environment: release-signing
     permissions:
@@ -1131,7 +1157,7 @@ jobs:
     name: Legacy updaters still reach the next release
     # Every updater from 0.23 to 1.1.2 is installed somewhere and can't be changed. On a pull request that touches
     # versioning, the ABI split, the updater or the release scripts, simulate the next releases against all of them.
-    if: github.event_name == 'pull_request'
+    if: github.repository == 'Kaos599/Maglev' && github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -1230,7 +1256,7 @@ jobs:
       - name: Every job passed or was skipped on purpose
         env:
           NEEDS: ${{ toJSON(needs) }}
-          MUST_SIGN: ${{ github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev') }}
+          MUST_SIGN: ${{ github.repository == 'Kaos599/Maglev' && github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev') }}
         run: |
           set -euo pipefail
           LINES=$(echo "$NEEDS" | jq -r 'to_entries[] | "\(.key): \(.value.result)"')

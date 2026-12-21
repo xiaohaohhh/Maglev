@@ -1,11 +1,10 @@
 name: Build and Release Android APK
 
-# Releases reuse the APKs that ci.yml built and signed with the release key for the same commit on main (all three
-# ABIs). If that run is missing, failed or expired, this workflow builds them itself, in the `release-signing`
-# environment, which GitHub opens only to main, dev and v* tags (and only repository admins may push a v* tag).
-# Every APK published is checked against the pinned release certificate in update/ReleaseSigner.kt.
+# The localization fork builds from the tagged commit in the `release-signing` environment. Its regular CI artifacts
+# use the public test key and are never reused for publishing. Restrict this environment to authorized release tags.
+# Every APK published is checked against the fork certificate in MAGLEV_RELEASE_CERT_SHA256 (release-signing).
 #
-# Every release also carries maglev-update.json and its signature (scripts/update-manifest.js): the SHA-256, size,
+# When MAGLEV_UPDATE_KEY is configured, a release also carries maglev-update.json and its signature: the SHA-256, size,
 # versionCode and minSdk of each final, release-signed APK, plus every release ever pulled, signed with the update
 # key (secret MAGLEV_UPDATE_KEY in `release-signing`). The release is created as a draft, every file is checked
 # against the manifest, and only then published, with the latest mark set explicitly.
@@ -15,7 +14,7 @@ name: Build and Release Android APK
 # v<major>.<minor> they can install, and 1.1.2's window (20 releases, one of them the rolling beta prerelease) keeps
 # the newest release they can install.
 #
-# A release ships four APKs, maglev-update.json, its .sig and SHA256SUMS. The Accrescent APK set is off (Accrescent
+# A release ships four APKs and SHA256SUMS. The Accrescent APK set is off (Accrescent
 # isn't accepting new developers, and its rules forbid an app that updates itself): only a run started by hand with
 # `accrescent: true` builds it, in the fallback build below, with the release key, and attaches Maglev-<tag>.apks.
 
@@ -30,7 +29,7 @@ on:
         type: boolean
         default: false
       accrescent:
-        description: "Also build and attach the Accrescent APK set (builds the APKs here instead of reusing main's)"
+        description: "Also build and attach the Accrescent APK set"
         type: boolean
         default: false
 
@@ -43,19 +42,30 @@ env:
   UPDATER_STONE_TAG: ${{ vars.UPDATER_STONE_TAG }}
 
 jobs:
-  # Fails in seconds, before the build, when the update key in the release-signing environment is missing or isn't
-  # one of the keys the app pins. Only this step reads the secret; the checkout is just the tag's UpdateKeys.kt and scripts.
+  # A blank update key allows manual downloads. A configured key must match the pins in the tagged app.
   check-update-key:
     name: Update key matches the app
+    if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     environment: release-signing
     permissions:
       contents: read
+    outputs:
+      signed: ${{ steps.key.outputs.signed }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
         with:
-          fetch-depth: 1
+          fetch-depth: 0
+
+      - name: Only a release tag on zh-hans history can be released
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+(\.[0-9]+)?$ ]] \
+            || { echo "::error::Use a v<major>.<minor> or v<major>.<minor>.<patch> tag."; exit 1; }
+          git fetch --no-tags origin +refs/heads/zh-hans:refs/remotes/origin/zh-hans
+          git merge-base --is-ancestor HEAD refs/remotes/origin/zh-hans \
+            || { echo "::error::The tagged commit must already be on zh-hans."; exit 1; }
 
       - name: Setup Node.js 22
         uses: actions/setup-node@v7
@@ -63,9 +73,23 @@ jobs:
           node-version: 22
 
       - name: MAGLEV_UPDATE_KEY is a key the app pins
+        id: key
         env:
           MAGLEV_UPDATE_KEY: ${{ secrets.MAGLEV_UPDATE_KEY }}
-        run: node scripts/update-manifest.js check-key
+          MAGLEV_RELEASE_CERT_SHA256: ${{ vars.MAGLEV_RELEASE_CERT_SHA256 }}
+        run: |
+          set -euo pipefail
+          CERT="${MAGLEV_RELEASE_CERT_SHA256,,}"
+          [[ "$CERT" =~ ^[0-9a-f]{64}$ ]] || { echo "::error::Set MAGLEV_RELEASE_CERT_SHA256 in release-signing to the fork certificate's SHA-256 digest."; exit 1; }
+          if [ -z "$MAGLEV_UPDATE_KEY" ]; then
+            echo "signed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          node scripts/update-manifest.js keys --require
+          node scripts/update-manifest.js check-key
+          grep -Fq "\"$CERT\"" modules/maglev-engine/android/src/main/java/com/maglev/engine/update/ReleaseSigner.kt \
+            || { echo "::error::Pin the fork release certificate in ReleaseSigner.kt before enabling signed update manifests."; exit 1; }
+          echo "signed=true" >> "$GITHUB_OUTPUT"
 
   reuse:
     name: Reuse CI APKs
@@ -87,29 +111,17 @@ jobs:
           # All tags and history: the updater guard reads the previous release's code with git show.
           fetch-depth: 0
 
-      # A run started by hand from a branch would publish a release named after the branch. Only v* tags release.
-      - name: Only a v* tag can be released
-        run: |
-          case "$GITHUB_REF" in
-            refs/tags/v*) echo "Releasing ${GITHUB_REF_NAME}" ;;
-            *) echo "::error::This workflow releases v* tags only, not ${GITHUB_REF}. Push the tag, or run it by hand from the tag."; exit 1 ;;
-          esac
-
       # A rehearsal build (scripts/rehearsal-retarget.js) points the updater at a throwaway fork and pins its keys.
       # It must never be released from this repository.
       - name: Not a rehearsal build
         run: node scripts/rehearsal-retarget.js --refuse-in-release
-
-      # A build that carries the new updater but pins no update key (or no backup key) could never verify an update.
-      - name: The app pins the main and backup update keys
-        run: node scripts/update-manifest.js keys --require
 
       - name: Tag matches app.json version (v<major>.<minor> or v<major>.<minor>.<patch>)
         if: startsWith(github.ref, 'refs/tags/')
         run: node scripts/bump-version.js check "${{ github.ref_name }}"
 
       - name: Install TypeScript for the updater guard
-        if: startsWith(github.ref, 'refs/tags/')
+        if: needs.check-update-key.outputs.signed == 'true'
         # Only the compiler, at the locked version, outside the project so npm doesn't install the whole app.
         run: |
           TS=$(node -p "require('./package-lock.json').packages['node_modules/typescript'].version")
@@ -118,7 +130,7 @@ jobs:
       # The early check needs only the tag; the job "Build and sign the update manifest" repeats it with the
       # real APK sizes, minSdk and versionCodes.
       - name: Every legacy updater will see this release (or none can, for a new tag shape)
-        if: startsWith(github.ref, 'refs/tags/')
+        if: needs.check-update-key.outputs.signed == 'true'
         env:
           NODE_PATH: ${{ runner.temp }}/ts/node_modules
           ALLOW_UNREACHABLE: ${{ inputs.allow_unreachable && '1' || '' }}
@@ -131,8 +143,8 @@ jobs:
       - name: Find and download the CI APKs for this commit
         id: find
         # Never fail the release because reuse was not possible; the build job is the fallback. A run asking for the
-        # Accrescent APK set builds everything itself: main's CI doesn't build the app bundle.
-        if: ${{ !inputs.accrescent }}
+        # Accrescent APK set builds everything itself: CI doesn't build the app bundle.
+        if: ${{ github.repository != 'xiaohaohhh/Maglev' && !inputs.accrescent }}
         continue-on-error: true
         timeout-minutes: 50
         shell: bash
@@ -140,14 +152,14 @@ jobs:
           set -uo pipefail
           SHA="${{ github.sha }}"
           RUN=""
-          # The tag can land seconds after the push to main, before CI has registered a run.
+          # The tag can land seconds after the push to zh-hans, before CI has registered a run.
           for i in 1 2 3 4 5 6 7 8; do
-            RUN=$(gh run list --workflow ci.yml --branch main --commit "$SHA" --event push --limit 10 \
+            RUN=$(gh run list --workflow ci.yml --branch zh-hans --commit "$SHA" --event push --limit 10 \
               --json databaseId,conclusion --jq '[.[] | select(.conclusion != "cancelled")][0].databaseId // empty') || RUN=""
             [ -n "$RUN" ] && break
-            echo "No ci.yml run on main for $SHA yet (attempt $i/8)"; sleep 15
+            echo "No ci.yml run on zh-hans for $SHA yet (attempt $i/8)"; sleep 15
           done
-          if [ -z "$RUN" ]; then echo "Not reusing: no ci.yml run on main for $SHA"; exit 0; fi
+          if [ -z "$RUN" ]; then echo "Not reusing: no ci.yml run on zh-hans for $SHA"; exit 0; fi
           echo "CI run: $RUN"
 
           STATUS=$(gh run view "$RUN" --json status --jq .status)
@@ -208,7 +220,7 @@ jobs:
             echo "Building APKs from scratch"
           fi
 
-  # Reused APKs come from main's CI run for this commit, which only counts when it succeeded: its Models job passed,
+  # Reused APKs come from the zh-hans CI run for this commit, which only counts when it succeeded: its Models job passed,
   # or was skipped because the pull request's run had checked every model on the same tree. So the models run here
   # only for the fallback build, before anything is built from a tree no run has checked.
   models:
@@ -354,14 +366,15 @@ jobs:
           bash ../scripts/ci/gradle-retry.sh assembleRelease --stacktrace
 
       - name: Verify APK signing (the pinned release certificate)
+        env:
+          MAGLEV_RELEASE_CERT_SHA256: ${{ vars.MAGLEV_RELEASE_CERT_SHA256 }}
         run: |
           set -euo pipefail
           APKSIGNER=$(ls -d "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -n 1)
-          RELEASE_CERTS=$(grep -oE '"[0-9a-f]{64}"' modules/maglev-engine/android/src/main/java/com/maglev/engine/update/ReleaseSigner.kt | tr -d '"')
           for apk in android/app/build/outputs/apk/release/*.apk; do
             CERT=$("$APKSIGNER" verify --print-certs "$apk" | sed -n 's/^.*certificate SHA-256 digest: //p' | sort -u | paste -sd' ' -)
             echo "$(basename "$apk"): signer $CERT"
-            echo "$RELEASE_CERTS" | grep -qx "$CERT" || { echo "::error::$(basename "$apk") is not signed with the pinned release certificate"; exit 1; }
+            [ "$CERT" = "${MAGLEV_RELEASE_CERT_SHA256,,}" ] || { echo "::error::$(basename "$apk") is not signed with the fork release certificate"; exit 1; }
           done
 
       - name: Build signed APK set for Accrescent (only when asked for)
@@ -370,6 +383,7 @@ jobs:
           MAGLEV_KEYSTORE_PASSWORD: ${{ secrets.MAGLEV_KEYSTORE_PASSWORD }}
           MAGLEV_KEY_ALIAS: ${{ secrets.MAGLEV_KEY_ALIAS }}
           MAGLEV_KEY_PASSWORD: ${{ secrets.MAGLEV_KEY_PASSWORD }}
+          MAGLEV_RELEASE_CERT_SHA256: ${{ vars.MAGLEV_RELEASE_CERT_SHA256 }}
           BUNDLETOOL_VERSION: '1.18.3'
           BUNDLETOOL_SHA256: a099cfa1543f55593bc2ed16a70a7c67fe54b1747bb7301f37fdfd6d91028e29
         run: |
@@ -394,11 +408,10 @@ jobs:
             --ks="$MAGLEV_KEYSTORE_PATH" --ks-key-alias="$MAGLEV_KEY_ALIAS" \
             --ks-pass="file:$RUNNER_TEMP/ks.pass" --key-pass="file:$RUNNER_TEMP/key.pass"
           APKSIGNER=$(ls -d "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -n 1)
-          RELEASE_CERTS=$(grep -oE '"[0-9a-f]{64}"' modules/maglev-engine/android/src/main/java/com/maglev/engine/update/ReleaseSigner.kt | tr -d '"')
           mkdir -p "$RUNNER_TEMP/set" && unzip -q -o apkset/maglev.apks -d "$RUNNER_TEMP/set"
           while IFS= read -r apk; do
             CERT=$("$APKSIGNER" verify --print-certs "$apk" | sed -n 's/^.*certificate SHA-256 digest: //p' | sort -u | paste -sd' ' -)
-            echo "$RELEASE_CERTS" | grep -qx "$CERT" || { echo "::error::$apk in the APK set is not signed with the pinned release certificate"; exit 1; }
+            [ "$CERT" = "${MAGLEV_RELEASE_CERT_SHA256,,}" ] || { echo "::error::$apk in the APK set is not signed with the fork release certificate"; exit 1; }
           done < <(find "$RUNNER_TEMP/set" -name '*.apk')
 
       - name: Remove the release keystore
@@ -425,11 +438,11 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
-  # Hashes the APKs the release will publish: the release-signed ones from main's `sign` job (reused above) or
+  # Hashes the APKs the release will publish: the release-signed ones from the CI `sign` job (reused above) or
   # from the fallback build, never a test-signed build. The update key exists only in `release-signing`.
   manifest:
-    name: Build and sign the update manifest
-    needs: [reuse, build-apk]
+    name: Verify APKs and optionally sign the update manifest
+    needs: [check-update-key, reuse, build-apk]
     if: always() && startsWith(github.ref, 'refs/tags/v') && (needs.reuse.outputs.found == 'true' || needs.build-apk.result == 'success')
     runs-on: ubuntu-latest
     environment: release-signing
@@ -451,6 +464,7 @@ jobs:
           node-version: 22
 
       - name: Install TypeScript for the updater guard
+        if: needs.check-update-key.outputs.signed == 'true'
         run: |
           TS=$(node -p "require('./package-lock.json').packages['node_modules/typescript'].version")
           npm install --prefix "$RUNNER_TEMP/ts" --no-save --no-audit --no-fund "typescript@$TS"
@@ -471,44 +485,88 @@ jobs:
             cp "$src" "manifest-apks/Maglev-${TAG}-${abi}.apk"
           done
 
-      - name: Every APK carries the pinned release certificate
+      - name: Verify the fork signature and 16 KB alignment on each APK
+        env:
+          MAGLEV_RELEASE_CERT_SHA256: ${{ vars.MAGLEV_RELEASE_CERT_SHA256 }}
         run: |
           set -euo pipefail
           APKSIGNER=$(ls -d "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -n 1)
-          RELEASE_CERTS=$(grep -oE '"[0-9a-f]{64}"' modules/maglev-engine/android/src/main/java/com/maglev/engine/update/ReleaseSigner.kt | tr -d '"')
+          ZIPALIGN=$(ls -d "$ANDROID_HOME"/build-tools/*/zipalign | sort -V | tail -n 1)
+          NATIVE=$(mktemp)
+          trap 'rm -f "$NATIVE"' EXIT
           for apk in manifest-apks/*.apk; do
-            CERT=$("$APKSIGNER" verify --print-certs "$apk" | sed -n 's/^.*certificate SHA-256 digest: //p' | sort -u | paste -sd' ' -)
-            echo "$RELEASE_CERTS" | grep -qx "$CERT" || { echo "::error::$(basename "$apk") is not signed with the pinned release certificate"; exit 1; }
+            OUT=$("$APKSIGNER" verify -v --print-certs "$apk")
+            CERT=$(echo "$OUT" | sed -n 's/^.*certificate SHA-256 digest: //p' | sort -u | paste -sd' ' -)
+            [ "$CERT" = "${MAGLEV_RELEASE_CERT_SHA256,,}" ] || { echo "::error::$(basename "$apk") is not signed with the fork release certificate"; exit 1; }
+            grep -Fxq 'Number of signers: 1' <<< "$OUT"
+            grep -Fxq 'Verified using v2 scheme (APK Signature Scheme v2): true' <<< "$OUT"
+            grep -Fxq 'Verified using v3 scheme (APK Signature Scheme v3): true' <<< "$OUT"
+            "$ZIPALIGN" -c -P 16 4 "$apk"
+            case "$apk" in
+              *-universal.apk) ABIS=(arm64-v8a armeabi-v7a x86_64) ;;
+              *-arm64-v8a.apk) ABIS=(arm64-v8a) ;;
+              *-armeabi-v7a.apk) ABIS=(armeabi-v7a) ;;
+              *-x86_64.apk) ABIS=(x86_64) ;;
+              *) echo "::error::Unexpected APK: $apk"; exit 1 ;;
+            esac
+            for abi in "${ABIS[@]}"; do
+              for lib in libmaglev_core.so libqjs.so; do
+                unzip -p "$apk" "lib/$abi/$lib" > "$NATIVE"
+                if [ "$lib" = libqjs.so ] && [ "$abi" = armeabi-v7a ]; then continue; fi
+                ALIGNS=$(readelf -lW "$NATIVE" | awk '$1 == "LOAD" { print $NF }')
+                test -n "$ALIGNS"
+                for align in $ALIGNS; do
+                  [ "$((align))" -ge 16384 ] \
+                    || { echo "::error::$(basename "$apk"): $abi/$lib LOAD alignment $align is below 16 KB"; exit 1; }
+                done
+              done
+            done
           done
 
-      - name: Build maglev-update.json from the APKs
+      - name: Check APK metadata and prepare the update manifest when enabled
+        env:
+          SIGN_UPDATE: ${{ needs.check-update-key.outputs.signed }}
         run: |
           mkdir -p update-manifest
-          node scripts/update-manifest.js build --tag "${{ github.ref_name }}" --apks manifest-apks --out update-manifest/maglev-update.json
+          if [ "$SIGN_UPDATE" = true ]; then
+            node scripts/update-manifest.js build --tag "$GITHUB_REF_NAME" --apks manifest-apks --out update-manifest/maglev-update.json
+          else
+            echo '[]' > "$RUNNER_TEMP/no-pulled-releases.json"
+            node scripts/update-manifest.js build --tag "$GITHUB_REF_NAME" --apks manifest-apks \
+              --pulled "$RUNNER_TEMP/no-pulled-releases.json" --out "$RUNNER_TEMP/apk-layout.json"
+            jq -e '.minSdk <= 24 and (.assets | length == 4 and all(.[]; .size <= 157286400))' \
+              "$RUNNER_TEMP/apk-layout.json" >/dev/null \
+              || { echo "::error::Expected four APKs under 150 MiB, supporting Android API 24."; exit 1; }
+          fi
 
       - name: Legacy limits on the real APKs (minSdk 24, 150 MB, versionCode, every legacy updater)
+        if: needs.check-update-key.outputs.signed == 'true'
         env:
           NODE_PATH: ${{ runner.temp }}/ts/node_modules
           ALLOW_UNREACHABLE: ${{ inputs.allow_unreachable && '1' || '' }}
         run: node scripts/check-updater-reach.js "${{ github.ref_name }}" --manifest update-manifest/maglev-update.json
 
       - name: 1.1.2's window still holds the newest release it can install, with this one published
+        if: needs.check-update-key.outputs.signed == 'true'
         run: node scripts/check-updater-reach.js window --manifest update-manifest/maglev-update.json
 
       # ALLOW_BACKUP_CHANGE: an optional repository variable. Set it to 1 for the one release that pins a new backup
       # update key while the main key still signs, then delete it (handbook/maintaining.md, Update key).
       - name: Sign the manifest with the update key
+        if: needs.check-update-key.outputs.signed == 'true'
         env:
           MAGLEV_UPDATE_KEY: ${{ secrets.MAGLEV_UPDATE_KEY }}
           ALLOW_BACKUP_CHANGE: ${{ vars.ALLOW_BACKUP_CHANGE }}
         run: node scripts/update-manifest.js sign --manifest update-manifest/maglev-update.json --out update-manifest/maglev-update.json.sig
 
       - name: Verify the signature with the pinned public keys, and every APK against the manifest
+        if: needs.check-update-key.outputs.signed == 'true'
         run: |
           node scripts/update-manifest.js verify --tag "${{ github.ref_name }}" --apks manifest-apks \
             --manifest update-manifest/maglev-update.json --sig update-manifest/maglev-update.json.sig
 
       - name: Upload the manifest
+        if: needs.check-update-key.outputs.signed == 'true'
         uses: actions/upload-artifact@v7
         with:
           name: update-manifest
@@ -518,7 +576,7 @@ jobs:
 
   publish:
     name: Publish release
-    needs: [reuse, build-apk, manifest]
+    needs: [check-update-key, manifest]
     if: always() && startsWith(github.ref, 'refs/tags/v') && needs.manifest.result == 'success'
     runs-on: ubuntu-latest
     permissions:
@@ -569,12 +627,14 @@ jobs:
           ls -lh build-artifacts
 
       - name: Download the signed manifest
+        if: needs.check-update-key.outputs.signed == 'true'
         uses: actions/download-artifact@v8
         with:
           name: update-manifest
           path: build-artifacts
 
       - name: The manifest is signed and matches every APK about to be published
+        if: needs.check-update-key.outputs.signed == 'true'
         run: |
           node scripts/update-manifest.js verify --tag "${{ github.ref_name }}" --apks build-artifacts \
             --manifest build-artifacts/maglev-update.json --sig build-artifacts/maglev-update.json.sig
@@ -582,6 +642,7 @@ jobs:
       # The manifest job built the pulled list before this job took the releases lock. A pull that finished in
       # between would be missing from this release's signed list.
       - name: The signed pulled list holds every release pulled so far, checked under the releases lock
+        if: needs.check-update-key.outputs.signed == 'true'
         run: node scripts/update-manifest.js pulled --matches build-artifacts/maglev-update.json
 
       - name: Download APK set (only when asked for)
@@ -603,7 +664,10 @@ jobs:
       - name: Write SHA256SUMS
         run: |
           cd build-artifacts
-          sha256sum Maglev-*.apk $(ls Maglev-*.apks 2>/dev/null) maglev-update.json maglev-update.json.sig > SHA256SUMS
+          shopt -s nullglob
+          files=(Maglev-*.apk Maglev-*.apks)
+          if [ -f maglev-update.json ]; then files+=(maglev-update.json maglev-update.json.sig); fi
+          sha256sum "${files[@]}" > SHA256SUMS
           cat SHA256SUMS
 
       - name: Write release notes
@@ -645,29 +709,37 @@ jobs:
         uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ github.ref_name }}
-          name: Maglev ${{ github.ref_name }}
+          name: Maglev 中文版 ${{ github.ref_name }}
           body_path: release-body.md
-          files: |
-            build-artifacts/Maglev-${{ github.ref_name }}-universal.apk
-            build-artifacts/Maglev-${{ github.ref_name }}-arm64-v8a.apk
-            build-artifacts/Maglev-${{ github.ref_name }}-armeabi-v7a.apk
-            build-artifacts/Maglev-${{ github.ref_name }}-x86_64.apk
-            build-artifacts/Maglev-${{ github.ref_name }}.apks
-            build-artifacts/maglev-update.json
-            build-artifacts/maglev-update.json.sig
-            build-artifacts/SHA256SUMS
+          files: build-artifacts/*
+          fail_on_unmatched_files: true
           draft: true
           # A normal release is what GitHub shows in the repo sidebar.
           prerelease: false
           # A draft can't be the latest release; the publish step below passes the real value.
           make_latest: 'false'
 
+      - name: GitHub holds every release asset with the expected digest
+        run: |
+          set -euo pipefail
+          (
+            cd build-artifacts
+            sha256sum SHA256SUMS
+            cat SHA256SUMS
+          ) | sort -k2 > expected-assets.txt
+          gh api --paginate "repos/$GITHUB_REPOSITORY/releases/${{ steps.draft.outputs.id }}/assets" \
+            --jq '.[] | [(.digest // "" | sub("^sha256:"; "")), .name] | join("  ")' \
+            | sort -k2 > uploaded-assets.txt
+          diff -u expected-assets.txt uploaded-assets.txt
+
       - name: GitHub holds every APK with the manifest's digest, and the signed manifest
+        if: needs.check-update-key.outputs.signed == 'true'
         run: |
           node scripts/update-manifest.js check-release --tag "${{ github.ref_name }}" \
             --manifest build-artifacts/maglev-update.json --sig build-artifacts/maglev-update.json.sig
 
       - name: 1.1.2's window still holds the newest release it can install, checked again under the releases lock
+        if: needs.check-update-key.outputs.signed == 'true'
         run: node scripts/check-updater-reach.js window --manifest build-artifacts/maglev-update.json
 
       - name: Publish the release (latest mark set explicitly)
@@ -676,6 +748,7 @@ jobs:
             -F draft=false -F prerelease=false -f make_latest="${{ steps.latest.outputs.make_latest }}" --jq '"Published " + .tag_name'
 
       - name: Anyone can download the manifest and it verifies
+        if: needs.check-update-key.outputs.signed == 'true'
         run: |
           # The download URLs can lag the publish by a few seconds.
           for _ in 1 2 3 4 5 6; do
@@ -686,6 +759,7 @@ jobs:
           exit 1
 
       - name: GET /releases/latest returns the newest v<major>.<minor> 0.23 to 1.0 can install
+        if: needs.check-update-key.outputs.signed == 'true'
         run: |
           if [ "${{ steps.latest.outputs.make_latest }}" = "true" ]; then
             node scripts/check-updater-reach.js latest --expect "${{ github.ref_name }}"
@@ -694,6 +768,7 @@ jobs:
           fi
 
       - name: 1.1.2's window holds the newest release it can install
+        if: needs.check-update-key.outputs.signed == 'true'
         run: node scripts/check-updater-reach.js window
 
       # Turns superseded releases back into drafts, so 1.1.2's 19 places hold only what some phone still needs.
@@ -705,7 +780,7 @@ jobs:
       # 1.1.2's window. The latest mark moves first, onto the release that holds it once the drafting is done, so
       # GitHub never has to pick one of its own when the release holding it becomes a draft.
       - name: Draft superseded releases (off until the fork test passes)
-        if: vars.UPDATER_DRAFT_SUPERSEDED == 'true'
+        if: needs.check-update-key.outputs.signed == 'true' && vars.UPDATER_DRAFT_SUPERSEDED == 'true'
         run: |
           set -euo pipefail
           node scripts/check-updater-reach.js plan-drafts > drafts.txt

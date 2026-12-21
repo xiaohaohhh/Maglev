@@ -29,6 +29,7 @@ concurrency:
 jobs:
   deploy:
     name: Deploy site
+    if: github.repository == 'Kaos599/Maglev'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

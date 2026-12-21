@@ -46,9 +46,9 @@ const wf = fs.readFileSync(path.join(root, '.github/workflows/release-apk.yml'),
 t('release workflow checks notes before building', /release-notes\.js build "\$\{\{ github\.ref_name \}\}" > \/dev\/null/.test(wf));
 t('release body comes from the notes file', wf.includes('body_path: release-body.md') && !/^\s+body: \|/m.test(wf));
 t('publish job checks out the notes', /sparse-checkout: \|[\s\S]*release-notes[\s\S]*scripts\/release-notes\.js/.test(wf));
-t('release writes SHA256SUMS for every published file', /name: Write SHA256SUMS[\s\S]*cd build-artifacts[\s\S]*sha256sum Maglev-\*\.apk[\s\S]*> SHA256SUMS/.test(wf));
+t('release writes SHA256SUMS for every published file', /name: Write SHA256SUMS[\s\S]*cd build-artifacts[\s\S]*files=\(Maglev-\*\.apk Maglev-\*\.apks\)[\s\S]*files\+=\(maglev-update\.json maglev-update\.json\.sig\)[\s\S]*sha256sum "\$\{files\[@\]\}" > SHA256SUMS/.test(wf));
 t('SHA256SUMS is written after the APK set is named', wf.indexOf('name: Write SHA256SUMS') > wf.indexOf('name: Name APK set'));
-t('SHA256SUMS is attached to the release', /files: \|[\s\S]*build-artifacts\/SHA256SUMS/.test(wf));
+t('SHA256SUMS is attached to the release and checked against GitHub assets', /files: build-artifacts\/\*[\s\S]*fail_on_unmatched_files: true[\s\S]*sha256sum SHA256SUMS[\s\S]*diff -u expected-assets\.txt uploaded-assets\.txt/.test(wf));
 t('old tagline gone from the workflow', !/Minimal Android torrent client/i.test(wf));
 
 console.log(`\nRelease notes: ${pass} passed, ${fail} failed`);
