@@ -511,7 +511,9 @@ contract('C-W3-1', 'P1', 'File priority, reannounce, free space, Live Updates', 
   assert(/admit\(/.test(add) && /'DoesntFit'/.test(add) && /doesntFit && !debridOn/.test(add) && /doAdd\(false, true\)/.test(add), 'add-torrent checks the free-space budget: Start is disabled when it does not fit, and Add to queue (paused) stays');
   assert(/file_priorities|filePriorities/.test(add), 'add-torrent sends file priorities');
   assert(/reannounce/.test(detail) && /Find more peers/.test(detail), 'detail has Find more peers (reannounce)');
-  assert(/<PrioritySheet\b/.test(detail) && /setFilePriorities/.test(detail) && /notices\.detail\.keepOneFile/.test(detail) && /keepOneFile: '至少保留一个文件。'/.test(read('constants/copy.ts')), 'detail has the priority sheet and blocks all-skip');
+  const priority = read('components/detail/PrioritySheet.tsx');
+  assert(/<PrioritySheet\b/.test(detail) && /setFilePriorities/.test(detail) && /notices\.detail\.keepOneFile/.test(detail) && /keepOneFile: '至少保留一个文件。'/.test(read('constants/copy.ts')) &&
+    /<RadioCard\s+title="先下载"[^]*?selected=\{current === 'first'\}\s+onPress=\{\(\) => onSelect\('first'\)\}/.test(priority), 'detail has the Download first option and blocks all-skip');
   assert(/Platform\.Version/.test(iface) && /状态栏实时进度/.test(iface), 'Notifications settings has the Live Updates row gated by API level');
 });
 
