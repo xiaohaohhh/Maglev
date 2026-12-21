@@ -66,7 +66,7 @@ export function ModelField({
           <Chip
             key={m.id}
             role="radio"
-            label={`${m.label} · ${m.free ? 'Free' : 'Paid'}`}
+            label={`${m.label} · ${m.free ? '免费' : '付费'}`}
             selected={!other && m.id === value}
             disabled={!editable}
             onPress={() => {

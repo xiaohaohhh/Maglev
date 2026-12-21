@@ -352,24 +352,21 @@ export interface Bucket {
   label: string;
 }
 
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const WEEKDAYS = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
 
 /** "Nov 16". */
 export function shortDateOf(n: number): string {
   const p = partsOf(n);
-  return `${MONTHS[p.m]} ${p.d}`;
+  return `${p.m + 1} 月 ${p.d} 日`;
 }
 /** "Mon, Nov 16". */
-export const dayLabelOf = (n: number): string => `${WEEKDAYS[weekdayOf(n)]}, ${shortDateOf(n)}`;
+export const dayLabelOf = (n: number): string => `${shortDateOf(n)}，${WEEKDAYS[weekdayOf(n)]}`;
 /** "Nov 2–8", or "Oct 26–Nov 1" across a month. */
 export function spanLabelOf(a: number, b: number): string {
   const x = partsOf(a);
   const z = partsOf(b);
-  return `${MONTHS[x.m]} ${x.d}–${x.m === z.m ? '' : `${MONTHS[z.m]} `}${z.d}`;
+  return `${x.m + 1} 月 ${x.d} 日至 ${x.m === z.m ? '' : `${z.m + 1} 月 `}${z.d} 日`;
 }
-
-const MONTHS_FULL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
 /**
  * An All-time building, from its first day [a] to its last [b]: one month reads "December" in this year and "December 2025"
@@ -378,8 +375,8 @@ const MONTHS_FULL = ['January', 'February', 'March', 'April', 'May', 'June', 'Ju
 export function monthSpanLabelOf(a: number, b: number, today: number): string {
   const x = partsOf(a);
   const z = partsOf(b);
-  if (x.y === z.y && x.m === z.m) return x.y === partsOf(today).y ? MONTHS_FULL[x.m] : `${MONTHS_FULL[x.m]} ${x.y}`;
-  return x.y === z.y ? `${MONTHS[x.m]}–${MONTHS[z.m]} ${z.y}` : `${MONTHS[x.m]} ${x.y}–${MONTHS[z.m]} ${z.y}`;
+  if (x.y === z.y && x.m === z.m) return x.y === partsOf(today).y ? `${x.m + 1} 月` : `${x.y} 年 ${x.m + 1} 月`;
+  return `${x.y} 年 ${x.m + 1} 月至 ${x.y === z.y ? '' : `${z.y} 年 `}${z.m + 1} 月`;
 }
 
 function dailyIndex(daily: readonly DailyRow[]): Map<number, DailyRow> {

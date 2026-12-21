@@ -45,7 +45,7 @@ export function isSeasonPack(name: string): boolean {
 export function buildAsk(i: { infoHash: string; name: string; sizeBytes?: number; videoCount?: number; key?: string }): SubtitleAsk {
   const { display } = readName(i.name);
   const pack = isSeasonPack(i.name);
-  const title = pack && i.videoCount && i.videoCount > 1 ? `${display} · ${i.videoCount} episodes` : display;
+  const title = pack && i.videoCount && i.videoCount > 1 ? `${display} · ${i.videoCount} 集` : display;
   const resolution = parseRelease(i.name).resolution;
   const detail = [resolution, i.sizeBytes && i.sizeBytes > 0 ? formatBytes(i.sizeBytes) : null].filter(Boolean).join(' · ');
   return { key: i.key ?? `t:${i.infoHash.toLowerCase()}`, title, detail };

@@ -46,50 +46,50 @@ export interface DownloadAction {
 }
 
 /** The card line: short, so the percent and amount stay readable. */
-const FOLDER_GONE_CARD = 'Folder not available';
-const FOLDER_GONE_TEXT = "The folder isn't available. Is the SD card in?";
-const TOO_BIG_TEXT = "This file is bigger than the card's format allows (4 GB). Use phone storage.";
-const LOCAL_BLOCKED_TEXT = 'A redirect tried to send Maglev to a device on your network, so it stopped.';
-const LAN_ADDRESS_TEXT = 'This address points to a device on your network.';
-const LAN_ADDRESS_BODY = "If it's your own server, allow this device. Only do this for devices you trust.";
-const POLICY_BLOCKED_TEXT = 'Blocked by your Wi-Fi-only or VPN setting.';
-const PERMISSION_TEXT = "Maglev can't write to that folder.";
+const FOLDER_GONE_CARD = '文件夹不可用';
+const FOLDER_GONE_TEXT = '无法访问此文件夹。请检查 SD 卡是否已插入。';
+const TOO_BIG_TEXT = '文件超过存储卡格式允许的大小上限（4 GB）。请改用手机存储。';
+const LOCAL_BLOCKED_TEXT = '跳转试图让 Maglev 访问你所在网络内的设备，Maglev 已停止访问。';
+const LAN_ADDRESS_TEXT = '此地址指向你所在网络内的设备。';
+const LAN_ADDRESS_BODY = '如果这是你自己的服务器，可以允许访问此设备。仅对你信任的设备执行此操作。';
+const POLICY_BLOCKED_TEXT = '你的仅 Wi-Fi 或 VPN 设置阻止了此次下载。';
+const PERMISSION_TEXT = 'Maglev 无法写入此文件夹。';
 /** The card line for it: the full sentence is wider than the row once the amount sits beside it. */
-const PERMISSION_CARD = "Can't write to folder";
-export const WIFI_ANYWAY_NOTE = 'Just this one. Wi-Fi only stays on.';
+const PERMISSION_CARD = '无法写入文件夹';
+export const WIFI_ANYWAY_NOTE = '仅对此下载生效。「仅 Wi-Fi」设置仍会开启。';
 const NOT_A_FILE_BODY =
-  'This is a web page, not a file. On the page, long-press the download button, tap Copy link address, then paste it here.';
-const STALLED_TEXT = 'Waiting for the server';
-const CONNECTING_SERVER_TEXT = 'Connecting to the server';
-const STALLED_ERROR_TEXT = 'The server stopped sending data.';
-const AUTH_REQUIRED_TEXT = 'This link needs you to sign in again. Paste the link again.';
-const NO_APP_TEXT = 'No app on this phone can open this file.';
+  '这是网页链接。请打开网页，长按下载按钮，点按「复制链接地址」，然后在此处粘贴。';
+const STALLED_TEXT = '等待服务器';
+const CONNECTING_SERVER_TEXT = '正在连接服务器';
+const STALLED_ERROR_TEXT = '服务器已停止发送数据。';
+const AUTH_REQUIRED_TEXT = '此链接需要重新登录。登录后请重新粘贴下载链接。';
+const NO_APP_TEXT = '此手机没有能打开该文件的应用。';
 /** Open on a file in a folder Maglev can't read any more (the grant was withdrawn or the folder moved). */
-export const FOLDER_UNREADABLE_TEXT = "Maglev can't open that folder any more.";
-export const NO_APP_HELP_TEXT = 'No app can open this file.';
+export const FOLDER_UNREADABLE_TEXT = 'Maglev 已无法打开此文件夹。';
+export const NO_APP_HELP_TEXT = '没有应用能打开此文件。';
 /** Open on a file whose folder lost its grant, when picking the download folder again would not bring it back. */
-export const FOLDER_ACCESS_LOST_TEXT = "Maglev lost access to the folder this file is in.";
+export const FOLDER_ACCESS_LOST_TEXT = 'Maglev 已失去访问此文件所在文件夹的权限。';
 /** A finished download whose file a check found gone. Same words as the torrent banner ("1 file was deleted outside Maglev."). */
-export const FILE_MISSING_LEAD = 'File deleted outside Maglev';
+export const FILE_MISSING_LEAD = '文件已在 Maglev 外部删除';
 /** A finished download whose move into the chosen folder failed. The file is safe in app storage and the move is tried again. */
-export const COPY_FAILED_LEAD = "Couldn't save to your folder";
-export const COPY_FAILED_TEXT = "Maglev couldn't move this file into your download folder. It is kept safe in the app. Pick the folder again in Storage settings and Maglev tries again.";
-const FILE_MISSING_TEXT = 'The file was deleted or moved outside Maglev. Download it again, or remove it from the list.';
+export const COPY_FAILED_LEAD = '无法保存到你的文件夹';
+export const COPY_FAILED_TEXT = 'Maglev 未能将文件移入下载文件夹。文件仍保存在应用内。在存储设置中重新选择文件夹后，Maglev 会再试一次。';
+const FILE_MISSING_TEXT = '文件已在 Maglev 外部删除或移动。你可以重新下载，或从列表中移除它。';
 const PROBE_BLOCKED_BODY =
-  'Your network settings block downloads right now. Open settings to change that, or add it anyway and it starts when downloads are allowed.';
+  '你的网络设置当前阻止下载。你可以打开设置调整，也可以先添加，允许下载时任务会自动开始。';
 const AUTH_BODY =
-  'This site wants you to sign in. Sign in on the site in your browser, copy the download link again, and paste it here.';
+  '此站点要求登录。请在浏览器中登录该站点，重新复制下载链接，再粘贴到这里。';
 /** The fresh-link button could not get a new link (the site is still refusing, or there is no connection). */
-export const FRESH_LINK_FAILED_TEXT = "Couldn't update. Check your connection, or paste a new link.";
+export const FRESH_LINK_FAILED_TEXT = '无法更新。请检查网络连接，或粘贴新链接。';
 
 /** A video-site download refused again after the one automatic re-read of its page. */
-export const VIDEO_SITES_UPDATE_LEAD = 'Video sites need an update';
-const VIDEO_SITES_UPDATE_TEXT = 'Video sites need an update. Tap Update to get the newest reader and try again.';
+export const VIDEO_SITES_UPDATE_LEAD = '需要更新视频网站支持';
+const VIDEO_SITES_UPDATE_TEXT = '需要更新视频网站支持。点按「更新」获取最新版读取工具后重试。';
 
 /** A 403 with no sign-in details (LINK_REFUSED): the site refused the link itself. */
-const LINK_REFUSED_TEXT = 'The site refused this link. Open its page again, then retry.';
+const LINK_REFUSED_TEXT = '站点拒绝了此链接。请重新打开网页，然后重试。';
 const LINK_REFUSED_PROBE_BODY =
-  "The site refused this link. Open the page in Maglev's browser and start the download from there, or paste a fresh link.";
+  '站点拒绝了此链接。请在 Maglev 浏览器中打开该网页并开始下载，或粘贴新链接。';
 
 /** The phone has no usable network (Kotlin's `offline` block). A card that is not flowing says so instead of "Waiting for the server". */
 function isOffline(ctx: BlockContext): boolean {
@@ -301,7 +301,7 @@ export function downloadStatus(
   const held = (lead: string, tone: DownloadTone, note?: string) => mk(lead, tone, startedPct(d), right.value, right.slot, [right.full, note].filter(Boolean).join('. ') || null);
   switch (d.state) {
     case 'resolving':
-      return mk('Getting info', 'muted', null, '—', 'size');
+      return mk('正在获取信息', 'muted', null, '—', 'size');
     case 'queued':
       return held(reasonFor('queued', ctx)!.short, 'muted');
     case 'downloading': {
@@ -332,7 +332,7 @@ export function downloadStatus(
       if (d.pausedBy === 'storage_unavailable') return held(FOLDER_GONE_CARD, 'danger', FOLDER_GONE_TEXT);
       // Added with Add to queue and never started: the row says what the header above it says.
       if (d.notStarted && (!d.pausedBy || d.pausedBy === 'user')) return held(queueCopy.rowStatus, 'muted');
-      return held(reasonFor(displayHold(d.pausedBy, ctx.blocks), ctx)?.short ?? 'Paused', 'muted');
+      return held(reasonFor(displayHold(d.pausedBy, ctx.blocks), ctx)?.short ?? '已暂停', 'muted');
     }
     case 'verifying': {
       // A conversion (MP3 or Opus) says so for its whole length. The percent shows once the conversion has reported one; before
@@ -343,12 +343,12 @@ export function downloadStatus(
         const converting = audioConvertFraction(d);
         return mk(makingLead(d), 'muted', converting === null ? null : Math.floor(Math.round(converting * 1000) / 10), size, 'size');
       }
-      return mk('Finishing', 'muted', null, size, 'size');
+      return mk('正在完成', 'muted', null, size, 'size');
     }
     case 'finished':
       if (d.copyFailed) return mk(COPY_FAILED_LEAD, 'danger', null, d.size ? formatBytes(d.size) : undefined, d.size ? 'size' : undefined, COPY_FAILED_TEXT);
       // Still in app storage: the move into the folder is running and may yet fail, so it is not Done.
-      if (d.copyPending) return mk('Finishing', 'muted', null, d.size ? formatBytes(d.size) : undefined, d.size ? 'size' : undefined);
+      if (d.copyPending) return mk('正在完成', 'muted', null, d.size ? formatBytes(d.size) : undefined, d.size ? 'size' : undefined);
       if (d.fileMissing) return mk(FILE_MISSING_LEAD, 'danger', null, d.size ? formatBytes(d.size) : undefined, d.size ? 'size' : undefined, FILE_MISSING_TEXT);
       if (d.sortFallback) {
         const rootLeaf = opts.rootName || (d.folder.split(/[\\/]/).filter(Boolean).pop() || 'Maglev');
@@ -359,16 +359,16 @@ export function downloadStatus(
     case 'needs_link':
       // A debrid link is renewed by its job, so there is never a link to paste: the job's own words, or the job's stop.
       if (d.debridJobId) return held(opts.debrid?.stoppedTitle || debridRowCopy.freshLink(opts.debrid?.service ?? null), opts.debrid?.stoppedTitle ? 'danger' : 'muted');
-      if (waitsPaused(d)) return held('Paused', 'muted');
-      if (offersFreshLink(d)) return held(d.error?.code === 'LINK_REFUSED' ? VIDEO_SITES_UPDATE_LEAD : 'Link expired · Update', 'danger');
+      if (waitsPaused(d)) return held('已暂停', 'muted');
+      if (offersFreshLink(d)) return held(d.error?.code === 'LINK_REFUSED' ? VIDEO_SITES_UPDATE_LEAD : '链接已过期 · 更新', 'danger');
       // A link whose only secret was its token, which the restart couldn't give back: nobody has to sign in.
       if (d.linkNotKept === true) return held(keptLinkCopy.lead, 'danger');
       return held(
         d.error?.code === 'AUTH_REQUIRED'
-          ? 'Needs sign-in · Paste new link'
+          ? '需要登录 · 粘贴新链接'
           : d.error?.code === 'LINK_REFUSED'
-            ? 'Site refused · Paste new link'
-            : 'Link expired · Paste new link',
+            ? '站点拒绝 · 粘贴新链接'
+            : '链接已过期 · 粘贴新链接',
         'danger',
       );
     case 'error':
@@ -377,7 +377,7 @@ export function downloadStatus(
       if (errorKind(d.error?.code, d.error?.httpStatus) === 'permission') return held(PERMISSION_CARD, 'danger', PERMISSION_TEXT);
       return held(errorLine(d), 'danger');
     default:
-      return mk('Getting info', 'muted', null, '—', 'size');
+      return mk('正在获取信息', 'muted', null, '—', 'size');
   }
 }
 
@@ -407,13 +407,13 @@ export function smoothDownloadsSpeed(
 function errorLine(d: DownloadSnapshot): string {
   switch (errorKind(d.error?.code, d.error?.httpStatus)) {
     case 'fileChanged':
-      return 'That link points to a different file · Start over';
+      return '链接指向另一个文件 · 重新开始';
     case 'changedWhileDownloading':
-      return 'The file changed on the server while downloading · Download again';
+      return '下载期间服务器上的文件已更改 · 重新下载';
     case 'notAFile':
-      return 'This link opens a web page, not a file';
+      return '此链接打开的是网页，未指向文件';
     case 'checksum':
-      return "File doesn't match the checksum";
+      return '文件与校验值不符';
     case 'permission':
       return PERMISSION_TEXT;
     case 'folderGone':
@@ -433,7 +433,7 @@ function errorLine(d: DownloadSnapshot): string {
     case 'stalled':
       return STALLED_ERROR_TEXT;
     default:
-      return d.error?.message || 'Something went wrong';
+      return d.error?.message || '出了点问题';
   }
 }
 
@@ -442,7 +442,7 @@ export function downloadCaption(d: DownloadSnapshot, ctx: BlockContext = {}): st
   if (d.state === 'downloading' && d.stalled) {
     if (!isOffline(ctx)) return STALLED_TEXT;
     const r = reasonFor('offline')!;
-    return `${r.title}. ${r.body}`;
+    return `${r.title}。${r.body}`;
   }
   if (d.state === 'paused' && d.pausedBy === 'storage_unavailable') return FOLDER_GONE_TEXT;
   if (d.state === 'finished' && d.copyFailed) return COPY_FAILED_TEXT;
@@ -453,7 +453,7 @@ export function downloadCaption(d: DownloadSnapshot, ctx: BlockContext = {}): st
   if (d.state === 'needs_link' && d.error?.code === 'LINK_REFUSED') return offersFreshLink(d) ? VIDEO_SITES_UPDATE_TEXT : LINK_REFUSED_TEXT;
   if (d.state === 'error') {
     const k = errorKind(d.error?.code, d.error?.httpStatus);
-    if (k === 'lanAddress') return `${LAN_ADDRESS_TEXT} ${LAN_ADDRESS_BODY}`;
+    if (k === 'lanAddress') return `${LAN_ADDRESS_TEXT}${LAN_ADDRESS_BODY}`;
     if (k === 'notAFile') return NOT_A_FILE_BODY;
     if (k === 'permission' || k === 'folderGone' || k === 'tooBig' || k === 'localBlocked' || k === 'policyBlocked' || k === 'authRequired' || k === 'linkRefused' || k === 'stalled') return errorLine(d);
   }
@@ -586,9 +586,9 @@ export function needsNewLink(d: DownloadSnapshot): boolean {
 /** What to tell the user when "Allow this device" fails. */
 export function allowDeviceFailureText(code: string | undefined, message?: string): string {
   const c = (code ?? '').toUpperCase();
-  if (c === 'NETWORK') return "Couldn't find that device. Check the address and your connection.";
-  if (c === 'INVALID_STATE') return "This download doesn't need that anymore.";
-  return message || "Couldn't allow that device.";
+  if (c === 'NETWORK') return '找不到此设备。请检查地址和网络连接。';
+  if (c === 'INVALID_STATE') return '此下载已不需要允许访问该设备。';
+  return message || '无法允许访问此设备。';
 }
 
 /** What to tell the user when Open fails. The engine's own text never reaches the screen: an unknown code gets the plain line. */
@@ -596,8 +596,8 @@ export function openFailureText(code: string | undefined): string {
   const c = (code ?? '').toUpperCase();
   if (c === 'NO_APP') return NO_APP_TEXT;
   if (c === 'PERMISSION') return FOLDER_UNREADABLE_TEXT;
-  if (c === 'NOT_FOUND') return "That file isn't there any more.";
-  return "Couldn't open that file.";
+  if (c === 'NOT_FOUND') return '此文件已不存在。';
+  return '无法打开此文件。';
 }
 
 /** The card's one button, or null when nothing can be done now. */
@@ -614,8 +614,8 @@ export function actionRoute(kind: DownloadActionKind, route?: string | null): st
   return null;
 }
 
-const NO_CONNECTION_TITLE = 'No connection';
-const NO_CONNECTION_BODY = 'Check your connection, then try again.';
+const NO_CONNECTION_TITLE = '未连接网络';
+const NO_CONNECTION_BODY = '请检查网络连接，然后重试。';
 
 /** What the add screen says when checking a link fails, and what its main button does. */
 export function probeErrorView(
@@ -634,12 +634,12 @@ export function probeErrorView(
     if (k === 'LINK_REFUSED') return { body: where === 'file' ? BROWSER_FILE_REFUSED : BROWSER_LINK_REFUSED, primary: 'pasteAnother' };
   }
   // Trying again fails the same way; the user can change the setting or add it now and let it wait.
-  if (k === 'LAN_ADDRESS') return { body: `${LAN_ADDRESS_TEXT} ${LAN_ADDRESS_BODY}`, primary: 'allowDevice' };
+  if (k === 'LAN_ADDRESS') return { body: `${LAN_ADDRESS_TEXT}${LAN_ADDRESS_BODY}`, primary: 'allowDevice' };
   if (k === 'BLOCKED') return { body: PROBE_BLOCKED_BODY, primary: 'blocked' };
   if (k === 'NOT_A_FILE') return { body: NOT_A_FILE_BODY, primary: 'pasteAnother' };
   if (k === 'AUTH_REQUIRED') return { body: AUTH_BODY, primary: 'pasteAnother' };
   if (k === 'LINK_REFUSED') return { body: LINK_REFUSED_PROBE_BODY, primary: 'pasteAnother' };
-  const body = message || 'Something went wrong.';
+  const body = message || '出了点问题。';
   // A share link the engine read and found no file behind: its own words, and Retry only where waiting can help.
   if (k === 'SHARE_PRIVATE' || k === 'SHARE_NOT_A_FILE' || k === 'SHARE_FOLDER' || k === 'SHARE_GONE') return { body, primary: 'pasteAnother' };
   // A missing file will not appear on a second try; a network drop or a busy server might.
@@ -675,17 +675,17 @@ export function removeCopy(d: DownloadSnapshot): { keepLabel: string; deleteLabe
 }
 
 /** What to tell the user when no file manager opens the folder. */
-export const OPEN_FOLDER_FAILED_TEXT = "Couldn't open the folder.";
+export const OPEN_FOLDER_FAILED_TEXT = '无法打开文件夹。';
 
 /** What to tell the user when the share sheet can't open for a finished download. */
-export const SHARE_FAILED_TEXT = "Couldn't share this file.";
+export const SHARE_FAILED_TEXT = '无法分享此文件。';
 
 /** What the page says when a tap copies the link. */
-export const LINK_COPIED_TEXT = 'Link copied';
+export const LINK_COPIED_TEXT = '链接已复制';
 /** A debrid link belongs to the user's account and expires, so Source has nothing to copy. */
-export const LINK_PRIVATE_TEXT = 'This link is private to your account';
+export const LINK_PRIVATE_TEXT = '此链接仅限你的账号使用';
 /** The one-line hint under the progress card while a download that can't resume is running. */
-export const CANT_RESUME_HINT = "This server can't resume. Pausing starts over.";
+export const CANT_RESUME_HINT = '此服务器不支持断点续传。暂停后需要重新下载。';
 
 /**
  * The "Why it stopped" block of a download that needs a new link. The title is short; the text is the
@@ -695,7 +695,7 @@ export function linkProblem(d: DownloadSnapshot): { title: string; body: string 
   if (d.linkNotKept === true) return { title: keptLinkCopy.title, body: keptLinkCopy.body };
   if (d.error?.code === 'AUTH_REQUIRED') return { title: '需要登录', body: AUTH_BODY };
   if (d.error?.code === 'LINK_REFUSED') return { title: '站点拒绝', body: LINK_REFUSED_TEXT };
-  return { title: '链接已失效', body: d.error?.message || 'The server no longer accepts this link.' };
+  return { title: '链接已失效', body: d.error?.message || '服务器已不再接受此链接。' };
 }
 
 /**

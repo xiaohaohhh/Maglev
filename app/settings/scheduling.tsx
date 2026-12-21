@@ -25,14 +25,14 @@ import {
 const STATUS_REFRESH_MS = 30_000;
 
 function statusLine(status: ScheduleStatus | null, rules: ScheduleRule[], enabled: boolean): string {
-  if (!enabled) return 'Schedule is off';
-  if (!status) return 'Checking the schedule';
+  if (!enabled) return '计划已关闭';
+  if (!status) return '正在检查计划';
   const until = status.nextBoundary ? formatClock(status.nextBoundary) : null;
-  if (status.paused) return until ? `Paused now · resumes ${until}` : 'Paused now';
+  if (status.paused) return until ? `已暂停 · ${until} 恢复` : '已暂停';
   const active = rules.filter((r) => status.activeRuleIds.includes(r.id));
   const limit = active.find((r) => r.action === 'limit');
-  if (limit) return `Active rule: ${actionLabel(limit)}${until ? ` until ${until}` : ''}`;
-  return 'No rule active';
+  if (limit) return `生效规则：${actionLabel(limit)}${until ? `，持续至 ${until}` : ''}`;
+  return '当前没有生效的规则';
 }
 
 function sameScheduleStatus(a: ScheduleStatus, b: ScheduleStatus): boolean {

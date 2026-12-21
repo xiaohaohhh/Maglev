@@ -45,14 +45,14 @@ function FileListRowBase({ file, label = file.path, selecting, selected, hasActi
   const pct = Math.floor(frac * 100);
   const size = formatBytes(file.length);
   const iconColor = skipped ? colors.textFaint : done ? colors.success : paused ? colors.paused : colors.download;
-  const priorityWord = file.priority === 'first' ? 'download first' : skipped ? 'skipped' : 'normal priority';
+  const priorityWord = file.priority === 'first' ? '优先下载' : skipped ? '不下载' : '普通优先级';
 
   return (
     <PressableScale
       onPress={() => onPress(file)}
       onLongPress={() => onLongPress(file)}
       accessibilityRole={selecting ? 'checkbox' : 'button'}
-      accessibilityLabel={`${label}, ${formatBytes(file.length)}, ${skipped ? 'skipped' : missing ? 'missing' : `${pct} percent`}, ${priorityWord}`}
+      accessibilityLabel={`${label}，${formatBytes(file.length)}，${skipped ? '已跳过' : missing ? '文件缺失' : `${pct}%`}，${priorityWord}`}
       accessibilityHint={selecting ? undefined : done && !skipped && !missing ? '显示文件选项' : '更改优先级'}
       accessibilityState={selecting ? { checked: selected } : undefined}
       scaleTo={0.99}
@@ -112,7 +112,7 @@ function FileListRowBase({ file, label = file.path, selecting, selected, hasActi
       </View>
       {!skipped && !done && !missing ? (
         <View style={styles.bar}>
-          <ProgressBar progress={frac} tone={paused ? 'paused' : 'download'} resetKey={`${file.index}:${file.path}`} accessibilityLabel={`${pct} percent`} />
+          <ProgressBar progress={frac} tone={paused ? 'paused' : 'download'} resetKey={`${file.index}:${file.path}`} accessibilityLabel={`${pct}%`} />
         </View>
       ) : null}
     </PressableScale>

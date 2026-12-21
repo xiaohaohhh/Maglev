@@ -455,7 +455,7 @@ export function finishedTransfers(
 /** Sheet copy for "Clear finished". Files always stay on the device. */
 export function clearFinishedCopy(count: number): { title: string; body: string; confirm: string } {
   return {
-    title: `Clear ${count} finished ${count === 1 ? 'transfer' : 'transfers'}?`,
+    title: `清除 ${count} 个已完成的传输任务？`,
     body: '仍在做种的任务会停止，并从列表移除。设备上的文件会保留。',
     confirm: 'Clear',
   };

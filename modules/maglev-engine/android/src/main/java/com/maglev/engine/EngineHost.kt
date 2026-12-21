@@ -3083,7 +3083,7 @@ object EngineHost {
         val c = requireCtx() ?: return Json.failure("ENGINE_UNAVAILABLE", "Module is not attached")
         val view = Intent(Intent.ACTION_VIEW).setDataAndType(android.net.Uri.parse(url), mime)
             .putExtra(Intent.EXTRA_TITLE, title)
-        val noPlayer = Json.failure("UNSUPPORTED", "No video player found. Install VLC or another player.")
+        val noPlayer = Json.failure("UNSUPPORTED", "未找到视频播放器。请安装 VLC 或其他播放器。")
         return try {
             // Needs the <queries> entry in the module manifest to see other apps on API 30+.
             if (c.packageManager.queryIntentActivities(view, 0).isEmpty()) return noPlayer
@@ -3092,7 +3092,7 @@ object EngineHost {
         } catch (e: android.content.ActivityNotFoundException) {
             noPlayer
         } catch (e: Exception) {
-            Json.failure("INTERNAL", e.message ?: "Could not open the player")
+            Json.failure("INTERNAL", e.message ?: "无法打开播放器。")
         }
     }
 

@@ -7,6 +7,7 @@ object QuickShareText {
     const val TORRENT_NAME = "种子文件"
     const val ADDING = "正在添加…"
     const val SIZE_UNKNOWN = "大小未知"
+    fun fileCount(n: Int) = "$n 个文件"
     const val SAVES_TO = "保存到"
     const val DOWNLOAD = "下载"
     const val DOWNLOAD_ANYWAY = "仍要下载"
@@ -33,6 +34,7 @@ object QuickShareText {
     }
     const val NO_LINK = "分享的内容中没有链接"
     const val COPY_DETAILS = "复制详情"
+    const val DETAILS_CLIP_LABEL = "Maglev 分享详情"
     const val DETAILS_COPIED = "已复制，可以粘贴到问题报告中。"
     const val ALREADY_IN = "已在 Maglev 中"
     const val ADD_TO_QUEUE = "加入队列"
@@ -157,6 +159,9 @@ object QuickShareText {
     /** "You'll get 1080p video · 252 MB", "You'll get 1080p video · ~252 MB", "You'll get M4A audio · size unknown": what the read says the file will be. */
     /** [size] is already a size label from `VideoSiteInfo.sizeLabel`, null when the site gave none. */
     fun youllGet(what: String, size: String?) = "将保存 $what · ${size ?: SIZE_UNKNOWN}"
+    fun videoDescription(height: Int?, soundName: String?): String =
+        (height?.let { "${it}p 视频" } ?: VIDEO) + (soundName?.let { "，${it}音轨" } ?: "")
+    fun downloadSize(size: String) = "下载 $size"
     /** [line] is the Audio plan's own line ("Opus audio, 160 kbps · ~4.1 MB"): the kind, the bitrate and the size in one. */
     fun youllGetLine(line: String) = "将保存 $line"
     fun postVideos(n: Int) = "此帖子有 $n 个视频，Maglev 将保存第一个。"

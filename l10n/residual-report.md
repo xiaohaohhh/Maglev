@@ -6,12 +6,10 @@
 
 按 Git 差异块统计。行映射及译文检测均为启发式；位置改写、移动、替代文案及扫描遗漏需人工核查。未扫描未含汉字的纯结构差异。
 
-小轮 2：按 AST 字面量对照 `f9e4a7b`，17 个 TS/TSX 文件有文案变更，其中 14 个文件新增或调整了 149 个带汉字的模板字面量（含嵌套分支）；另修正 2 个 Kotlin 文件中的 13 处静态文案。这里的模板数是源码字面量数，不等于独立句子数。复扫确认 951 个历史块中已有匹配译文，比阶段 2A 快照多 232 个；该增长含之前的小轮。10 个历史插值块由上游移除。下列 60 个原位缺失和 212 个歧义插值块仅是复核候选，未逐条确认为英文、中文或非 UI，不能当作已清零。
+交集 227 个文件；Layer B 159 个；旧译含汉字 1738 块，实测已有 977 块。
 
-交集 227 个文件；Layer B 159 个；旧译含汉字 1738 块，实测已有 951 块。
-
-- MISSING_AT_ANCHOR: 208 块，75 个文件，330 个历史汉字行；插值 60 块、结构变化或未识别 147 块、未找到精确位置词条 208 块，仅部分匹配 0 块。
-- AMBIGUOUS: 553 块，87 个文件，2299 个历史汉字行；插值 212 块、结构变化或未识别 158 块、未找到精确位置词条 119 块，仅部分匹配 108 块。
+- MISSING_AT_ANCHOR: 134 块，69 个文件，210 个历史汉字行；插值 23 块、结构变化或未识别 110 块、未找到精确位置词条 134 块，仅部分匹配 0 块。
+- AMBIGUOUS: 601 块，91 个文件，2390 个历史汉字行；插值 233 块、结构变化或未识别 185 块、未找到精确位置词条 168 块，仅部分匹配 107 块。
 - REMOVED: 26 块，5 个文件，39 个历史汉字行；插值 10 块、结构变化或未识别 4 块、未找到精确位置词条 5 块，仅部分匹配 1 块。
 
 ## Layer C（优先核查）
@@ -90,26 +88,17 @@
 
 ## MISSING_AT_ANCHOR
 
-- app/(tabs)/_layout.tsx · interpolation · no-exact-context-memory-match · 基线:65 · 旧译:65 · 上游:67 · 工作树:67 · 历史汉字行:65
 - app/(tabs)/_layout.tsx · structural-or-unscanned · no-exact-context-memory-match · 基线:169-174 · 旧译:169-174 · 上游:171-176 · 工作树:171-176 · 历史汉字行:169, 170, 171, 172, 173, 174
 - app/(tabs)/feeds.tsx · structural-or-unscanned · no-exact-context-memory-match · 基线:155-156 · 旧译:156-157 · 上游:156-157 · 工作树:156-157 · 历史汉字行:156, 157
-- app/(tabs)/feeds.tsx · interpolation · no-exact-context-memory-match · 基线:359 · 旧译:360 · 上游:362 · 工作树:362 · 历史汉字行:360 · 扫描候选：360 "${feeds.length} 个订阅源 · ${newCount} 条未读"（无精确词条）
-- app/(tabs)/search.tsx · interpolation · no-exact-context-memory-match · 基线:227 · 旧译:226 · 上游:191 · 工作树:191 · 历史汉字行:226
-- app/(tabs)/search.tsx · structural-or-unscanned · no-exact-context-memory-match · 基线:340 · 旧译:339 · 上游:291 · 工作树:291 · 历史汉字行:339
-- app/(tabs)/search.tsx · interpolation · no-exact-context-memory-match · 基线:596-597 · 旧译:595-596 · 上游:510-511 · 工作树:510-511 · 历史汉字行:595, 596
-- app/(tabs)/search.tsx · structural-or-unscanned · no-exact-context-memory-match · 基线:600 · 旧译:599 · 上游:514 · 工作树:514 · 历史汉字行:599
-- app/(tabs)/search.tsx · interpolation · no-exact-context-memory-match · 基线:676 · 旧译:675 · 上游:590 · 工作树:590 · 历史汉字行:675
-- app/(tabs)/search.tsx · interpolation · no-exact-context-memory-match · 基线:680 · 旧译:679 · 上游:594 · 工作树:594 · 历史汉字行:679
-- app/(tabs)/search.tsx · interpolation · no-exact-context-memory-match · 基线:689 · 旧译:688 · 上游:603 · 工作树:603 · 历史汉字行:688
-- app/(tabs)/search.tsx · structural-or-unscanned · no-exact-context-memory-match · 基线:697 · 旧译:696 · 上游:611 · 工作树:611 · 历史汉字行:696
-- app/(tabs)/search.tsx · interpolation · no-exact-context-memory-match · 基线:811 · 旧译:810 · 上游:726 · 工作树:726 · 历史汉字行:810 · 扫描候选：810 "${stopped ? '已停止 · ' : ''}${shown.length} 个结果"（无精确词条）
+- app/(tabs)/search.tsx · structural-or-unscanned · no-exact-context-memory-match · 基线:340 · 旧译:339 · 上游:291 · 工作树:290 · 历史汉字行:339
+- app/(tabs)/search.tsx · structural-or-unscanned · no-exact-context-memory-match · 基线:600 · 旧译:599 · 上游:514 · 工作树:513 · 历史汉字行:599
+- app/(tabs)/search.tsx · interpolation · no-exact-context-memory-match · 基线:689 · 旧译:688 · 上游:603 · 工作树:602 · 历史汉字行:688
+- app/(tabs)/search.tsx · structural-or-unscanned · no-exact-context-memory-match · 基线:697 · 旧译:696 · 上游:611 · 工作树:610 · 历史汉字行:696
 - app/(tabs)/settings.tsx · structural-or-unscanned · no-exact-context-memory-match · 基线:219 · 旧译:219 · 上游:220 · 工作树:220 · 历史汉字行:219
-- app/(tabs)/settings.tsx · interpolation · no-exact-context-memory-match · 基线:223 · 旧译:223 · 上游:224 · 工作树:224 · 历史汉字行:223
 - app/(tabs)/settings.tsx · interpolation · no-exact-context-memory-match · 基线:225-227 · 旧译:225-227 · 上游:226-228 · 工作树:226-228 · 历史汉字行:225, 226, 227
 - app/(tabs)/settings.tsx · structural-or-unscanned · no-exact-context-memory-match · 基线:229 · 旧译:229 · 上游:230 · 工作树:230 · 历史汉字行:229
 - app/(tabs)/settings.tsx · interpolation · no-exact-context-memory-match · 基线:231 · 旧译:231 · 上游:232 · 工作树:232 · 历史汉字行:231
 - app/(tabs)/settings.tsx · interpolation · no-exact-context-memory-match · 基线:234-235 · 旧译:234-235 · 上游:235-236 · 工作树:235-236 · 历史汉字行:234, 235
-- app/(tabs)/settings.tsx · interpolation · no-exact-context-memory-match · 基线:256-257 · 旧译:256-257 · 上游:257-258 · 工作树:257-258 · 历史汉字行:256, 257
 - app/add-download.tsx · interpolation · no-exact-context-memory-match · 基线:456 · 旧译:456 · 上游:473 · 工作树:473 · 历史汉字行:456
 - app/add-download.tsx · interpolation · no-exact-context-memory-match · 基线:635 · 旧译:635 · 上游:643 · 工作树:643 · 历史汉字行:635
 - app/add-torrent.tsx · structural-or-unscanned · no-exact-context-memory-match · 基线:69 · 旧译:69 · 上游:72 · 工作树:72 · 历史汉字行:69
@@ -128,31 +117,23 @@
 - app/settings/feeds.tsx · interpolation · no-exact-context-memory-match · 基线:21-22 · 旧译:22-23 · 上游:22-23 · 工作树:22-23 · 历史汉字行:22, 23
 - app/settings/feeds.tsx · structural-or-unscanned · no-exact-context-memory-match · 基线:167 · 旧译:168 · 上游:168 · 工作树:168 · 历史汉字行:168
 - app/settings/interface.tsx · structural-or-unscanned · no-exact-context-memory-match · 基线:30-31 · 旧译:30-31 · 上游:30-31 · 工作树:30-31 · 历史汉字行:30, 31
-- app/settings/scheduling.tsx · structural-or-unscanned · no-exact-context-memory-match · 基线:27-28 · 旧译:27-28 · 上游:28-29 · 工作树:28-29 · 历史汉字行:27, 28
-- app/settings/scheduling.tsx · interpolation · no-exact-context-memory-match · 基线:30 · 旧译:30 · 上游:31 · 工作树:31 · 历史汉字行:30
-- app/settings/scheduling.tsx · interpolation · no-exact-context-memory-match · 基线:33-34 · 旧译:33-34 · 上游:34-35 · 工作树:34-35 · 历史汉字行:33, 34
 - app/settings/scheduling.tsx · interpolation · no-exact-context-memory-match · 基线:150 · 旧译:150 · 上游:151 · 工作树:151 · 历史汉字行:150
 - app/settings/search-providers.tsx · copy · no-exact-context-memory-match · 基线:23-25 · 旧译:23-25 · 上游:23-25 · 工作树:23-25 · 历史汉字行:23, 24, 25 · 扫描候选：23 "5 秒"（无精确词条）、24 "8 秒"（无精确词条）、25 "15 秒"（无精确词条）
 - app/settings/search-providers.tsx · structural-or-unscanned · no-exact-context-memory-match · 基线:200 · 旧译:200 · 上游:221 · 工作树:221 · 历史汉字行:200
 - app/settings/storage.tsx · structural-or-unscanned · no-exact-context-memory-match · 基线:95 · 旧译:95 · 上游:104 · 工作树:104 · 历史汉字行:95
 - app/settings/storage.tsx · structural-or-unscanned · no-exact-context-memory-match · 基线:97-98 · 旧译:97-98 · 上游:106-107 · 工作树:106-107 · 历史汉字行:97, 98
 - app/torrent/[id].tsx · structural-or-unscanned · no-exact-context-memory-match · 基线:1124 · 旧译:1125 · 上游:1146 · 工作树:1146 · 历史汉字行:1125
-- components/TransferCard.tsx · interpolation · no-exact-context-memory-match · 基线:182 · 旧译:182 · 上游:199 · 工作树:199 · 历史汉字行:182
 - components/assistant/AssistantChatView.tsx · structural-or-unscanned · no-exact-context-memory-match · 基线:36-38 · 旧译:36-38 · 上游:37-39 · 工作树:37-39 · 历史汉字行:36, 37, 38
 - components/assistant/ProposalCard.tsx · structural-or-unscanned · no-exact-context-memory-match · 基线:53 · 旧译:53 · 上游:53 · 工作树:53 · 历史汉字行:53
 - components/assistant/ResultCard.tsx · structural-or-unscanned · no-exact-context-memory-match · 基线:20-21 · 旧译:20-21 · 上游:20-21 · 工作树:20-21 · 历史汉字行:20, 21
 - components/assistant/provider/OpenRouterSignIn.tsx · structural-or-unscanned · no-exact-context-memory-match · 基线:11 · 旧译:11 · 上游:11 · 工作树:11 · 历史汉字行:11
 - components/detail/DoneActions.tsx · structural-or-unscanned · no-exact-context-memory-match · 基线:46 · 旧译:47 · 上游:46 · 工作树:46 · 历史汉字行:47
 - components/detail/DoneActions.tsx · structural-or-unscanned · no-exact-context-memory-match · 基线:61 · 旧译:62 · 上游:61 · 工作树:61 · 历史汉字行:62
-- components/detail/FileListRow.tsx · structural-or-unscanned · no-exact-context-memory-match · 基线:43 · 旧译:43 · 上游:48 · 工作树:48 · 历史汉字行:43
 - components/detail/TimingRow.tsx · structural-or-unscanned · no-exact-context-memory-match · 基线:81-82 · 旧译:81-82 · 上游:85-86 · 工作树:85-86 · 历史汉字行:81, 82
 - components/detail/TimingRow.tsx · structural-or-unscanned · no-exact-context-memory-match · 基线:105-106 · 旧译:105-106 · 上游:109-110 · 工作树:109-110 · 历史汉字行:105, 106
-- components/detail/TorrentMoreSheet.tsx · interpolation · no-exact-context-memory-match · 基线:130 · 旧译:130 · 上游:130 · 工作树:130 · 历史汉字行:130
 - components/detail/TorrentMoreSheet.tsx · structural-or-unscanned · no-exact-context-memory-match · 基线:132-133 · 旧译:132-133 · 上游:132-133 · 工作树:132-133 · 历史汉字行:132, 133
-- components/detail/sheets.tsx · interpolation · no-exact-context-memory-match · 基线:63 · 旧译:64 · 上游:63 · 工作树:63 · 历史汉字行:64 · 扫描候选：64 "将从手机中删除 ${formatBytes(bytes)}，并停止下载这些文件。其他文件会继续下载。"（无精确词条）
 - components/detail/sheets.tsx · structural-or-unscanned · no-exact-context-memory-match · 基线:197 · 旧译:198 · 上游:199 · 工作树:199 · 历史汉字行:198
 - components/detail/sheets.tsx · structural-or-unscanned · no-exact-context-memory-match · 基线:199 · 旧译:200 · 上游:201 · 工作树:201 · 历史汉字行:200
-- components/detail/sheets.tsx · interpolation · no-exact-context-memory-match · 基线:201-202 · 旧译:202-203 · 上游:203-204 · 工作树:203-204 · 历史汉字行:202, 203
 - components/detail/sheets.tsx · structural-or-unscanned · no-exact-context-memory-match · 基线:211 · 旧译:212 · 上游:213 · 工作树:213 · 历史汉字行:212
 - components/detail/torrentLabels.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:89 · 旧译:90 · 上游:89 · 工作树:89 · 历史汉字行:90
 - components/detail/torrentLabels.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:91 · 旧译:92 · 上游:91 · 工作树:91 · 历史汉字行:92
@@ -161,15 +142,12 @@
 - components/files/FolderRow.tsx · interpolation · no-exact-context-memory-match · 基线:122-123 · 旧译:122-123 · 上游:126-127 · 工作树:126-127 · 历史汉字行:122, 123
 - components/files/FolderRow.tsx · interpolation · no-exact-context-memory-match · 基线:132 · 旧译:132 · 上游:136 · 工作树:136 · 历史汉字行:132
 - components/schedule/RuleSheet.tsx · structural-or-unscanned · no-exact-context-memory-match · 基线:60 · 旧译:60 · 上游:60 · 工作树:60 · 历史汉字行:60
-- components/schedule/RuleSheet.tsx · interpolation · no-exact-context-memory-match · 基线:62 · 旧译:62 · 上游:62 · 工作树:62 · 历史汉字行:62
 - components/search/CloudflareSolverSheet.tsx · interpolation · no-exact-context-memory-match · 基线:67 · 旧译:67 · 上游:109 · 工作树:109 · 历史汉字行:67
 - components/search/CloudflareSolverSheet.tsx · interpolation · no-exact-context-memory-match · 基线:71 · 旧译:71 · 上游:113 · 工作树:113 · 历史汉字行:71
 - components/search/CloudflareSolverSheet.tsx · structural-or-unscanned · no-exact-context-memory-match · 基线:95 · 旧译:95 · 上游:137 · 工作树:137 · 历史汉字行:95
 - components/search/CloudflareSolverSheet.tsx · structural-or-unscanned · no-exact-context-memory-match · 基线:101 · 旧译:101 · 上游:143 · 工作树:143 · 历史汉字行:101
 - components/search/ResultRow.tsx · interpolation · no-exact-context-memory-match · 基线:54-56 · 旧译:54-56 · 上游:56-58 · 工作树:56-58 · 历史汉字行:54, 55, 56
 - components/search/SortFilterSheet.tsx · structural-or-unscanned · no-exact-context-memory-match · 基线:15-19 · 旧译:15-19 · 上游:15-19 · 工作树:15-19 · 历史汉字行:15, 16, 17, 18, 19
-- components/settings/NotificationPreview.tsx · interpolation · no-exact-context-memory-match · 基线:70 · 旧译:70 · 上游:70 · 工作树:70 · 历史汉字行:70
-- components/settings/QueueSection.tsx · interpolation · no-exact-context-memory-match · 基线:16 · 旧译:16 · 上游:16 · 工作树:16 · 历史汉字行:16
 - components/settings/QueueSection.tsx · structural-or-unscanned · no-exact-context-memory-match · 基线:65 · 旧译:65 · 上游:65 · 工作树:65 · 历史汉字行:65
 - components/settings/QueueSection.tsx · structural-or-unscanned · no-exact-context-memory-match · 基线:73 · 旧译:73 · 上游:73 · 工作树:73 · 历史汉字行:73
 - components/settings/RetrySection.tsx · interpolation · no-exact-context-memory-match · 基线:23-25 · 旧译:23-25 · 上游:23-25 · 工作树:23-25 · 历史汉字行:23, 24, 25
@@ -191,86 +169,36 @@
 - components/ui/ListRow.tsx · structural-or-unscanned · no-exact-context-memory-match · 基线:180 · 旧译:180 · 上游:180 · 工作树:180 · 历史汉字行:180
 - constants/browserSettingsCopy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:26 · 旧译:26 · 上游:26 · 工作树:26 · 历史汉字行:26
 - constants/copy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:42 · 旧译:42 · 上游:42 · 工作树:42 · 历史汉字行:42
-- constants/copy.ts · interpolation · no-exact-context-memory-match · 基线:344 · 旧译:344 · 上游:355 · 工作树:355 · 历史汉字行:344 · 扫描候选：344 "${n} 个追踪器"（无精确词条）
 - constants/copy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:502 · 旧译:502 · 上游:512 · 工作树:512 · 历史汉字行:502
 - constants/copy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:555-562 · 旧译:555-562 · 上游:565-572 · 工作树:565-572 · 历史汉字行:555, 556, 557, 558, 559, 560, 561, 562
 - constants/copy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:595-603 · 旧译:595-603 · 上游:606-614 · 工作树:606-614 · 历史汉字行:595, 596, 597, 598, 599, 600, 601, 602, 603
 - constants/copy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:822 · 旧译:822 · 上游:913 · 工作树:913 · 历史汉字行:822
 - constants/copy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:829 · 旧译:829 · 上游:920 · 工作树:920 · 历史汉字行:829
 - constants/copy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:1289 · 旧译:1295 · 上游:1405 · 工作树:1409 · 历史汉字行:1295
-- constants/copy.ts · interpolation · no-exact-context-memory-match · 基线:2444 · 旧译:2451 · 上游:2596 · 工作树:2600 · 历史汉字行:2451 · 扫描候选：2451 "已识别：${what}"（无精确词条）
 - constants/copy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:2475-2476 · 旧译:2482-2483 · 上游:2627-2628 · 工作树:2631-2632 · 历史汉字行:2482, 2483
 - constants/copy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:2478-2480 · 旧译:2485-2487 · 上游:2630-2632 · 工作树:2634-2636 · 历史汉字行:2485, 2486, 2487
 - constants/copy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:2487-2490 · 旧译:2494-2497 · 上游:2639-2642 · 工作树:2643-2646 · 历史汉字行:2494, 2495, 2496, 2497
-- constants/copy.ts · interpolation · no-exact-context-memory-match · 基线:2500-2501 · 旧译:2507-2508 · 上游:2652-2653 · 工作树:2656-2657 · 历史汉字行:2507, 2508
 - constants/copy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:2503 · 旧译:2510 · 上游:2655 · 工作树:2659 · 历史汉字行:2510
 - constants/copy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:2505 · 旧译:2512 · 上游:2657 · 工作树:2661 · 历史汉字行:2512
 - constants/highlights.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:42 · 旧译:42 · 上游:41 · 工作树:41 · 历史汉字行:42
 - constants/highlights.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:52-57 · 旧译:52-57 · 上游:50-55 · 工作树:50-55 · 历史汉字行:52, 53, 54, 55, 56, 57
 - constants/highlights.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:70-74 · 旧译:70-74 · 上游:68-72 · 工作树:68-72 · 历史汉字行:70, 71, 72, 73, 74
 - constants/tipsCopy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:60-67 · 旧译:60-67 · 上游:60-67 · 工作树:60-67 · 历史汉字行:60, 61, 62, 63, 64, 65, 66, 67
-- modules/maglev-engine/android/src/main/java/com/maglev/engine/share/QuickShareText.kt · structural-or-unscanned · no-exact-context-memory-match · 基线:168 · 旧译:179 · 上游:175 · 工作树:175 · 历史汉字行:179
-- utils/addedTray.ts · interpolation · no-exact-context-memory-match · 基线:102 · 旧译:102 · 上游:48 · 工作树:48 · 历史汉字行:102
+- modules/maglev-engine/android/src/main/java/com/maglev/engine/share/QuickShareText.kt · structural-or-unscanned · no-exact-context-memory-match · 基线:168 · 旧译:179 · 上游:175 · 工作树:180 · 历史汉字行:179
 - utils/backup/format.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:293 · 旧译:293 · 上游:294 · 工作树:294 · 历史汉字行:293
-- utils/backup/format.ts · interpolation · no-exact-context-memory-match · 基线:296-305 · 旧译:296-303 · 上游:297-306 · 工作树:297-306 · 历史汉字行:296, 297, 298, 299, 300, 301, 302, 303
 - utils/blocks/reasons.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:167 · 旧译:167 · 上游:164 · 工作树:164 · 历史汉字行:167
 - utils/browser/hardening.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:21-22 · 旧译:21-22 · 上游:21-22 · 工作树:21-22 · 历史汉字行:21, 22
-- utils/browser/hardening.ts · interpolation · no-exact-context-memory-match · 基线:143 · 旧译:143 · 上游:148 · 工作树:148 · 历史汉字行:143
-- utils/downloadCopy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:49-56 · 旧译:49-56 · 上游:49-56 · 工作树:49-56 · 历史汉字行:49, 50, 51, 52, 53, 54, 55, 56
-- utils/downloadCopy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:58-59 · 旧译:58-59 · 上游:58-59 · 工作树:58-59 · 历史汉字行:58, 59
-- utils/downloadCopy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:61-66 · 旧译:61-66 · 上游:61-66 · 工作树:61-66 · 历史汉字行:61, 62, 63, 64, 65, 66
-- utils/downloadCopy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:68-69 · 旧译:68-69 · 上游:68-69 · 工作树:68-69 · 历史汉字行:68, 69
-- utils/downloadCopy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:71 · 旧译:71 · 上游:71 · 工作树:71 · 历史汉字行:71
-- utils/downloadCopy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:73 · 旧译:73 · 上游:73 · 工作树:73 · 历史汉字行:73
-- utils/downloadCopy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:75-77 · 旧译:75-77 · 上游:75-77 · 工作树:75-77 · 历史汉字行:75, 76, 77
-- utils/downloadCopy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:79-81 · 旧译:79-80 · 上游:79-81 · 工作树:79-81 · 历史汉字行:79, 80
-- utils/downloadCopy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:83 · 旧译:82 · 上游:83 · 工作树:83 · 历史汉字行:82
-- utils/downloadCopy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:86-87 · 旧译:85-86 · 上游:86-87 · 工作树:86-87 · 历史汉字行:85, 86
-- utils/downloadCopy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:90 · 旧译:89 · 上游:90 · 工作树:90 · 历史汉字行:89
-- utils/downloadCopy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:92 · 旧译:91 · 上游:92 · 工作树:92 · 历史汉字行:91
-- utils/downloadCopy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:304 · 旧译:303 · 上游:304 · 工作树:304 · 历史汉字行:303
-- utils/downloadCopy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:344 · 旧译:343 · 上游:346 · 工作树:346 · 历史汉字行:343
-- utils/downloadCopy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:349 · 旧译:348 · 上游:351 · 工作树:351 · 历史汉字行:348
-- utils/downloadCopy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:363 · 旧译:362 · 上游:368 · 工作树:368 · 历史汉字行:362
-- utils/downloadCopy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:365-366 · 旧译:364-365 · 上游:370-371 · 工作树:370-371 · 历史汉字行:364, 365
-- utils/downloadCopy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:375 · 旧译:374 · 上游:380 · 工作树:380 · 历史汉字行:374
-- utils/downloadCopy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:405 · 旧译:417 · 上游:410 · 工作树:410 · 历史汉字行:417
-- utils/downloadCopy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:407 · 旧译:419 · 上游:412 · 工作树:412 · 历史汉字行:419
-- utils/downloadCopy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:409 · 旧译:421 · 上游:414 · 工作树:414 · 历史汉字行:421
-- utils/downloadCopy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:411 · 旧译:423 · 上游:416 · 工作树:416 · 历史汉字行:423
-- utils/downloadCopy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:431 · 旧译:455 · 上游:436 · 工作树:436 · 历史汉字行:455
-- utils/downloadCopy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:569-571 · 旧译:593-597 · 上游:589-591 · 工作树:589-591 · 历史汉字行:593, 594, 595, 597
-- utils/downloadCopy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:579-580 · 旧译:605-606 · 上游:599-600 · 工作树:599-600 · 历史汉字行:605, 606
-- utils/downloadCopy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:597-598 · 旧译:623-624 · 上游:617-618 · 工作树:617-618 · 历史汉字行:623, 624
-- utils/downloadCopy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:622 · 旧译:648-658 · 上游:642 · 工作树:642 · 历史汉字行:651, 653, 655, 657, 658
-- utils/downloadCopy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:658 · 旧译:694 · 上游:678 · 工作树:678 · 历史汉字行:694
-- utils/downloadCopy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:661 · 旧译:697 · 上游:681 · 工作树:681 · 历史汉字行:697
-- utils/downloadCopy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:664 · 旧译:700 · 上游:684 · 工作树:684 · 历史汉字行:700
-- utils/downloadCopy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:666 · 旧译:702 · 上游:686 · 工作树:686 · 历史汉字行:702
-- utils/downloadCopy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:668 · 旧译:704 · 上游:688 · 工作树:688 · 历史汉字行:704
 - utils/downloadCopy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:737 · 旧译:773 · 上游:758 · 工作树:758 · 历史汉字行:773
 - utils/downloadCopy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:753 · 旧译:789 · 上游:774 · 工作树:774 · 历史汉字行:789
-- utils/downloadOptions.ts · interpolation · no-exact-context-memory-match · 基线:118 · 旧译:118 · 上游:118 · 工作树:118 · 历史汉字行:118
-- utils/downloadOptions.ts · interpolation · no-exact-context-memory-match · 基线:121 · 旧译:121 · 上游:121 · 工作树:121 · 历史汉字行:121
-- utils/downloadOptions.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:123-124 · 旧译:123-124 · 上游:123-124 · 工作树:123-124 · 历史汉字行:123, 124
-- utils/downloadOptions.ts · interpolation · no-exact-context-memory-match · 基线:126-128 · 旧译:126-128 · 上游:126-128 · 工作树:126-128 · 历史汉字行:126, 127, 128
-- utils/downloadOptions.ts · interpolation · no-exact-context-memory-match · 基线:134 · 旧译:134 · 上游:134 · 工作树:134 · 历史汉字行:134
 - utils/downloadOptions.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:138 · 旧译:138 · 上游:138 · 工作树:138 · 历史汉字行:138
 - utils/downloadOptions.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:154 · 旧译:154 · 上游:154 · 工作树:154 · 历史汉字行:154
-- utils/feeds.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:145 · 旧译:145 · 上游:148 · 工作树:148 · 历史汉字行:145
-- utils/feeds.ts · interpolation · no-exact-context-memory-match · 基线:147 · 旧译:147 · 上游:150 · 工作树:150 · 历史汉字行:147
-- utils/feeds.ts · interpolation · no-exact-context-memory-match · 基线:149 · 旧译:149 · 上游:152 · 工作树:152 · 历史汉字行:149
-- utils/feeds.ts · interpolation · no-exact-context-memory-match · 基线:151 · 旧译:151 · 上游:154 · 工作树:154 · 历史汉字行:151
-- utils/feeds.ts · interpolation · no-exact-context-memory-match · 基线:153-154 · 旧译:153-154 · 上游:156-157 · 工作树:156-157 · 历史汉字行:153, 154
 - utils/prefs/assistant.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:63 · 旧译:63 · 上游:63 · 工作树:63 · 历史汉字行:63
 - utils/prefs/assistant.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:78 · 旧译:78 · 上游:78 · 工作树:78 · 历史汉字行:78
 - utils/prefs/assistant.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:93 · 旧译:93 · 上游:93 · 工作树:93 · 历史汉字行:93
 - utils/prefs/assistant.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:109 · 旧译:109 · 上游:109 · 工作树:109 · 历史汉字行:109
 - utils/prefs/assistant.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:124 · 旧译:124 · 上游:124 · 工作树:124 · 历史汉字行:124
 - utils/prefs/assistant.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:136 · 旧译:136 · 上游:136 · 工作树:136 · 历史汉字行:136
-- utils/search/aggregate.ts · interpolation · no-exact-context-memory-match · 基线:237 · 旧译:237 · 上游:245 · 工作树:245 · 历史汉字行:237
 - utils/search/aggregate.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:309 · 旧译:309 · 上游:318 · 工作树:318 · 历史汉字行:309
-- utils/search/browse.ts · interpolation · no-exact-context-memory-match · 基线:265 · 旧译:265 · 上游:267 · 工作树:267 · 历史汉字行:265
 - utils/search/browse.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:326 · 旧译:326 · 上游:328 · 工作树:328 · 历史汉字行:326
 - utils/search/http.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:41 · 旧译:41 · 上游:49 · 工作树:49 · 历史汉字行:41
 - utils/search/http.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:43 · 旧译:43 · 上游:51 · 工作树:51 · 历史汉字行:43
@@ -289,30 +217,32 @@
 - utils/search/providers/x1337.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:98 · 旧译:98 · 上游:98 · 工作树:98 · 历史汉字行:98
 - utils/search/torrentFile.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:96 · 旧译:96 · 上游:97 · 工作树:97 · 历史汉字行:96
 - utils/search/torrentFile.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:107 · 旧译:107 · 上游:108 · 工作树:108 · 历史汉字行:107
-- utils/stats/insights.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:355-356 · 旧译:355-356 · 上游:355-356 · 工作树:355-356 · 历史汉字行:355, 356
-- utils/stats/insights.ts · interpolation · no-exact-context-memory-match · 基线:361 · 旧译:361 · 上游:361 · 工作树:361 · 历史汉字行:361
-- utils/stats/insights.ts · interpolation · no-exact-context-memory-match · 基线:369 · 旧译:369 · 上游:369 · 工作树:369 · 历史汉字行:369
-- utils/stats/insights.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:405-406 · 旧译:405-406 · 上游:418-419 · 工作树:418-419 · 历史汉字行:405, 406
+- utils/stats/insights.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:405-406 · 旧译:405-406 · 上游:418-419 · 工作树:415-416 · 历史汉字行:405, 406
 - utils/subtitles/http.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:11 · 旧译:11 · 上游:12 · 工作树:12 · 历史汉字行:11
 - utils/subtitles/http.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:81 · 旧译:81 · 上游:82 · 工作树:82 · 历史汉字行:81
 - utils/subtitles/requests.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:299 · 旧译:299 · 上游:299 · 工作树:299 · 历史汉字行:299
 - utils/subtitles/search.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:121 · 旧译:121 · 上游:121 · 工作树:121 · 历史汉字行:121
-- utils/videoPlaylist.ts · interpolation · no-exact-context-memory-match · 基线:128 · 旧译:128 · 上游:128 · 工作树:128 · 历史汉字行:128
 
 ## AMBIGUOUS
 
 - app/(tabs)/assistant.tsx · copy · exact-context-memory-match · 基线:23-24 · 旧译:23-24 · 上游:23-24 · 工作树:23-24 · 历史汉字行:23, 24 · 扫描候选：23 "你的密钥保存在本机"、24 "API 密钥保存在本机的安全存储中，只会发送给你选择的服务商。"
 - app/(tabs)/feeds.tsx · interpolation · partial-context-memory-match · 基线:300 · 旧译:301 · 上游:303 · 工作树:303 · 历史汉字行:301 · 扫描候选：301 "移除${removing?.name ? `“${removing.name}”` : '订阅源'}？"（无精确词条）、301 "已添加的种子会保留在传输列表中。"
+- app/(tabs)/feeds.tsx · interpolation · no-exact-context-memory-match · 基线:359 · 旧译:360 · 上游:362 · 工作树:362 · 历史汉字行:360 · 扫描候选：360 "${feeds.length} 个订阅源 · ${newCount} 条未读"（无精确词条）
 - app/(tabs)/index.tsx · structural-or-unscanned · exact-context-memory-match · 基线:825 · 旧译:826 · 上游:880 · 工作树:880 · 历史汉字行:826 · 扫描候选：826 "关闭筛选"、826 "按名称筛选传输"
-- app/(tabs)/search.tsx · interpolation · no-exact-context-memory-match · 基线:405 · 旧译:404 · 上游:345-346 · 工作树:345-346 · 历史汉字行:404
-- app/(tabs)/search.tsx · interpolation · exact-context-memory-match · 基线:487-488 · 旧译:486-487 · 上游:392-393 · 工作树:392-393 · 历史汉字行:486, 487 · 扫描候选：486 "已在追更：${target.title}"、486 "已开始追更：${target.title}"、487 "打开订阅源"
-- app/(tabs)/search.tsx · structural-or-unscanned · exact-context-memory-match · 基线:625-626 · 旧译:624-625 · 上游:539-540 · 工作树:539-540 · 历史汉字行:624, 625 · 扫描候选：624 "修复"、624 "修复需要快速检查的来源"、625 "忽略"
-- app/(tabs)/search.tsx · structural-or-unscanned · exact-context-memory-match · 基线:916-918 · 旧译:915-916 · 上游:831-833 · 工作树:831-833 · 历史汉字行:915, 916 · 扫描候选：915 "最近"、916 "清除"、916 "清除最近搜索"
+- app/(tabs)/search.tsx · interpolation · no-exact-context-memory-match · 基线:405 · 旧译:404 · 上游:345-346 · 工作树:344-345 · 历史汉字行:404
+- app/(tabs)/search.tsx · interpolation · exact-context-memory-match · 基线:487-488 · 旧译:486-487 · 上游:392-393 · 工作树:391-392 · 历史汉字行:486, 487 · 扫描候选：486 "已在追更：${target.title}"、486 "已开始追更：${target.title}"、487 "打开订阅源"
+- app/(tabs)/search.tsx · interpolation · no-exact-context-memory-match · 基线:596-597 · 旧译:595-596 · 上游:510-511 · 工作树:509-510 · 历史汉字行:595, 596
+- app/(tabs)/search.tsx · structural-or-unscanned · exact-context-memory-match · 基线:625-626 · 旧译:624-625 · 上游:539-540 · 工作树:538-539 · 历史汉字行:624, 625 · 扫描候选：624 "修复"、624 "修复需要快速检查的来源"、625 "忽略"
+- app/(tabs)/search.tsx · interpolation · no-exact-context-memory-match · 基线:676 · 旧译:675 · 上游:590 · 工作树:589 · 历史汉字行:675
+- app/(tabs)/search.tsx · interpolation · no-exact-context-memory-match · 基线:680 · 旧译:679 · 上游:594 · 工作树:593 · 历史汉字行:679
+- app/(tabs)/search.tsx · interpolation · no-exact-context-memory-match · 基线:811 · 旧译:810 · 上游:726 · 工作树:725 · 历史汉字行:810 · 扫描候选：810 "${stopped ? '已停止 · ' : ''}${shown.length} 个结果"（无精确词条）
+- app/(tabs)/search.tsx · structural-or-unscanned · exact-context-memory-match · 基线:916-918 · 旧译:915-916 · 上游:831-833 · 工作树:830-832 · 历史汉字行:915, 916 · 扫描候选：915 "最近"、916 "清除"、916 "清除最近搜索"
 - app/(tabs)/settings.tsx · copy · exact-context-memory-match · 基线:35-42 · 旧译:35-42 · 上游:35-42 · 工作树:35-42 · 历史汉字行:35, 36, 37, 38, 39, 40, 41, 42 · 扫描候选：35 "青柠"、36 "青色"、37 "粉色"、38 "橙色"、39 "紫罗兰"、40 "蓝色"、41 "琥珀"、42 "薄荷"
 - app/(tabs)/settings.tsx · structural-or-unscanned · exact-context-memory-match · 基线:44 · 旧译:44 · 上游:44 · 工作树:44 · 历史汉字行:44 · 扫描候选：44 "深黑"、44 "暗灰"、44 "浅色"、44 "跟随系统"
 - app/(tabs)/settings.tsx · structural-or-unscanned · exact-context-memory-match · 基线:65 · 旧译:65 · 上游:65 · 工作树:65 · 历史汉字行:65 · 扫描候选：65 "统计"
 - app/(tabs)/settings.tsx · structural-or-unscanned · exact-context-memory-match · 基线:238-242 · 旧译:238-242 · 上游:239-243 · 工作树:239-243 · 历史汉字行:238, 239, 240, 241, 242 · 扫描候选：238 "外观"、239 "助手"、240 "浏览器"、241 "通知"、242 "备份与恢复"
 - app/(tabs)/settings.tsx · structural-or-unscanned · exact-context-memory-match · 基线:245-247 · 旧译:245-247 · 上游:246-248 · 工作树:246-248 · 历史汉字行:245, 246, 247 · 扫描候选：245 "搜索来源"、246 "自动下载"、247 "字幕"
+- app/(tabs)/settings.tsx · interpolation · no-exact-context-memory-match · 基线:256-257 · 旧译:256-257 · 上游:257-258 · 工作树:257-258 · 历史汉字行:256, 257
 - app/(tabs)/settings.tsx · structural-or-unscanned · exact-context-memory-match · 基线:268-269 · 旧译:268-269 · 上游:269-270 · 工作树:269-270 · 历史汉字行:268, 269 · 扫描候选：268 "关于"、269 "更新"
 - app/add-download.tsx · structural-or-unscanned · no-exact-context-memory-match · 基线:65 · 旧译:65 · 上游:70-71 · 工作树:70-71 · 历史汉字行:65
 - app/add-download.tsx · structural-or-unscanned · no-exact-context-memory-match · 基线:538 · 旧译:538 · 上游:542 · 工作树:542 · 历史汉字行:538
@@ -362,6 +292,9 @@
 - app/settings/network.tsx · structural-or-unscanned · partial-context-memory-match · 基线:35-37 · 旧译:35-37 · 上游:32-34 · 工作树:32-34 · 历史汉字行:35, 36, 37 · 扫描候选：35 "移动数据下做种"、36 "关闭后，已完成的种子会停止上传，直到连接 Wi-Fi。"
 - app/settings/network.tsx · structural-or-unscanned · partial-context-memory-match · 基线:40-42 · 旧译:40-42 · 上游:37-39 · 工作树:37-39 · 历史汉字行:40, 41, 42 · 扫描候选：40 "仅通过 VPN 下载"、41 "未连 VPN 时暂停。"
 - app/settings/notifications.tsx · structural-or-unscanned · partial-context-memory-match · 基线:78-80 · 旧译:78-80 · 上游:79-81 · 工作树:79-81 · 历史汉字行:78, 79, 80 · 扫描候选：78 "状态栏实时进度"、79 "在屏幕顶部显示下载进度。"
+- app/settings/scheduling.tsx · structural-or-unscanned · no-exact-context-memory-match · 基线:27-28 · 旧译:27-28 · 上游:28-29 · 工作树:28-29 · 历史汉字行:27, 28
+- app/settings/scheduling.tsx · interpolation · no-exact-context-memory-match · 基线:30 · 旧译:30 · 上游:31 · 工作树:31 · 历史汉字行:30
+- app/settings/scheduling.tsx · interpolation · no-exact-context-memory-match · 基线:33-34 · 旧译:33-34 · 上游:34-35 · 工作树:34-35 · 历史汉字行:33, 34
 - app/settings/scheduling.tsx · copy · exact-context-memory-match · 基线:143 · 旧译:143 · 上游:144 · 工作树:144 · 历史汉字行:143 · 扫描候选：143 "还没有规则。添加一个以在特定时间暂停或限速。"
 - app/settings/search-providers.tsx · structural-or-unscanned · exact-context-memory-match · 基线:216-218 · 旧译:216-218 · 上游:238-240 · 工作树:238-240 · 历史汉字行:216, 217, 218 · 扫描候选：216 "显示成人来源"、217 "成人内容来源列在已关闭分组中"、217 "开启后才显示"、218 "显示成人来源"
 - app/settings/search-providers.tsx · interpolation · partial-context-memory-match · 基线:235-236 · 旧译:235-236 · 上游:257-258 · 工作树:257-258 · 历史汉字行:235, 236 · 扫描候选：235 "清除机器人验证记录"、236 "清除 ${prefs.clearances.length} 个已通过的验证记录。之后再次访问时需要重新验证。"（无精确词条）
@@ -389,13 +322,13 @@
 - app/torrent/[id].tsx · interpolation · exact-context-memory-match · 基线:1574 · 旧译:1575 · 上游:1608 · 工作树:1608 · 历史汉字行:1575 · 扫描候选：1575 "${prioTarget.length} 个文件"、1575 "文件优先级"
 - components/HeaderBar.tsx · structural-or-unscanned · exact-context-memory-match · 基线:80 · 旧译:80 · 上游:80 · 工作树:80 · 历史汉字行:80 · 扫描候选：80 "已全选"、80 "全选"
 - components/TransferCard.tsx · structural-or-unscanned · exact-context-memory-match · 基线:173 · 旧译:173 · 上游:181-182 · 工作树:181-182 · 历史汉字行:173 · 扫描候选：173 "取消选择"、173 "选择"、173 "打开"
+- components/TransferCard.tsx · interpolation · no-exact-context-memory-match · 基线:182 · 旧译:182 · 上游:199 · 工作树:199 · 历史汉字行:182
 - components/add/AddFileRow.tsx · interpolation · exact-context-memory-match · 基线:49-50 · 旧译:49-50 · 上游:51-52 · 工作树:51-52 · 历史汉字行:50 · 扫描候选：50 "长按更改优先级"
 - components/add/AddMenuSheet.tsx · copy · exact-context-memory-match · 基线:46-47 · 旧译:46-47 · 上游:53-54 · 工作树:53-54 · 历史汉字行:46, 47 · 扫描候选：46 "粘贴链接"、47 "输入链接"
 - components/assistant/AssistantChatView.tsx · structural-or-unscanned · exact-context-memory-match · 基线:172-173 · 旧译:172-173 · 上游:177-178 · 工作树:177-178 · 历史汉字行:172, 173 · 扫描候选：172 "你的消息和下载名称会发送给"、173 "对话保存在手机上，直到你点按清空。"
 - components/assistant/JargonSheet.tsx · copy · exact-context-memory-match · 基线:30 · 旧译:30 · 上游:28-41 · 工作树:28-41 · 历史汉字行:30 · 扫描候选：30 "关闭"
 - components/assistant/JargonSheet.tsx · structural-or-unscanned · exact-context-memory-match · 基线:40 · 旧译:40 · 上游:43-47 · 工作树:43-47 · 历史汉字行:40 · 扫描候选：40 "又称"
 - components/assistant/JargonSheet.tsx · copy · exact-context-memory-match · 基线:46 · 旧译:46 · 上游:43-47 · 工作树:43-47 · 历史汉字行:46 · 扫描候选：46 "手机上："
-- components/assistant/provider/ModelField.tsx · interpolation · no-exact-context-memory-match · 基线:68 · 旧译:68 · 上游:68-69 · 工作树:68-69 · 历史汉字行:68
 - components/assistant/provider/OpenRouterSignIn.tsx · copy · exact-context-memory-match · 基线:19-20 · 旧译:19-20 · 上游:19-20 · 工作树:19-20 · 历史汉字行:19, 20 · 扫描候选：19 "用 OpenRouter 登录"、20 "一个密钥管多个模型。在 openrouter.ai 登录，再粘贴它显示的代码。"
 - components/assistant/provider/OpenRouterSignIn.tsx · structural-or-unscanned · exact-context-memory-match · 基线:71 · 旧译:71 · 上游:71 · 工作树:71 · 历史汉字行:71 · 扫描候选：71 "正在获取密钥"、71 "在 OpenRouter 完成授权"
 - components/browser/BatchSheet.tsx · copy · exact-context-memory-match · 基线:53 · 旧译:53 · 上游:66-71 · 工作树:66-71 · 历史汉字行:53 · 扫描候选：53 "取消"
@@ -410,6 +343,7 @@
 - components/browser/StreamSheet.tsx · structural-or-unscanned · exact-context-memory-match · 基线:312 · 旧译:313 · 上游:317-328 · 工作树:317-328 · 历史汉字行:313 · 扫描候选：313 "重试"、313 "关闭"
 - components/browser/StreamSheet.tsx · copy · exact-context-memory-match · 基线:315 · 旧译:316 · 上游:317-328 · 工作树:317-328 · 历史汉字行:316 · 扫描候选：316 "开始"
 - components/detail/DoneActions.tsx · structural-or-unscanned · exact-context-memory-match · 基线:70-71 · 旧译:71-72 · 上游:66-67 · 工作树:66-67 · 历史汉字行:71, 72 · 扫描候选：71 "选择要分享的文件"、71 "选择要打开的文件"、72 "此种子有多个视频。"
+- components/detail/FileListRow.tsx · structural-or-unscanned · no-exact-context-memory-match · 基线:43 · 旧译:43 · 上游:48 · 工作树:48 · 历史汉字行:43
 - components/detail/FileListRow.tsx · interpolation · partial-context-memory-match · 基线:50-51 · 旧译:50-51 · 上游:55-56 · 工作树:55-56 · 历史汉字行:50, 51 · 扫描候选：51 "更改优先级"
 - components/detail/SpeedLimitSheet.tsx · interpolation · no-exact-context-memory-match · 基线:68-69 · 旧译:68-69 · 上游:95-96 · 工作树:95-96 · 历史汉字行:68, 69
 - components/detail/SpeedLimitSheet.tsx · structural-or-unscanned · exact-context-memory-match · 基线:74 · 旧译:74 · 上游:102 · 工作树:102 · 历史汉字行:74 · 扫描候选：74 "速度限制"、74 "仅用于此下载"、74 "仅用于此种子"
@@ -425,9 +359,12 @@
 - components/detail/TorrentMoreSheet.tsx · copy · exact-context-memory-match · 基线:99-100 · 旧译:99-100 · 上游:99-100 · 工作树:99-100 · 历史汉字行:99, 100 · 扫描候选：99 "保存 .torrent 文件"、100 "加载种子详情后可用"
 - components/detail/TorrentMoreSheet.tsx · structural-or-unscanned · exact-context-memory-match · 基线:137-138 · 旧译:137-138 · 上游:137-138 · 工作树:137-138 · 历史汉字行:137, 138 · 扫描候选：137 "重新检查文件"、138 "SD 卡未连接。"、138 "根据种子校验每个分块"
 - components/detail/TrackerSheets.tsx · interpolation · exact-context-memory-match · 基线:50-51 · 旧译:50-51 · 上游:50-53 · 工作树:50-53 · 历史汉字行:50, 51 · 扫描候选：50 "取消"、51 "添加 ${count}"、51 "添加"
+- components/detail/sheets.tsx · interpolation · no-exact-context-memory-match · 基线:63 · 旧译:64 · 上游:63 · 工作树:63 · 历史汉字行:64 · 扫描候选：64 "将从手机中删除 ${formatBytes(bytes)}，并停止下载这些文件。其他文件会继续下载。"（无精确词条）
+- components/detail/sheets.tsx · interpolation · no-exact-context-memory-match · 基线:201-202 · 旧译:202-203 · 上游:203-204 · 工作树:203-204 · 历史汉字行:202, 203
 - components/detail/sheets.tsx · structural-or-unscanned · exact-context-memory-match · 基线:217 · 旧译:218 · 上游:219 · 工作树:219 · 历史汉字行:218 · 扫描候选：218 "分享"
 - components/detail/torrentLabels.ts · interpolation · partial-context-memory-match · 基线:38-40 · 旧译:39-41 · 上游:38-40 · 工作树:38-40 · 历史汉字行:39, 40, 41 · 扫描候选：40 "已完成 · ${short}"、41 "${short} · ${extra.resumesAt} 继续"
 - components/feeds/NewFeedSheet.tsx · structural-or-unscanned · exact-context-memory-match · 基线:59-60 · 旧译:59-60 · 上游:59-62 · 工作树:59-62 · 历史汉字行:59, 60 · 扫描候选：59 "取消"、60 "正在检查"、60 "添加订阅源"
+- components/schedule/RuleSheet.tsx · interpolation · no-exact-context-memory-match · 基线:62 · 旧译:62 · 上游:62 · 工作树:62 · 历史汉字行:62
 - components/schedule/RuleSheet.tsx · structural-or-unscanned · exact-context-memory-match · 基线:66 · 旧译:66 · 上游:66 · 工作树:66 · 历史汉字行:66 · 扫描候选：66 "新建规则"、66 "编辑规则"
 - components/schedule/RuleSheet.tsx · structural-or-unscanned · exact-context-memory-match · 基线:121 · 旧译:121 · 上游:121 · 工作树:121 · 历史汉字行:121 · 扫描候选：121 "开始时间"、121 "结束时间"
 - components/schedule/TimePickerSheet.tsx · interpolation · exact-context-memory-match · 基线:51-52 · 旧译:51-52 · 上游:51-54 · 工作树:51-54 · 历史汉字行:51, 52 · 扫描候选：51 "取消"、52 "设为 ${hour}:${minute}"
@@ -440,6 +377,7 @@
 - components/search/SortFilterSheet.tsx · copy · exact-context-memory-match · 基线:132-133 · 旧译:132-133 · 上游:131-134 · 工作树:131-134 · 历史汉字行:132, 133 · 扫描候选：132 "重置"、133 "完成"
 - components/settings/DensitySheet.tsx · structural-or-unscanned · exact-context-memory-match · 基线:17-18 · 旧译:17-18 · 上游:17-18 · 工作树:17-18 · 历史汉字行:17, 18 · 扫描候选：17 "速度与剩余时间"、18 "增加数量、连接与耗时"
 - components/settings/DensitySheet.tsx · copy · exact-context-memory-match · 基线:41-42 · 旧译:41-42 · 上游:41-42 · 工作树:41-42 · 历史汉字行:41, 42 · 扫描候选：41 "下载页样式"、42 "在传输中点按下载看到多少内容。两种模式的按钮与文件相同。"
+- components/settings/NotificationPreview.tsx · interpolation · no-exact-context-memory-match · 基线:70 · 旧译:70 · 上游:70 · 工作树:70 · 历史汉字行:70
 - components/settings/PartsSection.tsx · copy · exact-context-memory-match · 基线:18-19 · 旧译:18-19 · 上游:18-19 · 工作树:18-19 · 历史汉字行:18, 19 · 扫描候选：18 "每个下载的分卷数"、19 "更多分卷可能更快。有些服务器拒绝同时多个，Maglev 就只用一个。"
 - components/settings/PartsSection.tsx · copy · exact-context-memory-match · 基线:26-27 · 旧译:26-27 · 上游:26-27 · 工作树:26-27 · 历史汉字行:26, 27 · 扫描候选：26 "同时分块视频流"、27 "连接快时更多分卷更快。也更费内存。"
 - components/settings/QueueSection.tsx · copy · exact-context-memory-match · 基线:34-36 · 旧译:34-36 · 上游:34-36 · 工作树:34-36 · 历史汉字行:34, 35, 36 · 扫描候选：34 "完成后停止"、35 "种子完成后停止做种。"、36 "仅适用于在单独选项中设为继续做种的种子。"
@@ -696,9 +634,9 @@
 - constants/copy.ts · copy · exact-context-memory-match · 基线:2431 · 旧译:2438 · 上游:2583 · 工作树:2587 · 历史汉字行:2438 · 扫描候选：2438 "修复文件"
 - constants/copy.ts · copy · exact-context-memory-match · 基线:2433 · 旧译:2440 · 上游:2585 · 工作树:2589 · 历史汉字行:2440 · 扫描候选：2440 "将重新下载缺失的文件"
 - constants/copy.ts · interpolation · partial-context-memory-match · 基线:2438-2439 · 旧译:2445-2446 · 上游:2590-2591 · 工作树:2594-2595 · 历史汉字行:2445, 2446 · 扫描候选：2445 "链接已复制"
-- constants/copy.ts · interpolation · partial-context-memory-match · 基线:2450-2451 · 旧译:2457-2458 · 上游:2602-2603 · 工作树:2606-2607 · 历史汉字行:2457, 2458 · 扫描候选：2458 "${site} 专辑或播放列表"
 - constants/copy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:2482-2485 · 旧译:2489-2492 · 上游:2634-2637 · 工作树:2638-2641 · 历史汉字行:2489, 2490, 2491, 2492
 - constants/copy.ts · structural-or-unscanned · partial-context-memory-match · 基线:2493-2498 · 旧译:2500-2505 · 上游:2645-2650 · 工作树:2649-2654 · 历史汉字行:2500, 2501, 2502, 2503, 2504, 2505 · 扫描候选：2500 "此分卷已存在"
+- constants/copy.ts · interpolation · no-exact-context-memory-match · 基线:2500-2501 · 旧译:2507-2508 · 上游:2652-2653 · 工作树:2656-2657 · 历史汉字行:2507, 2508
 - constants/copy.ts · copy · exact-context-memory-match · 基线:2514 · 旧译:2521 · 上游:2666 · 工作树:2670 · 历史汉字行:2521 · 扫描候选：2521 "消息已隐藏。"
 - constants/copy.ts · copy · exact-context-memory-match · 基线:2519 · 旧译:2526 · 上游:2671 · 工作树:2675 · 历史汉字行:2526 · 扫描候选：2526 "撤销时间已过，已添加的链接会保留。"
 - constants/copy.ts · interpolation · no-exact-context-memory-match · 基线:2522-2523 · 旧译:2529-2530 · 上游:2674-2675 · 工作树:2678-2679 · 历史汉字行:2529, 2530 · 扫描候选：2530 "已添加全部 ${n} ${noun}。"（无精确词条）
@@ -748,18 +686,18 @@
 - modules/maglev-engine/android/src/main/java/com/maglev/engine/service/DownloadNoticeText.kt · structural-or-unscanned · no-exact-context-memory-match · 基线:160 · 旧译:160 · 上游:160 · 工作树:160 · 历史汉字行:160
 - modules/maglev-engine/android/src/main/java/com/maglev/engine/service/DownloadNoticeText.kt · interpolation · exact-context-memory-match · 基线:219 · 旧译:219 · 上游:219 · 工作树:219 · 历史汉字行:219 · 扫描候选：219 "已保存$SEP${CompletionPolicy.size(sizeBytes)}"、219 "已保存"
 - modules/maglev-engine/android/src/main/java/com/maglev/engine/service/Notifications.kt · interpolation · no-exact-context-memory-match · 基线:599 · 旧译:599 · 上游:607 · 工作树:607 · 历史汉字行:599 · 扫描候选：599 "$count 个下载需要更新链接"（无精确词条）
-- modules/maglev-engine/android/src/main/java/com/maglev/engine/share/QuickShareText.kt · interpolation · partial-context-memory-match · 基线:5-23 · 旧译:5-24 · 上游:5-23 · 工作树:5-23 · 历史汉字行:5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24 · 扫描候选：5 "正在获取详情…"、6 "磁力链接"、7 "种子文件"、8 "正在添加…"、9 "大小未知"、10 "$n 个文件"（无精确词条）、11 "保存到"（无精确词条）、12 "下载"（无精确词条）、13 "仍要下载"（无精确词条）、14 "在 Maglev 中打开"（无精确词条）、15 "释放存储空间"（无精确词条）、16 "查找此页面上的视频"（无精确词条）、17 "关闭"（无精确词条）、18 "取消"（无精确词条）、19 "这是网页，不是文件"（无精确词条）、20 "正在检查链接…"（无精确词条）、21 "服务器繁忙"（无精确词条）、22 "无法检查此链接"（无精确词条）、23 "重试"（无精确词条）、24 "粘贴其他链接"（无精确词条）
-- modules/maglev-engine/android/src/main/java/com/maglev/engine/share/QuickShareText.kt · interpolation · partial-context-memory-match · 基线:34-41 · 旧译:35-44 · 上游:34-44 · 工作树:34-44 · 历史汉字行:35, 36, 37, 38, 39, 40, 41, 42, 43, 44 · 扫描候选：35 "分享的内容中没有链接"、36 "复制详情"、37 "Maglev 分享详情"（无精确词条）、38 "已复制，可以粘贴到问题报告中。"、39 "已在 Maglev 中"、40 "$ALREADY_IN · 已下载 $percent%"（无精确词条）、41 "已添加到 Maglev"（无精确词条）、42 "已添加到 Maglev，打开应用后开始下载。"（无精确词条）、43 "添加失败，请重试。"（无精确词条）、44 "Maglev 未能启动，请打开应用后重试。"（无精确词条）
-- modules/maglev-engine/android/src/main/java/com/maglev/engine/share/QuickShareText.kt · copy · partial-context-memory-match · 基线:54-79 · 旧译:57-82 · 上游:57-82 · 工作树:57-82 · 历史汉字行:57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82 · 扫描候选：57 "实验性功能"、58 "正在读取视频…"、59 "正在查找此页面上的视频…"、60 "正在读取播放列表…"、61 "仍在读取，部分网站需要多等一会儿。"、62 "读取完成后会立即下载。"、63 "正在准备视频下载功能…"、64 "更多选项"、65 "选择画质"、66 "读取此视频"、67 "这是视频页面链接"、68 "此视频属于播放列表"、69 "获取播放列表"、70 "选择视频"、71 "选择歌曲"、72 "在 Maglev 浏览器中打开"、73 "立即更新"、74 "正在添加到 Maglev"、75 "网站响应超时"、76 "Maglev 会再尝试一会儿，你也可以用内置浏览器打开。"（无精确词条）、77 "这是播放列表链接"、78 "选择要下载的视频。"、79 "请重试，或在 Maglev 浏览器中打开。"、80 "存储空间不足，无法下载此视频"、81 "已在传输列表中。"、82 "查看"
-- modules/maglev-engine/android/src/main/java/com/maglev/engine/share/QuickShareText.kt · copy · exact-context-memory-match · 基线:91-93 · 旧译:94-96 · 上游:94-96 · 工作树:94-96 · 历史汉字行:94, 95, 96 · 扫描候选：94 "Maglev 无法保存到下载文件夹"、95 "请在存储设置中重新选择文件夹。"、96 "存储设置"
-- modules/maglev-engine/android/src/main/java/com/maglev/engine/share/QuickShareText.kt · interpolation · partial-context-memory-match · 基线:114 · 旧译:117-120 · 上游:117 · 工作树:117 · 历史汉字行:117, 120 · 扫描候选：117 "此网站"、120 "登录 ${siteOr(site)} 后才能查看${if (post) \"此帖子\" else \"此视频\"}。"（无精确词条）
-- modules/maglev-engine/android/src/main/java/com/maglev/engine/share/QuickShareText.kt · interpolation · partial-context-memory-match · 基线:129-131 · 旧译:135-140 · 上游:132-134 · 工作树:132-134 · 历史汉字行:135, 137, 138, 139 · 扫描候选：135 "全部"
-- modules/maglev-engine/android/src/main/java/com/maglev/engine/share/QuickShareText.kt · interpolation · no-exact-context-memory-match · 基线:152 · 旧译:161-164 · 上游:159 · 工作树:159 · 历史汉字行:161, 163, 164 · 扫描候选：161 "将保存 $what · ${size ?: SIZE_UNKNOWN}"（无精确词条）、163 "${it}p 视频"（无精确词条）、163 "视频"（无精确词条）、163 "，${it}音轨"（无精确词条）、164 "下载 $size"（无精确词条）
-- modules/maglev-engine/android/src/main/java/com/maglev/engine/share/QuickShareText.kt · interpolation · partial-context-memory-match · 基线:157-159 · 旧译:169-170 · 上游:164-166 · 工作树:164-166 · 历史汉字行:169, 170 · 扫描候选：169 "播放列表 · $n 首歌曲"（无精确词条）、169 "播放列表 · $n 个视频"、170 "共 $total 项，显示前 $shown 项"（无精确词条）
-- modules/maglev-engine/android/src/main/java/com/maglev/engine/share/QuickShareText.kt · interpolation · no-exact-context-memory-match · 基线:161-162 · 旧译:172-173 · 上游:168-169 · 工作树:168-169 · 历史汉字行:172, 173 · 扫描候选：172 "$n 首歌曲"（无精确词条）、172 "$n 个视频"（无精确词条）、173 "有 $items 无法下载，可能已设为私密或被移除。"（无精确词条）
-- modules/maglev-engine/android/src/main/java/com/maglev/engine/share/QuickShareText.kt · structural-or-unscanned · partial-context-memory-match · 基线:172-196 · 旧译:183-207 · 上游:179-204 · 工作树:179-204 · 历史汉字行:183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207 · 扫描候选：183 "此处没有可读取的视频"（无精确词条）、184 "请通过 Maglev 浏览器保存此视频"、185 "Maglev 无法保存此视频"、186 "此视频受保护"、187 "此视频无法观看"、188 "需要你的账号"、189 "你的账号无法观看此视频"、190 "YouTube 已拦截"、191 "请求过多，请稍后再试"、192 "无痕浏览已开启"、193 "无法使用 Maglev 浏览器"、194 "不在你的 Cookies 文件中"、194 "需要登录账号"、195 "请重新导入 Cookie 文件"、196 "无法使用你的账号"、197 "此帖子没有视频"、198 "稍后再试 Snapchat"、199 "Maglev 无法保存此 Snapchat 内容"、200 "这是直播"、201 "此视频尚未开始"、202 "未连接网络"、203 "视频下载功能需要更新"、204 "这台设备无法读取 YouTube 视频"、205 "视频网站下载功能不可用"、206 "此播放列表没有可下载的视频"、207 "此地址位于本地网络"
-- modules/maglev-engine/android/src/main/java/com/maglev/engine/share/QuickShareText.kt · structural-or-unscanned · partial-context-memory-match · 基线:207-219 · 旧译:218-228 · 上游:215-231 · 工作树:215-231 · 历史汉字行:218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228 · 扫描候选：218 "这里没有 Maglev 可读取的视频。请在 Maglev 浏览器中打开页面查找视频。"、219 "此网站将视频拆成小片段传输。请在 Maglev 浏览器中打开并播放，再到“查找视频”中点按视频。"、220 "此网站提供的视频格式暂不支持保存。请在 Maglev 浏览器中打开，查找其他可下载版本。"（无精确词条）、221 "此视频受到网站保护，Maglev 无法保存。"、222 "视频可能是私有内容、已删除，或在你所在地区被屏蔽。"、223 "此网站仅向已登录用户显示视频。"（无精确词条）、224 "你的账号无法观看此视频。视频可能仅限会员观看或设为私有。"（无精确词条）、225 "即使使用你的账号，YouTube 仍拒绝播放此视频。重新登录也无济于事，请稍后再试。"（无精确词条）、226 "YouTube 限制了你的账号或网络连接，最长可能持续一小时，请稍后重试。"（无精确词条）、227 "请关闭无痕浏览后再使用账号。在此手机上，关闭无痕浏览也会退出 Maglev 浏览器中的所有网站账号。"（无精确词条）、228 "此手机上的 Maglev 浏览器无法共享登录状态。"（无精确词条）
-- modules/maglev-engine/android/src/main/java/com/maglev/engine/share/QuickShareText.kt · interpolation · partial-context-memory-match · 基线:221-236 · 旧译:230-245 · 上游:233-249 · 工作树:233-249 · 历史汉字行:230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245 · 扫描候选：230 "导入的 Cookie 文件没有 ${siteOr(site)} 的登录信息。"（无精确词条）、231 "Maglev 无法再打开你导入的 Cookie 文件。"（无精确词条）、232 "Maglev 暂时无法使用你的账号，请重试。"、233 "此帖子中没有视频。请在 Maglev 浏览器中打开查看。"、234 "暂时无法下载 Snapchat 内容。Maglev 会自动更新视频解析器，请稍后重试。"、235 "无法保存 Snapchat 故事和个人主页。"（无精确词条）、236 "直播结束后，Maglev 就能保存。"、237 "视频发布后再试。"（无精确词条）、238 "网站响应超时，请重试。"、239 "请连接互联网后重试。"、240 "视频网站支持仍是应用自带的旧版本，网站已拒绝访问。Maglev 会在连接 Wi-Fi 后自动更新，你也可以点按“立即更新”。"、241 "YouTube 需要的 Maglev 组件无法在此手机上运行，重新安装 Maglev 可能可以解决。"（无精确词条）、242 "当前版本无法使用视频网站功能。"（无精确词条）、243 "播放列表为空，或其中的视频均为私有或已删除。"、244 "Maglev 不会读取本地网络设备上的视频。"、245 "无法读取此帖子，请重试。"（无精确词条）、245 "网站暂时出错，请重试。"（无精确词条）
+- modules/maglev-engine/android/src/main/java/com/maglev/engine/share/QuickShareText.kt · interpolation · partial-context-memory-match · 基线:5-23 · 旧译:5-24 · 上游:5-23 · 工作树:5-24 · 历史汉字行:5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24 · 扫描候选：5 "正在获取详情…"、6 "磁力链接"、7 "种子文件"、8 "正在添加…"、9 "大小未知"、10 "$n 个文件"（无精确词条）、11 "保存到"（无精确词条）、12 "下载"（无精确词条）、13 "仍要下载"（无精确词条）、14 "在 Maglev 中打开"（无精确词条）、15 "释放存储空间"（无精确词条）、16 "查找此页面上的视频"（无精确词条）、17 "关闭"（无精确词条）、18 "取消"（无精确词条）、19 "这是网页，不是文件"（无精确词条）、20 "正在检查链接…"（无精确词条）、21 "服务器繁忙"（无精确词条）、22 "无法检查此链接"（无精确词条）、23 "重试"（无精确词条）、24 "粘贴其他链接"（无精确词条）
+- modules/maglev-engine/android/src/main/java/com/maglev/engine/share/QuickShareText.kt · interpolation · partial-context-memory-match · 基线:34-41 · 旧译:35-44 · 上游:34-44 · 工作树:35-46 · 历史汉字行:35, 36, 37, 38, 39, 40, 41, 42, 43, 44 · 扫描候选：35 "分享的内容中没有链接"、36 "复制详情"、37 "Maglev 分享详情"（无精确词条）、38 "已复制，可以粘贴到问题报告中。"、39 "已在 Maglev 中"、40 "$ALREADY_IN · 已下载 $percent%"（无精确词条）、41 "已添加到 Maglev"（无精确词条）、42 "已添加到 Maglev，打开应用后开始下载。"（无精确词条）、43 "添加失败，请重试。"（无精确词条）、44 "Maglev 未能启动，请打开应用后重试。"（无精确词条）
+- modules/maglev-engine/android/src/main/java/com/maglev/engine/share/QuickShareText.kt · copy · partial-context-memory-match · 基线:54-79 · 旧译:57-82 · 上游:57-82 · 工作树:59-84 · 历史汉字行:57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82 · 扫描候选：57 "实验性功能"、58 "正在读取视频…"、59 "正在查找此页面上的视频…"、60 "正在读取播放列表…"、61 "仍在读取，部分网站需要多等一会儿。"、62 "读取完成后会立即下载。"、63 "正在准备视频下载功能…"、64 "更多选项"、65 "选择画质"、66 "读取此视频"、67 "这是视频页面链接"、68 "此视频属于播放列表"、69 "获取播放列表"、70 "选择视频"、71 "选择歌曲"、72 "在 Maglev 浏览器中打开"、73 "立即更新"、74 "正在添加到 Maglev"、75 "网站响应超时"、76 "Maglev 会再尝试一会儿，你也可以用内置浏览器打开。"（无精确词条）、77 "这是播放列表链接"、78 "选择要下载的视频。"、79 "请重试，或在 Maglev 浏览器中打开。"、80 "存储空间不足，无法下载此视频"、81 "已在传输列表中。"、82 "查看"
+- modules/maglev-engine/android/src/main/java/com/maglev/engine/share/QuickShareText.kt · copy · exact-context-memory-match · 基线:91-93 · 旧译:94-96 · 上游:94-96 · 工作树:96-98 · 历史汉字行:94, 95, 96 · 扫描候选：94 "Maglev 无法保存到下载文件夹"、95 "请在存储设置中重新选择文件夹。"、96 "存储设置"
+- modules/maglev-engine/android/src/main/java/com/maglev/engine/share/QuickShareText.kt · interpolation · partial-context-memory-match · 基线:114 · 旧译:117-120 · 上游:117 · 工作树:119 · 历史汉字行:117, 120 · 扫描候选：117 "此网站"、120 "登录 ${siteOr(site)} 后才能查看${if (post) \"此帖子\" else \"此视频\"}。"（无精确词条）
+- modules/maglev-engine/android/src/main/java/com/maglev/engine/share/QuickShareText.kt · interpolation · partial-context-memory-match · 基线:129-131 · 旧译:135-140 · 上游:132-134 · 工作树:134-136 · 历史汉字行:135, 137, 138, 139 · 扫描候选：135 "全部"
+- modules/maglev-engine/android/src/main/java/com/maglev/engine/share/QuickShareText.kt · interpolation · no-exact-context-memory-match · 基线:152 · 旧译:161-164 · 上游:159 · 工作树:161-164 · 历史汉字行:161, 163, 164 · 扫描候选：161 "将保存 $what · ${size ?: SIZE_UNKNOWN}"（无精确词条）、163 "${it}p 视频"（无精确词条）、163 "视频"（无精确词条）、163 "，${it}音轨"（无精确词条）、164 "下载 $size"（无精确词条）
+- modules/maglev-engine/android/src/main/java/com/maglev/engine/share/QuickShareText.kt · interpolation · partial-context-memory-match · 基线:157-159 · 旧译:169-170 · 上游:164-166 · 工作树:169-171 · 历史汉字行:169, 170 · 扫描候选：169 "播放列表 · $n 首歌曲"（无精确词条）、169 "播放列表 · $n 个视频"、170 "共 $total 项，显示前 $shown 项"（无精确词条）
+- modules/maglev-engine/android/src/main/java/com/maglev/engine/share/QuickShareText.kt · interpolation · no-exact-context-memory-match · 基线:161-162 · 旧译:172-173 · 上游:168-169 · 工作树:173-174 · 历史汉字行:172, 173 · 扫描候选：172 "$n 首歌曲"（无精确词条）、172 "$n 个视频"（无精确词条）、173 "有 $items 无法下载，可能已设为私密或被移除。"（无精确词条）
+- modules/maglev-engine/android/src/main/java/com/maglev/engine/share/QuickShareText.kt · structural-or-unscanned · partial-context-memory-match · 基线:172-196 · 旧译:183-207 · 上游:179-204 · 工作树:184-209 · 历史汉字行:183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207 · 扫描候选：183 "此处没有可读取的视频"（无精确词条）、184 "请通过 Maglev 浏览器保存此视频"、185 "Maglev 无法保存此视频"、186 "此视频受保护"、187 "此视频无法观看"、188 "需要你的账号"、189 "你的账号无法观看此视频"、190 "YouTube 已拦截"、191 "请求过多，请稍后再试"、192 "无痕浏览已开启"、193 "无法使用 Maglev 浏览器"、194 "不在你的 Cookies 文件中"、194 "需要登录账号"、195 "请重新导入 Cookie 文件"、196 "无法使用你的账号"、197 "此帖子没有视频"、198 "稍后再试 Snapchat"、199 "Maglev 无法保存此 Snapchat 内容"、200 "这是直播"、201 "此视频尚未开始"、202 "未连接网络"、203 "视频下载功能需要更新"、204 "这台设备无法读取 YouTube 视频"、205 "视频网站下载功能不可用"、206 "此播放列表没有可下载的视频"、207 "此地址位于本地网络"
+- modules/maglev-engine/android/src/main/java/com/maglev/engine/share/QuickShareText.kt · structural-or-unscanned · partial-context-memory-match · 基线:207-219 · 旧译:218-228 · 上游:215-231 · 工作树:220-236 · 历史汉字行:218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228 · 扫描候选：218 "这里没有 Maglev 可读取的视频。请在 Maglev 浏览器中打开页面查找视频。"、219 "此网站将视频拆成小片段传输。请在 Maglev 浏览器中打开并播放，再到“查找视频”中点按视频。"、220 "此网站提供的视频格式暂不支持保存。请在 Maglev 浏览器中打开，查找其他可下载版本。"（无精确词条）、221 "此视频受到网站保护，Maglev 无法保存。"、222 "视频可能是私有内容、已删除，或在你所在地区被屏蔽。"、223 "此网站仅向已登录用户显示视频。"（无精确词条）、224 "你的账号无法观看此视频。视频可能仅限会员观看或设为私有。"（无精确词条）、225 "即使使用你的账号，YouTube 仍拒绝播放此视频。重新登录也无济于事，请稍后再试。"（无精确词条）、226 "YouTube 限制了你的账号或网络连接，最长可能持续一小时，请稍后重试。"（无精确词条）、227 "请关闭无痕浏览后再使用账号。在此手机上，关闭无痕浏览也会退出 Maglev 浏览器中的所有网站账号。"（无精确词条）、228 "此手机上的 Maglev 浏览器无法共享登录状态。"（无精确词条）
+- modules/maglev-engine/android/src/main/java/com/maglev/engine/share/QuickShareText.kt · interpolation · partial-context-memory-match · 基线:221-236 · 旧译:230-245 · 上游:233-249 · 工作树:238-254 · 历史汉字行:230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245 · 扫描候选：230 "导入的 Cookie 文件没有 ${siteOr(site)} 的登录信息。"（无精确词条）、231 "Maglev 无法再打开你导入的 Cookie 文件。"（无精确词条）、232 "Maglev 暂时无法使用你的账号，请重试。"、233 "此帖子中没有视频。请在 Maglev 浏览器中打开查看。"、234 "暂时无法下载 Snapchat 内容。Maglev 会自动更新视频解析器，请稍后重试。"、235 "无法保存 Snapchat 故事和个人主页。"（无精确词条）、236 "直播结束后，Maglev 就能保存。"、237 "视频发布后再试。"（无精确词条）、238 "网站响应超时，请重试。"、239 "请连接互联网后重试。"、240 "视频网站支持仍是应用自带的旧版本，网站已拒绝访问。Maglev 会在连接 Wi-Fi 后自动更新，你也可以点按“立即更新”。"、241 "YouTube 需要的 Maglev 组件无法在此手机上运行，重新安装 Maglev 可能可以解决。"（无精确词条）、242 "当前版本无法使用视频网站功能。"（无精确词条）、243 "播放列表为空，或其中的视频均为私有或已删除。"、244 "Maglev 不会读取本地网络设备上的视频。"、245 "无法读取此帖子，请重试。"（无精确词条）、245 "网站暂时出错，请重试。"（无精确词条）
 - modules/maglev-engine/android/src/main/java/com/maglev/engine/storage/SafStorageManager.kt · interpolation · exact-context-memory-match · 基线:173 · 旧译:173 · 上游:589-609 · 工作树:589-609 · 历史汉字行:173 · 扫描候选：173 "找不到文件：$relativePath"
 - modules/maglev-engine/android/src/main/java/com/maglev/engine/storage/SafStorageManager.kt · interpolation · exact-context-memory-match · 基线:180 · 旧译:180 · 上游:616-621 · 工作树:616-621 · 历史汉字行:180 · 扫描候选：180 "无法创建文件夹：$seg"
 - modules/maglev-engine/android/src/main/java/com/maglev/engine/storage/SafStorageManager.kt · interpolation · exact-context-memory-match · 基线:285-288 · 旧译:285-288 · 上游:763-864 · 工作树:763-864 · 历史汉字行:285, 286, 288 · 扫描候选：285 "无法在所选文件夹中写入 $label。"、286 "$label 未复制完整，Maglev 将重试。"、288 "复制 $label 失败，请检查所选文件夹的访问权限后重试。"
@@ -773,6 +711,7 @@
 - modules/maglev-engine/android/src/main/java/com/maglev/engine/videosites/VideoNotices.kt · interpolation · no-exact-context-memory-match · 基线:243-244 · 旧译:243-244 · 上游:233-252 · 工作树:233-252 · 历史汉字行:243, 244 · 扫描候选：243 "${n.notAdded} 项无法下载。"（无精确词条）、244 "已添加 ${n.added}/${n.total} 项。$couldnt"（无精确词条）
 - modules/maglev-engine/android/src/main/java/com/maglev/engine/videosites/VideoSites.kt · copy · exact-context-memory-match · 基线:1241-1244 · 旧译:1241-1244 · 上游:1283-1287 · 工作树:1283-1287 · 历史汉字行:1241, 1242, 1243, 1244 · 扫描候选：1241 "这里没有 Maglev 可读取的视频。请在 Maglev 浏览器中打开页面查找视频。"、1242 "此帖子中没有视频。请在 Maglev 浏览器中打开查看。"、1243 "此视频受到网站保护，Maglev 无法保存。"、1244 "YouTube 限制了你的账号或网络连接，最长可能持续一小时，请稍后重试。"
 - modules/maglev-engine/android/src/main/java/com/maglev/engine/videosites/VideoSites.kt · copy · exact-context-memory-match · 基线:1246-1247 · 旧译:1246-1247 · 上游:1289-1291 · 工作树:1289-1291 · 历史汉字行:1246, 1247 · 扫描候选：1246 "视频可能是私有内容、已删除，或在你所在地区被屏蔽。"、1247 "视频发布后再试。"
+- utils/backup/format.ts · interpolation · no-exact-context-memory-match · 基线:296-305 · 旧译:296-303 · 上游:297-306 · 工作树:297-304 · 历史汉字行:296, 297, 298, 299, 300, 301, 302, 303
 - utils/blocks/reasons.ts · structural-or-unscanned · exact-context-memory-match · 基线:71 · 旧译:71 · 上游:68 · 工作树:68 · 历史汉字行:71 · 扫描候选：71 "仅 Wi-Fi"
 - utils/blocks/reasons.ts · interpolation · partial-context-memory-match · 基线:79-81 · 旧译:79-81 · 上游:76-78 · 工作树:76-78 · 历史汉字行:79, 80, 81 · 扫描候选：81 "低电量暂停"
 - utils/blocks/reasons.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:87 · 旧译:87 · 上游:84 · 工作树:84 · 历史汉字行:87
@@ -791,24 +730,57 @@
 - utils/blocks/reasons.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:132 · 旧译:132 · 上游:129 · 工作树:129 · 历史汉字行:132
 - utils/blocks/reasons.ts · structural-or-unscanned · exact-context-memory-match · 基线:134 · 旧译:134 · 上游:131 · 工作树:131 · 历史汉字行:134 · 扫描候选：134 "存储"
 - utils/blocks/reasons.ts · structural-or-unscanned · exact-context-memory-match · 基线:136 · 旧译:136 · 上游:133 · 工作树:133 · 历史汉字行:136 · 扫描候选：136 "不再等待节点"
+- utils/browser/hardening.ts · interpolation · no-exact-context-memory-match · 基线:143 · 旧译:143 · 上游:148 · 工作树:148 · 历史汉字行:143
+- utils/downloadCopy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:49-56 · 旧译:49-56 · 上游:49-56 · 工作树:49-56 · 历史汉字行:49, 50, 51, 52, 53, 54, 55, 56
+- utils/downloadCopy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:58-59 · 旧译:58-59 · 上游:58-59 · 工作树:58-59 · 历史汉字行:58, 59
+- utils/downloadCopy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:61-66 · 旧译:61-66 · 上游:61-66 · 工作树:61-66 · 历史汉字行:61, 62, 63, 64, 65, 66
+- utils/downloadCopy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:68-69 · 旧译:68-69 · 上游:68-69 · 工作树:68-69 · 历史汉字行:68, 69
+- utils/downloadCopy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:71 · 旧译:71 · 上游:71 · 工作树:71 · 历史汉字行:71
+- utils/downloadCopy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:73 · 旧译:73 · 上游:73 · 工作树:73 · 历史汉字行:73
+- utils/downloadCopy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:75-77 · 旧译:75-77 · 上游:75-77 · 工作树:75-77 · 历史汉字行:75, 76, 77
+- utils/downloadCopy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:79-81 · 旧译:79-80 · 上游:79-81 · 工作树:79-81 · 历史汉字行:79, 80
+- utils/downloadCopy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:83 · 旧译:82 · 上游:83 · 工作树:83 · 历史汉字行:82
+- utils/downloadCopy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:86-87 · 旧译:85-86 · 上游:86-87 · 工作树:86-87 · 历史汉字行:85, 86
+- utils/downloadCopy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:90 · 旧译:89 · 上游:90 · 工作树:90 · 历史汉字行:89
+- utils/downloadCopy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:92 · 旧译:91 · 上游:92 · 工作树:92 · 历史汉字行:91
 - utils/downloadCopy.ts · interpolation · no-exact-context-memory-match · 基线:316 · 旧译:315 · 上游:316 · 工作树:316 · 历史汉字行:315
-- utils/downloadCopy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:333 · 旧译:332 · 上游:333-335 · 工作树:333-335 · 历史汉字行:332
 - utils/downloadCopy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:360 · 旧译:359 · 上游:362-365 · 工作树:362-365 · 历史汉字行:359
+- utils/downloadCopy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:365-366 · 旧译:364-365 · 上游:370-371 · 工作树:370-371 · 历史汉字行:364, 365
 - utils/downloadCopy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:after 402 · 旧译:402-414 · 上游:after 407 · 工作树:after 407 · 历史汉字行:404, 405, 406, 407, 408, 409, 410, 411, 412
+- utils/downloadCopy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:405 · 旧译:417 · 上游:410 · 工作树:410 · 历史汉字行:417
+- utils/downloadCopy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:407 · 旧译:419 · 上游:412 · 工作树:412 · 历史汉字行:419
+- utils/downloadCopy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:409 · 旧译:421 · 上游:414 · 工作树:414 · 历史汉字行:421
+- utils/downloadCopy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:411 · 旧译:423 · 上游:416 · 工作树:416 · 历史汉字行:423
 - utils/downloadCopy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:after 429 · 旧译:442-453 · 上游:after 434 · 工作树:after 434 · 历史汉字行:443, 445, 448, 449, 450, 451, 452
+- utils/downloadCopy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:431 · 旧译:455 · 上游:436 · 工作树:436 · 历史汉字行:455
+- utils/downloadCopy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:569-571 · 旧译:593-597 · 上游:589-591 · 工作树:589-591 · 历史汉字行:593, 594, 595, 597
+- utils/downloadCopy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:597-598 · 旧译:623-624 · 上游:617-618 · 工作树:617-618 · 历史汉字行:623, 624
 - utils/downloadCopy.ts · copy · exact-context-memory-match · 基线:612-614 · 旧译:638-640 · 上游:632-634 · 工作树:632-634 · 历史汉字行:638, 639, 640 · 扫描候选：638 "这是网页，不是文件。打开页面用它自己的下载按钮。"、639 "此站点要求登录。在站点登录，再使用它的下载按钮。"、640 "网站拒绝了此链接。请在 Maglev 浏览器中打开网页并从那里开始下载。"
+- utils/downloadCopy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:622 · 旧译:648-658 · 上游:642 · 工作树:642 · 历史汉字行:651, 653, 655, 657, 658
+- utils/downloadCopy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:664 · 旧译:700 · 上游:684 · 工作树:684 · 历史汉字行:700
+- utils/downloadCopy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:666 · 旧译:702 · 上游:686 · 工作树:686 · 历史汉字行:702
+- utils/downloadCopy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:668 · 旧译:704 · 上游:688 · 工作树:688 · 历史汉字行:704
 - utils/downloadCopy.ts · structural-or-unscanned · partial-context-memory-match · 基线:675-677 · 旧译:711-713 · 上游:695-698 · 工作树:695-698 · 历史汉字行:711, 712, 713 · 扫描候选：711 "需要登录"、712 "站点拒绝"、713 "链接已失效"、713 "服务器已不再接受此链接。"（无精确词条）
 - utils/downloadCopy.ts · copy · exact-context-memory-match · 基线:701-704 · 旧译:737-740 · 上游:722-725 · 工作树:722-725 · 历史汉字行:737, 738, 739, 740 · 扫描候选：737 "尚未开始的原因"、738 "停止原因"、739 "Maglev 知道谁有它，正在连接它们。热门种子通常一分钟内开始。"、740 "暂未找到分享者。Maglev 会继续询问追踪器与其他节点。"
 - utils/downloadCopy.ts · interpolation · no-exact-context-memory-match · 基线:707 · 旧译:743 · 上游:728 · 工作树:728 · 历史汉字行:743 · 扫描候选：743 "Maglev 找到了 ${found.toLocaleString('zh-CN')} 个节点，但还没有节点响应。许多节点位于无法接受外部连接的家庭或移动网络中。Maglev 会继续尝试其他节点。"（无精确词条）
 - utils/downloadCopy.ts · interpolation · partial-context-memory-match · 基线:710-712 · 旧译:746-748 · 上游:731-733 · 工作树:731-733 · 历史汉字行:746, 747, 748 · 扫描候选：746 "已连接 ${n.toLocaleString('zh-CN')} 个节点，正在等待数据。新连接通常需要等待一会儿。"（无精确词条）、747 "${quiet} 没有数据。它原有的节点停止了传输。Maglev 继续寻找。"、748 "无人分享超过 ${limit} 后停止等待。"
 - utils/downloadCopy.ts · copy · exact-context-memory-match · 基线:714-715 · 旧译:750-751 · 上游:735-736 · 工作树:735-736 · 历史汉字行:750, 751 · 扫描候选：750 "Maglev 需要从拥有此种子的节点获取文件列表。"、751 " 暂未找到分享者。"
 - utils/downloadCopy.ts · interpolation · partial-context-memory-match · 基线:717-723 · 旧译:753-759 · 上游:738-744 · 工作树:738-744 · 历史汉字行:753, 754, 755, 756, 757, 758, 759 · 扫描候选：753 "正在尝试连接网络返回的 ${n.toLocaleString('zh-CN')} 个地址。"（无精确词条）、754 "再次询问追踪器"、755 "已询问 · ${secs} 秒后重试"、756 "等待 ${host} 发送文件。"、757 "${host} 停止了传输。Maglev 会自动重试。"、758 "，无人传输"、759 "已发现节点"、759 "已发现地址"、759 "已连接"、759 "追踪器已响应"、759 "尝试中"、759 "最后收到数据"、759 "服务器"
+- utils/downloadOptions.ts · interpolation · no-exact-context-memory-match · 基线:121 · 旧译:121 · 上游:121 · 工作树:121 · 历史汉字行:121
+- utils/downloadOptions.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:123-124 · 旧译:123-124 · 上游:123-124 · 工作树:123-124 · 历史汉字行:123, 124
+- utils/downloadOptions.ts · interpolation · no-exact-context-memory-match · 基线:126-128 · 旧译:126-128 · 上游:126-128 · 工作树:126-128 · 历史汉字行:126, 127, 128
+- utils/downloadOptions.ts · interpolation · no-exact-context-memory-match · 基线:134 · 旧译:134 · 上游:134 · 工作树:134-135 · 历史汉字行:134
 - utils/downloadOptions.ts · interpolation · exact-context-memory-match · 基线:171-194 · 旧译:171-194 · 上游:171-196 · 工作树:171-196 · 历史汉字行:171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194 · 扫描候选：171 "从 ${host} 读取此视频"、172 "选择字幕语言，或关闭“保存字幕”。"、173 "已更新。再次点按“下载”。"、174 "视频"、175 "音频"、176 "下载内容"、177 "保存为"、178 "音轨"、179 "音轨语言"、180 "音质"、181 "音频格式"、182 "字幕"、183 "保存字幕"、184 "字幕将作为单独文件保存在视频旁边。"、185 "语言"、186 "字幕语言"、187 "每种语言的字幕都会单独保存。"、188 "自动生成"、189 "由网站生成，可能有误。"、190 "完成"、191 "保存位置"、192 "下载"、193 "重试"、194 "关闭"
+- utils/search/aggregate.ts · interpolation · no-exact-context-memory-match · 基线:237 · 旧译:237 · 上游:245 · 工作树:245 · 历史汉字行:237
 - utils/search/aggregate.ts · interpolation · partial-context-memory-match · 基线:446-448 · 旧译:446-454 · 上游:458-460 · 工作树:458-460 · 历史汉字行:446, 447, 450, 452, 453 · 扫描候选：446 "连接正常，测试搜索返回 ${count} 个结果。"（无精确词条）、447 "可连接。测试搜索没有结果。"
+- utils/search/browse.ts · interpolation · no-exact-context-memory-match · 基线:265 · 旧译:265 · 上游:267 · 工作树:267 · 历史汉字行:265
 - utils/search/providers/btsow.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:46 · 旧译:46 · 上游:46 · 工作树:46 · 历史汉字行:46
 - utils/search/providers/filemood.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:51 · 旧译:51 · 上游:51 · 工作树:51 · 历史汉字行:51
 - utils/search/providers/torrentkitty.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:51 · 旧译:51 · 上游:51 · 工作树:51 · 历史汉字行:51
 - utils/search/providers/zeromagnet.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:62 · 旧译:62 · 上游:62 · 工作树:62 · 历史汉字行:62
+- utils/stats/insights.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:355-356 · 旧译:355-356 · 上游:355-356 · 工作树:355 · 历史汉字行:355, 356
+- utils/stats/insights.ts · interpolation · no-exact-context-memory-match · 基线:361 · 旧译:361 · 上游:361 · 工作树:360 · 历史汉字行:361
+- utils/stats/insights.ts · interpolation · no-exact-context-memory-match · 基线:369 · 旧译:369 · 上游:369 · 工作树:368 · 历史汉字行:369
 - utils/subtitles/copy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:13-15 · 旧译:13-15 · 上游:13-15 · 工作树:13-15 · 历史汉字行:13, 14, 15
 - utils/subtitles/copy.ts · structural-or-unscanned · no-exact-context-memory-match · 基线:17-18 · 旧译:17-18 · 上游:17-18 · 工作树:17-18 · 历史汉字行:17, 18
 - utils/subtitles/copy.ts · structural-or-unscanned · partial-context-memory-match · 基线:34-39 · 旧译:34-39 · 上游:34-39 · 工作树:34-39 · 历史汉字行:34, 35, 36, 37, 38, 39 · 扫描候选：34 "搜索名称"、39 "清空名称"

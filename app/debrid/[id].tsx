@@ -286,7 +286,7 @@ export default function DebridScreen() {
               tone={bar.tone}
               flow={job.phase === 'downloading' && totals.downBps > 0 ? 'debrid' : null}
               barLabel="传输进度"
-              accessibilityLabel={`${status.lead}, ${bar.indeterminate ? 'in progress' : `${pct} percent`}`}
+              accessibilityLabel={`${status.lead}，${bar.indeterminate ? '进行中' : `${pct}%`}`}
             />
 
             {job.phase === 'ask' ? (

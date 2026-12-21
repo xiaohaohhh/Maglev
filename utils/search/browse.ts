@@ -264,7 +264,7 @@ async function runSource(
     results,
   });
   const left = pausedFor(src.id);
-  if (left > 0) return finish('error', [], `Paused after repeated failures. Retrying in ${Math.ceil(left / 60000)} min.`);
+  if (left > 0) return finish('error', [], `多次失败后已暂停。${Math.ceil(left / 60000)} 分钟后重试。`);
 
   const waitMs = (opts.waitSeconds ?? 8) * 1000;
   const controller = new AbortController();

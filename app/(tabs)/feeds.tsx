@@ -359,7 +359,7 @@ export default function FeedsScreen() {
     <Screen title="订阅" edges={EDGES_NO_BOTTOM}>
       <View style={styles.sub}>
         <Text style={styles.subText} accessibilityLiveRegion="polite">
-          {`${feeds.length} ${feeds.length === 1 ? 'feed' : 'feeds'} · ${newCount} new`}
+          {`${feeds.length} 个订阅源 · ${newCount} 条新内容`}
         </Text>
         <Button label="新建订阅源" icon="plus" onPress={() => setSheetOpen(true)} />
       </View>

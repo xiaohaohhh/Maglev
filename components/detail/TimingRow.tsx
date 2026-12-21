@@ -42,7 +42,7 @@ export function TimingRow({ timing, onOpen }: { timing: TimingInput; onOpen?: ()
     </>
   );
   const cells = stack ? <View style={s.cellsStacked}>{cellItems}</View> : cellItems;
-  const label = `Timing: ${v.tookLabel.toLowerCase()} ${v.took ?? 'unknown'}, average download ${v.avg ?? 'unknown'}`;
+  const label = `用时：${v.tookLabel} ${v.took ?? '未知'}，平均下载速度 ${v.avg ?? '未知'}`;
   if (!v.known) {
     return (
       <View style={[s.row, s.box]} accessible accessibilityLabel={label}>

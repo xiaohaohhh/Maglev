@@ -60,7 +60,7 @@ export function RemoveFilesSheet({ visible, count, bytes, busy, error, onClose, 
     <Sheet visible={visible} onClose={onClose} title={`移除 ${count} 个文件？`}>
       {error ? <Banner tone="danger" title={banners.detail.removeFailed.title} body={error} /> : null}
       <Text style={styles.hint}>
-        {`Deletes ${formatBytes(bytes)} from your phone and stops downloading ${count === 1 ? 'it' : 'them'}. Other files keep going.`}
+        {`将从手机中删除 ${formatBytes(bytes)} 的数据，并停止下载所选文件。其他文件将继续下载。`}
       </Text>
       <View style={styles.stack}>
         <ButtonPair>
@@ -201,7 +201,7 @@ export function FileActionsSheet({ id, file, torrentState, pausedBy, onResume, o
       ? 'Wait for the move to finish'
       : readiness?.ready
         ? 'Ready to play'
-        : `Starting may pause to buffer (${readiness?.percent ?? 0}% ready)`;
+        : `开始播放后可能暂停缓冲（已就绪 ${readiness?.percent ?? 0}%）`;
 
   return (
     <Sheet visible={!!file} onClose={onClose} title={file ? fileName(file.path) : '文件'}>

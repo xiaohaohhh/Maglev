@@ -13,7 +13,7 @@ const countTyping = (title: string) => ({
   subtitle: `请输入 1 到 ${COUNT_MAX} 之间的数字。`,
   toText: String,
   parse: (raw: string) => parseIntIn(raw, 1, COUNT_MAX),
-  error: `Enter a whole number from 1 to ${COUNT_MAX}.`,
+  error: `请输入 1 到 ${COUNT_MAX} 之间的整数。`,
 });
 
 const RATIOS: { value: SeedingRatioLimit; label: string }[] = [

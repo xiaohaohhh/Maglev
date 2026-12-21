@@ -59,7 +59,7 @@ export function RuleSheet({ visible, rule, isNew, onClose, onSave, onDelete }: R
   const note = isAllDay(draft)
     ? 'Start and end are the same, so this runs all day.'
     : isOvernight(draft)
-      ? `Runs overnight, from ${draft.start} until ${draft.end} the next morning. Days mean the day it starts.`
+      ? `跨夜生效：从 ${draft.start} 持续到次日 ${draft.end}。所选日期按开始时间计算。`
       : null;
 
   return (

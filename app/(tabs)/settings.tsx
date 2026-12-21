@@ -221,7 +221,7 @@ export default function SettingsIndex() {
       : `↓ ${formatLimit(b.downloadLimitBytesPerSec)} · ↑ ${formatLimit(b.uploadLimitBytesPerSec)}`;
   const power =
     p.batteryCutoffThreshold > 0
-      ? `Pause below ${p.batteryCutoffThreshold}%`
+      ? `电量低于 ${p.batteryCutoffThreshold}% 时暂停`
       : p.downloadOnlyWhileCharging
         ? 'Charging only'
         : 'Off';
@@ -255,7 +255,7 @@ export default function SettingsIndex() {
     value:
       browserPrefs.videoType === 'audio'
         ? `Audio · ${audioCopy.qualities[browserPrefs.audioQuality]} · ${audioCopy.formats[browserPrefs.audioFormat]}`
-        : `Video · ${browserPrefs.streamQuality === 'ask' ? 'Ask for quality' : `${browserPrefs.streamQuality}p`}`,
+        : `视频 · ${browserPrefs.streamQuality === 'ask' ? '每次询问画质' : `${browserPrefs.streamQuality}p`}`,
     route: 'video-sites',
   };
   const scheduleRow: RowSpec = { icon: 'schedule', title: '计划任务', value: scheduling, route: 'scheduling' };

@@ -294,16 +294,14 @@ export function previewCounts(b: Backup): BackupPreview {
 /** "This backup has 12 torrents, 3 downloads, your settings and 28 search sources." */
 export function previewSentence(p: BackupPreview): string {
   const parts: string[] = [];
-  const n = (count: number, one: string, many: string) => `${count} ${count === 1 ? one : many}`;
-  if (p.torrents) parts.push(n(p.torrents, 'torrent', 'torrents'));
-  if (p.downloads) parts.push(n(p.downloads, 'download', 'downloads'));
-  if (p.hasSettings) parts.push('your settings');
-  if (p.searchSources) parts.push(n(p.searchSources, 'search source', 'search sources'));
-  if (p.feeds) parts.push(n(p.feeds, 'feed', 'feeds'));
-  if (p.bookmarks) parts.push(n(p.bookmarks, 'bookmark', 'bookmarks'));
-  if (parts.length === 0) return 'This backup is empty.';
-  const last = parts.pop() as string;
-  return `This backup has ${parts.length ? `${parts.join(', ')} and ${last}` : last}.`;
+  if (p.torrents) parts.push(`${p.torrents} 个种子`);
+  if (p.downloads) parts.push(`${p.downloads} 项下载`);
+  if (p.hasSettings) parts.push('你的设置');
+  if (p.searchSources) parts.push(`${p.searchSources} 个搜索来源`);
+  if (p.feeds) parts.push(`${p.feeds} 个订阅`);
+  if (p.bookmarks) parts.push(`${p.bookmarks} 个书签`);
+  if (parts.length === 0) return '此备份为空。';
+  return `此备份包含${parts.join('、')}。`;
 }
 
 

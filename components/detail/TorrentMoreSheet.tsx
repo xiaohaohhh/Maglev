@@ -127,7 +127,7 @@ export function FixProblemsSheet({ visible, onClose, state, retryInSecs, onReche
   const canReannounce = state === 'DOWNLOADING' || state === 'SEEDING';
   const waiting = canReannounce && retryInSecs > 0;
   const peersSubtitle = waiting
-    ? `Try again in ${retryInSecs} s`
+    ? `${retryInSecs} 秒后重试`
     : canReannounce
       ? 'Asks trackers again now'
       : 'Available while downloading or seeding';

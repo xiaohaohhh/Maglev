@@ -196,7 +196,7 @@ function TransferCardImpl({
   // The height follows the icon alone, so a card does not jump when its button goes or a selection starts.
   const tall = !!subtitle && !!onSubtitles;
   const heights = useMemo(() => cardMinHeights(nameLines, tall), [nameLines, tall]);
-  const a11yLabel = `${t.name}, ${status.text}, ${pct.toFixed(0)} percent${selectionMode && selected ? ", selected" : ""}`;
+  const a11yLabel = `${t.name}，${status.text}，${pct.toFixed(0)}%${selectionMode && selected ? '，已选中' : ''}`;
 
   const card = (
     <View style={[styles.card, { minHeight: heights.card }, selected && styles.cardSelected]}>

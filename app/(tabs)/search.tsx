@@ -53,7 +53,6 @@ const PREFETCH_SETTLED_MS = 300;
 
 const keyOfResult = (r: MergedResult) => r.infoHash;
 
-const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 const announce = (text: string) => AccessibilityInfo.announceForAccessibility(text);
 /** Moves screen reader focus to a view after a beat, once the view it replaces has gone. */
 function focusView(node: unknown, delay = 100) {
@@ -188,7 +187,7 @@ export default function SearchScreen() {
     const debounce = setTimeout(() => {
       if (spoken.current.start !== mine) {
         spoken.current.start = mine;
-        announce(`Searching ${plural(eligible.length, 'source', 'sources')}`);
+        announce(`正在搜索 ${eligible.length} 个来源`);
       }
       const current = getSearchPrefs();
       loadExtraProviders(current.torznab).then((extraProviders) =>
@@ -507,8 +506,8 @@ export default function SearchScreen() {
   }, [challenged]);
   const needsCheckOn = prefs.needsCheck.filter((id) => prefs.enabled.includes(id)).length > 0;
 
-  const fixLine = `${plural(challenged.length, 'source needs', 'sources need')} a quick check. They'll add more results.`;
-  const fixTitleText = challenged.length === 1 ? '1 source needs a quick check' : `${challenged.length} sources need a quick check`;
+  const fixTitleText = `${challenged.length} 个来源需要验证`;
+  const fixLine = `${fixTitleText}。验证后可获得更多结果。`;
   const dismissFix = useCallback(() => {
     updatePrefs({ fixHintDismissedAt: Date.now() });
     announce('Hidden for a day');
@@ -587,11 +586,11 @@ export default function SearchScreen() {
     if (searching || trimmed.length < MIN_QUERY || failed || (!update && !stopped)) return;
     if (spoken.current.end === reqId.current) return;
     spoken.current.end = reqId.current;
-    announce(shown.length === 0 ? 'No results' : plural(shown.length, 'result', 'results'));
+    announce(shown.length === 0 ? '没有结果' : `找到 ${shown.length} 条结果`);
   }, [searching, trimmed, failed, update, stopped, shown.length]);
   const showRecents = focused && idle && recents.length > 0;
   useEffect(() => {
-    if (showRecents) announce(`Recent searches, ${recents.length}`);
+    if (showRecents) announce(`最近搜索，${recents.length} 条`);
     // Said when the list opens, not on each change.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [showRecents]);
@@ -723,7 +722,7 @@ export default function SearchScreen() {
             <View style={styles.summaryRow}>
               {/* At large text the counts ask for a real width, so Watch and Sort move to their own row and the counts stay whole. */}
               <View style={[styles.summaryText, fontScale > 1.15 && { flexBasis: 110 * fontScale }]}>
-                <Text style={styles.count} numberOfLines={1}>{`${stopped ? 'Stopped · ' : ''}${shown.length} ${shown.length === 1 ? 'result' : 'results'}`}</Text>
+                <Text style={styles.count} numberOfLines={1}>{`${stopped ? '已停止 · ' : ''}${shown.length} 条结果`}</Text>
                 {srcLine ? (
                   <View style={styles.noteRow}>
                     <PressableScale

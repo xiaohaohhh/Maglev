@@ -115,24 +115,24 @@ export function youllGet(p: {
   const parts: string[] = [];
   if (p.mode === 'audio' && p.audio) {
     const { format, rate, container } = p.audio;
-    parts.push(format === 'original' ? `Original audio${container ? ` (${container})` : ''}` : `${AUDIO_FORMAT_NAME[format]} audio`);
+    parts.push(format === 'original' ? `原始音频${container ? `（${container}）` : ''}` : `${AUDIO_FORMAT_NAME[format]} 音频`);
     if (rate) parts.push(rate);
   } else if (p.mode === 'audio' && p.mp3) {
-    parts.push('MP3 audio', `${p.mp3 === 'small' ? 'Small' : 'Normal'} quality`);
+    parts.push('MP3 音频', p.mp3 === 'small' ? '较小体积' : '标准音质');
   } else if (p.mode === 'audio') {
-    parts.push('M4A audio');
-    if (p.soundQuality) parts.push(`${p.soundQuality === 'small' ? 'Small' : 'Normal'} quality`);
+    parts.push('M4A 音频');
+    if (p.soundQuality) parts.push(p.soundQuality === 'small' ? '较小体积' : '标准音质');
   } else {
-    parts.push(p.picked.height ? `${p.picked.height}p${p.picked.hdr ? ' HDR' : ''} video` : 'Video');
-    if (p.soundLanguage) parts.push(`${p.soundLanguage} sound`);
-    if (p.subtitleCount > 0) parts.push(`${p.subtitleCount} ${p.subtitleCount === 1 ? 'subtitle' : 'subtitles'}`);
+    parts.push(p.picked.height ? `${p.picked.height}p${p.picked.hdr ? ' HDR' : ''} 视频` : '视频');
+    if (p.soundLanguage) parts.push(`${p.soundLanguage}音轨`);
+    if (p.subtitleCount > 0) parts.push(`${p.subtitleCount} 条字幕`);
   }
   const est = p.picked.estBytes;
   // M4A taken out of a video: the number is what is downloaded, the m4a that comes out is smaller.
   const converted = p.audio ? p.audio.format === 'mp3' || p.audio.format === 'opus' : !!p.mp3;
   const takenOut = p.mode === 'audio' && !converted && p.picked.extractAudio === true;
-  const size = !est ? 'size unknown' : takenOut ? `downloads ${sizeLabel(est, false)}` : sizeLabel(est, p.picked.sizeExact);
-  return `${parts.join(', ')} · ${size}`;
+  const size = !est ? '大小未知' : takenOut ? `下载量 ${sizeLabel(est, false)}` : sizeLabel(est, p.picked.sizeExact);
+  return `${parts.join('、')} · ${size}`;
 }
 
 const AUDIO_FORMAT_NAME: Record<AudioFormatPref, string> = { best: 'Best', original: 'Original', opus: 'Opus', m4a: 'M4A', mp3: 'MP3' };

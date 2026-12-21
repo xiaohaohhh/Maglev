@@ -352,7 +352,7 @@ export const empty = {
  */
 /** Torrent page, Trackers tab: the count beside Add tracker, over the list. */
 export const trackerListCopy = {
-  count: (n: number) => (n === 1 ? '1 tracker' : `${n} trackers`),
+  count: (n: number) => `${n} 个追踪器`,
 } as const;
 
 export const addTorrentFilterCopy = {
@@ -2597,13 +2597,13 @@ export const copiedCopy = {
 
 /** The line under the Add a link field: what Maglev recognised, before the person taps anything. */
 export const recognisedCopy = {
-  line: (what: string) => `Recognized: ${what}`,
+  line: (what: string) => `已识别：${what}`,
   /** A video page: "YouTube video". Posts and songs are named by the site's own word. */
   video: (site: string) => `${site} 视频`,
   post: (site: string) => `${site} 帖子`,
   song: (site: string) => `${site} 歌曲`,
   /** A cloud share link Maglev downloads as a file: "Google Drive file", "MediaFire folder". */
-  share: (site: string, folder: boolean) => `${site} ${folder ? 'folder' : 'file'}`,
+  share: (site: string, folder: boolean) => `${site} ${folder ? '文件夹' : '文件'}`,
   songs: (site: string) => `${site} 专辑或播放列表`,
   /** A music site's artist page, which lists the artist's songs. */
   artist: (site: string) => `${site} 艺术家`,
@@ -2653,7 +2653,7 @@ export const existingFile = {
     sound: 'Sound',
     whole: 'Downloaded',
     /** A stream track counts whole parts, not bytes. */
-    parts: (done: number, total: number) => `${done} of ${total} ${total === 1 ? 'part' : 'parts'}`,
+    parts: (done: number, total: number) => `${done} / ${total} 个分段`,
     details: 'Maglev saved this part earlier. Start over deletes it and downloads again.',
     // Another downloader's shorter file of the same name: Continue takes it over once the folder is allowed.
     detailsOther: 'Another app saved it. Android will ask you to open this folder for Maglev. Start over saves a copy under a new name.',

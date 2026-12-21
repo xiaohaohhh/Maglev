@@ -22155,6 +22155,15 @@
     "risk": "normal",
     "placeholders": []
   },
+  "components/detail/sheets.tsx::remove-data::Deletes ${formatBytes(bytes)} from your phone and stops downloading ${count === 1 ? 'it' : 'them'}. Other files keep going.": {
+    "zh": "将从手机中删除 ${formatBytes(bytes)} 的数据，并停止下载所选文件。其他文件将继续下载。",
+    "status": "draft",
+    "risk": "high_risk",
+    "placeholders": [
+      "${formatBytes(bytes)}"
+    ],
+    "sourceOnly": true
+  },
   "components/detail/torrentLabels.ts::/FunctionDeclaration:moveFailure[0]/Block[0]/SwitchStatement[0]/CaseBlock[0]/CaseClause%3APERMISSION[0]/ReturnStatement[0]/ObjectLiteralExpression[0]/PropertyAssignment:text[0]/StringLiteral[0]/copy-field::Maglev can't write to that folder. Pick another one.": {
     "zh": "Maglev 无法写入此文件夹，请选择其他文件夹。",
     "status": "approved",
@@ -26651,6 +26660,34 @@
     "status": "approved",
     "risk": "high_risk",
     "placeholders": []
+  },
+  "utils/downloadCopy.ts::lan-allow::If it's your own server, allow this device. Only do this for devices you trust.": {
+    "zh": "如果这是你自己的服务器，可以允许访问此设备。仅对你信任的设备执行此操作。",
+    "status": "draft",
+    "risk": "high_risk",
+    "placeholders": [],
+    "sourceOnly": true
+  },
+  "utils/downloadCopy.ts::lan-device::This address points to a device on your network.": {
+    "zh": "此地址指向你所在网络内的设备。",
+    "status": "draft",
+    "risk": "high_risk",
+    "placeholders": [],
+    "sourceOnly": true
+  },
+  "utils/downloadCopy.ts::local-blocked::A redirect tried to send Maglev to a device on your network, so it stopped.": {
+    "zh": "跳转试图让 Maglev 访问你所在网络内的设备，Maglev 已停止访问。",
+    "status": "draft",
+    "risk": "high_risk",
+    "placeholders": [],
+    "sourceOnly": true
+  },
+  "utils/downloadCopy.ts::wifi-once::Just this one. Wi-Fi only stays on.": {
+    "zh": "仅对此下载生效。「仅 Wi-Fi」设置仍会开启。",
+    "status": "draft",
+    "risk": "high_risk",
+    "placeholders": [],
+    "sourceOnly": true
   },
   "utils/downloadOptions.ts::/FirstStatement[4]/VariableDeclarationList[0]/VariableDeclaration:OPTIONS_COPY[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:audioFormat[0]/StringLiteral[0]/copy-object::Format": {
     "zh": "音频格式",

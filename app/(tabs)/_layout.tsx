@@ -64,7 +64,7 @@ function TabButton({
   const hasGlyph = icon in TAB_GLYPHS;
   const badgeText = badgeLabel(badge ?? 0);
   // The library sets aria-label from tabBarAccessibilityLabel; add the count for screen readers.
-  const a11yLabel = badgeText ? `${rest['aria-label'] ?? title}, ${badge} new` : dot ? `${rest['aria-label'] ?? title}, new reply` : rest['aria-label'];
+  const a11yLabel = badgeText ? `${rest['aria-label'] ?? title}，${badge} 条新内容` : dot ? `${rest['aria-label'] ?? title}，有新回复` : rest['aria-label'];
 
   const focus = useRef(new Animated.Value(focused ? 1 : 0)).current;
   const sink = useRef(new Animated.Value(0)).current;

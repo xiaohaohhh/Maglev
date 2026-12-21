@@ -42,7 +42,7 @@ export function SortSheet({ visible, sort, onChange, onClose, returnFocusRef, fi
         />
       ))}
       {finishedCount > 0 && onClearFinished ? (
-        <ListRow title="清除已完成" value={`${finishedCount} done`} icon="trash" onPress={onClearFinished} />
+        <ListRow title="清除已完成" value={`${finishedCount} 项已完成`} icon="trash" onPress={onClearFinished} />
       ) : null}
     </Sheet>
   );

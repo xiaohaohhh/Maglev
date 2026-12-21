@@ -242,7 +242,7 @@ async function runProvider(a: RunArgs): Promise<RunOutcome> {
   });
 
   const left = pausedFor(p.id);
-  if (left > 0) return finish('error', [], `Paused after repeated failures. Retrying in ${Math.ceil(left / 60000)} min.`);
+  if (left > 0) return finish('error', [], `多次失败后已暂停。${Math.ceil(left / 60000)} 分钟后重试。`);
 
   const controller = new AbortController();
   let timedOut = false;
@@ -455,7 +455,7 @@ export async function testProvider(
     cancel: opts.signal,
   });
   const { state, count, ms, message } = out.status;
-  if (state === 'done') return { ok: true, ms, count, message: `Working. ${count} result${count === 1 ? '' : 's'}.` };
+  if (state === 'done') return { ok: true, ms, count, message: `连接正常，测试搜索返回 ${count} 条结果。` };
   if (state === 'empty') return { ok: true, ms, count: 0, message: '可连接。测试搜索没有结果。' };
   return { ok: false, ms, count: 0, message: message ?? '失败' };
 }

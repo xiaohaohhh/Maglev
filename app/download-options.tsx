@@ -813,7 +813,7 @@ function DownloadOptions({ url, holder, since, handoff, ticketSite, account, fre
       ? photoCopy.youllGetOne(photos[0].width, photos[0].height)
       : all ? photoCopy.youllGetItems(photoPicks.length, videoPicks.length) : photoCopy.youllGetSome(photoPicks.length);
     const counted = [
-      `${photos.length} ${photos.length === 1 ? 'photo' : 'photos'}`,
+      `${photos.length} 张照片`,
       videoItems.length > 0 ? `${videoItems.length} 个视频` : null,
     ];
     const meta = [siteName, single ? null : counted.filter(Boolean).join(', ')].filter(Boolean).join(' · ');
