@@ -9,7 +9,7 @@ function check(name, cond) {
   if (cond) console.log(`  ok   ${name}`);
   else { failed++; console.error(`  FAIL ${name}`); }
 }
-const read = (rel) => fs.readFileSync(path.join(root, rel), 'utf8');
+const read = (rel) => fs.readFileSync(path.join(root, rel), 'utf8').replace(/\r\n/g, '\n');
 const styleBlock = (src, key) => {
   const m = src.match(new RegExp(`\\n    ${key}: \\{[\\s\\S]*?\\n    \\},?\\n|\\n    ${key}: \\{[^\\n]*\\},?\\n`));
   return m ? m[0] : '';
@@ -23,7 +23,7 @@ const overlay = styleBlock(scr, 'overlay');
 check('the overlay fills the page area the Files button moves in', /overlay: \{ \.\.\.StyleSheet\.absoluteFill \}/.test(scr));
 check('the overlay lets touches through to the page', /styles\.overlay\} pointerEvents="box-none"/.test(scr));
 check('the overlay sits inside the body, above the web view', scr.indexOf('<TabWebView') < scr.indexOf('styles.overlay}') && scr.indexOf('styles.overlay}') < scr.indexOf('<FoundTray'));
-check('Files label and accessibility label give the one found count', /label=\{`Files · \$\{foundCount\}`\}/.test(scr) && /accessibilityLabel=\{`Files, \$\{foundCount\} found`\}/.test(scr));
+check('Files label and accessibility label give the one found count', /label=\{`文件 · \$\{foundCount\}`\}/.test(scr) && /accessibilityLabel=\{`文件，找到 \$\{foundCount\} 个`\}/.test(scr));
 
 console.log('files button');
 const fb = read('components/browser/FilesButton.tsx');
@@ -60,7 +60,8 @@ check('no shadows on the pills', !/shadow|elevation/.test(pills));
 console.log('floating sheets');
 const fl = read('components/browser/FloatingSheet.tsx');
 check('FloatingSheet takes the same props as Sheet', ['visible', 'onClose', 'title', 'subtitle', 'children', 'testID'].every((p) => new RegExp(`\\b${p}\\??:`).test(fl.split('export function FloatingSheet')[0])));
-check('FloatingSheet is inset 16 px and sits above the bottom inset', /paddingHorizontal: spacing\.lg/.test(fl) && /marginBottom: kb > 0 \? spacing\.lg : Math\.max\(insets\.bottom, spacing\.lg\)/.test(fl));check('FloatingSheet closes from the scrim and from Back', /onPress=\{onClose\}/.test(fl) && /accessibilityLabel="Close"/.test(fl) && /onRequestClose=\{onClose\}/.test(fl));
+check('FloatingSheet is inset 16 px and sits above the bottom inset', /paddingHorizontal: spacing\.lg/.test(fl) && /marginBottom: kb > 0 \? spacing\.lg : Math\.max\(insets\.bottom, spacing\.lg\)/.test(fl));
+check('FloatingSheet closes from the scrim and from Back', /onPress=\{onClose\}/.test(fl) && /accessibilityLabel="关闭"/.test(fl) && /onRequestClose=\{onClose\}/.test(fl));
 check('FloatingSheet follows its content height and moves TalkBack focus', !/\n\s+height: /.test(fl) && /setAccessibilityFocus/.test(fl) && /accessibilityViewIsModal/.test(fl));
 check('FloatingSheet honours reduce motion', /m\.disabled/.test(fl));
 check('FloatingSheet hands TalkBack focus back to its opener once it is gone', /recentlyPressed\(\)/.test(fl) && /overlayOpened\(\)/.test(fl) && /returnFocusTo\(focusTarget\(returnRef\.current, openerRef\.current\), overlayRef\.current\)/.test(fl) && /scheduleOnRN\(gone\)/.test(fl));

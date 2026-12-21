@@ -13,7 +13,7 @@ function check(name, cond, extra) {
 const eq = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const ROOT = path.join(__dirname, '..');
 const KOTLIN_VIEW = 'modules/maglev-engine/android/src/main/java/com/maglev/engine/browser/MaglevBrowserView.kt';
-const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
+const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8').replace(/\r\n/g, '\n');
 
 require('node:module').registerHooks({
   resolve(spec, ctx, next) {
@@ -182,7 +182,7 @@ check('https: failure and loop', h.isUpgradeFailure('example.com', 'https://exam
 // ---- 3. found-files hint ----
 check('hint: due once, with files, tray closed', h.foundHintDue(2, 'idle', false) && !h.foundHintDue(0, 'idle', false) && !h.foundHintDue(2, 'shown', false) && !h.foundHintDue(2, 'done', false) && !h.foundHintDue(2, 'idle', true));
 check('hint: waits until the page has loaded, so it never counts only the first file or two', !h.foundHintDue(1, 'idle', false, true) && h.foundHintDue(46, 'idle', false, false));
-check('hint: copy is plain', h.foundHintText(1) === 'Maglev found 1 file on this page' && h.foundHintText(4) === 'Maglev found 4 files on this page' && h.FOUND_HINT_MS <= 8000);
+check('hint: copy is plain', h.foundHintText(1) === 'Maglev 在此页面找到 1 个文件' && h.foundHintText(4) === 'Maglev 在此页面找到 4 个文件' && h.FOUND_HINT_MS <= 8000);
 
 // ---- Kotlin and screen wiring (source checks) ----
 const strip = (s) => s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
@@ -222,7 +222,7 @@ check('kotlin: a host that does not exist is reported plainly, never as a certif
   return /ERROR_HOST_LOOKUP/.test(body) && /!lookup \|\| \(!viaRedirect && HttpsFirst\.isUpgradeFailure\(pending\.host, failed\)\)/.test(body) && /onLoadError\(mapOf\("url" to failed, "kind" to kind\)\)/.test(body) && /lookup -> HttpsFirst\.notFoundReason\(viaRedirect\)/.test(body) && !/"ssl"/.test(body) && /redirectTarget = if \(request\.isRedirect\) uri\.toString\(\) else null/.test(view) &&
     /private fun beginLoad[\s\S]{0,400}redirectTarget = null/.test(view) && /redirectTarget = https\b/.test(view) && /redirectTarget = clean\b/.test(view);
 })());
-check('screen: a certificate refusal still shows the security banner and the dead not-found notices are gone', /e\.reason === 'ssl' \|\| e\.reason === 'local'/.test(read('app/browser.tsx')) && /sslRefused: \{ title: "Couldn't open this page securely"/.test(read('constants/copy.ts')) && !/notices\.browser\.notFound|notices\.browser\.redirectNotFound|d\.missing/.test(read('app/browser.tsx')) && !/redirectNotFound: "This site sent you/.test(read('constants/copy.ts')));
+check('screen: a certificate refusal still shows the security banner and the dead not-found notices are gone', /e\.reason === 'ssl' \|\| e\.reason === 'local'/.test(read('app/browser.tsx')) && /sslRefused: \{ title: "无法安全打开此网页"/.test(read('constants/copy.ts')) && !/notices\.browser\.notFound|notices\.browser\.redirectNotFound|d\.missing/.test(read('app/browser.tsx')) && !/redirectNotFound:\s*['"]/.test(read('constants/copy.ts')));
 check('screen: a failed load is never recorded in History, and its error page clears when the next load starts', /skipRecord = [^;]*e\.loadFailed === true;/.test(read('app/browser.tsx')) && /e\.loadFailed === false && \(!d\.loadRetrying \|\| e\.committed === true \|\| !e\.loading\)\) \{\s+d\.loadError = null;/.test(read('app/browser.tsx')) && /if \(!redirectInFlight\) loadFailed = false/.test(read(KOTLIN_VIEW)) && /loadFailed = true\s+\/\/ The bar must end on an error/.test(read(KOTLIN_VIEW)));
 check('view: "committed" reports pageCommitted, only a load that has not failed commits, and the https fallback frees the Referer', (() => { const v = read(KOTLIN_VIEW); return /"committed" to pageCommitted/.test(v) && /if \(!loadFailed\) pageCommitted = true/.test(v) && /fun fallBackToHttp[\s\S]+?referrerSent = false\s+loadMain\(up\.httpUrl\)/.test(v); })());
 check('screen: a retry that ends with no page and no error re-enables Try again', /e\.state === 'end' && getData\(id\)\.loadRetrying\) patch\(id, \(d\) => void \(d\.loadRetrying = false\)\)/.test(read('app/browser.tsx')));

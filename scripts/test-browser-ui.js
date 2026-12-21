@@ -14,7 +14,7 @@ function check(name, cond, extra) {
     console.error(`  FAIL ${name}${extra ? ` (${extra})` : ''}`);
   }
 }
-const read = (rel) => fs.readFileSync(path.join(root, rel), 'utf8');
+const read = (rel) => fs.readFileSync(path.join(root, rel), 'utf8').replace(/\r\n/g, '\n');
 
 async function main() {
   const u = await import('../utils/browserUrl.ts');
@@ -321,20 +321,20 @@ async function main() {
   {
     const au = { id: 'v9', height: null, width: null, bandwidth: 128000, codecs: 'mp4a.40.2', estBytes: 1015808, audio: 'muxed' };
     const vid = { id: 'v1', height: 720, width: 1280, bandwidth: 2000000, codecs: 'avc1.4d401f,mp4a.40.2', estBytes: null, audio: 'muxed' };
-    check('audio-only variant is labelled Audio only', sc.qualityName(au, [au, vid]) === 'Audio only' && /^Audio only · ~/.test(sc.qualityLabel(au, [au, vid])));
-    check('blind variant with a video codec is still tiered', sc.qualityName({ ...vid, height: null }, [{ ...vid, height: null }]) === 'Medium quality');
+    check('audio-only variant has the localized label', sc.qualityName(au, [au, vid]) === '仅音频' && /^仅音频 · ~/.test(sc.qualityLabel(au, [au, vid])));
+    check('blind variant with a video codec is still tiered', sc.qualityName({ ...vid, height: null }, [{ ...vid, height: null }]) === '中等画质');
     check('no codecs info is not called audio only', sc.isAudioOnly({ ...au, codecs: null }) === false);
     const b1 = { ...vid, id: 'b1', height: null, bandwidth: 1 }, b2 = { ...vid, id: 'b2', height: null, bandwidth: 2 };
-    check('audio-only does not shift the quality tiers', sc.qualityName(b1, [b1, b2, au]) === 'Low quality' && sc.qualityName(b2, [b1, b2, au]) === 'High quality');
+    check('audio-only does not shift the quality tiers', sc.qualityName(b1, [b1, b2, au]) === '较低画质' && sc.qualityName(b2, [b1, b2, au]) === '较高画质');
   }
   check('stream links are told by path', sc.streamKindOfLink('https://a.test/x/v.m3u8?t=1') === 'hls' && sc.streamKindOfLink('https://a.test/v.MPD#x') === 'dash' && sc.streamKindOfLink('https://a.test/v.mp4') === null && sc.streamKindOfLink('https://a.test/m3u8/file.zip') === null);
   check('add download sends an IS_STREAM answer to the stream sheet', /'IS_STREAM'/.test(read('app/add-download.tsx')));
   check('a probe answer that lands after the save sheet closed is dropped', /const mine = \+\+token\.current;\s*if \(!url \|\| !target\) \{[^}]*setPhase\('probing'\);\s*return;\s*\}/.test(read('components/browser/FoundDownload.tsx')));
   check('a playlist handed from the save sheet keeps its referer and user agent', /openStreamFor\(t\.url, kind, \{[^}]*referer: t\.referer, noReferer: t\.noReferer, userAgent: t\.userAgent/.test(read('app/browser.tsx')) && /openStreamFor\(e\.url, streamKind, \{[^}]*referer: e\.referer, noReferer: e\.noReferer, userAgent: e\.userAgent/.test(read('app/browser.tsx')));
   check('add download probes streams and opens the stream sheet', /streamKindOfLink\(input\)/.test(read('app/add-download.tsx')) && /<StreamSheet item=\{streamItem\}/.test(read('app/add-download.tsx')));
-  check('no height falls back to bandwidth tiers', sc.qualityName(blind[0], blind) === 'Low quality' && sc.qualityName(blind[1], blind) === 'Medium quality' && sc.qualityName(blind[2], blind) === 'High quality' && sc.qualityName(blind[0], [blind[0]]) === 'Medium quality');
+  check('no height falls back to bandwidth tiers', sc.qualityName(blind[0], blind) === '较低画质' && sc.qualityName(blind[1], blind) === '中等画质' && sc.qualityName(blind[2], blind) === '较高画质' && sc.qualityName(blind[0], [blind[0]]) === '中等画质');
   const tr = [{ id: 't1', lang: 'en', name: 'English', bandwidth: null }, { id: 't2', lang: 'fr', name: null, bandwidth: null }, { id: 't3', lang: null, name: null, bandwidth: null }];
-  check('audio label: name, lang, Track N', sc.audioLabel(tr[0], 0) === 'English' && sc.audioLabel(tr[1], 1) === 'fr' && sc.audioLabel(tr[2], 2) === 'Track 3');
+  check('audio label: localized language name, language code and track fallback', sc.audioLabel(tr[0], 0) === '英语' && sc.audioLabel(tr[1], 1) === '法语' && sc.audioLabel(tr[2], 2) === '音轨 3');
   check('audio picker only for separate audio with 2+ tracks', sc.needsAudioPicker(V('s', 1, 1, 1, 'separate'), tr) && !sc.needsAudioPicker(V('m', 1, 1, 1, 'muxed'), tr) && !sc.needsAudioPicker(V('s', 1, 1, 1, 'separate'), [tr[0]]));
   check('default audio is first, a valid pick is kept', sc.defaultAudio(tr) === 't1' && sc.defaultAudio(tr, 't2') === 't2' && sc.defaultAudio(tr, 'gone') === 't1' && sc.defaultAudio([]) === null);
   const sel = sc.buildSelection('hls', { audioTracks: tr }, V('s', 1, 1, 1, 'separate'), 't2');
@@ -372,9 +372,9 @@ async function main() {
   }
   check('perf measure prints null percentiles when no frames', /f\+0 == 0[\s\S]{0,120}\\"p50\\":null[\s\S]{0,200}no frames \(list empty\?\)/.test(read('scripts/perf/measure.sh')));
   // 0.15: the Browser button is a compact labelled button (globe + the word) that hides when the Browser tab is on.
-  check('search tab has a labelled Browser button', />\s*Browser\s*</.test(read('app/(tabs)/search.tsx')) && /accessibilityLabel="Open the browser"/.test(read('app/(tabs)/search.tsx')));
+  check('search tab has a labelled Browser button', />\s*浏览器\s*</.test(read('app/(tabs)/search.tsx')) && /accessibilityLabel="打开浏览器"/.test(read('app/(tabs)/search.tsx')));
   check('settings list has Browser row', /route: 'browser'/.test(read('app/(tabs)/settings.tsx')));
-  check('add-download offers Open in browser', /Open in browser/.test(read('app/add-download.tsx')));
+  check('add-download offers Open in browser', /label: '在浏览器中打开', onPress: \(\) => openBrowser\(router, \{ url: urlRef\.current \}, 'replace'\)/.test(read('app/add-download.tsx')));
 
   if (failed) {
     console.error(`\n${failed} check(s) failed`);

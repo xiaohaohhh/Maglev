@@ -80,12 +80,12 @@ async function main() {
   console.log('summary copy');
   const copy = await import('../constants/copy.ts');
   const s = copy.notices.browser.batchDone;
-  check('all added', s(7, 0, 0) === 'Added 7.');
-  check('some failed', s(7, 0, 1) === 'Added 7. 1 failed.');
-  check('some already there', s(3, 2, 0) === 'Added 3. 2 already in Transfers.');
-  check('everything failed', s(0, 0, 2) === "Couldn't add 2 files.");
-  check('nothing new, all duplicates', s(0, 2, 0) === '2 already in Transfers.');
-  check('one failed says file, not files', s(0, 0, 1) === "Couldn't add 1 file.");
+  check('all added', s(7, 0, 0) === '已添加 7 项。');
+  check('some failed', s(7, 0, 1) === '已添加 7 项。1 项添加失败。');
+  check('some already there', s(3, 2, 0) === '已添加 3 项。2 项已在传输列表中。');
+  check('everything failed', s(0, 0, 2) === '无法添加 2 个文件。');
+  check('nothing new, all duplicates', s(0, 2, 0) === '2 项已在传输列表中。');
+  check('a single failure includes its count', s(0, 0, 1) === '无法添加 1 个文件。');
 
   console.log('wiring');
   const tray = read('components/browser/FoundTray.tsx');
@@ -100,7 +100,7 @@ async function main() {
   check('the batch sheet says when sizes are unknown', /foundTray\.unknownSizes|batch\.unknown/.test(sheet));
   check('the batch sheet warns about installers', /banners\.browser\.installer/.test(sheet) && /isInstaller\(/.test(sheet));
   check('each item goes through probeUrl then addDownload', /startFound\(/.test(scr) && /probeUrl/.test(read('components/browser/startFound.ts')) && /startDownload/.test(read('components/browser/startFound.ts')));
-  check('the summary notice offers Retry for failures', /batchDone\(/.test(scr) && /actionLabel:\s*['"]Retry['"]/.test(scr));
+  check('the summary notice offers Retry for failures', /batchDone\([^\n]+\)[,\s]*\.\.\.\(result\.failed\.length > 0 \? \{ actionLabel: '重试', onAction: \(\) => void runBatchFor\(result\.failed, queued\)/.test(scr));
 }
 
 main().then(() => {

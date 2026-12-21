@@ -176,7 +176,7 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   const idx = read('utils/settingsIndex.ts');
   check('settings index entry exists with keywords', /"browser-private-browsing",\s*"Private browsing"/.test(idx) && /"incognito"/.test(idx) && /"don't save"/.test(idx));
   const copy = read('constants/copy.ts');
-  check('copy says what it does and what it leaves', /No history or tabs kept\. Cookies are cleared when you leave\. Site storage and third-party cookies can stay\./.test(copy));
+  check('copy says what it does and what it leaves', /privateSubtitle: '不会保留浏览记录或标签页。离开时会清除 Cookie。网站存储的数据和第三方 Cookie 可能仍会保留。'/.test(copy));
   check('SECURITY.md states the limit', /Private browsing[^\n]*(site storage|third-party)/i.test(read('SECURITY.md')));
   const kt2 = read('modules/maglev-engine/android/src/main/java/com/maglev/engine/MaglevEngineModule.kt');
   check('native clearCookies expires host-only and Domain forms with Max-Age=0 and path variants', /Max-Age=0; Path=\$path; Secure/.test(kt2) && /Domain=\.\$host; Max-Age=0; Path=\$path/.test(kt2));

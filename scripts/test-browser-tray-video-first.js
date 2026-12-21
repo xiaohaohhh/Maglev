@@ -104,7 +104,7 @@ async function main() {
   {
     const scr = read('app/browser.tsx');
     check('one count: the screen counts what the list shows by default (Hide small files, looked-up sizes)', /const foundCount = useListedCount\(found, prefs\.hideSmallFiles\)/.test(scr) && !/useKnownFiles\(\)/.test(scr));
-    check('one count: the Files button, its label and the found note all use it', /Files · \$\{foundCount\}/.test(scr) && /Files, \$\{foundCount\} found/.test(scr) && /foundHintText\(foundCount\)/.test(scr) && !/found\.length/.test(scr));
+    check('one count: the Files button, its label and the found note all use it', /文件 · \$\{foundCount\}/.test(scr) && /文件，找到 \$\{foundCount\} 个/.test(scr) && /foundHintText\(foundCount\)/.test(scr) && !/found\.length/.test(scr));
     const size = read('components/browser/useFoundSize.ts');
     check('looked-up sizes re-render the list and the count', /useSyncExternalStore\(prober\.subscribe, prober\.version/.test(size) && /export function useKnownFiles/.test(size) && /export function useListedCount/.test(size) && /listedFound\(items, hideSmall, knownSizeOf, knownPageOf\)\.shown\.length/.test(size));
     check('a direct file lookup reports a web page answer', /fetchFileInfo\(/.test(size) && /page: info\.page/.test(size));
