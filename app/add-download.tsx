@@ -70,7 +70,7 @@ const PAGE_READ_KEEPS: ReadonlySet<string> = new Set(['SITE_NEEDS_LOGIN', 'SITE_
 /** Matches the compact font-scale threshold in components/transfers/speedHold.ts (Android reports 1.3 as 1.2999999). */
 const STACK_EXT_FONT_SCALE = 1.295;
 
-const INVALID_TEXT = "That isn't a link. Use a link that starts with http or https.";
+const INVALID_TEXT = '这不是有效链接。请使用以 http 或 https 开头的链接。';
 
 export default function AddDownloadScreen() {
   const { colors } = useTheme();
@@ -539,7 +539,7 @@ export default function AddDownloadScreen() {
 
   const nameProblem = baseNameProblem(baseName);
   const nameInvalid = nameProblem !== null;
-  const nameError = nameProblem === 'empty' ? 'Enter a file name.' : nameProblem === 'slash' ? "A file name can't contain a slash." : null;
+  const nameError = nameProblem === 'empty' ? '请输入文件名。' : nameProblem === 'slash' ? '文件名不能含有斜杠。' : null;
   // The same link was downloaded before: say so, and still allow another copy.
   const already = phase === 'ready' || phase === 'adding' ? findFinishedDownload(urlRef.current, downloads) : null;
   const alreadyNote = already ? <Banner tone="info" title={notices.addDownload.alreadyDownloaded} body={already.name} /> : null;

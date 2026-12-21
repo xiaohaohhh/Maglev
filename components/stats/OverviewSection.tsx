@@ -36,7 +36,7 @@ export function OverviewSection({ slice, cards, today, kind, range, live, off, o
   const busiest = useMemo(() => busiestBucket(buckets), [buckets]);
   const minIndex = useMemo(() => firstBucketIndex(buckets, slice.firstDay), [buckets, slice.firstDay]);
   const inert = off || cards.empty;
-  const unit = kind === 'year' ? 'week' : kind === 'all' ? 'month' : 'day';
+  const unit = kind === 'year' ? '周' : kind === 'all' ? '月' : '日';
 
   const [sel, setSel] = useState(-1);
   // Live counts refresh the buckets about twice a second while something downloads, so the pick is only redone when the range
@@ -72,10 +72,11 @@ export function OverviewSection({ slice, cards, today, kind, range, live, off, o
     r1 = range ? C.emptyRange.title(periodPhrase(range, today)) : empty.statsAll.title;
     r2 = range ? C.emptyRange.body : empty.statsAll.body;
   } else if (b) {
-    r1 = `${b.label}${b.current ? ' · so far' : ''}${sel === busiest ? ` · busiest ${b.noun}` : ''}`;
+    const busiestPeriod = { day: '最繁忙的一天', week: '最繁忙的一周', month: '最繁忙的一个月', quarter: '最繁忙的一个季度' }[b.noun];
+    r1 = `${b.label}${b.current ? ' · 截至目前' : ''}${sel === busiest ? ` · ${busiestPeriod}` : ''}`;
     r2 = bucketReadout(b);
   }
-  const hint = !inert && b ? `Drag the train to read each ${unit}` : '';
+  const hint = !inert && b ? `拖动列车查看每${unit}的统计` : '';
 
   const vs = useMemo(() => {
     if (off || !range) return null;
@@ -144,7 +145,7 @@ export function OverviewSection({ slice, cards, today, kind, range, live, off, o
             sub={cards.finished > 0 ? (cards.failed > 0 ? C.tiles.failed(fmtCount(cards.failed)) : C.tiles.noneFailed) : ''}
             picture={<Crates finished={cards.finished} ink={ink} />}
             onPress={() => onGo('saved')}
-            accessibilityLabel={`Finished: ${cards.finished}${cards.failed ? `, ${cards.failed} failed` : ''}`}
+            accessibilityLabel={`已完成：${cards.finished}${cards.failed ? `，${cards.failed} 项失败` : ''}`}
           />
           <StatCard
             title={C.tiles.time}

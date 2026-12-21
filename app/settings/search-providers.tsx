@@ -255,7 +255,7 @@ export default function SearchProvidersSettings() {
             <ListRow
               icon="trash"
               title="清除机器人验证记录"
-              subtitle={`Forget the checks you passed on ${prefs.clearances.length} ${prefs.clearances.length === 1 ? 'site' : 'sites'}. You'll be asked again.`}
+              subtitle={`清除 ${prefs.clearances.length} 个网站的验证记录。下次访问时需要重新验证。`}
               onPress={() => {
                 const hosts = clearSiteChecks();
                 void clearCookies(hosts.map((h) => `https://${h.host}/`));

@@ -64,7 +64,7 @@ export function TeachingEmptyState({ onAdd, onOpenFile, onSearch, onBrowse, sear
         <View style={styles.rule} />
       </View>
       <View style={styles.finders}>
-        <FinderTile icon="search" title="搜索" subtitle={`同时搜索 ${searchSources} ${searchSources === 1 ? 'source' : 'sources'}`} onPress={onSearch} />
+        <FinderTile icon="search" title="搜索" subtitle={`同时搜索 ${searchSources} 个来源`} onPress={onSearch} />
         <FinderTile icon="network" title="浏览器" subtitle="在页面中找视频" onPress={onBrowse} />
       </View>
       <View style={styles.hint} accessible accessibilityLabel={hint}>

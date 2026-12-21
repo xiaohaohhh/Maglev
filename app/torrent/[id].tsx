@@ -1012,9 +1012,9 @@ export default function TorrentDetailScreen() {
   const errorButtons: { action: ErrorAction; label: string; variant: 'primary' | 'secondary' }[] = [];
   if (errorMap) {
     const labels: Record<ErrorAction, string> = {
-      freeSpace: 'Free up space',
+      freeSpace: '释放空间',
       move: 'Move',
-      pickFolder: 'Pick folder again',
+      pickFolder: '重新选择文件夹',
       filesMissing: 'Recheck',
       retry: 'Retry',
       recheck: 'Recheck',
@@ -1420,7 +1420,7 @@ export default function TorrentDetailScreen() {
               const pct = Math.floor(prog.fraction * 100);
               const lead = wanted.count === 0 ? undefined : prog.allDone ? folderViewCopy.done : `${pct}%`;
               const spokenExtra = [
-                wanted.count > 0 ? lead?.replace('%', ' percent') : undefined,
+                wanted.count > 0 ? lead : undefined,
                 selection ? (picked0 === node.all.length ? folderViewCopy.selection.all : picked0 === 0 ? folderViewCopy.selection.none : folderViewCopy.selection.some(picked0, node.all.length)) : undefined,
                 missingHere > 0 ? folderViewCopy.missing(missingHere) : undefined,
               ]

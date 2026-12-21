@@ -46,13 +46,13 @@
     ]
   },
   " You picked 4K ${shown} ${count === 1 ? 'time' : 'times'}.": {
-    "zh": " 你选择了 4K，共 ${shown} ${count === 1 ? 'time' : 'times'}。",
+    "zh": "你选择了 ${shown} 次 4K。",
     "status": "draft",
     "risk": "normal",
     "placeholders": [
-      "${count === 1 ? 'time' : 'times'}",
       "${shown}"
-    ]
+    ],
+    "sourceOnly": true
   },
   " Your other downloads are using the rest.": {
     "zh": "其他下载任务占用了剩余空间。",
@@ -292,14 +292,14 @@
     ]
   },
   "${file}: found ${n} ${n === 1 ? 'link' : 'links'}": {
-    "zh": "${file}：找到 ${n} ${n === 1 ? 'link' : 'links'}",
+    "zh": "${file}：找到 ${n} 个链接",
     "status": "draft",
     "risk": "normal",
     "placeholders": [
       "${file}",
-      "${n === 1 ? 'link' : 'links'}",
       "${n}"
-    ]
+    ],
+    "sourceOnly": true
   },
   "${fmt(p.tokensUsed.input)} sent · ${fmt(p.tokensUsed.output)} received": {
     "zh": "已发送 ${fmt(p.tokensUsed.input)} · 已接收 ${fmt(p.tokensUsed.output)}",
@@ -370,7 +370,7 @@
     ]
   },
   "${host} is on ${list}, a list of sites known for scams and malware.": {
-    "zh": "${host} 已被列入 ${list}；该列表收录已知涉及诈骗和恶意软件的网站。",
+    "zh": "${host} 位于 ${list}。该列表收录了已知涉及诈骗和恶意软件的站点。",
     "status": "draft",
     "risk": "high_risk",
     "placeholders": [
@@ -420,14 +420,14 @@
     ]
   },
   "${k} MB/s · ${shown} ${count === 1 ? 'download' : 'downloads'}": {
-    "zh": "${k} MB/s · ${shown} ${count === 1 ? 'download' : 'downloads'}",
+    "zh": "${k} MB/s · ${shown} 项下载",
     "status": "draft",
     "risk": "normal",
     "placeholders": [
-      "${count === 1 ? 'download' : 'downloads'}",
       "${k}",
       "${shown}"
-    ]
+    ],
+    "sourceOnly": true
   },
   "${k} of ${n} files": {
     "zh": "${k}/${n} 个文件",
@@ -844,13 +844,13 @@
     ]
   },
   "${n} video ${n === 1 ? 'page is' : 'pages are'} read one at a time.": {
-    "zh": "${n} 个视频页面将逐个读取（${n === 1 ? 'page is' : 'pages are'}）。",
+    "zh": "${n} 个视频页面将逐个读取。",
     "status": "draft",
     "risk": "normal",
     "placeholders": [
-      "${n === 1 ? 'page is' : 'pages are'}",
       "${n}"
-    ]
+    ],
+    "sourceOnly": true
   },
   "${n} video downloads are being read and will show in Downloads when they are ready": {
     "zh": "正在读取 ${n} 个视频，准备好后会显示在下载列表中",
@@ -992,13 +992,13 @@
     ]
   },
   "${searchSources} ${searchSources === 1 ? 'source' : 'sources'} at once": {
-    "zh": "同时搜索 ${searchSources} ${searchSources === 1 ? 'source' : 'sources'}",
+    "zh": "同时搜索 ${searchSources} 个来源",
     "status": "draft",
     "risk": "normal",
     "placeholders": [
-      "${searchSources === 1 ? 'source' : 'sources'}",
       "${searchSources}"
-    ]
+    ],
+    "sourceOnly": true
   },
   "${selection.count} selected": {
     "zh": "已选择 ${selection.count} 项",
@@ -1094,10 +1094,10 @@
     "status": "needs_review",
     "risk": "normal",
     "placeholders": [
-      "${if (post) \"post\" else \"video\"}",
+      "${if (post) \"帖子\" else \"视频\"}",
       "${siteOr(site)}"
     ],
-    "placeholderMode": "expression"
+    "sourceOnly": true
   },
   "${site} album or playlist": {
     "zh": "${site} 专辑或播放列表",
@@ -1181,15 +1181,16 @@
     ]
   },
   "${size} ${more ? 'more' : 'less'} than ${what}${soFar ? ' so far' : ''}": {
-    "zh": "${size}（${more ? 'more' : 'less'} than ${what}${soFar ? ' so far' : ''}）",
+    "zh": "${soFar ? '截至目前，' : ''}比${what}${more ? '多' : '少'} ${size}",
     "status": "draft",
     "risk": "normal",
     "placeholders": [
-      "${more ? 'more' : 'less'}",
+      "${more ? '多' : '少'}",
       "${size}",
-      "${soFar ? ' so far' : ''}",
+      "${soFar ? '截至目前，' : ''}",
       "${what}"
-    ]
+    ],
+    "sourceOnly": true
   },
   "${size} free": {
     "zh": "${size} 可用",
@@ -1760,13 +1761,13 @@
     ]
   },
   "Add ${n} ${n === 1 ? 'link' : 'links'}": {
-    "zh": "添加 ${n} 个${n === 1 ? 'link' : 'links'}",
+    "zh": "添加 ${n} 个链接",
     "status": "draft",
     "risk": "normal",
     "placeholders": [
-      "${n === 1 ? 'link' : 'links'}",
       "${n}"
-    ]
+    ],
+    "sourceOnly": true
   },
   "Add ${title}": {
     "zh": "添加 ${title}",
@@ -2042,15 +2043,16 @@
     ]
   },
   "Added ${added} of ${total}.${already > 0 ? ` ${already} already in Maglev.` : ''}${notAdded > 0 ? ` ${notAdded} couldn't be downloaded.` : ''}": {
-    "zh": "已添加 ${added}/${total} 项。${already > 0 ? ` ${already} already in Maglev.` : ''}${notAdded > 0 ? ` ${notAdded} couldn't be downloaded.` : ''}",
+    "zh": "已添加 ${added}/${total} 项。${already > 0 ? `${already} 项已在 Maglev 中。` : ''}${notAdded > 0 ? `${notAdded} 项无法下载。` : ''}",
     "status": "draft",
     "risk": "normal",
     "placeholders": [
       "${added}",
-      "${already > 0 ? ` ${already} already in Maglev.` : ''}",
-      "${notAdded > 0 ? ` ${notAdded} couldn't be downloaded.` : ''}",
+      "${already > 0 ? `${already} 项已在 Maglev 中。` : ''}",
+      "${notAdded > 0 ? `${notAdded} 项无法下载。` : ''}",
       "${total}"
-    ]
+    ],
+    "sourceOnly": true
   },
   "Added ${c.n} to Transfers": {
     "zh": "已添加 ${c.n} 项到传输",
@@ -2235,12 +2237,13 @@
     ]
   },
   "Adding 1 ${noun === 'videos' ? 'video' : 'link'}": {
-    "zh": "正在添加 1 个${noun === 'videos' ? 'video' : 'link'}",
+    "zh": "正在添加 1 个${noun === 'videos' ? '视频' : '链接'}",
     "status": "draft",
     "risk": "normal",
     "placeholders": [
-      "${noun === 'videos' ? 'video' : 'link'}"
-    ]
+      "${noun === 'videos' ? '视频' : '链接'}"
+    ],
+    "sourceOnly": true
   },
   "Adding 1 link": {
     "zh": "正在添加 1 个链接",
@@ -5802,7 +5805,7 @@
     ]
   },
   "Delete files from your phone?": {
-    "zh": "从手机中删除这些文件？",
+    "zh": "要从手机中删除文件吗？",
     "status": "draft",
     "risk": "high_risk",
     "placeholders": []
@@ -6042,22 +6045,22 @@
     ]
   },
   "Download ${n} ${n === 1 ? 'song' : 'songs'}": {
-    "zh": "下载 ${n} 首${n === 1 ? 'song' : 'songs'}",
+    "zh": "下载 ${n} 首歌曲",
     "status": "draft",
     "risk": "normal",
     "placeholders": [
-      "${n === 1 ? 'song' : 'songs'}",
       "${n}"
-    ]
+    ],
+    "sourceOnly": true
   },
   "Download ${n} ${n === 1 ? 'video' : 'videos'}": {
-    "zh": "下载 ${n} 个${n === 1 ? 'video' : 'videos'}",
+    "zh": "下载 ${n} 个视频",
     "status": "draft",
     "risk": "normal",
     "placeholders": [
-      "${n === 1 ? 'video' : 'videos'}",
       "${n}"
-    ]
+    ],
+    "sourceOnly": true
   },
   "Download again": {
     "zh": "重新下载",
@@ -6218,7 +6221,7 @@
     "placeholders": []
   },
   "Download right away needs notifications. Turn them on in Settings.": {
-    "zh": "立即下载需要通知权限，请在设置中开启通知。",
+    "zh": "立即下载需要通知权限。请在设置中开启通知。",
     "status": "draft",
     "risk": "high_risk",
     "placeholders": []
@@ -7601,13 +7604,13 @@
     "placeholders": []
   },
   "Found ${n} ${n === 1 ? 'link' : 'links'}": {
-    "zh": "找到 ${n} 个${n === 1 ? 'link' : 'links'}",
+    "zh": "找到 ${n} 个链接",
     "status": "draft",
     "risk": "normal",
     "placeholders": [
-      "${n === 1 ? 'link' : 'links'}",
       "${n}"
-    ]
+    ],
+    "sourceOnly": true
   },
   "Found files": {
     "zh": "找到的文件",
@@ -8392,13 +8395,13 @@
     "placeholders": []
   },
   "Imported cookies for ${n} ${n === 1 ? 'site' : 'sites'}.": {
-    "zh": "已导入 ${n} 个${n === 1 ? 'site' : 'sites'}的 Cookie。",
+    "zh": "已导入 ${n} 个网站的 Cookie。",
     "status": "draft",
-    "risk": "normal",
+    "risk": "high_risk",
     "placeholders": [
-      "${n === 1 ? 'site' : 'sites'}",
       "${n}"
-    ]
+    ],
+    "sourceOnly": true
   },
   "Importing bookmarks…": {
     "zh": "正在导入书签…",
@@ -9838,14 +9841,14 @@
     "placeholders": []
   },
   "Message bar, ${n} ${n === 1 ? 'item' : 'items'}. ${line}": {
-    "zh": "消息栏，${n} 条${n === 1 ? 'item' : 'items'}。${line}",
+    "zh": "消息栏，${n} 条消息。${line}",
     "status": "draft",
     "risk": "normal",
     "placeholders": [
       "${line}",
-      "${n === 1 ? 'item' : 'items'}",
       "${n}"
-    ]
+    ],
+    "sourceOnly": true
   },
   "Message hidden.": {
     "zh": "消息已隐藏。",
@@ -10575,7 +10578,7 @@
   "No history or tabs kept. Cookies are cleared when you leave. Site storage and third-party cookies can stay.": {
     "zh": "不会保留浏览记录或标签页。离开时会清除 Cookie。网站存储的数据和第三方 Cookie 可能仍会保留。",
     "status": "needs_review",
-    "risk": "normal",
+    "risk": "high_risk",
     "placeholders": []
   },
   "No history yet": {
@@ -12231,7 +12234,7 @@
   "Opens the secure version of a site first, and falls back to http if it fails.": {
     "zh": "优先通过 HTTPS 打开网站，失败后改用 HTTP。",
     "status": "needs_review",
-    "risk": "normal",
+    "risk": "high_risk",
     "placeholders": []
   },
   "Options for ${title}": {
@@ -13808,12 +13811,13 @@
     ]
   },
   "Remove ${removing?.name ?? 'feed'}?": {
-    "zh": "移除 ${removing?.name ?? 'feed'}？",
+    "zh": "移除 ${removing?.name ?? '订阅源'}？",
     "status": "draft",
     "risk": "normal",
     "placeholders": [
-      "${removing?.name ?? 'feed'}"
-    ]
+      "${removing?.name ?? '订阅源'}"
+    ],
+    "sourceOnly": true
   },
   "Remove ${r} from recent searches": {
     "zh": "从最近搜索中移除 ${r}",
@@ -13850,13 +13854,13 @@
     ]
   },
   "Remove and delete ${n} ${n === 1 ? 'item' : 'items'}": {
-    "zh": "移除并删除 ${n} ${n === 1 ? 'item' : 'items'}",
+    "zh": "移除并删除 ${n} 项",
     "status": "draft",
-    "risk": "normal",
+    "risk": "high_risk",
     "placeholders": [
-      "${n === 1 ? 'item' : 'items'}",
       "${n}"
-    ]
+    ],
+    "sourceOnly": true
   },
   "Remove and delete files": {
     "zh": "移除并删除文件",
@@ -13954,13 +13958,13 @@
     "placeholders": []
   },
   "Removed ${count} ${count === 1 ? 'item' : 'items'}.": {
-    "zh": "已移除 ${count} ${count === 1 ? 'item' : 'items'}。",
+    "zh": "已移除 ${count} 项。",
     "status": "draft",
     "risk": "normal",
     "placeholders": [
-      "${count === 1 ? 'item' : 'items'}",
       "${count}"
-    ]
+    ],
+    "sourceOnly": true
   },
   "Removed ${name}.": {
     "zh": "已移除 ${name}。",
@@ -14350,13 +14354,13 @@
     "placeholders": []
   },
   "Review ${n} ${n === 1 ? 'link' : 'links'}": {
-    "zh": "查看 ${n} ${n === 1 ? 'link' : 'links'}",
+    "zh": "查看 ${n} 个链接",
     "status": "draft",
     "risk": "normal",
     "placeholders": [
-      "${n === 1 ? 'link' : 'links'}",
       "${n}"
-    ]
+    ],
+    "sourceOnly": true
   },
   "Review links": {
     "zh": "复核链接",
@@ -15839,7 +15843,7 @@
   "Signs you out of sites and resets site checks passed in Search.": {
     "zh": "退出所有网站的登录状态，并重置在搜索中已通过的网站验证。",
     "status": "needs_review",
-    "risk": "normal",
+    "risk": "high_risk",
     "placeholders": []
   },
   "Since ${d}": {
@@ -15889,7 +15893,7 @@
   "Sites with blocking off. Remove one to block it again.": {
     "zh": "这些网站已关闭拦截。从列表中移除某个网站即可重新拦截。",
     "status": "needs_review",
-    "risk": "normal",
+    "risk": "high_risk",
     "placeholders": []
   },
   "Sites with their own pop-up or redirect settings appear here.": {
@@ -17220,12 +17224,6 @@
     "risk": "high_risk",
     "placeholders": []
   },
-  "modules/maglev-engine/android/src/main/java/com/maglev/engine/util/TorrentFetcher.kt::fetchNow:Json.failure[1]#5::That link sent Maglev to a device on your own network or to this phone, so it was not followed.": {
-    "zh": "此链接将 Maglev 指向本地网络中的设备或这部手机，因此 Maglev 没有继续访问。",
-    "status": "draft",
-    "risk": "high_risk",
-    "placeholders": []
-  },
   "That list isn't using your account.": {
     "zh": "此列表未使用你的账号。",
     "status": "approved",
@@ -17349,12 +17347,13 @@
     ]
   },
   "The cookies file you imported has nothing for ${site ?: \"this site\"}.": {
-    "zh": "你导入的 Cookie 文件中没有 ${site ?: \"this site\"} 的信息。",
+    "zh": "你导入的 Cookie 文件中没有 ${site ?: \"此网站\"} 的信息。",
     "status": "draft",
     "risk": "normal",
     "placeholders": [
-      "${site ?: \"this site\"}"
-    ]
+      "${site ?: \"此网站\"}"
+    ],
+    "sourceOnly": true
   },
   "The day your plan renews, from 1 to 31.": {
     "zh": "套餐续期的日期，可填 1 到 31。",
@@ -17439,7 +17438,7 @@
     "placeholders": []
   },
   "The folder was moved or deleted, or access was removed.": {
-    "zh": "文件夹已移动、被删除，或访问权限已撤销。",
+    "zh": "文件夹已移动或删除，或者访问权限已被撤销。",
     "status": "draft",
     "risk": "high_risk",
     "placeholders": []
@@ -18052,10 +18051,10 @@
       "${count}",
       "${size}"
     ],
-    "placeholderMode": "expression"
+    "sourceOnly": true
   },
   "This removes every recorded download, day and month. Your downloaded files stay. This can't be undone.": {
-    "zh": "这会清空所有下载记录以及每日和每月统计。已下载的文件会保留。此操作无法撤销。",
+    "zh": "将清除所有下载统计，包括每日和每月记录。已下载的文件会保留。此操作无法撤销。",
     "status": "draft",
     "risk": "high_risk",
     "placeholders": []
@@ -18882,7 +18881,7 @@
   "Turn off private browsing to use your account. On this phone, turning it off also signs you out of every site in Maglev's browser.": {
     "zh": "请关闭无痕浏览以使用你的账号。在这部手机上，关闭无痕浏览也会退出 Maglev 浏览器中所有已登录的网站。",
     "status": "needs_review",
-    "risk": "normal",
+    "risk": "high_risk",
     "placeholders": []
   },
   "Turn off private browsing?": {
@@ -19267,9 +19266,9 @@
     "status": "needs_review",
     "risk": "normal",
     "placeholders": [
-      "${version ?? 'the newest version'}"
+      "${version ?? '最新版本'}"
     ],
-    "placeholderMode": "expression"
+    "sourceOnly": true
   },
   "Updated.": {
     "zh": "已更新。",
@@ -19699,8 +19698,7 @@
     "placeholders": [
       "${appVersion}",
       "${engine}"
-    ],
-    "placeholderMode": "expression"
+    ]
   },
   "Version ${appVersion}. Opens Updates": {
     "zh": "版本 ${appVersion}。打开更新。",
@@ -19708,18 +19706,17 @@
     "risk": "normal",
     "placeholders": [
       "${appVersion}"
-    ],
-    "placeholderMode": "expression"
+    ]
   },
   "Version ${version ?? 'built in'} · ${checked ? `checked ${checked}` : 'not checked yet'}": {
     "zh": "版本 ${version ?? '内置'} · ${checked ? `上次检查 ${checked}` : '尚未检查'}",
     "status": "needs_review",
     "risk": "normal",
     "placeholders": [
-      "${checked ? `checked ${checked}` : 'not checked yet'}",
-      "${version ?? 'built in'}"
+      "${checked ? `上次检查 ${checked}` : '尚未检查'}",
+      "${version ?? '内置'}"
     ],
-    "placeholderMode": "expression"
+    "sourceOnly": true
   },
   "Vibration": {
     "zh": "振动",
@@ -24900,13 +24897,13 @@
     "placeholders": []
   },
   "in ${n} ${count === 1 ? 'album or playlist' : 'albums or playlists'}": {
-    "zh": "来自 ${n} 个${count === 1 ? 'album or playlist' : 'albums or playlists'}",
+    "zh": "来自 ${n} 个专辑或播放列表",
     "status": "draft",
     "risk": "normal",
     "placeholders": [
-      "${count === 1 ? 'album or playlist' : 'albums or playlists'}",
       "${n}"
-    ]
+    ],
+    "sourceOnly": true
   },
   "longest run": {
     "zh": "最长连续记录",
@@ -26056,6 +26053,12 @@
     "placeholders": [],
     "syntax": "kotlin"
   },
+  "modules/maglev-engine/android/src/main/java/com/maglev/engine/util/TorrentFetcher.kt::fetchNow:Json.failure[1]#5::That link sent Maglev to a device on your own network or to this phone, so it was not followed.": {
+    "zh": "此链接将 Maglev 指向本地网络中的设备或这部手机，因此 Maglev 没有继续访问。",
+    "status": "draft",
+    "risk": "high_risk",
+    "placeholders": []
+  },
   "modules/maglev-engine/android/src/main/java/com/maglev/engine/videosites/AudioLadder.kt::rungLabel:literal#4::Best": {
     "zh": "最佳音质",
     "status": "approved",
@@ -26780,6 +26783,29 @@
     "status": "approved",
     "risk": "normal",
     "placeholders": []
+  },
+  "utils/subtitles/copy.ts::disclosure-1::Looking up subtitles sends the video's file name and a short code that identifies the exact file to the source you use. The source can see what you're watching. Nothing is sent until you tap Find subtitles.": {
+    "zh": "查找字幕会向你使用的字幕来源发送视频文件名和一段可识别该文件的短代码。字幕来源可以知道你在看什么。点按「查找字幕」前不会发送任何信息。",
+    "status": "draft",
+    "risk": "high_risk",
+    "placeholders": [],
+    "sourceOnly": true
+  },
+  "utils/subtitles/copy.ts::disclosure-2::Finding subtitles sends this video's file name and a short code that identifies the exact file to the sources you have on (${names.join(', ')}). They can see what you're watching.": {
+    "zh": "查找字幕会向你已开启的字幕来源（${names.join(', ')}）发送此视频的文件名和一段可识别该文件的短代码。这些来源可以知道你在看什么。",
+    "status": "draft",
+    "risk": "high_risk",
+    "placeholders": [
+      "${names.join(', ')}"
+    ],
+    "sourceOnly": true
+  },
+  "utils/subtitles/copy.ts::disclosure-3::While Maglev is open, it sends the names of new videos you add to your subtitle sources, and saves a subtitle when one fits. Close matches wait for you.": {
+    "zh": "Maglev 打开时，会把你新添加的视频名称发送给你的字幕来源，并在找到匹配的字幕时保存。只有相近结果时，会等你选择。",
+    "status": "draft",
+    "risk": "high_risk",
+    "placeholders": [],
+    "sourceOnly": true
   },
   "via ${DEBRID_NAMES[service]}": {
     "zh": "通过 ${DEBRID_NAMES[service]}",

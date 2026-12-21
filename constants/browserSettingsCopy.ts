@@ -108,11 +108,11 @@ export const browserSettingsCopy = {
     blocklists: '过滤列表',
     blocklistsSubtitle: 'Maglev 拦截的广告与追踪器列表。',
     /** "7 lists on, updated 3 h ago". */
-    listsSummary: (n: number, when: string | null) => `${n} ${n === 1 ? 'list' : 'lists'} on${when ? `, updated ${when}` : ''}`,
+    listsSummary: (n: number, when: string | null) => `已开启 ${n} 个列表${when ? `，更新于 ${when}` : ''}`,
     offSummary: '广告拦截关闭时亦关闭',
     adSites: '允许站点',
     adSitesCaption: '这些网站已关闭拦截。从列表中移除某个网站即可重新拦截。',
-    sitesCount: (n: number) => (n === 0 ? '无' : n === 1 ? '1 site' : `${n} sites`),
+    sitesCount: (n: number) => (n === 0 ? '无' : `${n} 个站点`),
     hint: "可在网页的 ⋮ 菜单中为当前网站关闭拦截。",
     offHint: '打开网页时会加载广告和跟踪器。',
     siteRules: '有独立设置的站点',
@@ -181,7 +181,7 @@ export const browserSettingsCopy = {
     row: '被拦截的弹窗',
     none: '无',
     empty: { title: '还没有拦截内容', body: '你拦截的弹窗显示在这里，并附来源站点。' },
-    countLine: (n: number, last: string) => (last ? `${n} blocked · last ${last}` : `${n} blocked`),
+    countLine: (n: number, last: string) => `已拦截 ${n} 次${last ? ` · 最近一次：${last}` : ''}`,
     alwaysBlocked: '始终拦截',
     /** What a blocked link was: a new window, a redirect, or another app. */
     kinds: { window: '弹窗', redirect: '跳转', app: '会打开其他应用' } as Record<string, string>,
@@ -200,12 +200,12 @@ export const browserSettingsCopy = {
 
 /** The live one-line summaries the hub shows under each section. */
 export function hubSummaries(p: BrowserPrefs): Record<HubSection, string> {
-  const start = [p.showFrequentSites && 'Often visited sites', p.showBookmarksOnStart && 'Bookmarks'].filter(Boolean);
+  const start = [p.showFrequentSites && '常访问站点', p.showBookmarksOnStart && '书签'].filter(Boolean);
   return {
-    general: `${engineName(p.searchEngine, p.customEngines)} · Text ${p.browserTextZoom}% · ${p.darkPages ? 'Dark pages on' : 'Dark pages off'}`,
-    startPage: start.length ? start.join(' · ') : 'Nothing shown',
-    privacy: `${p.privateBrowsing ? 'Private browsing on' : 'Private browsing off'} · ${p.privateBrowsing || !p.saveHistory ? 'History not saved' : 'History saved'}`,
-    blocking: `${p.adBlock ? 'Ads blocked' : 'Ads allowed'} · Pop-ups: ${popupShort[p.popupPolicy]}`,
-    more: `${p.hideSmallFiles ? 'Hide small files' : 'Show small files'} · ${p.httpsFirst ? 'Https when possible' : 'Addresses as typed'}`,
+    general: `${engineName(p.searchEngine, p.customEngines)} · 文字大小 ${p.browserTextZoom}% · ${p.darkPages ? '深色网页已开启' : '深色网页已关闭'}`,
+    startPage: start.length ? start.join(' · ') : '未显示任何内容',
+    privacy: `${p.privateBrowsing ? '无痕浏览已开启' : '无痕浏览已关闭'} · ${p.privateBrowsing || !p.saveHistory ? '不保存历史' : '保存历史'}`,
+    blocking: `${p.adBlock ? '拦截广告' : '允许广告'} · 弹窗：${popupShort[p.popupPolicy]}`,
+    more: `${p.hideSmallFiles ? '隐藏小文件' : '显示小文件'} · ${p.httpsFirst ? '优先使用 HTTPS' : '使用输入的地址'}`,
   };
 }

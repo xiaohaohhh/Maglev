@@ -22,7 +22,7 @@ export const FILTERS: readonly { id: TransferFilter; label: string }[] = [
 ];
 
 export const SORT_LABELS: Record<SortKey, string> = {
-  name: 'Name',
+  name: '名称',
   progress: '进度',
   downSpeed: '下载速度',
   upSpeed: '上传速度',
@@ -265,7 +265,7 @@ function wholePercent(t: Pick<TorrentTelemetry, 'includedBytes' | 'totalSizeByte
 
 /** The card line for a hold: the table's short line, or plain "Paused". */
 function pausedReason(pausedBy: string | null | undefined, ctx: BlockContext): string {
-  return reasonFor(pausedBy, ctx)?.short ?? 'Paused';
+  return reasonFor(pausedBy, ctx)?.short ?? '已暂停';
 }
 
 /** Percent once something has downloaded and the size is known. */
@@ -292,7 +292,7 @@ export interface StatusOpts {
 function amountOrSize(t: StatusRow, shortOpt: StatusOpts['shortAmount'] = false, extraChars = 0, compact = false): { value: string; slot: StatusSlot; full?: string } {
   const target = targetBytes(t);
   if (t.downloadedBytes > 0 && target > 0) {
-    const full = `${formatBytes(t.downloadedBytes)} of ${formatBytes(target)}`;
+    const full = `${formatBytes(t.downloadedBytes)} / ${formatBytes(target)}`;
     // `extraChars` is what sits beside the amount on the right (" · 2.1 MB/s"), so the narrow-card test sees the whole text.
     const short = typeof shortOpt === 'function' ? shortOpt(full.length + extraChars) : shortOpt;
     if (!short) return { value: full, slot: 'amount' };
@@ -313,9 +313,9 @@ function line(lead: string, tone: StatusTone, pct: number | null, value?: string
   return { text: extra ? `${head}. ${extra}` : head, lead, pct: pct == null ? undefined : `${pct}%`, value, amount, slot, tone };
 }
 
-export const ALL_SKIPPED_TEXT = 'All files skipped';
-const CONNECTING_TEXT = 'Connecting to peers';
-const WAITING_TEXT = 'Waiting for peers';
+export const ALL_SKIPPED_TEXT = '已跳过所有文件';
+const CONNECTING_TEXT = '正在连接节点';
+const WAITING_TEXT = '等待节点';
 
 /**
  * The connecting line. "Found" counts every address ever heard of, most of which may never answer, so the line says how
@@ -323,8 +323,8 @@ const WAITING_TEXT = 'Waiting for peers';
  */
 export function connectingLead(t: Pick<TorrentTelemetry, 'peersTotal'> & { peersConnected?: number }): string {
   const live = t.peersConnected ?? 0;
-  if (live > 0) return `Connected to ${live.toLocaleString('en-US')} ${live === 1 ? 'peer' : 'peers'}, waiting for data`;
-  if (t.peersTotal != null && t.peersTotal > 0) return `${CONNECTING_TEXT} · 0 of ${t.peersTotal.toLocaleString('en-US')} reachable`;
+  if (live > 0) return `已连接 ${live.toLocaleString('en-US')} 个节点，等待数据`;
+  if (t.peersTotal != null && t.peersTotal > 0) return `${CONNECTING_TEXT} · 0 / ${t.peersTotal.toLocaleString('en-US')} 个可连接`;
   return CONNECTING_TEXT;
 }
 
@@ -382,7 +382,7 @@ export function torrentStatus(t: StatusRow, etaLabel: string, ctx: BlockContext 
       if (situation === 'waiting') return line(WAITING_TEXT, 'muted', startedPct(t), right.value, right.slot, right.full);
       const hasEta = !t.lastKnown && t.etaSeconds >= 0 && etaLabel !== '—';
       const pct = hasEta || flowing ? wholePercent(t) : startedPct(t);
-      const lead = readyLead(t) ?? (hasEta ? `${etaLabel} left` : 'Downloading');
+      const lead = readyLead(t) ?? (hasEta ? `剩余 ${etaLabel}` : '下载中');
       if (flowing) {
         // Right side: the amount in the telemetry colour, then the speed.
         const speed = t.downloadSpeedBytes > 0 ? formatSpeed(t.downloadSpeedBytes) : '—';
@@ -394,17 +394,17 @@ export function torrentStatus(t: StatusRow, etaLabel: string, ctx: BlockContext 
       return line(lead, 'download', pct, right.value, right.slot, right.full);
     }
     case 'SEEDING':
-      return line('Done · Seeding', 'accent', null, `↑ ${t.lastKnown ? '—' : formatSpeed(t.uploadSpeedBytes)}`, 'upload');
+      return line('已完成 · 做种中', 'accent', null, `↑ ${t.lastKnown ? '—' : formatSpeed(t.uploadSpeedBytes)}`, 'upload');
     case 'PAUSED':
       // Every file skipped (for example all were removed): nothing is wanted, so no percent, size or Resume.
       if (t.allSkipped) return line(ALL_SKIPPED_TEXT, 'muted', null);
-      if (t.pausedBy === 'seed_metered') return line(`Done · ${pausedReason(t.pausedBy, ctx)}`, 'accent', null, total, 'size');
+      if (t.pausedBy === 'seed_metered') return line(`已完成 · ${pausedReason(t.pausedBy, ctx)}`, 'accent', null, total, 'size');
       if (seedStopDone(t)) return line(doneLead(t.activeSecs, t.finishedAt), 'accent', null, total, 'size');
       if (t.pausedBy === 'seed_limit') return held(pausedReason(pauseKey(t), ctx), 'muted');
       // A finished torrent never reads 99%. "Done · {reason}", no percent, the size on the right.
       if (t.pausedBy !== 'storage_full' && isFinished(t)) {
         const fileTag = t.health === 'files_changed' || t.health === 'files_foreign' || t.health === 'files_mismatch' ? t.health : null;
-        return line(`Done · ${pausedReason(fileTag ?? t.pausedBy, ctx)}`, 'muted', null, total, 'size');
+        return line(`已完成 · ${pausedReason(fileTag ?? t.pausedBy, ctx)}`, 'muted', null, total, 'size');
       }
       // Added with Add to queue and never started: the row says what the header above it says. A real pause is untouched.
       if (t.notStarted && (!t.pausedBy || t.pausedBy === 'user')) return held(queueCopy.rowStatus, 'muted');
@@ -422,7 +422,7 @@ export function torrentStatus(t: StatusRow, etaLabel: string, ctx: BlockContext 
         'size',
       );
     case 'MOVING':
-      return line('Moving files', 'accent', t.moveProgress != null ? Math.round(t.moveProgress * 100) : null, total, 'size');
+      return line('正在移动文件', 'accent', t.moveProgress != null ? Math.round(t.moveProgress * 100) : null, total, 'size');
     case 'ERROR':
       // Words come from the code (Rust's own text can carry a path or a tracker address); an unknown code reads the fallback.
       return held(actionsFor(t.error?.code ?? '', { pausedBy: t.pausedBy }).message.replace(/\.$/, ''), 'danger');
@@ -430,12 +430,12 @@ export function torrentStatus(t: StatusRow, etaLabel: string, ctx: BlockContext 
       return held(reasonFor('queued', ctx)!.short, 'muted');
     case 'CHECKING':
       // "2.6 of 4.2 GB" once the check has read some bytes, the size before that.
-      return line('Checking', 'muted', t.progressPercent > 0 ? Math.min(99, Math.round(t.progressPercent)) : null, right.value, right.slot, right.full);
+      return line('正在检查', 'muted', t.progressPercent > 0 ? Math.min(99, Math.round(t.progressPercent)) : null, right.value, right.slot, right.full);
     case 'INITIALIZING':
       if (t.resolvingSecs != null) return line(resolvingLine(t.peersTotal, t.resolvingSecs).replace(/…$/, ''), 'muted', null, '—', 'size');
-      return line('Getting info', 'muted', null, '—', 'size');
+      return line('正在获取信息', 'muted', null, '—', 'size');
     default:
-      return line('Getting info', 'muted', null, '—', 'size');
+      return line('正在获取信息', 'muted', null, '—', 'size');
   }
 }
 
@@ -840,12 +840,12 @@ export function debridStatus(
         return mk(by === 'offline' ? debridRowCopy.offline : reasonFor(displayHold(by, ctx.blocks), ctx)?.short ?? debridRowCopy.paused, 'muted', t.downloaded > 0 ? pct : null, size, size ? 'size' : undefined);
       }
       const hasEta = t.eta >= 0 && etaLabel !== '—';
-      const lead = hasEta ? `${etaLabel} left` : 'Downloading';
+      const lead = hasEta ? `剩余 ${etaLabel}` : '下载中';
       if (t.downBps > 0 || opts.speedHold) {
-        const amount = t.downloaded > 0 && t.size > 0 ? `${formatBytes(t.downloaded)} of ${formatBytes(t.size)}` : undefined;
+        const amount = t.downloaded > 0 && t.size > 0 ? `${formatBytes(t.downloaded)} / ${formatBytes(t.size)}` : undefined;
         return { ...mk(lead, 'download', pct, t.downBps > 0 ? formatSpeed(t.downBps) : '—', 'speed'), amount: amount ? `${amount} · ${via}` : via };
       }
-      return mk(lead, 'download', pct, t.downloaded > 0 && t.size > 0 ? `${formatBytes(t.downloaded)} of ${formatBytes(t.size)}` : size, 'amount');
+      return mk(lead, 'download', pct, t.downloaded > 0 && t.size > 0 ? `${formatBytes(t.downloaded)} / ${formatBytes(t.size)}` : size, 'amount');
     }
     case 'sign_in':
       return mk(debridRowCopy.signIn(svc), 'danger');

@@ -65,72 +65,72 @@ export function reasonFor(key: string | null | undefined, ctx: BlockContext = {}
   switch (key) {
     case 'wifi_only': {
       // Metered is not always mobile data (hotspot, metered Wi-Fi). The short form stays short.
-      return fixed(key, 'Waiting for Wi-Fi', 'Waiting for Wi-Fi', 'Wi-Fi only is on, and this connection is metered.', { label: '仅 Wi-Fi', route: '/settings/network' }, true);
+      return fixed(key, '等待 Wi-Fi', '等待 Wi-Fi', '已开启仅 Wi-Fi 下载，当前连接按流量计费。', { label: '仅 Wi-Fi', route: '/settings/network' }, true);
     }
     case 'battery': {
       const th = block?.thresholdPct;
       const lv = block?.levelPct;
-      const title = th != null ? `Battery below ${th}%` : 'Battery is low';
+      const title = th != null ? `电量低于 ${th}%` : '电量低';
       const body =
         th != null
-          ? `Transfers pause when the battery is under ${th}% and not charging.${lv != null ? ` It's at ${lv}%.` : ''}`
-          : 'Transfers pause when the battery is low and not charging.';
+          ? `电量低于 ${th}% 且未充电时会暂停传输。${lv != null ? `当前电量为 ${lv}%。` : ''}`
+          : '电量低且未充电时会暂停传输。';
       return fixed(key, title, title, body, { label: '低电量暂停', route: '/settings/power' }, true);
     }
     case 'charging_only':
-      return fixed(key, 'Waiting for the charger', 'Waiting for the charger', 'Charging only is on.', { label: '仅充电时下载', route: '/settings/power' }, true);
+      return fixed(key, '等待充电', '等待充电', '已开启仅充电时下载。', { label: '仅充电时下载', route: '/settings/power' }, true);
     case 'network_unvalidated':
       // Also fires when the router has no internet; a sign-in page is only a possibility.
-      return fixed(key, 'Waiting for internet', 'Waiting for internet', "This network can't reach the internet. If it has a sign-in page, open it.", null, false);
+      return fixed(key, '等待联网', '等待联网', '当前网络无法访问互联网。如果网络需要登录，请打开登录页面。', null, false);
     case 'vpn_required':
-      return fixed(key, 'Waiting for VPN', 'Waiting for VPN', 'VPN only is on, and no VPN is connected.', { label: '仅通过 VPN 下载', route: '/settings/network' }, false);
+      return fixed(key, '等待 VPN', '等待 VPN', '已开启仅通过 VPN 下载，当前未连接 VPN。', { label: '仅通过 VPN 下载', route: '/settings/network' }, false);
     case 'offline':
-      return fixed(key, 'No internet connection', 'No internet connection', "Transfers go on when the connection is back.", null, false);
+      return fixed(key, '未连接网络', '未连接网络', '网络恢复后会继续传输。', null, false);
     case 'schedule': {
       // A time that has already passed is stale: say the generic line instead of a past clock time.
       const at = block?.resumesAtMs != null && block.resumesAtMs > (ctx.nowMs ?? Date.now()) ? block.resumesAtMs : null;
-      const body = at != null ? `Resumes at ${clock(at)}.` : "Your schedule doesn't allow transfers now.";
-      return fixed(key, 'Paused by your schedule', 'Paused by your schedule', body, { label: '计划', route: '/settings/scheduling' }, true);
+      const body = at != null ? `将在 ${clock(at)} 继续。` : '当前不在你设置的传输时段内。';
+      return fixed(key, '已按计划暂停', '已按计划暂停', body, { label: '计划', route: '/settings/scheduling' }, true);
     }
     case 'storage_full':
-      return fixed(key, 'Storage full', 'Storage almost full', 'Maglev keeps some space free on your phone. Free up space to continue.', { label: '存储', route: '/settings/storage' }, false);
+      return fixed(key, '存储空间不足', '存储空间即将用尽', 'Maglev 会为手机保留一些可用空间。请释放空间后继续。', { label: '存储', route: '/settings/storage' }, false);
     case 'seed_metered':
-      return fixed(key, 'Sharing waits for Wi-Fi', 'Sharing waits for Wi-Fi', 'Seeding on mobile data is off.', { label: '移动数据下做种', route: '/settings/network' }, false);
+      return fixed(key, '等待 Wi-Fi 后做种', '等待 Wi-Fi 后做种', '已关闭使用移动数据做种。', { label: '移动数据下做种', route: '/settings/network' }, false);
     case 'fgs_timeout':
-      return fixed(key, 'Stopped in the background', 'Stopped in the background', 'Android stopped Maglev after running a long time in the background. Tap Resume.', null, false);
+      return fixed(key, '已在后台停止', '已在后台停止', 'Maglev 在后台运行过久，已被 Android 停止。点按「继续」以恢复。', null, false);
     case 'queued': {
       const n = ctx.queueLimit;
       const has = n != null && n > 0;
       return fixed(
         key,
-        has ? `Queued · ${n} at a time` : 'Queued',
-        'Queued',
-        has ? `${n} downloads run at a time. This one starts when one finishes.` : 'Only some downloads run at a time. This one starts when one finishes.',
+        has ? `排队中 · 同时下载 ${n} 项` : '排队中',
+        '排队中',
+        has ? `同时最多下载 ${n} 项。其中一项完成后会开始此下载。` : '同时下载的数量有限。其中一项完成后会开始此下载。',
         { label: '进行中的下载', route: '/settings/speed' },
         false,
       );
     }
     // Not held by a rule: the user's own pause, the seeding limit, and the health tags.
     case 'user':
-      return fixed(key, 'Paused', 'Paused', 'You paused this.', null, false);
+      return fixed(key, '已暂停', '已暂停', '你暂停了此项传输。', null, false);
     case 'seed_limit':
-      return fixed(key, 'Done', 'Done', 'It finished sharing, as you set it to.', null, false);
+      return fixed(key, '已完成', '已完成', '已按你的设置结束做种。', null, false);
     // The same stop on a torrent that has files to download again (ticked after it finished): not done, and Resume
     // starts it.
     case 'seed_limit_more':
-      return fixed(key, 'Paused', 'Paused', 'You added files after it finished. Downloads the new files when there is room.', null, false);
+      return fixed(key, '已暂停', '已暂停', '你在完成后又选中了文件。有可用空间后会下载新选中的文件。', null, false);
     case 'files_missing':
-      return fixed(key, 'Needs your choice', 'Needs your choice', 'Some files were deleted outside Maglev.', null, false);
+      return fixed(key, '需要你选择', '需要你选择', '部分文件已在 Maglev 外部被删除。', null, false);
     case 'files_foreign':
-      return fixed(key, 'Needs your choice', 'Needs your choice', "Files from an earlier install of Maglev are in this folder, and Android doesn't let this install change them.", null, false);
+      return fixed(key, '需要你选择', '需要你选择', '此文件夹内有上一次安装 Maglev 时保存的文件。Android 不允许当前安装的 Maglev 修改它们。', null, false);
     case 'files_mismatch':
-      return fixed(key, 'Needs your choice', 'Needs your choice', "Some files that were already here don't match this download.", null, false);
+      return fixed(key, '需要你选择', '需要你选择', '此处已有的部分文件与此次下载不符。', null, false);
     case 'files_changed':
-      return fixed(key, 'Files changed', 'Files changed', 'The files on your phone changed since Maglev last checked.', null, false);
+      return fixed(key, '文件已更改', '文件已更改', '自 Maglev 上次检查后，手机中的文件已更改。', null, false);
     case 'storage_unavailable':
-      return fixed(key, 'SD card removed', 'Storage not available', "The folder isn't available. Is the SD card in?", { label: '存储', route: '/settings/storage' }, false);
+      return fixed(key, 'SD 卡已移除', '存储不可用', '无法访问此文件夹。请检查 SD 卡是否已插入。', { label: '存储', route: '/settings/storage' }, false);
     case 'no_peers':
-      return fixed(key, 'No one sharing', 'No one sharing', 'No one has shared this for a while.', { label: '不再等待节点', route: '/settings/speed' }, false);
+      return fixed(key, '无人做种', '无人做种', '已经有一段时间无人分享此种子。', { label: '不再等待节点', route: '/settings/speed' }, false);
     default:
       return null;
   }

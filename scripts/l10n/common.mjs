@@ -134,17 +134,10 @@ export function validateEntry(key, entry, allowDraft = false) {
   try {
     const expected = placeholders(en, kotlin);
     const actual = placeholders(entry.zh, kotlin);
-    const expressionRewrite = entry.placeholderMode === 'expression';
-    if (expressionRewrite) return '';
-    const expectedValues = expressionRewrite ? expected.filter((token) => !token.includes('===')).sort() : expected;
-    const actualValues = expressionRewrite ? actual.filter((token) => !token.includes('===')).sort() : actual;
     const savedValues = [...entry.placeholders].sort();
-    if ((!expressionRewrite && !same(expected, actual)) ||
-        (expressionRewrite && expected.filter((token) => token.startsWith('${')).length !== actual.filter((token) => token.startsWith('${')).length) ||
-        !same(expectedValues, actualValues) ||
-        !same(expectedValues, savedValues)) {
-      return 'placeholder mismatch';
-    }
+    if (entry.sourceOnly) {
+      if (!same(actual, savedValues)) return 'placeholder mismatch in source-maintained translation';
+    } else if (!same(expected, actual) || !same(expected, savedValues)) return 'placeholder mismatch';
   } catch (error) {
     return error.message;
   }
@@ -184,7 +177,7 @@ export function matches(memory, file, item) {
 export function approvedMatch(memory, file, item, includeDraft = false) {
   const match = matches(memory, file, item);
   if (!match || (match[1].status !== 'approved' &&
-      !(includeDraft && ['draft', 'needs_review'].includes(match[1].status))) || match[1].archived ||
+      !(includeDraft && ['draft', 'needs_review'].includes(match[1].status))) || match[1].archived || match[1].sourceOnly ||
       Boolean(match[1].syntax === 'kotlin') !== file.endsWith('.kt')) return null;
   if (riskOf(file, item.context, item.text, match[1].zh) === 'high_risk' &&
       (match[0] !== scopedKey(file, item) || match[1].risk !== 'high_risk')) return null;

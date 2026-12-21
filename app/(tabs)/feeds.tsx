@@ -300,7 +300,7 @@ export default function FeedsScreen() {
   const sheet = (
     <>
       <NewFeedSheet visible={sheetOpen} onClose={() => setSheetOpen(false)} onSubmit={addFeed} />
-      <Sheet visible={!!removing} onClose={() => setRemoving(null)} title={`移除 ${removing?.name ?? 'feed'}？`} subtitle="已添加的种子会保留在传输列表中。">
+      <Sheet visible={!!removing} onClose={() => setRemoving(null)} title={`移除 ${removing?.name ?? '订阅源'}？`} subtitle="已添加的种子会保留在传输列表中。">
         <View style={styles.stack}>
           <ButtonPair>
             <Button label="移除订阅源" variant="danger" fullWidth onPress={() => removing && removeFeed(removing)} />

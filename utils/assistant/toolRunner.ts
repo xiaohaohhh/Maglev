@@ -1764,7 +1764,7 @@ export function createToolRunner(deps: ToolRunnerDeps): ToolRunner {
       case 'select_files': {
         // "Keep only these files": every other file is skipped, so the card shows exactly what stops.
         const ref = refFor(args.transfer_id);
-        if (!ref) return { error: 'That download is not in this chat. Look at list_transfers.' };
+        if (!ref) return { error: '此对话中没有该下载，请检查下载列表。' };
         const d = await detailOf(ref);
         if ('error' in d) return d;
         const keep = new Set(files);

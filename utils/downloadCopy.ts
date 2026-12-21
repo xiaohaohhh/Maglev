@@ -197,7 +197,7 @@ export function downloadProgressLabel(d: DownloadSnapshot): string {
     return known > 0 ? `已完成，${formatBytes(known)}` : '已完成';
   }
   if (audioConvertFraction(d) === null && isSizeUnknown(d)) return d.downloaded > 0 ? `已下载 ${formatBytes(d.downloaded)}` : '大小未知';
-  return `${Math.round(downloadProgress(d) * 100)} percent`;
+  return `${Math.round(downloadProgress(d) * 100)}%`;
 }
 
 /** 0 to 1. Unknown size reads as 0; check `isSizeUnknown` and show an indeterminate bar instead. */
@@ -268,7 +268,7 @@ function amountOrSize(d: DownloadSnapshot, shortOpt: boolean | ((fullChars: numb
   if (d.size && d.size > 0) {
     const size = `${d.stream ? '~' : ''}${formatBytes(d.size)}`;
     if (d.downloaded <= 0) return { value: size, slot: 'size' };
-    const full = `${formatBytes(d.downloaded)} of ${size}`;
+    const full = `${formatBytes(d.downloaded)} / ${size}`;
     // `extraChars` is what sits beside the amount on the right (" · 8.4 MB/s"), so the narrow-card test sees the whole text.
     const short = typeof shortOpt === 'function' ? shortOpt(full.length + extraChars) : shortOpt;
     if (!short) return { value: full, slot: 'amount' };
@@ -313,7 +313,7 @@ export function downloadStatus(
       const flowing = situation === 'flowing';
       const eta = etaLabel ?? formatEta(d.eta, null);
       const hasEta = !isSizeUnknown(d) && d.eta >= 0 && eta !== '—';
-      const lead = hasEta ? `${eta} left` : 'Downloading';
+      const lead = hasEta ? `剩余 ${eta}` : '下载中';
       const pct = hasEta || flowing ? wholePercent(d) : startedPct(d);
       if (flowing) {
         // Right side: the amount in the telemetry colour, then the speed.
@@ -725,17 +725,17 @@ export const whyCopy = {
   torrentNoPeers: '暂未找到分享者。Maglev 会继续询问追踪器与其他节点。',
   /** Peers are known but none has answered yet. */
   torrentNoneReached: (found: number) =>
-    `Maglev found ${found.toLocaleString('en-US')} ${found === 1 ? 'peer' : 'peers'} but none has answered yet. Many are behind home or mobile networks that can't take a connection. Maglev keeps trying the rest.`,
+    `Maglev 找到了 ${found.toLocaleString('en-US')} 个节点，但还没有节点响应。很多节点使用无法接受传入连接的家庭网络或移动网络。Maglev 会继续尝试连接其余节点。`,
   /** Peers are connected but none has sent anything yet. */
   torrentConnectedNoData: (n: number) =>
-    `Connected to ${n} ${n === 1 ? 'peer' : 'peers'}, waiting for one to send data. Peers often make a newcomer wait a little.`,
+    `已连接 ${n} 个节点，正在等待它们发送数据。刚连接时通常需要稍等一会儿。`,
   torrentWaiting: (quiet: string) => `${quiet} 没有数据。它原有的节点停止了传输。Maglev 继续寻找。`,
   stopsWaiting: (limit: string) => `无人分享超过 ${limit} 后停止等待。`,
   /** A torrent that has no file list yet. */
   resolvingSentence: "Maglev 需要从拥有此种子的节点获取文件列表。",
   resolvingNoPeers: ' 暂未找到分享者。',
   // Addresses the network returned: nothing says they have this torrent, so they are not called peers.
-  resolvingAsking: (n: number) => ` Trying ${n.toLocaleString('en-US')} ${n === 1 ? 'address' : 'addresses'} the network returned.`,
+  resolvingAsking: (n: number) => `正在尝试连接网络返回的 ${n.toLocaleString('en-US')} 个地址。`,
   askTrackers: '再次询问追踪器',
   askedWait: (secs: number) => `已询问 · ${secs} 秒后重试`,
   linkConnecting: (host: string) => `等待 ${host} 发送文件。`,
@@ -758,11 +758,11 @@ export interface WhyModel {
 /** "12 s", "4 min", "1 h 5 min": a span in plain words. */
 export function formatSpan(ms: number): string {
   const s = Math.max(0, Math.floor(ms / 1000));
-  if (s < 60) return `${s} s`;
+  if (s < 60) return `${s} 秒`;
   const m = Math.floor(s / 60);
-  if (m < 60) return `${m} min`;
+  if (m < 60) return `${m} 分钟`;
   const rest = m % 60;
-  return rest ? `${Math.floor(m / 60)} h ${rest} min` : `${Math.floor(m / 60)} h`;
+  return rest ? `${Math.floor(m / 60)} 小时 ${rest} 分钟` : `${Math.floor(m / 60)} 小时`;
 }
 
 /** "m:ss". */
@@ -774,9 +774,9 @@ export function formatClock(ms: number): string {
 /** The "Stop waiting for peers after" setting as words ("10 min", "1 hour"), or null when it is Never. */
 export function peerLimitText(mins: number): string | null {
   if (!(mins > 0)) return null;
-  if (mins < 60) return `${mins} min`;
+  if (mins < 60) return `${mins} 分钟`;
   const h = mins / 60;
-  return `${h} ${h === 1 ? 'hour' : 'hours'}`;
+  return `${h} 小时`;
 }
 
 /** The "found" row, or nothing when no count was measured. */
@@ -790,7 +790,7 @@ function foundRow(peersTotal: number | null): { label: string; value: string }[]
  */
 function trackersRow(trackers: readonly { status: string }[]): { label: string; value: string }[] {
   if (trackers.every((t) => t.status === 'unknown')) return [];
-  return [{ label: whyCopy.labels.trackers, value: `${trackers.filter((t) => t.status === 'working').length} of ${trackers.length}` }];
+  return [{ label: whyCopy.labels.trackers, value: `${trackers.filter((t) => t.status === 'working').length} / ${trackers.length}` }];
 }
 
 export interface TorrentWhyInput {
@@ -847,7 +847,7 @@ export function torrentWhy(i: TorrentWhyInput): WhyModel {
     stats: [
       ...foundRow(i.peersTotal),
       { label: L.connected, value: `${i.peersConnected}${sending ? '' : whyCopy.none}` },
-      { label: L.lastData, value: i.lastDataAgoMs == null ? '—' : `${formatSpan(i.lastDataAgoMs)} ago` },
+      { label: L.lastData, value: i.lastDataAgoMs == null ? '—' : `${formatSpan(i.lastDataAgoMs)}前` },
     ],
     askTrackers: true,
   };
@@ -902,7 +902,7 @@ export function linkWhy(i: LinkWhyInput): WhyModel {
     title: whyCopy.waitingTitle,
     sentence: whyCopy.linkWaiting(i.host),
     note: i.resumable ? undefined : CANT_RESUME_HINT,
-    stats: [{ label: L.server, value: i.host }, { label: L.lastData, value: i.lastDataAgoMs == null ? '—' : `${formatSpan(i.lastDataAgoMs)} ago` }],
+    stats: [{ label: L.server, value: i.host }, { label: L.lastData, value: i.lastDataAgoMs == null ? '—' : `${formatSpan(i.lastDataAgoMs)}前` }],
     askTrackers: false,
   };
 }

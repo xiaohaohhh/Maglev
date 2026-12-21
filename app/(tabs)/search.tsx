@@ -757,7 +757,7 @@ export default function SearchScreen() {
                     variant="ghost"
                     buttonRef={sortBtnRef}
                     onPress={() => setSortOpen(true)}
-                    accessibilityLabel={`Sort: ${SORT_LABEL[prefs.sort]}`}
+                    accessibilityLabel={`排序：${SORT_LABEL[prefs.sort]}`}
                   />
                 ) : null}
               </View>
@@ -796,7 +796,7 @@ export default function SearchScreen() {
             icon="filter"
             dot={needsCheckOn}
             onPress={openProviders}
-            accessibilityLabel={`Sources, ${prefs.enabled.length} on${needsCheckOn ? ', some need a quick check' : ''}`}
+            accessibilityLabel={`搜索来源，已启用 ${prefs.enabled.length} 个${needsCheckOn ? '，部分来源需要快速检查' : ''}`}
           />
         </>
       }

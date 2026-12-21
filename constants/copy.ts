@@ -128,8 +128,8 @@ export const notices = {
       const a = Number(added);
       const d = Number(duplicate);
       const f = Number(failed);
-      if (a === 0 && d === 0) return `Couldn't add ${f} ${f === 1 ? 'file' : 'files'}.`;
-      return [a > 0 ? (queued ? `Added ${a} to queue.` : `Added ${a}.`) : '', d > 0 ? `${d} already in Transfers.` : '', f > 0 ? `${f} failed.` : ''].filter(Boolean).join(' ');
+      if (a === 0 && d === 0) return `无法添加 ${f} 个文件。`;
+      return [a > 0 ? (queued ? `已将 ${a} 项加入队列。` : `已添加 ${a} 项。`) : '', d > 0 ? `${d} 项已在传输列表中。` : '', f > 0 ? `${f} 项添加失败。` : ''].filter(Boolean).join('');
     },
     adsAllowed: (site: string | number) => `已关闭 ${toName(site)} 的拦截。`,
     adsBlocked: (site: string | number) => `已开启 ${toName(site)} 的拦截。`,
@@ -140,7 +140,7 @@ export const notices = {
     historyClearFailed: "无法清除历史记录。",
     historyRemoved: '已从历史移除。',
     historyHostRemoved: (count: string | number, host: string | number) =>
-      `Removed ${toName(count)} ${Number(count) === 1 ? 'page' : 'pages'} from ${toName(host)}.`,
+      `已从 ${toName(host)} 移除 ${toName(count)} 个页面。`,
     historyRemoveFailed: "无法移除此页面记录。",
     historyRestoreFailed: "无法恢复记录。",
     /** Filter list update errors, keyed by the native error code. Blocking always keeps the lists in use. */
@@ -162,7 +162,7 @@ export const notices = {
   },
   detail: {
     keepOneFile: '至少保留一个文件。',
-    skippedSome: (n: number | string) => `Skipped ${n} ${Number(n) === 1 ? 'file' : 'files'}. Finished files can't be skipped. Use Remove.`,
+    skippedSome: (n: number | string) => `已跳过 ${n} 个文件。已完成的文件无法跳过，可选择移除。`,
     finishedCantSkip: "已完成的文件无法跳过，请使用移除操作删除。",
     priorityFailed: "无法更改文件优先级。",
     lookingForPeers: '正在寻找更多节点。',
@@ -247,10 +247,10 @@ export const banners = {
 // Empty states: a title (what is empty) and a body (how to fill it)
 // ---------------------------------------------------------------------------------------------
 /** Prompt shown when switched-off sources could have answered. */
-export const SEARCH_TURN_ON_MORE = 'Turn on more sources';
+export const SEARCH_TURN_ON_MORE = '开启更多来源';
 /** The button on the idle Search screen that opens Settings → Search sources. */
-export const SEARCH_ADD_SOURCES = 'Add sources';
-export const offSourcesSentence = (k: number): string => (k === 1 ? '1 more source is off.' : `${k} more sources are off.`);
+export const SEARCH_ADD_SOURCES = '添加来源';
+export const offSourcesSentence = (k: number): string => `另有 ${k} 个来源未开启。`;
 
 export const empty = {
   settingsFeedRules: { title: '暂无规则', body: '规则决定下载哪些新条目。' },
@@ -282,14 +282,14 @@ export const empty = {
     noneOn: { title: '未开启任何来源', body: '请前往设置 → 搜索来源开启。' },
     /** `canAdd`: some source is still off and can be turned on, so the body points at the Add sources button. */
     idle: (sources: number | string, canAdd = false) => ({
-      title: `Search ${toName(sources)} ${Number(sources) === 1 ? 'source' : 'sources'} at once`,
+      title: `同时搜索 ${toName(sources)} 个来源`,
       body: canAdd ? '添加更多来源以获取更多结果。点击输入框查看最近搜索。' : '点击输入框查看最近搜索。',
     }),
     noAnswer: { title: '所有来源均未响应', body: '检查网络连接，或尝试其他来源。' },
     /** `off`: the sources that are switched off and could have answered. */
     noResults: (query: string | number, off = 0) => ({
       title: '没有搜索结果',
-      body: `Nothing matches "${toName(query)}". Try fewer words or another category.${off > 0 ? ` ${offSourcesSentence(off)}` : ''}`,
+      body: `未找到与「${toName(query)}」匹配的结果。试试减少关键词或切换分类。${off > 0 ? offSourcesSentence(off) : ''}`,
     }),
   },
   feeds: {
@@ -373,10 +373,10 @@ export const addTorrentFilterCopy = {
 /** The selection card on Add torrent: how many files are ticked and whether they fit on the phone. */
 export const addTorrentSpaceCopy = {
   selected: (n: number, of: number) => `已选 ${n}/${of} 项`,
-  fits: (leaves: string, afterOthers: boolean) => `Fits. Leaves ${leaves} free${afterOthers ? ' after your other downloads finish' : ''}.`,
-  tight: (leaves: string, afterOthers: boolean) => `Tight fit. Leaves ${leaves} free${afterOthers ? ' after your other downloads finish' : ''}.`,
+  fits: (leaves: string, afterOthers: boolean) => `空间足够。${afterOthers ? '其他下载完成后' : '下载后'}剩余 ${leaves}。`,
+  tight: (leaves: string, afterOthers: boolean) => `空间紧张。${afterOthers ? '其他下载完成后' : '下载后'}剩余 ${leaves}。`,
   over: (over: string, othersUseRest: boolean) =>
-    `${over} over the line. Untick files to fit.${othersUseRest ? ' Your other downloads are using the rest.' : ''}`,
+    `还差 ${over} 空间。取消勾选部分文件以继续。${othersUseRest ? '其余空间已被其他下载占用。' : ''}`,
   picked: (size: string) => `已选 ${size}`,
   roomFor: (size: string) => `可容纳 ${size}`,
   biggestFirst: '大文件优先',
@@ -401,7 +401,7 @@ export const spaceCheckCopy = {
   openHolder: '打开下载项',
   /** The download holding the most space, and the rest when there are others. */
   holder: (name: string, more: string, others: number, othersMore: string) =>
-    `${name} needs ${more} more${others > 0 ? `, and ${others === 1 ? '1 other download needs' : `${others} other downloads need`} ${othersMore}` : ''}.`,
+    `${name} 还需要 ${more} 空间${others > 0 ? `，另有 ${others} 项下载还需要 ${othersMore}` : ''}。`,
   /** Pausing it alone makes room: a link download the user paused holds no space. Shown only when it can be paused. */
   pauseToFit: '暂停该下载，可优先下载此文件。',
 } as const;
@@ -438,7 +438,7 @@ export const historyCopy = {
   todayDate: (date: string) => `今天 · ${date}`,
   yesterdayDate: (date: string) => `昨天 · ${date}`,
   /** "12 pages"; with more still to load the last day reads "100+ pages". */
-  pageCount: (n: number, atLeast: boolean) => `${n}${atLeast ? '+' : ''} ${n === 1 && !atLeast ? 'page' : 'pages'}`,
+  pageCount: (n: number, atLeast: boolean) => `${n}${atLeast ? '+' : ''} 个页面`,
   expandHint: '展开当天记录',
   collapseHint: '收起当天记录',
   rangesLabel: '跳转到指定时间范围',
@@ -513,7 +513,7 @@ export const noWebView = {
 };
 
 export const browserTabs = {
-  tabButtonLabel: (count: number | string) => `Tabs, ${count} open`,
+  tabButtonLabel: (count: number | string) => `标签页，已打开 ${count} 个`,
   /** Shown in the tab button above 99. */
   tabButtonMany: ':D',
   switcher: {
@@ -521,7 +521,7 @@ export const browserTabs = {
     newTab: 'New tab',
     menuLabel: '标签页选项',
     closeAll: 'Close all tabs',
-    closeTabLabel: (title: string | number) => `Close ${title}`,
+    closeTabLabel: (title: string | number) => `关闭 ${title}`,
     blankTitle: '新建标签页',
   },
   closedTab: 'Tab closed.',
@@ -548,16 +548,16 @@ export const browserTabs = {
     appTitle: '此链接想打开另一个应用',
     open: 'Open',
     block: 'Block',
-    alwaysAllow: (host: string | number) => `Always allow on ${host}`,
-    moreBlocked: (n: number | string) => `and ${n} more blocked`,
+    alwaysAllow: (host: string | number) => `在 ${host} 始终允许`,
+    moreBlocked: (n: number | string) => `另有 ${n} 项被拦截`,
     noApp: 'No app can open this link.',
   },
   thisPage: {
     popupsRow: 'Pop-ups',
-    blockedOnPage: (n: number | string) => `${n} blocked on this page`,
+    blockedOnPage: (n: number | string) => `此页面已拦截 ${n} 项`,
     clearSiteRow: "Clear this site's data",
     clearSiteTitle: "清除此网站的数据？",
-    clearSiteBody: (host: string) => `You'll be signed out of ${host}.`,
+    clearSiteBody: (host: string) => `你将退出 ${host} 的登录。`,
     clearSiteAction: 'Clear',
     clearSiteDone: "Cleared this site's data",
   },
@@ -593,12 +593,12 @@ export const browserTabs = {
     ungroup: 'Ungroup',
     deleteGroup: 'Delete group',
     menuLabel: '标签页组选项',
-    tabMenuLabel: (title: string, at: number, of: number) => `Options for ${title}, ${at} of ${of}`,
+    tabMenuLabel: (title: string, at: number, of: number) => `${title} 的选项，第 ${at} 项，共 ${of} 项`,
     moveUp: 'Move up',
     moveDown: 'Move down',
-    deleted: (name: string) => (name ? `Deleted ${name}.` : 'Deleted group.'),
-    added: (name: string) => (name ? `Added to ${name}.` : 'Added to group.'),
-    openedInGroup: (name: string) => (name ? `Opened in ${name}.` : 'Opened in group.'),
+    deleted: (name: string) => (name ? `已删除 ${name}。` : '已删除分组。'),
+    added: (name: string) => (name ? `已添加到 ${name}。` : '已添加到分组。'),
+    openedInGroup: (name: string) => (name ? `已在 ${name} 中打开。` : '已在分组中打开。'),
     setting: 'Open links in this group',
     settingSubtitle: 'New tabs opened from a tab in a group join that group.',
     settingsSection: 'Tabs',
@@ -614,12 +614,12 @@ export const browserTabs = {
       grey: 'Gray',
     },
     cardLabel: (name: string, n: number, colour: string) =>
-      name ? `${name}, group, ${n === 1 ? '1 tab' : `${n} tabs`}, ${colour.toLowerCase()}` : `Group, ${n === 1 ? '1 tab' : `${n} tabs`}, ${colour.toLowerCase()}`,
-    deleteGroupLabel: (name: string) => (name ? `Delete group ${name}` : 'Delete group'),
-    colourDotLabel: (colour: string) => `Color: ${colour.toLowerCase()}. Change color`,
+      name ? `${name} 分组，${n} 个标签页，${colour}` : `分组，${n} 个标签页，${colour}`,
+    deleteGroupLabel: (name: string) => (name ? `删除分组 ${name}` : '删除分组'),
+    colourDotLabel: (colour: string) => `颜色：${colour}。更改颜色`,
     titleLabel: (title: string) => `${title}. Rename group`,
-    newTabInLabel: (name: string) => (name ? `New tab in ${name}` : 'New tab in group'),
-    stripGroupLabel: (name: string, n: number) => `${name ? `${name} group` : 'Group'}, ${n === 1 ? '1 tab' : `${n} tabs`}. Show group`,
+    newTabInLabel: (name: string) => (name ? `在 ${name} 中新建标签页` : '在分组中新建标签页'),
+    stripGroupLabel: (name: string, n: number) => `${name ? `${name} 分组` : '分组'}，${n} 个标签页。显示分组`,
   },
 } as const;
 
@@ -632,20 +632,20 @@ export const foundTray = {
   buttonMoveSide: 'Move to the other side',
   buttonMoveUp: 'Move up',
   buttonMoveDown: 'Move down',
-  buttonMovedVertical: (dir: 'up' | 'down') => `Files button moved ${dir}`,
+  buttonMovedVertical: (dir: 'up' | 'down') => `文件按钮已${dir === 'up' ? '上移' : '下移'}`,
   /** Read out after "Move to the other side", with the side the button now sits on. */
-  buttonMoved: (side: 'left' | 'right') => `Files button moved to the ${side}`,
+  buttonMoved: (side: 'left' | 'right') => `文件按钮已移到${side === 'left' ? '左侧' : '右侧'}`,
   count: (n: string | number) => `${n} found on this page`,
   clear: 'Clear',
   clearLabel: '清空找到的文件列表',
-  remove: (name: string | number) => `Remove ${name} from the list`,
+  remove: (name: string | number) => `从列表中移除 ${name}`,
   hideSmall: 'Hide small files',
   hidden: (n: string | number) => `${n} hidden`,
-  showHidden: (n: string | number) => `Show ${n} hidden small files`,
+  showHidden: (n: string | number) => `显示 ${n} 个隐藏的小文件`,
   hideAgain: 'Hide small files again',
   smallTag: 'Small file',
   countWithSmall: (n: string | number, small: string | number) => `${n} found on this page · ${small} small shown`,
-  hideNow: (n: string | number) => `Hide ${n} small`,
+  hideNow: (n: string | number) => `隐藏 ${n} 个小文件`,
   inTransfers: 'In Transfers',
   view: 'View',
   downloading: (n: string | number) => `${n} downloading`,
@@ -657,18 +657,18 @@ export const foundTray = {
   selectAll: 'Select all',
   selectNone: 'Select none',
   cancelSelect: 'Cancel',
-  downloadN: (n: string | number) => `Download (${n})`,
+  downloadN: (n: string | number) => `下载（${n}）`,
   copyLink: 'Copy link',
-  selectedLabel: (n: string | number) => `${n} selected`,
-  capNote: (n: string | number) => `Up to ${n} files at once.`,
-  batchTitle: (n: string | number) => `Download ${n} files`,
+  selectedLabel: (n: string | number) => `已选 ${n} 项`,
+  capNote: (n: string | number) => `一次最多下载 ${n} 个文件。`,
+  batchTitle: (n: string | number) => `下载 ${n} 个文件`,
   batchKnown: (size: string) => `${size} in total`,
   unknownSizes: (n: string | number) => (Number(n) === 1 ? '1 file has no known size, so it is not counted.' : `${n} files have no known size, so they are not counted.`),
   scanAgain: 'Scan again',
   scanAgainLabel: '忘记此列表并重新扫描页面',
   undo: 'Undo',
-  removed: (name: string | number) => `Removed ${name}.`,
-  cleared: (n: string | number) => `Cleared ${n} files.`,
+  removed: (name: string | number) => `已移除 ${name}。`,
+  cleared: (n: string | number) => `已清除 ${n} 个文件。`,
 } as const;
 
 /** The Parts row on Add a link: your Settings value, Change for this file, or the reason the file decides. */
@@ -799,10 +799,10 @@ export const BROWSER_FILE_REFUSED = 'The site refused this download. Reload the 
 export const linkBatchCopy = {
   title: '复核链接',
   fieldLabel: '链接',
-  found: (n: number) => `找到 ${n} 个${n === 1 ? 'link' : 'links'}`,
-  foundInFile: (file: string, n: number) => `${file}：找到 ${n} ${n === 1 ? 'link' : 'links'}`,
+  found: (n: number) => `找到 ${n} 个链接`,
+  foundInFile: (file: string, n: number) => `${file}：找到 ${n} 个链接`,
   noneFound: '此文字中没有找到链接。',
-  review: (n: number) => `查看 ${n} ${n === 1 ? 'link' : 'links'}`,
+  review: (n: number) => `查看 ${n} 个链接`,
   importTxt: '导入 .txt 文件',
   fileTooBig: '此文件太大无法读取。拆分后再试。',
   fileUnreadable: "无法读取此文件。",
@@ -813,7 +813,7 @@ export const linkBatchCopy = {
     cantAdd: (n: number) => `${n} 项无法添加`,
   },
   filters: { label: '显示', all: '全部', ticked: '已勾选', notTicked: '未勾选', selectAll: '全选', clear: '清除' },
-  add: (n: number) => `添加 ${n} 个${n === 1 ? 'link' : 'links'}`,
+  add: (n: number) => `添加 ${n} 个链接`,
   addNone: '至少勾选一个链接',
   capNote: (n: number) => `仅添加前 ${n} 项`,
   lines: {
@@ -856,7 +856,7 @@ export const linkBatchCopy = {
   /** The Transfers line for a batch. */
   line: {
     adding: (at: number, total: number) => `正在添加链接：${at} / ${total}`,
-    videos: (n: number) => `${n} 个视频页面将逐个读取（${n === 1 ? 'page is' : 'pages are'}）。`,
+    videos: (n: number) => `${n} 个视频页面将逐个读取。`,
     waitingWifi: '等待 Wi-Fi',
     waitingOnline: '网络未连接',
     waitingTurn: '先等待文件列表',
@@ -912,14 +912,14 @@ export function mobileDataLine(onMetered: boolean, wifiOnly: boolean, sizeBytes:
   if (!onMetered) return null;
   if (wifiOnly) return 'This waits for Wi-Fi.';
   if (sizeBytes == null || !(sizeBytes > 0)) return null;
-  return `You're on mobile data. This is ${sizeLabel(sizeBytes, exact)}.`;
+  return `你正在使用移动数据。此项大小为 ${sizeLabel(sizeBytes, exact)}。`;
 }
 /** The count form of `mobileDataLine` for a list: sizes aren't known before Add, so it says how many links and when sizes arrive. */
 export function mobileDataCountLine(onMetered: boolean, wifiOnly: boolean, n: number): string | null {
   if (!onMetered) return null;
   if (wifiOnly) return 'This waits for Wi-Fi.';
   if (!(n > 0)) return null;
-  return `You're on mobile data. ${n} ${n === 1 ? 'link' : 'links'}. Each size is known once it's checked.`;
+  return `你正在使用移动数据。共有 ${n} 个链接，检查后会显示各项大小。`;
 }
 
 /**
@@ -976,7 +976,7 @@ export const appIconCopy = {
   label: '应用图标',
   hint: '离开 Maglev 时生效。',
   /** "Teal app icon, selected" */
-  a11y: (name: string, selected: boolean) => `${name}应用图标${selected ? ', selected' : ''}`,
+  a11y: (name: string, selected: boolean) => `${name}应用图标${selected ? '，已选中' : ''}`,
 } as const;
 
 /** The screen shown when a screen crashes, and the crash log row in Settings > About. */
@@ -1024,11 +1024,11 @@ export const storageCopy = {
   emptyTitle: '没有可移除的完成项',
   emptyBody: '已完成的种子与下载显示在这里，最大的优先。',
   removeAction: '移除并删除文件',
-  removeSelected: (n: number) => `移除并删除 ${n} ${n === 1 ? 'item' : 'items'}`,
+  removeSelected: (n: number) => `移除并删除 ${n} 项`,
   confirmTitle: '要从手机中删除文件吗？',
   confirmBody: (count: number, size: string) =>
     `将移除 ${count} 个任务，并从手机中删除 ${size} 的文件。此操作无法撤销。`,
-  removed: (count: number) => `已移除 ${count} ${count === 1 ? 'item' : 'items'}。`,
+  removed: (count: number) => `已移除 ${count} 项。`,
   removeFailed: "未能全部移除，请重试。",
   selectNone: '全不选',
   selectAll: '全选',
@@ -1172,7 +1172,7 @@ export const statsCopy = {
     month: (m: string) => `${m} 内下载`, monthOpen: (m: string) => `到目前为止 ${m} 内下载`,
     year: (y: string) => `${y} 内下载`, yearOpen: (y: string) => `到目前为止 ${y} 内下载`,
     all: '用 Maglev 下载',
-    vs: (size: string, more: boolean, what: string, soFar: boolean) => `${size}（${more ? 'more' : 'less'} than ${what}${soFar ? ' so far' : ''}）`,
+    vs: (size: string, more: boolean, what: string, soFar: boolean) => `${soFar ? '截至目前，' : ''}比${what}${more ? '多' : '少'} ${size}`,
     same: (what: string) => `与 ${what} 相同`,
     since: (d: string) => `自 ${d} 起`,
   },
@@ -1187,7 +1187,7 @@ export const statsCopy = {
   cargo: {
     title: '来源', size: '大小', count: '数量', measureLabel: '按什么计量',
     biggest: '最大分享量', selected: '已选择', ofDownloads: '占全部下载',
-    items: (count: number, shown: string) => `${shown} ${count === 1 ? 'item' : 'items'}`,
+    items: (_count: number, shown: string) => `${shown} 项`,
     olderLeftOut: "部分较早的下载未计入此处",
     ofFinishedBytes: '占已完成字节',
   },
@@ -1198,7 +1198,7 @@ export const statsCopy = {
   saved: {
     title: '你保存的内容',
     video: '视频', videoSub: '占追更保存', videoOnly: '仅视频网站',
-    songs: '歌曲', albums: (n: string, count: number) => `来自 ${n} 个${count === 1 ? 'album or playlist' : 'albums or playlists'}`,
+    songs: '歌曲', albums: (n: string, _count: number) => `来自 ${n} 个专辑或播放列表`,
     photos: '照片', photosSub: '图片与帖子',
     files: '其他文件', filesSub: '应用、压缩包、文档',
     records: '记录', noNames: '不显示名称',
@@ -1206,7 +1206,7 @@ export const statsCopy = {
   },
   quality: {
     title: '画质与格式',
-    mostly: (q: string) => `多为 ${q}。`, picked4k: (count: number, shown: string) => ` 你选择了 4K，共 ${shown} ${count === 1 ? 'time' : 'times'}。`,
+    mostly: (q: string) => `多为 ${q}。`, picked4k: (_count: number, shown: string) => `你选择了 ${shown} 次 4K。`,
     video: '视频', audio: '仅音频', photo: '照片',
     videos: (n: number) => (n === 1 ? '视频' : '视频'), tracks: (n: number) => (n === 1 ? '音轨' : '音轨'), photosUnit: (n: number) => (n === 1 ? '照片' : '照片'),
     lowest: '480p 及以下', original: '原始格式',
@@ -1221,7 +1221,7 @@ export const statsCopy = {
     wifi: 'Wi-Fi', mobile: '移动数据',
     busiest: '最繁忙的日期与时段', usually: (h: string) => `下载通常到 ${h} 左右完成`,
     heatHint: '点按或拖过方块查看。', heatLabel: '按星期与时段的完成下载',
-    heatRead: (d: string, from: string, to: string, n: string, busiest: boolean) => `${d} ${from}–${to} · 已完成 ${n} 项${busiest ? ' · busiest' : ''}`,
+    heatRead: (d: string, from: string, to: string, n: string, busiest: boolean) => `${d} ${from}–${to} · 已完成 ${n} 项${busiest ? ' · 最繁忙时段' : ''}`,
     histTitle: '你的下载速度（MB/s）',
     histMost: (a: string, b: string) => `多在 ${a} 到 ${b} MB/s。点按条形查看。`,
     histTop: (a: string) => `多在 ${a} MB/s 以上。点按条形查看。`,
@@ -1267,8 +1267,8 @@ export const statsCopy = {
     /** Drawn in capitals on the card (textTransform), so the copy itself stays in sentence case. */
     kicker: (y: string) => `我在 Maglev 的 ${y} 年`,
     /** "1,284 downloads, mostly after dark." The night words only when most finishes were from 21:00 to 04:59. Without the count (it is the big number) only the night words. */
-    story: (n: string, count: number, night: boolean, withCount = true) =>
-      withCount ? `${n} ${count === 1 ? 'download' : 'downloads'}${night ? ', mostly after dark.' : '.'}` : night ? '主要在夜间下载。' : '',
+    story: (n: string, _count: number, night: boolean, withCount = true) =>
+      withCount ? `${n} 项下载${night ? '，主要在夜间' : ''}。` : night ? '主要在夜间下载。' : '',
     /** The hour goes where the bar is, so it can be bold. */
     departs: '通常在 | 开始下载。',
     tagline: '几乎什么链接都能下载',
@@ -1402,7 +1402,7 @@ export const quickShareCopy = {
   engineFailed: "Maglev 无法启动。打开应用后重试。",
   /** The low-space line. Same wording as freeUpLine in utils/admissionCopy.ts; mirrored in QuickShareText.kt notEnoughSpace. */
   notEnoughSpace: (shortfall: string, othersPending: boolean) =>
-    `存储空间不足。请释放 ${shortfall} 空间以下载此内容。${othersPending ? ' Your other downloads are using the rest.' : ''}`,
+    `存储空间不足。请释放 ${shortfall} 空间以下载此内容。${othersPending ? '其余空间已被其他下载占用。' : ''}`,
   /** Mirrored in share/QuickShareText.kt someKept. */
   someKept: (kept: number, total: number) => `已添加 ${kept}/${total} 个文件，其余文件无法读取。`,
   /**
@@ -2061,7 +2061,7 @@ export const PLAYLIST_COPY = {
   qualities: { best: '最高', '720p': '720p', '480p': '480p', audio: '仅音频' },
   unavailable: "无法下载",
   pickAtLeastOne: '至少选择一个视频',
-  download: (n: number) => `下载 ${n} 个${n === 1 ? 'video' : 'videos'}`,
+  download: (n: number) => `下载 ${n} 个视频`,
   /** One add takes this many videos (the engine keeps the same cap), so a long playlist goes in several adds. */
   addLimit: 500,
   /** Shown under the picks when more than `addLimit` are picked: the first ones go in, the rest wait for another add. */
@@ -2094,11 +2094,11 @@ export const PLAYLIST_COPY = {
    */
   summary: {
     done: (added: number, total: number, notAdded: number, already = 0) =>
-      `已添加 ${added}/${total} 项。${already > 0 ? ` ${already} already in Maglev.` : ''}${notAdded > 0 ? ` ${notAdded} couldn't be downloaded.` : ''}`,
+      `已添加 ${added}/${total} 项。${already > 0 ? `${already} 项已在 Maglev 中。` : ''}${notAdded > 0 ? `${notAdded} 项无法下载。` : ''}`,
     full: (added: number, total: number, already = 0) =>
-      `存储空间已满。已添加 ${added}/${total} 项。${already > 0 ? ` ${already} already in Maglev.` : ''}`,
+      `存储空间已满。已添加 ${added}/${total} 项。${already > 0 ? `${already} 项已在 Maglev 中。` : ''}`,
     stopped: (added: number, total: number, already = 0) =>
-      `已停止。已添加 ${added}/${total} 项。${already > 0 ? ` ${already} already in Maglev.` : ''}`,
+      `已停止。已添加 ${added}/${total} 项。${already > 0 ? `${already} 项已在 Maglev 中。` : ''}`,
   },
   showDetails: '显示详情',
   dismiss: '关闭',
@@ -2117,7 +2117,7 @@ const PLAYLIST_SONGS_COPY = {
   title: '选择歌曲',
   reading: '正在读取列表…',
   readFailedTitle: "无法读取此列表",
-  pickAtLeastOne: '请至少选择一首歌曲',  download: (n: number) => `下载 ${n} 首${n === 1 ? 'song' : 'songs'}`,
+  pickAtLeastOne: '请至少选择一首歌曲',  download: (n: number) => `下载 ${n} 首歌曲`,
   capNote: (limit: number, picked: number) =>
     `一次最多添加 ${limit.toLocaleString('en-US')} 首，你选了 ${picked.toLocaleString('en-US')} 首。之后请重新选择剩余的歌曲。`,
 } as const;
@@ -2219,7 +2219,7 @@ export const signInCopy = {
   /** `list` is up to three sites joined with commas and "and", then "and {n} more"; `date` is the short date (2 Dec). */
   fileCovers: (list: string, date: string) => `覆盖 ${list}。导入于 ${date}。`,
   fileUnreadable: '重新导入 Cookie 文件',
-  imported: (n: number) => `已导入 ${n} 个${n === 1 ? 'site' : 'sites'}的 Cookie。`,
+  imported: (n: number) => `已导入 ${n} 个网站的 Cookie。`,
   /** The inline line under Import, by the code Kotlin answered. */
   importErrors: {
     COOKIES_FILE_UNREADABLE: "Maglev 无法打开此文件。",
@@ -2539,7 +2539,7 @@ export const queueCopy = {
   startAllFailed: "无法开始这些任务，请重试。",
   /** Said when Start all left some rows: `held` ones wait for free space and start by themselves once there is room. */
   startAllPartly: (started: number, held: number, failed: number) =>
-    [started > 0 ? `Started ${started}.` : '', held > 0 ? `${held} ${held === 1 ? 'waits' : 'wait'} for free space.` : '', failed > 0 ? `Couldn't start ${failed}.` : ''].filter(Boolean).join(' '),
+    [started > 0 ? `已开始 ${started} 项。` : '', held > 0 ? `${held} 项正在等待可用空间。` : '', failed > 0 ? `${failed} 项无法开始。` : ''].filter(Boolean).join(''),
 };
 
 /** The header menu on the Transfers tab. */
@@ -2675,7 +2675,7 @@ export const messageBarCopy = {
     undoEnded: '撤销时间已过，已添加的链接会保留。',
     /** A batch or playlist where everything went in: the one toast it gets. */
     added: (n: number, batch: boolean) => {
-      const noun = batch ? 'link' : 'video';
+      const noun = batch ? '链接' : '视频';
       return n === 1 ? `已添加 1 个${noun}。` : `已添加全部 ${n} 个${noun}。`;
     },
   },
@@ -2684,25 +2684,25 @@ export const messageBarCopy = {
   openSettings: '打开设置',
   /** A batch's or playlist's line while it is being added (the folded bar's words when it leads). One link has no count. */
   adding: (done: number, total: number, noun: 'links' | 'videos' | null) =>
-    total === 1 ? `正在添加 1 个${noun === 'videos' ? 'video' : 'link'}` : `正在添加 ${done}/${total}${noun ? ` ${noun}` : ''}`,
+    total === 1 ? `正在添加 1 个${noun === 'videos' ? '视频' : '链接'}` : `正在添加 ${done}/${total}${noun ? ` 个${noun === 'videos' ? '视频' : '链接'}` : ''}`,
   /**
    * What a screen reader hears when links being added start to lead the bar: the batch's size and not how many are in
    * yet, so it is said once per batch, and a new batch leading says it again.
    */
   addingAnnounce: (total: number, noun: 'links' | 'videos') =>
-    total === 1 ? (noun === 'videos' ? '正在添加 1 个视频' : '正在添加 1 个链接') : `正在添加 ${total} 个${noun}`,
+    `正在添加 ${total} 个${noun === 'videos' ? '视频' : '链接'}`,
   /** What a screen reader hears when Boost leads the bar, the same for every Boost state: its details are in the open bar. */
   boostAnnounce: '加速',
   /** The muted count after the lead's words: how many more items the bar holds. */
   more: (n: number) => `+${n}`,
   /** The bar's line while the train docks. */
   arrived: (n: number, batch: boolean) => {
-    const noun = batch ? 'link' : 'video';
-    return n === 1 ? `已添加 1 项${noun}` : `已添加全部 ${n} 个${noun}`;
+    const noun = batch ? '链接' : '视频';
+    return n === 1 ? `已添加 1 个${noun}` : `已添加全部 ${n} 个${noun}`;
   },
   lowSpace: '空间不足',
   copiedLink: '已复制的链接',
-  label: (n: number, line: string) => `消息栏，${n} 条${n === 1 ? 'item' : 'items'}。${line}`,
+  label: (n: number, line: string) => `消息栏，${n} 条消息。${line}`,
   openHint: '显示详情。',
   foldHint: '隐藏详情。',
   /** The screen reader's action on one open message, and the spoken name of its Hide button. */
