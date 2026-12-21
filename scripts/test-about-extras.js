@@ -27,14 +27,14 @@ const exists = (p) => fs.existsSync(path.join(root, p));
 
   const about = read('app/settings/about.tsx');
   const layout = read('app/_layout.tsx');
-  check('About has an Open-source license row valued GPL-3.0', /Open-source license/.test(about + read('constants/aboutCopy.ts')) && /GPL-3\.0/.test(about + read('constants/aboutCopy.ts')));
+  check('About has an Open-source license row valued GPL-3.0', /开源许可证/.test(about + read('constants/aboutCopy.ts')) && /GPL-3\.0/.test(about + read('constants/aboutCopy.ts')));
   check('licence row opens /settings/licenses', about.includes("/settings/licenses"));
   check('licences page exists and is registered', exists('app/settings/licenses.tsx') && layout.includes('name="settings/licenses"'));
   const page = exists('app/settings/licenses.tsx') ? read('app/settings/licenses.tsx') : '';
   const copy = read('constants/aboutCopy.ts');
-  check('licences page says GPL v3 free software', /free software under the GNU General Public License v3\.0/.test(copy));
+  check('licences page says GPL v3 free software', /GNU 通用公共许可证 v3\.0.*自由软件/.test(copy));
   check('licences page links to LICENSE on GitHub via REPO_URL', /REPO_URL/.test(page + copy) && /blob\/main\/LICENSE/.test(page + copy));
-  check('licences page titled Licences with Built with section', /Licences/.test(page + copy) && /Built with/.test(page + copy));
+  check('licences page titled Licences with Built with section', /title: '许可证'/.test(copy) && /使用的开源项目/.test(copy));
 
   const lic = await import('../constants/licenses.generated.ts');
   const list = lic.LICENSES;
@@ -50,7 +50,7 @@ const exists = (p) => fs.existsSync(path.join(root, p));
   const pkg = JSON.parse(read('package.json'));
   check('every runtime dependency is listed', Object.keys(pkg.dependencies).filter((d) => d !== 'maglev-engine').every((d) => find(d)));
 
-  check('Release notes row in About shows installed version', /Release notes/.test(copy) && /aboutExtrasCopy\.releaseNotes\b/.test(about) && /value=\{appVersion\}/.test(about) && about.includes('/settings/whats-new'));
+  check('Release notes row in About shows installed version', /版本说明/.test(copy) && /aboutExtrasCopy\.releaseNotes\b/.test(about) && /value=\{appVersion\}/.test(about) && about.includes('/settings/whats-new'));
   check('whats-new page exists and is registered', exists('app/settings/whats-new.tsx') && layout.includes('name="settings/whats-new"'));
   const wn = exists('app/settings/whats-new.tsx') ? read('app/settings/whats-new.tsx') : '';
   check('whats-new reads bundled notes, no fetch', /releaseNotes\.generated/.test(wn) && !/fetch\(/.test(wn));
@@ -58,7 +58,7 @@ const exists = (p) => fs.existsSync(path.join(root, p));
   const rn = await import('../constants/releaseNotes.generated.ts');
   check('bundled notes include the installed version or an older one', typeof rn.RELEASE_NOTES === 'object' && Object.keys(rn.RELEASE_NOTES).length > 5);
   check('bundled notes match release-notes/*.md', fs.readdirSync(path.join(root, 'release-notes')).filter((f) => /^\d+\.\d+(\.\d+)?\.md$/.test(f)).every((f) => rn.RELEASE_NOTES[f.replace('.md', '')]));
-  check('footer still opens Updates', about.includes("openUpdates") && /Opens Updates/.test(about));
+  check('footer still opens Updates', about.includes("onPress={openUpdates}") && /打开更新/.test(about));
 
   if (failed) {
     console.error(`${failed} check(s) failed`);

@@ -82,7 +82,7 @@ function check(name, cond, extra) {
   check('UI only: toNativeConfig never reads it', !/swipeActions/.test(nativeCfg));
 
   const ui = read('app/settings/interface.tsx');
-  check('Interface has the switch with the agreed copy', /Swipe to pause or remove/.test(ui) && /In Transfers\. Files are kept\./.test(ui) && /swipeActions/.test(ui));
+  check('Interface has the switch with the agreed copy', /title="滑动暂停或移除"/.test(ui) && /subtitle="仅影响「传输」列表，文件会保留。"/.test(ui) && /swipeActions/.test(ui));
 
   console.log('[wiring]');
   const row = read('components/transfers/SwipeRow.tsx');

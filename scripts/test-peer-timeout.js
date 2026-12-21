@@ -65,13 +65,13 @@ async function main() {
 
   console.log('settings row and search');
   const q = read('components/settings/QueueSection.tsx');
-  check('row label', /label="Stop a stuck torrent after"/.test(q));
-  check('options 10 min, 30 min, 1 hour, 6 hours, Never', ['10 min', '30 min', '1 hour', '6 hours', 'Never'].every((l) => q.includes(`label: '${l}'`)));
+  check('row label', /label="Torrent 停滞多久后停止"/.test(q));
+  check('options 10 min, 30 min, 1 hour, 6 hours, Never', ['10 分钟', '30 分钟', '1 小时', '6 小时', '从不'].every((l) => q.includes(`label: '${l}'`)));
   check('row writes peerTimeoutMins', /peerTimeoutMins: v/.test(q));
-  const entry = SETTINGS_INDEX.find((x) => x.title === 'Stop a stuck torrent after');
-  check('search entry exists on the speed page', !!entry && entry.page === 'speed');
-  for (const kw of ['timeout', 'peers', 'stalled', 'stuck', 'waiting']) {
-    check(`searching "${kw}" finds it`, searchSettings(kw).some((r) => (r.entry ?? r).title === 'Stop a stuck torrent after'));
+  const entry = SETTINGS_INDEX.find((x) => x.id === 'speed-peer-timeout');
+  check('search entry exists on the speed page', entry?.page === 'speed' && entry.title === 'Torrent 停滞多久后停止');
+  for (const kw of ['timeout', 'peers', 'stalled', 'stuck', 'waiting', '种子卡住', '停止等待']) {
+    check(`searching "${kw}" finds it`, searchSettings(kw).some((r) => (r.entry ?? r).id === 'speed-peer-timeout'));
   }
 
   console.log('Rust wiring');
