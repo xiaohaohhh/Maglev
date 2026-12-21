@@ -22401,6 +22401,13 @@
     "risk": "normal",
     "placeholders": []
   },
+  "components/subtitles/MultiSubtitleSheet.tsx::subtitle-language-a11y::Change subtitle languages": {
+    "zh": "更改字幕语言",
+    "status": "draft",
+    "risk": "normal",
+    "placeholders": [],
+    "sourceOnly": true
+  },
   "components/transfers/ChangeLinkSheet.tsx::/FunctionDeclaration:ChangeLinkSheet[0]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxElement:Sheet[0]/JsxElement:View[0]/JsxExpression[1]/ConditionalExpression[0]/ParenthesizedExpression[1]/JsxFragment[0]/JsxSelfClosingElement:Button[0]/JsxAttributes[0]/JsxAttribute:label[0]/StringLiteral[0]/jsx-attribute::Cancel": {
     "zh": "取消",
     "status": "approved",
@@ -22646,6 +22653,80 @@
   "components/ui/Sheet.tsx::/FunctionDeclaration:Sheet[0]/Block[0]/ReturnStatement[0]/ParenthesizedExpression[0]/JsxElement:OverlayScope.Provider[0]/JsxElement:Modal[0]/JsxElement:GestureHandlerRootView[0]/JsxElement:KeyboardAvoidingView[0]/JsxElement:View[0]/JsxElement:Animated.View[0]/JsxElement:Animated.View[0]/JsxSelfClosingElement:Pressable[0]/JsxAttributes[0]/JsxAttribute:accessibilityLabel[0]/StringLiteral[0]/jsx-attribute::Close": {
     "zh": "关闭",
     "status": "approved",
+    "risk": "normal",
+    "placeholders": []
+  },
+  "constants/aboutCopy.ts::/FirstStatement[5]/VariableDeclarationList[0]/VariableDeclaration:aboutExtrasCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:licence[0]/ObjectLiteralExpression[0]/PropertyAssignment:hint[0]/StringLiteral[0]/copy-field::Opens the license page": {
+    "zh": "打开许可证页面",
+    "status": "draft",
+    "risk": "normal",
+    "placeholders": []
+  },
+  "constants/aboutCopy.ts::/FirstStatement[5]/VariableDeclarationList[0]/VariableDeclaration:aboutExtrasCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:licence[0]/ObjectLiteralExpression[0]/PropertyAssignment:title[0]/StringLiteral[0]/copy-field::Open-source license": {
+    "zh": "开源许可证",
+    "status": "draft",
+    "risk": "normal",
+    "placeholders": []
+  },
+  "constants/aboutCopy.ts::/FirstStatement[5]/VariableDeclarationList[0]/VariableDeclaration:aboutExtrasCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:licences[0]/ObjectLiteralExpression[0]/PropertyAssignment:builtWith[0]/StringLiteral[0]/copy-object::Built with": {
+    "zh": "使用的开源项目",
+    "status": "draft",
+    "risk": "normal",
+    "placeholders": []
+  },
+  "constants/aboutCopy.ts::/FirstStatement[5]/VariableDeclarationList[0]/VariableDeclaration:aboutExtrasCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:licences[0]/ObjectLiteralExpression[0]/PropertyAssignment:intro[0]/StringLiteral[0]/copy-object::Maglev is free software under the GNU General Public License v3.0.": {
+    "zh": "Maglev 是按 GNU 通用公共许可证 v3.0 发布的自由软件。",
+    "status": "draft",
+    "risk": "normal",
+    "placeholders": []
+  },
+  "constants/aboutCopy.ts::/FirstStatement[5]/VariableDeclarationList[0]/VariableDeclaration:aboutExtrasCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:licences[0]/ObjectLiteralExpression[0]/PropertyAssignment:readHint[0]/StringLiteral[0]/copy-object::Opens the license text on GitHub": {
+    "zh": "在 GitHub 上打开许可证全文",
+    "status": "draft",
+    "risk": "normal",
+    "placeholders": []
+  },
+  "constants/aboutCopy.ts::/FirstStatement[5]/VariableDeclarationList[0]/VariableDeclaration:aboutExtrasCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:licences[0]/ObjectLiteralExpression[0]/PropertyAssignment:read[0]/StringLiteral[0]/copy-object::Read the license": {
+    "zh": "查看许可证",
+    "status": "draft",
+    "risk": "normal",
+    "placeholders": []
+  },
+  "constants/aboutCopy.ts::/FirstStatement[5]/VariableDeclarationList[0]/VariableDeclaration:aboutExtrasCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:licences[0]/ObjectLiteralExpression[0]/PropertyAssignment:rowHint[0]/StringLiteral[0]/copy-object::Opens the project page": {
+    "zh": "打开项目页面",
+    "status": "draft",
+    "risk": "normal",
+    "placeholders": []
+  },
+  "constants/aboutCopy.ts::/FirstStatement[5]/VariableDeclarationList[0]/VariableDeclaration:aboutExtrasCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:licences[0]/ObjectLiteralExpression[0]/PropertyAssignment:title[0]/StringLiteral[0]/copy-field::Licenses": {
+    "zh": "许可证",
+    "status": "draft",
+    "risk": "normal",
+    "placeholders": []
+  },
+  "constants/aboutCopy.ts::/FirstStatement[5]/VariableDeclarationList[0]/VariableDeclaration:aboutExtrasCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:notes[0]/ObjectLiteralExpression[0]/PropertyAssignment:noneTitle[0]/StringLiteral[0]/copy-field::No release notes": {
+    "zh": "暂无版本说明",
+    "status": "draft",
+    "risk": "normal",
+    "placeholders": []
+  },
+  "constants/aboutCopy.ts::/FirstStatement[5]/VariableDeclarationList[0]/VariableDeclaration:aboutExtrasCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:notes[0]/ObjectLiteralExpression[0]/PropertyAssignment:none[0]/StringLiteral[0]/copy-object::There are no notes for this version.": {
+    "zh": "此版本没有说明。",
+    "status": "draft",
+    "risk": "normal",
+    "placeholders": []
+  },
+  "constants/aboutCopy.ts::/FirstStatement[5]/VariableDeclarationList[0]/VariableDeclaration:aboutExtrasCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:releaseNotesFor[0]/ArrowFunction[0]/TemplateExpression[0]/copy-object::Release notes for ${version}": {
+    "zh": "${version} 版本说明",
+    "status": "draft",
+    "risk": "normal",
+    "placeholders": [
+      "${version}"
+    ]
+  },
+  "constants/aboutCopy.ts::/FirstStatement[5]/VariableDeclarationList[0]/VariableDeclaration:aboutExtrasCopy[0]/AsExpression[0]/ObjectLiteralExpression[0]/PropertyAssignment:releaseNotes[0]/StringLiteral[0]/copy-object::Release notes": {
+    "zh": "版本说明",
+    "status": "draft",
     "risk": "normal",
     "placeholders": []
   },
@@ -24645,6 +24726,64 @@
   "constants/copy.ts::/FunctionDeclaration:videoReadErrorTitle[0]/Block[0]/SwitchStatement[0]/CaseBlock[0]/DefaultClause[0]/ReturnStatement[0]/ConditionalExpression[0]/StringLiteral[1]/copy-return::Couldn't read this video": {
     "zh": "无法读取此视频",
     "status": "approved",
+    "risk": "normal",
+    "placeholders": []
+  },
+  "constants/copy.ts::clear-site-complete::Cleared this site's data": {
+    "zh": "已清除此站点的数据",
+    "status": "draft",
+    "risk": "high_risk",
+    "placeholders": [],
+    "sourceOnly": true
+  },
+  "constants/copy.ts::clear-site-confirm::Clear": {
+    "zh": "清除",
+    "status": "draft",
+    "risk": "high_risk",
+    "placeholders": [],
+    "sourceOnly": true
+  },
+  "constants/copy.ts::clear-site-data::Clear this site's data": {
+    "zh": "清除此站点的数据",
+    "status": "draft",
+    "risk": "high_risk",
+    "placeholders": [],
+    "sourceOnly": true
+  },
+  "constants/copy.ts::engine-restart::It couldn't be started again.": {
+    "zh": "无法重新启动下载器。",
+    "status": "draft",
+    "risk": "normal",
+    "placeholders": []
+  },
+  "constants/copy.ts::existing-file-restart::Maglev saved this part earlier. Start over deletes it and downloads again.": {
+    "zh": "Maglev 之前已保存这部分内容。重新开始会删除这部分内容并重新下载。",
+    "status": "draft",
+    "risk": "high_risk",
+    "placeholders": [],
+    "sourceOnly": true
+  },
+  "constants/copy.ts::existing-other-folder::Another app saved it. Android will ask you to open this folder for Maglev. Start over saves a copy under a new name.": {
+    "zh": "此文件由其他应用保存。Android 会请你允许 Maglev 访问此文件夹。重新开始会用新名称保存一份副本。",
+    "status": "draft",
+    "risk": "high_risk",
+    "placeholders": []
+  },
+  "constants/copy.ts::existing-other::Another app saved it, so Maglev can't check it. Download again saves a copy under a new name.": {
+    "zh": "此文件由其他应用保存，Maglev 无法检查。重新下载会用新名称保存一份副本。",
+    "status": "draft",
+    "risk": "normal",
+    "placeholders": []
+  },
+  "constants/copy.ts::existing-own::Maglev couldn't check it. Download again saves a copy under a new name.": {
+    "zh": "Maglev 无法检查此文件。重新下载会用新名称保存一份副本。",
+    "status": "draft",
+    "risk": "normal",
+    "placeholders": []
+  },
+  "constants/copy.ts::wifi-wait::This waits for Wi-Fi.": {
+    "zh": "等待连接 Wi-Fi 后开始。",
+    "status": "draft",
     "risk": "normal",
     "placeholders": []
   },
@@ -26675,6 +26814,13 @@
     "placeholders": [],
     "sourceOnly": true
   },
+  "utils/downloadCopy.ts::link-expired::The server no longer accepts this link.": {
+    "zh": "此链接已过期，需要新链接才能继续。",
+    "status": "draft",
+    "risk": "normal",
+    "placeholders": [],
+    "sourceOnly": true
+  },
   "utils/downloadCopy.ts::local-blocked::A redirect tried to send Maglev to a device on your network, so it stopped.": {
     "zh": "跳转试图让 Maglev 访问你所在网络内的设备，Maglev 已停止访问。",
     "status": "draft",
@@ -26839,6 +26985,80 @@
   },
   "utils/subtitles/copy.ts::disclosure-3::While Maglev is open, it sends the names of new videos you add to your subtitle sources, and saves a subtitle when one fits. Close matches wait for you.": {
     "zh": "Maglev 打开时，会把你新添加的视频名称发送给你的字幕来源，并在找到匹配的字幕时保存。只有相近结果时，会等你选择。",
+    "status": "draft",
+    "risk": "high_risk",
+    "placeholders": [],
+    "sourceOnly": true
+  },
+  "utils/videoSites.ts::/FirstStatement[10]/VariableDeclarationList[0]/VariableDeclaration:VIDEO_SITE_MESSAGES[0]/ObjectLiteralExpression[0]/PropertyAssignment:PLAYLIST_EMPTY[0]/StringLiteral[0]/copy-object::It's empty, or every video in it is private or removed.": {
+    "zh": "播放列表为空，或其中的视频均已设为私密或被移除。",
+    "status": "draft",
+    "risk": "normal",
+    "placeholders": []
+  },
+  "utils/videoSites.ts::/FirstStatement[10]/VariableDeclarationList[0]/VariableDeclaration:VIDEO_SITE_MESSAGES[0]/ObjectLiteralExpression[0]/PropertyAssignment:READ_TIMEOUT[0]/StringLiteral[0]/copy-object::The site didn't answer in time. Try again.": {
+    "zh": "网站未及时响应，请重试。",
+    "status": "draft",
+    "risk": "normal",
+    "placeholders": []
+  },
+  "utils/videoSites.ts::/FirstStatement[10]/VariableDeclarationList[0]/VariableDeclaration:VIDEO_SITE_MESSAGES[0]/ObjectLiteralExpression[0]/PropertyAssignment:SIGN_IN_FILE_UNREADABLE[0]/StringLiteral[0]/copy-object::Maglev can't open the cookies file you imported any more.": {
+    "zh": "Maglev 无法再打开已导入的 Cookie 文件。",
+    "status": "draft",
+    "risk": "normal",
+    "placeholders": []
+  },
+  "utils/videoSites.ts::/FirstStatement[10]/VariableDeclarationList[0]/VariableDeclaration:VIDEO_SITE_MESSAGES[0]/ObjectLiteralExpression[0]/PropertyAssignment:SIGN_IN_UNAVAILABLE[0]/StringLiteral[0]/copy-object::Maglev couldn't use your account just now. Try again.": {
+    "zh": "Maglev 暂时无法使用你的账号，请重试。",
+    "status": "draft",
+    "risk": "normal",
+    "placeholders": []
+  },
+  "utils/videoSites.ts::/FirstStatement[10]/VariableDeclarationList[0]/VariableDeclaration:VIDEO_SITE_MESSAGES[0]/ObjectLiteralExpression[0]/PropertyAssignment:SITE_BLOCKED_WITH_SIGN_IN[0]/StringLiteral[0]/copy-object::YouTube blocked this video even with your account. Signing in again won't help. Try again later.": {
+    "zh": "即使使用你的账号，YouTube 仍拒绝播放此视频。重新登录也无济于事，请稍后重试。",
+    "status": "draft",
+    "risk": "normal",
+    "placeholders": []
+  },
+  "utils/videoSites.ts::/FirstStatement[10]/VariableDeclarationList[0]/VariableDeclaration:VIDEO_SITE_MESSAGES[0]/ObjectLiteralExpression[0]/PropertyAssignment:SITE_BLOCKS_READER[0]/StringLiteral[0]/copy-object::This site isn't letting Maglev read this page right now. Open it in Maglev's browser instead.": {
+    "zh": "此网站暂时不允许 Maglev 读取此页面。请在 Maglev 浏览器中打开。",
+    "status": "draft",
+    "risk": "normal",
+    "placeholders": []
+  },
+  "utils/videoSites.ts::/FirstStatement[10]/VariableDeclarationList[0]/VariableDeclaration:VIDEO_SITE_MESSAGES[0]/ObjectLiteralExpression[0]/PropertyAssignment:SITE_NEEDS_LOGIN[0]/StringLiteral[0]/copy-object::This site only shows this video to people who are signed in.": {
+    "zh": "此网站仅向已登录的用户显示此视频。",
+    "status": "draft",
+    "risk": "normal",
+    "placeholders": []
+  },
+  "utils/videoSites.ts::/FirstStatement[10]/VariableDeclarationList[0]/VariableDeclaration:VIDEO_SITE_MESSAGES[0]/ObjectLiteralExpression[0]/PropertyAssignment:SITE_SIGN_IN_REFUSED[0]/StringLiteral[0]/copy-object::Your account can't watch this video. It may be for members only or private.": {
+    "zh": "你的账号无法观看此视频。视频可能仅限会员观看或已设为私密。",
+    "status": "draft",
+    "risk": "normal",
+    "placeholders": []
+  },
+  "utils/videoSites.ts::/FirstStatement[10]/VariableDeclarationList[0]/VariableDeclaration:VIDEO_SITE_MESSAGES[0]/ObjectLiteralExpression[0]/PropertyAssignment:SITE_UPCOMING[0]/StringLiteral[0]/copy-object::Try again once it's out.": {
+    "zh": "请在视频发布后重试。",
+    "status": "draft",
+    "risk": "normal",
+    "placeholders": []
+  },
+  "utils/videoSites.ts::/FirstStatement[10]/VariableDeclarationList[0]/VariableDeclaration:VIDEO_SITE_MESSAGES[0]/ObjectLiteralExpression[0]/PropertyAssignment:VIDEO_SITES_OUTDATED[0]/StringLiteral[0]/copy-object::Video support still runs the version that came with the app, and sites refuse it. Maglev gets the new one by itself on Wi-Fi, or tap Update now.": {
+    "zh": "视频网站已拒绝应用自带的旧版解析器。Maglev 会在连接 Wi-Fi 后自动更新，你也可以点按“立即更新”。",
+    "status": "draft",
+    "risk": "normal",
+    "placeholders": []
+  },
+  "utils/videoSites.ts::local-network-video::Maglev doesn't read video from addresses on your own network.": {
+    "zh": "Maglev 不会读取本地网络地址上的视频。",
+    "status": "draft",
+    "risk": "high_risk",
+    "placeholders": [],
+    "sourceOnly": true
+  },
+  "utils/videoSites.ts::private-sign-in::Turn off private browsing to use your account. On this phone, turning it off also signs you out of every site in Maglev's browser.": {
+    "zh": "请关闭无痕浏览后再使用账号。在此手机上，关闭无痕浏览也会退出 Maglev 浏览器中的所有网站账号。",
     "status": "draft",
     "risk": "high_risk",
     "placeholders": [],
