@@ -412,8 +412,8 @@ export function bucketsFor(r: StatsRange, daily: readonly DailyRow[], today: num
     b.weekend = b.noun === 'day' && (wd === 0 || wd === 6);
     if (b.noun === 'week') {
       const mon = mondayOf(start);
-      b.label = mon === thisMon ? 'This week' : mon === thisMon - 7 ? 'Last week' : spanLabelOf(start, end);
-    } else b.label = b.current ? 'Today' : dayLabelOf(start);
+      b.label = mon === thisMon ? '本周' : mon === thisMon - 7 ? '上周' : spanLabelOf(start, end);
+    } else b.label = b.current ? '今天' : dayLabelOf(start);
     return b;
   });
 }

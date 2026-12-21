@@ -9,7 +9,7 @@ export const UPI_ID = 'dayal.28@superyes';
 
 export const aboutExtrasCopy = {
   tagline: 'Downloads almost any link: videos, files, magnets and torrents.',
-  licence: { title: 'Open-source license', value: 'GPL-3.0', hint: 'Opens the license page' },
+  licence: { title: '开源许可证', value: 'GPL-3.0', hint: '打开许可证页面' },
   website: { title: 'Website', hint: 'Opens the Maglev website in your browser' },
   privacy: { title: 'Privacy policy', hint: 'Opens the privacy policy in your browser' },
   reddit: { title: 'Reddit community', subtitle: 'r/MaglevDownloader', hint: 'Opens the Maglev community on Reddit' },
@@ -19,16 +19,16 @@ export const aboutExtrasCopy = {
     subtitle: 'The user guide, every setting and error messages',
     hint: 'Opens the Maglev docs in your browser',
   },
-  releaseNotes: 'Release notes',
+  releaseNotes: '版本说明',
   openFailed: "Couldn't open that link. Try again in a browser.",
-  releaseNotesFor: (version: string) => `Release notes for ${version}`,
+  releaseNotesFor: (version: string) => `${version} 版本说明`,
   licences: {
-    title: 'Licenses',
-    intro: 'Maglev is free software under the GNU General Public License v3.0.',
-    read: 'Read the license',
-    readHint: 'Opens the license text on GitHub',
-    builtWith: 'Built with',
-    rowHint: 'Opens the project page',
+    title: '许可证',
+    intro: 'Maglev 是按 GNU 通用公共许可证 v3.0 发布的自由软件。',
+    read: '查看许可证',
+    readHint: '在 GitHub 上打开许可证全文',
+    builtWith: '使用的开源项目',
+    rowHint: '打开项目页面',
   },
   debugLog: {
     title: 'Export debug log',
@@ -40,9 +40,9 @@ export const aboutExtrasCopy = {
     failed: "Couldn't make the debug log.",
   },
   notes: {
-    title: "What's new",
-    noneTitle: 'No release notes',
-    none: 'There are no notes for this version.',
+    title: '更新内容',
+    noneTitle: '暂无版本说明',
+    none: '此版本没有说明。',
   },
   support: {
     // The row on the About list.

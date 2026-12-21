@@ -30,6 +30,10 @@ export interface SettingEntry {
 
 // Keep the original English labels searchable while using the displayed Chinese labels for focus.
 const localizedTitles: Readonly<Record<string, string>> = {
+  'about-open-source-licence': '开源许可证',
+  'licenses-read': '查看许可证',
+  'licenses-built-with': '使用的开源项目',
+  'whats-new-latest': '版本说明',
   'speed-stop-when-done': '完成后停止',
   'subtitles-privacy': "字幕隐私",
   'appearance-transfer-details': "下载页样式",
