@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: '17 3 * * *'
   workflow_dispatch:
+    inputs:
+      create_sync_pr:
+        description: "Allow creating a sync branch and draft PR if a new release is found"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -32,6 +37,7 @@ jobs:
         id: release
         env:
           GH_TOKEN: ${{ github.token }}
+          CREATE_SYNC_PR: ${{ github.event_name == 'schedule' || inputs.create_sync_pr }}
         run: |
           set -euo pipefail
           pattern='^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(\.(0|[1-9][0-9]*))?$'
@@ -69,6 +75,10 @@ jobs:
           fi
           if git merge-base --is-ancestor "$target" HEAD; then
             echo '::notice::zh-hans already contains the target commit; check the baseline metadata manually.'
+            exit 0
+          fi
+          if [[ $CREATE_SYNC_PR != true ]]; then
+            echo "::notice::Read-only check found $tag ($target); no sync branch or PR was created."
             exit 0
           fi
           branch="sync/$tag"
